@@ -246,67 +246,11 @@
   "daily_plan": "2026-11-26",
   "dfo_archived": "2026-11-28",
   "goalie_news": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "starters": {
-      "ANA": {
+      "BOS": {
         "confirmed": true,
-        "goalie_name": "Lukas Dostal"
-      },
-      "CAR": {
-        "confirmed": true,
-        "goalie_name": "Pyotr Kochetkov"
-      },
-      "COL": {
-        "confirmed": false,
-        "goalie_name": "Scott Wedgewood"
-      },
-      "DAL": {
-        "confirmed": true,
-        "goalie_name": "Jake Oettinger"
-      },
-      "FLA": {
-        "confirmed": false,
-        "goalie_name": "Akira Schmid"
-      },
-      "LAK": {
-        "confirmed": true,
-        "goalie_name": "Anton Forsberg"
-      },
-      "MTL": {
-        "confirmed": true,
-        "goalie_name": "Jakub Dobes"
-      },
-      "NJD": {
-        "confirmed": true,
-        "goalie_name": "Connor Hellebuyck"
-      },
-      "NYI": {
-        "confirmed": true,
-        "goalie_name": "Ilya Sorokin"
-      },
-      "NYR": {
-        "confirmed": false,
-        "goalie_name": "Joonas Korpisalo"
-      },
-      "PHI": {
-        "confirmed": true,
-        "goalie_name": "Joseph Woll"
-      },
-      "STL": {
-        "confirmed": true,
-        "goalie_name": "Jordan Binnington"
-      },
-      "TOR": {
-        "confirmed": true,
-        "goalie_name": "Sergei Bobrovsky"
-      },
-      "UTA": {
-        "confirmed": false,
-        "goalie_name": "Sebastian Cossa"
-      },
-      "WPG": {
-        "confirmed": true,
-        "goalie_name": "Nico Daws"
+        "goalie_name": "Michael DiPietro"
       }
     }
   },
@@ -638,7 +582,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-11-29T14:01+00:00",
+    "at": "2026-11-29T17:00+00:00",
     "moves": [],
     "week": 9
   },
@@ -929,7 +873,7 @@
       "8477416:promoted": "2026-11-08",
       "8477426:promoted": "2026-11-19",
       "8477429:promoted": "2026-11-16",
-      "8477444:promoted": "2026-10-29",
+      "8477444:promoted": "2026-11-29",
       "8477446:promoted": "2026-11-19",
       "8477451:promoted": "2026-11-08",
       "8477479:promoted": "2026-11-12",
@@ -942,6 +886,7 @@
       "8477505:promoted": "2026-11-17",
       "8477506:promoted": "2026-11-16",
       "8477919:promoted": "2026-10-29",
+      "8477942:promoted": "2026-11-29",
       "8477950:ice time": "2026-11-20",
       "8477953:promoted": "2026-11-13",
       "8477955:promoted": "2026-10-18",
@@ -1458,10 +1403,11 @@
       "8475692": {
         "groups": [
           "f2",
-          "pp2"
+          "pp1"
         ],
         "since": {
-          "f2": "2026-11-12"
+          "f2": "2026-11-12",
+          "pp1": "2026-11-29"
         }
       },
       "8475722": {
@@ -1483,12 +1429,11 @@
       },
       "8475745": {
         "groups": [
-          "f1",
+          "f3",
           "pk1",
           "pp1"
         ],
         "since": {
-          "f1": "2026-11-21",
           "pp1": "2026-10-24"
         }
       },
@@ -1557,7 +1502,7 @@
       },
       "8476292": {
         "groups": [
-          "f4"
+          "f3"
         ],
         "since": {}
       },
@@ -1908,8 +1853,8 @@
       },
       "8477407": {
         "groups": [
-          "f3",
-          "pp2"
+          "f4",
+          "ir"
         ],
         "since": {}
       },
@@ -1935,10 +1880,12 @@
       },
       "8477444": {
         "groups": [
-          "f4",
+          "f2",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-11-29"
+        }
       },
       "8477450": {
         "groups": [
@@ -2073,10 +2020,11 @@
       "8477942": {
         "groups": [
           "f2",
-          "pp2"
+          "pp1"
         ],
         "since": {
-          "f2": null
+          "f2": null,
+          "pp1": "2026-11-29"
         }
       },
       "8477950": {
@@ -2124,10 +2072,11 @@
         "groups": [
           "f1",
           "pk2",
-          "pp2"
+          "pp1"
         ],
         "since": {
-          "f1": "2026-11-21"
+          "f1": "2026-11-21",
+          "pp1": "2026-11-29"
         }
       },
       "8478020": {
@@ -2150,12 +2099,9 @@
       "8478047": {
         "groups": [
           "f3",
-          "pp1",
           "pp2"
         ],
-        "since": {
-          "pp1": "2026-11-28"
-        }
+        "since": {}
       },
       "8478057": {
         "groups": [
@@ -2182,6 +2128,12 @@
         }
       },
       "8478147": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
+      },
+      "8478173": {
         "groups": [
           "f4"
         ],
@@ -2411,12 +2363,6 @@
         "groups": [
           "f3",
           "pp2"
-        ],
-        "since": {}
-      },
-      "8479066": {
-        "groups": [
-          "f4"
         ],
         "since": {}
       },
@@ -2719,7 +2665,8 @@
       },
       "8480188": {
         "groups": [
-          "f1"
+          "f1",
+          "pp2"
         ],
         "since": {
           "f1": "2026-11-09"
@@ -2831,8 +2778,7 @@
       "8480834": {
         "groups": [
           "d3",
-          "pk1",
-          "pp2"
+          "pk1"
         ],
         "since": {}
       },
@@ -3043,7 +2989,8 @@
       "8481546": {
         "groups": [
           "d2",
-          "pk1"
+          "pk1",
+          "pp2"
         ],
         "since": {}
       },
@@ -3096,14 +3043,6 @@
           "d1": "2026-11-14"
         }
       },
-      "8481577": {
-        "groups": [
-          "f2"
-        ],
-        "since": {
-          "f2": null
-        }
-      },
       "8481580": {
         "groups": [
           "f2",
@@ -3132,8 +3071,7 @@
       "8481606": {
         "groups": [
           "d2",
-          "pk2",
-          "pp2"
+          "pk2"
         ],
         "since": {}
       },
@@ -3182,6 +3120,14 @@
           "pp2"
         ],
         "since": {}
+      },
+      "8481716": {
+        "groups": [
+          "f1"
+        ],
+        "since": {
+          "f1": null
+        }
       },
       "8481721": {
         "groups": [
@@ -3338,10 +3284,11 @@
         "groups": [
           "f1",
           "pk2",
-          "pp2"
+          "pp1"
         ],
         "since": {
-          "f1": "2026-11-14"
+          "f1": "2026-11-14",
+          "pp1": "2026-11-29"
         }
       },
       "8482165": {
@@ -3445,7 +3392,8 @@
       "8482476": {
         "groups": [
           "f2",
-          "pk2"
+          "pk2",
+          "pp2"
         ],
         "since": {
           "f2": "2026-11-24"
@@ -3918,11 +3866,10 @@
       "8484142": {
         "groups": [
           "f2",
-          "pp1"
+          "pp2"
         ],
         "since": {
-          "f2": "2026-11-21",
-          "pp1": null
+          "f2": "2026-11-21"
         }
       },
       "8484148": {
@@ -4239,11 +4186,9 @@
       "8485406": {
         "groups": [
           "f3",
-          "pp1"
+          "pp2"
         ],
-        "since": {
-          "pp1": null
-        }
+        "since": {}
       },
       "8485414": {
         "groups": [
@@ -4257,7 +4202,7 @@
       },
       "8485469": {
         "groups": [
-          "f3"
+          "f4"
         ],
         "since": {}
       },
@@ -7423,6 +7368,36 @@
         "team": "VAN",
         "value": -0.1237,
         "verdict": "-12 win-pts against the 10.4 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
+      },
+      {
+        "date": "2026-11-29",
+        "id": 8477942,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Kevin Fiala",
+        "positions": "LW",
+        "price": 0.1042,
+        "sent": false,
+        "team": "LAK",
+        "value": -0.0621,
+        "verdict": "-6 win-pts against the 10.4 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first power play."
+      },
+      {
+        "date": "2026-11-29",
+        "id": 8477444,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Andre Burakovsky",
+        "positions": "LW/RW",
+        "price": 0.1042,
+        "sent": false,
+        "team": "OTT",
+        "value": -0.1991,
+        "verdict": "-20 win-pts against the 10.4 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line."
       }
     ]
