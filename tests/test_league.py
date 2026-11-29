@@ -201,6 +201,19 @@ def test_a_last_name_cut_off_matches_on_its_start():
     assert [(p.id, p.slot) for p in found.players] == [(1, "D"), (2, "BN")] and not found.problems
 
 
+def test_a_stray_letter_after_a_last_name_matches_if_the_team_agrees():
+    # 2026-11-29: Lazy Lew's page read "D. TOEWSE" (COL): no player by that name,
+    # so Devon Toews fell off their roster.
+    registry = [{"id": 1, "name": "Devon Toews", "team": "COL", "position": "D"},
+                {"id": 2, "name": "Jonathan Toews", "team": "WPG", "position": "C"}]
+    found = parse.match_shown_names([_row("D. TOEWSE", "COL", ["D"], "D")], registry)
+    assert [(p.id, p.slot) for p in found.players] == [(1, "D")] and not found.problems
+    assert [p.id for p in parse.match_shown_names([_row("D. TOEWSE")], registry, prefer={1}).players] == [1]
+    # No team read and not on the team, another team, or a short name: not guessed.
+    found = parse.match_shown_names([_row("D. TOEWSE"), _row("D. TOEWSE", "WPG"), _row("J. TOEWSE", "COL")], registry)
+    assert found.players == [] and len(found.problems) == 3
+
+
 def test_a_shown_injury_tag_goes_with_the_player_matched():
     registry = [{"id": 1, "name": "Mattias Samuelsson", "team": "BUF", "position": "D"},
                 {"id": 2, "name": "Kaiden Guhle", "team": "MTL", "position": "D"}]

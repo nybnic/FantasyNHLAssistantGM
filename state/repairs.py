@@ -536,6 +536,17 @@ def _week_8_standings(state: dict, players: list[RosterPlayer], league: dict) ->
         t: pf for t, *_, pf in WEEK_8_STANDINGS}
 
 
+TOEWS = 8478038
+
+
+def _toews_to_lazy_lew(state: dict, players: list[RosterPlayer], league: dict) -> None:
+    # 2026-11-29 (Nico: "D. Toews is in Lazy Lew roster"): their team page read "D. TOEWSE",
+    # no player by that name (league/parse.match_shown_names now allows the stray letter),
+    # so the 09:32 UTC run saved their roster without him and he counted as a free agent.
+    if TOEWS not in teams.rostered_ids(league):
+        teams.add_player(league, "Lazy Lew", RosterPlayer(TOEWS, "Devon Toews", "COL", ["D"], None))
+
+
 REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropped", _murashov_dropped),
            ("2026-10-03 league adds from the log", _league_adds_from_log),
            ("2026-10-03 week 1 board and standings", _week_1_board),
@@ -560,4 +571,5 @@ REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropp
            ("2026-11-01 league rosters oct 31", _league_rosters_oct_31),
            ("2026-11-02 week 5 from yahoo", _week_5_from_yahoo),
            ("2026-11-21 stats api one page", _stats_api_one_page),
-           ("2026-11-23 week 8 standings", _week_8_standings)]
+           ("2026-11-23 week 8 standings", _week_8_standings),
+           ("2026-11-29 toews to lazy lew", _toews_to_lazy_lew)]

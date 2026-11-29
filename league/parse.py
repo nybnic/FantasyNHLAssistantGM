@@ -137,6 +137,11 @@ def _ends_run_together(words: list[str], squashed: str) -> bool:
 CUT_NAME_SHOWN = 4
 
 
+# OCR can read a stray letter after the name: "D. TOEWSE" for Devon Toews (Lazy Lew's
+# team page, 2026-11-29), who then fell off their roster. One letter more than a last
+# name matches it only if the initial and the team read agree (or he's on the team already).
+
+
 def _starts_cut_off(words: list[str], shown: str) -> bool:
     """Whether `shown` is the start of the name's last name (its last words, run
     together): "samuelss" of ["mattias", "samuelsson"], "erikss" of ["joel", "eriksson", "ek"]."""
@@ -169,6 +174,10 @@ def match_shown_names(rows: list[dict], players: list[dict], prefer: set[int] = 
             candidates = [p for p in unique if _starts_cut_off(normalize_name(p["name"]).split(), squashed)
                           and normalize_name(p["name"]).startswith(initial)
                           and (not team or p["team"] == team or p["id"] in prefer)]
+        if not candidates and initial and len(squashed) > CUT_NAME_SHOWN:  # a stray letter read after it
+            candidates = [p for p in unique if _ends_run_together(normalize_name(p["name"]).split(), squashed[:-1])
+                          and normalize_name(p["name"]).startswith(initial)
+                          and ((team and p["team"] == team) or p["id"] in prefer)]
         if len(candidates) > 1 and positions:
             candidates = [c for c in candidates if NHL_TO_YAHOO_POS[c["position"]] in positions
                           or (c["position"] in "CLR" and set(positions) & {"C", "LW", "RW"})] or candidates

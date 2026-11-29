@@ -977,6 +977,15 @@ def test_the_week_8_standings_repair_adds_my_row_once_and_keeps_newer_ones():
     assert state["standings"] is newer
 
 
+def test_the_toews_repair_puts_him_back_on_lazy_lew_unless_rostered():
+    league = {"teams": {"Lazy Lew": {"updated": "2026-11-29", "players": []}}, "taken": []}
+    repairs._toews_to_lazy_lew({}, [], league)
+    assert [p["id"] for p in league["teams"]["Lazy Lew"]["players"]] == [repairs.TOEWS] and not league["taken"]
+    moved = {"teams": {"Lazy Lew": {"players": []}, "Randy": {"players": [{"id": repairs.TOEWS}]}}, "taken": []}
+    repairs._toews_to_lazy_lew({}, [], moved)
+    assert moved["teams"]["Lazy Lew"]["players"] == []
+
+
 def test_last_weeks_result_goes_out_monday_noon_once(monkeypatch, tmp_path):
     settings, state, players, sent, _ = _setup(monkeypatch, tmp_path, [])
     view = {"week": 1, "opponent": "Bahelin Boys", "finished": True, "final": [170.0, 160.0],
