@@ -323,6 +323,20 @@
       "source": "yahoo",
       "status": "out",
       "team": "PIT"
+    },
+    "8480012": {
+      "date": "2026-11-29",
+      "name": "Elias Pettersson",
+      "source": "yahoo",
+      "status": "out",
+      "team": "VAN"
+    },
+    "8480800": {
+      "date": "2026-11-29",
+      "name": "Quinn Hughes",
+      "source": "yahoo",
+      "status": "out",
+      "team": "MIN"
     }
   },
   "ir_noted": [],
@@ -660,123 +674,166 @@
   ],
   "scoreboard_shots": [],
   "screenshots": {
-    "at": "2026-11-24T05:56:32+00:00",
+    "at": "2026-11-29T09:31:52+00:00",
     "named": false,
     "rows": [
       {
-        "name": "S. CROSBY",
+        "name": "F. NAZAR",
         "positions": [
           "C"
         ],
         "slot": "C",
-        "team": "PIT"
+        "tag": null,
+        "team": "CHI"
       },
       {
-        "name": "R. THOMAS",
+        "name": "J. HUGHES",
         "positions": [
-          "C"
+          "C",
+          "LW"
         ],
-        "slot": null,
-        "team": "STL"
+        "slot": "C",
+        "tag": null,
+        "team": "NJ"
       },
       {
-        "name": "B. SCHENN",
-        "positions": [],
-        "slot": null,
-        "team": ""
-      },
-      {
-        "name": "M. GRANLUND",
-        "positions": [],
+        "name": "J. GUENTZEL",
+        "positions": [
+          "LW",
+          "RW"
+        ],
         "slot": "LW",
-        "team": ""
+        "tag": null,
+        "team": "TB"
       },
       {
-        "name": "D. BATHERSON",
-        "positions": [],
-        "slot": "RW",
-        "team": ""
-      },
-      {
-        "name": "M. GEEKIE",
+        "name": "N. KADRI",
         "positions": [
           "C",
           "LW",
           "RW"
         ],
+        "slot": "LW",
+        "tag": null,
+        "team": "COL"
+      },
+      {
+        "name": "C. KELLER",
+        "positions": [
+          "LW",
+          "RW"
+        ],
         "slot": "RW",
-        "team": "BOS"
+        "tag": null,
+        "team": "UTA"
       },
       {
-        "name": "D. RADDYSH",
-        "positions": [],
-        "slot": "D",
-        "team": ""
+        "name": "V. PODKOLZIN",
+        "positions": [
+          "LW",
+          "RW"
+        ],
+        "slot": "RW",
+        "tag": null,
+        "team": "EDM"
       },
       {
-        "name": "B. CLARKE",
-        "positions": [],
-        "slot": "D",
-        "team": ""
-      },
-      {
-        "name": "S. RINZEL",
+        "name": "D. TOEWSE",
         "positions": [
           "D"
         ],
         "slot": "D",
-        "team": "CHI"
+        "tag": null,
+        "team": "COL"
       },
       {
-        "name": "Z. PAREKH",
-        "positions": [],
+        "name": "V. DUNN",
+        "positions": [
+          "D"
+        ],
         "slot": "D",
-        "team": ""
+        "tag": null,
+        "team": "SEA"
       },
       {
-        "name": "Z. PAREKH",
-        "positions": [],
+        "name": "V. DUNN",
+        "positions": [
+          "D"
+        ],
         "slot": "D",
-        "team": ""
+        "tag": null,
+        "team": "SEA"
       },
       {
-        "name": "B. TKACHUK",
+        "name": "J. DRYSDALE",
+        "positions": [
+          "D"
+        ],
+        "slot": "D",
+        "tag": null,
+        "team": "PHI"
+      },
+      {
+        "name": "Q. HUGHES",
+        "positions": [
+          "D"
+        ],
+        "slot": "D",
+        "tag": "IR",
+        "team": "MIN"
+      },
+      {
+        "name": "T. HERTL",
         "positions": [
           "C",
           "LW"
         ],
         "slot": "BN",
-        "team": "FLA"
+        "tag": null,
+        "team": "VGK"
       },
       {
-        "name": "M. POSPISIL",
-        "positions": [],
-        "slot": "IR+",
-        "team": ""
-      },
-      {
-        "name": "I. SOROKIN",
-        "positions": [],
-        "slot": "G",
-        "team": ""
-      },
-      {
-        "name": "D. KUEMPER",
-        "positions": [],
-        "slot": null,
-        "team": ""
-      },
-      {
-        "name": "J. FOWLER",
-        "positions": [],
+        "name": "M. KNIES",
+        "positions": [
+          "LW",
+          "RW"
+        ],
         "slot": "BN",
-        "team": ""
+        "tag": null,
+        "team": "CBJ"
+      },
+      {
+        "name": "E. PETTERSSON",
+        "positions": [
+          "C"
+        ],
+        "slot": "IR+",
+        "tag": "IR",
+        "team": "VAN"
+      },
+      {
+        "name": "J. SAROS",
+        "positions": [
+          "G"
+        ],
+        "slot": null,
+        "tag": null,
+        "team": "NSH"
+      },
+      {
+        "name": "L. ULLMARK",
+        "positions": [
+          "G"
+        ],
+        "slot": "G",
+        "tag": null,
+        "team": "OTT"
       }
     ],
-    "team": "Bellova"
+    "team": "Lazy Lew"
   },
   "standings_rows": [],
-  "telegram_offset": 929785025,
+  "telegram_offset": 929785027,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -2070,6 +2127,14 @@
         "groups": [
           "f3",
           "pk2"
+        ],
+        "since": {}
+      },
+      "8478038": {
+        "groups": [
+          "d2",
+          "pk1",
+          "pp2"
         ],
         "since": {}
       },
