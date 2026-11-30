@@ -393,10 +393,11 @@ def _row(i, mine=True, points=1.0, status=None):
             "theirs": player(f"R. {OPP_NAMES[i].upper()}", "TOR")}
 
 
-def _matchup(monkeypatch, tmp_path, shots, players=None, sent_at=WEEK1, games_on=lambda d: []):
+def _matchup(monkeypatch, tmp_path, shots, players=None, sent_at=WEEK1, games_on=lambda d: [], others=None,
+             registry=()):
     updates = [_photo(name, 20 + i, sent_at + i) for i, name in enumerate(shots)]
     settings, state, _, sent, _ = _setup(monkeypatch, tmp_path, updates)
-    monkeypatch.setattr(parse, "registry", lambda: SHOT_REGISTRY + OPP_REGISTRY)
+    monkeypatch.setattr(parse, "registry", lambda: SHOT_REGISTRY + OPP_REGISTRY + list(registry))
     monkeypatch.setattr(telegram, "download_file", lambda token, file_id: file_id.encode())
     monkeypatch.setattr(screenshot, "read", lambda image, now=None: shots[image.decode()])
     monkeypatch.setattr(nhl_client, "games_on", games_on)
@@ -405,7 +406,8 @@ def _matchup(monkeypatch, tmp_path, shots, players=None, sent_at=WEEK1, games_on
     league = {"teams": {"Bahelin Boys": {"updated": "2026-09-29", "players": [
         {"id": 300 + i, "name": f"Rick {n}", "team": "TOR", "positions": ["C"], "slot": None}
         for i, n in enumerate(OPP_NAMES[:11])] + [
-        {"id": 399, "name": "Old Guy", "team": "TOR", "positions": ["C"], "slot": None}]}}, "taken": []}
+        {"id": 399, "name": "Old Guy", "team": "TOR", "positions": ["C"], "slot": None}]}, **(others or {})},
+              "taken": []}
     ingest.process_updates(settings, state, players, league, common.Outbox(settings))
     return state, players, league, sent
 
@@ -461,8 +463,48 @@ def test_a_matchup_screenshot_after_the_last_puck_is_the_whole_days_score(monkey
     assert through(None, 23, 52)[1] is None  # games unread: box scores, as before
     assert through("Final (W) 5-4 vs MTL", 21, 30)[1] is None  # a game still to start
     assert through("7:00 PM vs MTL", 18)[1] == "2026-10-01"  # before the first puck, as before
-    # Sunday night is still the week just played (Yahoo shows it), through Monday.
+    # Sunday night is still the week just played (Yahoo shows it), through Monday: Yahoo's final.
     assert through("No Game", 23, 30, day=dt.date(2026, 10, 4))[:2] == (1, "2026-10-05")
+    state, _, _, _ = _matchup(monkeypatch, tmp_path, shots("No Game"), games_on=lambda d: _evening(d, 19, 22),
+                              sent_at=int(dt.datetime(2026, 10, 4, 23, 30, tzinfo=common.NHL_TIME).timestamp()))
+    assert state["results"]["1"]["yahoo_final"]["score"] == [13.4, 51.5]
+
+
+WINGS = [{"id": 400 + i, "name": f"Wing {n}", "team": "DET", "position": "C"} for i, n in enumerate(OPP_NAMES)]
+
+
+def _wings(team: str) -> dict:
+    return {team: {"updated": "2026-10-01", "players": [{**{k: p[k] for k in ("id", "name", "team")},
+                                                           "positions": ["C"], "slot": None} for p in WINGS]}}
+
+
+def _wings_shot(status=None, score=(0.0, 0.0)):
+    rows = [{**_row(i, status=status), "theirs": {"name": f"W. {OPP_NAMES[i].upper()}", "team": "DET",
+                                                  "positions": ["C"], "points": 0.0, "projected": 9.0,
+                                                  "status": status}} for i in range(12)]
+    return {**_matchup_shot(rows, score), "labels": ([], [])}  # no team name read
+
+
+def test_sunday_nights_matchup_of_the_new_week_is_next_weeks_opponent(monkeypatch, tmp_path):
+    # 2026-11-30, 23:47 in New York after the last puck: Yahoo already showed week 10
+    # against Lazy Lew (0 - 0, no team name read), and it was saved as week 9's
+    # Bellova: Bellova's roster became Lazy Lew's, and Bellova's players free agents.
+    sent_at = int(dt.datetime.combine(dt.date(2026, 10, 4), dt.time(23, 47), common.NHL_TIME).timestamp())
+    state, _, league, sent = _matchup(monkeypatch, tmp_path, {"top": _wings_shot("7:00 PM vs MTL")},
+                                      sent_at=sent_at, games_on=lambda d: _evening(d, 19, 22),
+                                      others=_wings("Retrot Chicken Wings"), registry=WINGS)
+    assert state["live_score"]["week"] == 2 and state["live_score"]["opponent"] == "Retrot Chicken Wings"
+    assert state["live_score"]["through"] == "2026-10-05" and "yahoo_final" not in state["results"].get("1", {})
+    assert len(league["teams"]["Bahelin Boys"]["players"]) == 12  # untouched
+    assert {p["id"] for p in league["teams"]["Retrot Chicken Wings"]["players"]} == set(range(400, 412))
+    assert sent[0].startswith("Week 2 vs Retrot Chicken Wings: 0.00 - 0.00")
+
+
+def test_a_matchup_showing_a_third_teams_players_changes_nothing(monkeypatch, tmp_path):
+    state, players, league, sent = _matchup(monkeypatch, tmp_path, {"top": _wings_shot()},
+                                            others=_wings("Gwp"), registry=WINGS)
+    assert state["live_score"] is None and len(league["teams"]["Bahelin Boys"]["players"]) == 12
+    assert sent == ["The right side of that matchup is Gwp, not this week's Bahelin Boys: rosters and score unchanged."]
 
 
 def test_matchup_screenshots_keep_yahoos_first_forecast_and_archive_every_players(monkeypatch, tmp_path):
@@ -1849,3 +1891,24 @@ def test_the_2026_11_01_repair_puts_back_the_players_read_as_free_agents(tmp_pat
     assert gwp[0]["positions"] == ["C", "RW"] and vantaa[0]["team"] == "NJD"
     from league import positions
     assert positions.load()[8475172] == ["C", "LW", "RW"] and positions.load()[8477504] == ["D"]
+
+
+def test_the_lazy_lew_screenshot_taken_for_bellova_is_put_back():
+    from state import repairs
+    p = lambda i, name: {"id": i, "name": name, "team": "CHI", "positions": ["C"], "slot": None}
+    league = {"teams": {"Bellova": {"updated": "2026-11-30", "players": [p(repairs.NAZAR, "Frank Nazar")]},
+                        "Lazy Lew": {"updated": "2026-11-29", "players": [p(8480012, "Elias Pettersson")]}},
+              "taken": []}
+    live = {"at": repairs.LAZY_LEW_SHOT, "week": 9, "opponent": "Bellova", "through": None,
+            "score": [0.0, 0.0], "projected": [294.07, 233.52], "goalies": [0.0, 0.0]}
+    state = {"live_score": live, "results": {"10": {"first": {"at": "2026-11-30T04:48+00:00"}}},
+             "league_weeks": {}, "move_forecasts": {"1:2": {"at": "2026-11-30T04:48+00:00"}},
+             "pending": {"add-2026-11-30-0448-8480801": {}},
+             "plan": {"at": "2026-11-30T04:48+00:00", "moves": [{"key": "8480801:8476483"}]}}
+    repairs._lazy_lew_as_bellova(state, [], league)
+    assert {q["name"] for q in league["teams"]["Lazy Lew"]["players"]} == {"Frank Nazar", "Elias Pettersson"}
+    assert len(league["teams"]["Bellova"]["players"]) == 14
+    assert state["live_score"]["week"] == 10 and state["live_score"]["opponent"] == "Lazy Lew"
+    assert state["results"]["9"]["yahoo_final"]["score"] == [219.4, 241.6]
+    assert "first" not in state["results"]["10"] and not state["move_forecasts"] and not state["pending"]
+    assert state["plan"]["moves"] == [] and state["week_requested"]

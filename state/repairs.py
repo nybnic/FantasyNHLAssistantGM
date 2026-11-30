@@ -547,6 +547,56 @@ def _toews_to_lazy_lew(state: dict, players: list[RosterPlayer], league: dict) -
         teams.add_player(league, "Lazy Lew", RosterPlayer(TOEWS, "Devon Toews", "COL", ["D"], None))
 
 
+# Bellova's roster as their week-9 final matchup screenshot showed it (2026-11-30 04:45 UTC).
+BELLOVA_NOV_30 = [
+    (8480023, "Robert Thomas", "STL", ["C"]), (8471675, "Sidney Crosby", "PIT", ["C"]),
+    (8475798, "Mikael Granlund", "ANA", ["C", "LW"]), (8480801, "Brady Tkachuk", "FLA", ["C", "LW"]),
+    (8480208, "Drake Batherson", "OTT", ["LW", "RW"]), (8479987, "Morgan Geekie", "BOS", ["C", "LW", "RW"]),
+    (8478178, "Darren Raddysh", "TOR", ["D"]), (8482730, "Brandt Clarke", "LAK", ["D"]),
+    (8483506, "Sam Rinzel", "CHI", ["D"]), (8484768, "Zayne Parekh", "CGY", ["D"]),
+    (8478009, "Ilya Sorokin", "NYI", ["G"]), (8475311, "Darcy Kuemper", "LAK", ["G"]),
+    (8481028, "Martin Pospisil", "CGY", ["C", "RW"]), (8484170, "Jacob Fowler", "MTL", ["G"]),
+]
+NAZAR = 8483493
+LAZY_LEW_SHOT = "2026-11-30T04:47:00+00:00"
+
+
+def _lazy_lew_as_bellova(state: dict, players: list[RosterPlayer], league: dict) -> None:
+    # 2026-11-30, 04:47 UTC (23:47 in New York, Sunday's last puck over): Nico's matchup
+    # screenshot of week 10 against Lazy Lew (0 - 0, no team name read) was taken for week
+    # 9's Bellova (bot/ingest.finish_matchup now tells by the players and the new week).
+    # Lazy Lew's players became Bellova's, Bellova's free agents, week 9's final score
+    # (219.40 - 241.60, the 04:45 screenshot) was overwritten by 0 - 0, and the plan sent
+    # at 04:48 picked up Tkachuk, Clarke and Sorokin against an empty Lazy Lew.
+    shown = teams.players(league, "Bellova")
+    if any(p.id == NAZAR for p in shown):
+        kept = teams.players(league, "Lazy Lew")  # Pettersson, IR+: the matchup view leaves him out
+        teams.set_team(league, "Lazy Lew", shown + [p for p in kept if p.id not in {q.id for q in shown}],
+                       dt.date(2026, 11, 30))
+        teams.set_team(league, "Bellova", [RosterPlayer(i, n, t, pos, None) for i, n, t, pos in BELLOVA_NOV_30],
+                       dt.date(2026, 11, 30))
+    week_9 = state["results"].setdefault("9", {"opponent": "Bellova"})
+    week_9.setdefault("yahoo_final", {"score": [219.4, 241.6], "at": "2026-11-30T04:45:24+00:00"})
+    live = state.get("live_score") or {}
+    if live.get("at") == LAZY_LEW_SHOT and live.get("week") == 9:
+        state["live_score"] = {**live, "week": 10, "opponent": "Lazy Lew", "through": "2026-11-30"}
+        week_10 = state["results"].setdefault("10", {"opponent": "Lazy Lew"})
+        week_10.setdefault("yahoo_first", {k: state["live_score"][k] for k in ("at", "through", "score", "projected")})
+    bad = lambda entry: (entry or {}).get("at", "").startswith("2026-11-30T04:48")
+    week_10 = state["results"].get("10", {})
+    for key in ("first", "last"):
+        if bad(week_10.get(key)):
+            del week_10[key]
+    if bad(state.get("league_weeks", {}).get("10", {}).get("ours")):
+        del state["league_weeks"]["10"]["ours"]
+    for key in [k for k, v in state.get("move_forecasts", {}).items() if bad(v)]:
+        del state["move_forecasts"][key]
+    state["pending"].pop("add-2026-11-30-0448-8480801", None)
+    if (state.get("plan") or {}).get("at", "").startswith("2026-11-30T04:48"):
+        state["plan"]["moves"] = []
+        state["week_requested"] = True  # week 10's plan again, against Lazy Lew's real roster
+
+
 REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropped", _murashov_dropped),
            ("2026-10-03 league adds from the log", _league_adds_from_log),
            ("2026-10-03 week 1 board and standings", _week_1_board),
@@ -572,4 +622,5 @@ REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropp
            ("2026-11-02 week 5 from yahoo", _week_5_from_yahoo),
            ("2026-11-21 stats api one page", _stats_api_one_page),
            ("2026-11-23 week 8 standings", _week_8_standings),
-           ("2026-11-29 toews to lazy lew", _toews_to_lazy_lew)]
+           ("2026-11-29 toews to lazy lew", _toews_to_lazy_lew),
+           ("2026-11-30 lazy lew as bellova", _lazy_lew_as_bellova)]

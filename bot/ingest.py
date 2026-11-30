@@ -791,6 +791,25 @@ def day_shown_over(rows: list[dict], players: list) -> bool:
             and all(done(p) for p in mine + _side(rows, "theirs")))
 
 
+SHOWN_TEAM_MIN = 3  # players of one team a matchup's right side must show to say whose it is
+
+
+def shown_team(theirs: list[dict], league: dict) -> str | None:
+    """The team whose players a matchup's right side shows, when its header
+    doesn't name it: the one owning more than half of those read (at least
+    SHOWN_TEAM_MIN), else None."""
+    owner = {p.id: t for t in league["teams"] if t != MY_TEAM for p in teams.players(league, t)}
+    if not theirs or not owner:
+        return None
+    found = parse.match_shown_names(theirs, parse.registry(), set(owner)).players
+    counts: dict[str, int] = {}
+    for p in found:
+        if p.id in owner:
+            counts[owner[p.id]] = counts.get(owner[p.id], 0) + 1
+    best = max(counts, key=counts.get, default=None)
+    return best if best and counts[best] >= SHOWN_TEAM_MIN and 2 * counts[best] > len(found) else None
+
+
 def finish_matchup(state: dict, players: list, league: dict, outbox: Outbox, save: bool = False) -> None:
     """Save what matchup screenshots show: the live score at once, and both
     rosters once my side looks whole (at most one player short) or on /save.
@@ -799,11 +818,26 @@ def finish_matchup(state: dict, players: list, league: dict, outbox: Outbox, sav
     at = dt.datetime.fromisoformat(draft["at"])
     day = at.astimezone(NHL_TIME).date()
     date = nhl_date(at)
-    week = weeks.week_of(day)  # Sunday night's, after the last puck, shows the week just played
+    week = weeks.week_of(day)  # Sunday night, after the last puck: the week just played, or the new one (below)
     names = {normalize_name(t): t for t in (*SCHEDULE, *league["teams"])}
     named = [names[n] for n in map(normalize_name, draft["labels"]) if n in names and names[n] != MY_TEAM]
     opponent = named[0] if named else current_opponent(state, week) if week else None
     mine, theirs = _side(draft["rows"], "mine"), _side(draft["rows"], "theirs")
+    shown = None if named else shown_team(theirs, league)
+    new_week = weeks.week_of(date)
+    shifted = False
+    if week and new_week and new_week != week:
+        # Sunday night after the last puck Yahoo shows either week: the one just played
+        # or the new one (2026-11-30, 23:47 in New York: Lazy Lew's week 10 at 0 - 0 was
+        # read as week 9's Bellova, and Bellova's roster became Lazy Lew's).
+        upcoming = current_opponent(state, new_week)
+        if draft.get("week") == new_week or (upcoming and upcoming in (*named, shown)):
+            week, opponent, shifted = new_week, upcoming, True
+    if shown and opponent and shown != opponent and teams.players(league, opponent) and not draft.get("week"):
+        state["matchup_shots"] = None
+        outbox.send(f"The right side of that matchup is {shown}, not this week's {opponent}: "
+                    "rosters and score unchanged.")
+        return
     if draft.get("week") and week and draft["week"] != week:
         other_week(state, draft, opponent, week, outbox)
         return
@@ -812,8 +846,12 @@ def finish_matchup(state: dict, players: list, league: dict, outbox: Outbox, sav
         games = _safe(nhl_client.games_on, day, default=[])
         # Before the day's first puck the score covers exactly the days before it;
         # after its last, the whole day once every player shown is done.
-        through = (day if not games or at < games[0].start
+        through = (date if shifted  # the new week's score: none of its days yet
+                   else day if not games or at < games[0].start
                    else date if date > day and day_shown_over(draft["rows"], players) else None)
+        if through and weeks.week_of(through) != week:  # the week just played, every game over
+            state["results"].setdefault(str(week), {"opponent": opponent})["yahoo_final"] = {
+                "score": list(draft["score"]), "at": draft["at"]}
         state["live_score"] = {
             "week": week, "opponent": opponent, "at": draft["at"],
             "through": through.isoformat() if through else None,

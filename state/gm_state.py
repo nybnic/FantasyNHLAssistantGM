@@ -96,6 +96,7 @@ plan's numbers are in board.json (bot/board.py). The keys:
 """
 from __future__ import annotations
 
+import copy
 import datetime as dt
 import json
 from pathlib import Path
@@ -202,7 +203,7 @@ def load(path: Path = STATE_FILE) -> dict:
     state.setdefault("xfp_logged", None)  # the last week bot/xfp_log.py logged
     state.setdefault("dfo_archived", None)  # the last NHL date bot/dfo_archive.py saved
     state.setdefault("news_checked", None)
-    state.setdefault("results", {"1": WEEK_1})
+    state.setdefault("results", {"1": copy.deepcopy(WEEK_1)})  # a copy: a run writes into it
     state.setdefault("week_requested", False)
     state.setdefault("daily_plan", None)
     state.setdefault("plan_check", False)
