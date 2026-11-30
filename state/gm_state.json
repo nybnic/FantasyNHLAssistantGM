@@ -299,25 +299,6 @@
       "message_id": 1171,
       "type": "add"
     },
-    "add-2026-11-30-0448-8480801": {
-      "add": {
-        "id": 8480801,
-        "name": "Brady Tkachuk",
-        "positions": [
-          "C",
-          "LW"
-        ],
-        "slot": null,
-        "team": "FLA"
-      },
-      "add_slot": null,
-      "date": "2026-11-30",
-      "drop": 8476483,
-      "drop_name": "Rickard Rakell",
-      "ir": {},
-      "message_id": 1401,
-      "type": "add"
-    },
     "lineup-2026-11-16-1731": {
       "assignment": {
         "8474564": "RW",
@@ -594,70 +575,8 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-11-30T04:48+00:00",
-    "moves": [
-      {
-        "add": {
-          "id": 8480801,
-          "name": "Brady Tkachuk",
-          "positions": [
-            "C",
-            "LW"
-          ],
-          "team": "FLA"
-        },
-        "drop": {
-          "id": 8476483,
-          "name": "Rickard Rakell"
-        },
-        "key": "8480801:8476483",
-        "message_id": 1401,
-        "rec_id": "add-2026-11-30-0448-8480801",
-        "value": 0.5926,
-        "when": "2026-11-30",
-        "why": "now"
-      },
-      {
-        "add": {
-          "id": 8482730,
-          "name": "Brandt Clarke",
-          "positions": [
-            "D"
-          ],
-          "team": "LAK"
-        },
-        "drop": {
-          "id": 8480865,
-          "name": "Noah Dobson"
-        },
-        "key": "8482730:8480865",
-        "message_id": null,
-        "rec_id": null,
-        "value": 0.1277,
-        "when": "2026-12-01",
-        "why": "now"
-      },
-      {
-        "add": {
-          "id": 8478009,
-          "name": "Ilya Sorokin",
-          "positions": [
-            "G"
-          ],
-          "team": "NYI"
-        },
-        "drop": {
-          "id": 8478872,
-          "name": "Karel Vejmelka"
-        },
-        "key": "8478009:8478872",
-        "message_id": null,
-        "rec_id": null,
-        "value": 0.1095,
-        "when": "2026-12-07",
-        "why": "monday"
-      }
-    ],
+    "at": "2026-11-30T04:57+00:00",
+    "moves": [],
     "week": 10
   },
   "plan_check": false,
@@ -689,7 +608,8 @@
     "2026-11-02 week 5 from yahoo",
     "2026-11-21 stats api one page",
     "2026-11-23 week 8 standings",
-    "2026-11-29 toews to lazy lew"
+    "2026-11-29 toews to lazy lew",
+    "2026-11-30 lazy lew as bellova"
   ],
   "scoreboard_shots": [],
   "screenshots": {
@@ -1289,16 +1209,6 @@
           "pp1": null
         }
       },
-      "8471675": {
-        "groups": [
-          "f1",
-          "pp1"
-        ],
-        "since": {
-          "f1": null,
-          "pp1": null
-        }
-      },
       "8471724": {
         "groups": [
           "d3",
@@ -1565,16 +1475,6 @@
           "pp2"
         ],
         "since": {}
-      },
-      "8475798": {
-        "groups": [
-          "f1",
-          "pp1"
-        ],
-        "since": {
-          "f1": null,
-          "pp1": null
-        }
       },
       "8475799": {
         "groups": [
@@ -2226,16 +2126,6 @@
         ],
         "since": {}
       },
-      "8478178": {
-        "groups": [
-          "d1",
-          "pp1"
-        ],
-        "since": {
-          "d1": null,
-          "pp1": null
-        }
-      },
       "8478233": {
         "groups": [
           "f4",
@@ -2638,16 +2528,6 @@
         ],
         "since": {}
       },
-      "8479987": {
-        "groups": [
-          "f1",
-          "pp1"
-        ],
-        "since": {
-          "f1": null,
-          "pp1": null
-        }
-      },
       "8479992": {
         "groups": [
           "f4",
@@ -2692,17 +2572,6 @@
           "pp2"
         ],
         "since": {}
-      },
-      "8480023": {
-        "groups": [
-          "f1",
-          "pk2",
-          "pp1"
-        ],
-        "since": {
-          "f1": null,
-          "pp1": null
-        }
       },
       "8480028": {
         "groups": [
@@ -2790,16 +2659,6 @@
           "f1": "2026-11-09"
         }
       },
-      "8480208": {
-        "groups": [
-          "f2",
-          "pp1"
-        ],
-        "since": {
-          "f2": null,
-          "pp1": null
-        }
-      },
       "8480220": {
         "groups": [
           "f3",
@@ -2879,16 +2738,6 @@
           "pk1"
         ],
         "since": {}
-      },
-      "8480801": {
-        "groups": [
-          "f1",
-          "pp1"
-        ],
-        "since": {
-          "f1": null,
-          "pp1": null
-        }
       },
       "8480802": {
         "groups": [
@@ -2997,14 +2846,6 @@
           "pp2"
         ],
         "since": {}
-      },
-      "8481028": {
-        "groups": [
-          "f2"
-        ],
-        "since": {
-          "f2": null
-        }
       },
       "8481032": {
         "groups": [
@@ -3665,15 +3506,6 @@
           "f2": "2026-11-13"
         }
       },
-      "8482730": {
-        "groups": [
-          "d2",
-          "pp1"
-        ],
-        "since": {
-          "pp1": null
-        }
-      },
       "8482745": {
         "groups": [
           "f2",
@@ -3917,16 +3749,6 @@
           "pp2"
         ],
         "since": {}
-      },
-      "8483506": {
-        "groups": [
-          "d1",
-          "pp1"
-        ],
-        "since": {
-          "d1": null,
-          "pp1": null
-        }
       },
       "8483510": {
         "groups": [
@@ -4193,15 +4015,6 @@
         ],
         "since": {
           "f2": "2026-11-24",
-          "pp1": null
-        }
-      },
-      "8484768": {
-        "groups": [
-          "d3",
-          "pp1"
-        ],
-        "since": {
           "pp1": null
         }
       },
