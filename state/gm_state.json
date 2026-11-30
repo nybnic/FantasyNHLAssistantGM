@@ -2,26 +2,6 @@
   "awaiting": null,
   "awaiting_drop": null,
   "briefings": {
-    "2026-11-15": {
-      "recommended": {
-        "8474564": "RW",
-        "8476460": "C",
-        "8476483": "LW",
-        "8476887": "LW",
-        "8477949": "RW",
-        "8478872": "G",
-        "8480145": "D",
-        "8480807": "D",
-        "8480855": "BN",
-        "8480865": "D",
-        "8481519": "BN",
-        "8482087": "D",
-        "8482447": "G",
-        "8484801": "C"
-      },
-      "sent": true,
-      "updates": 0
-    },
     "2026-11-16": {
       "recommended": {
         "8474564": "RW",
@@ -282,25 +262,11 @@
   },
   "injury_tags": {
     "8476483": {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "name": "Rickard Rakell",
       "source": "yahoo",
-      "status": "out",
+      "status": "dtd",
       "team": "PIT"
-    },
-    "8480012": {
-      "date": "2026-11-29",
-      "name": "Elias Pettersson",
-      "source": "yahoo",
-      "status": "out",
-      "team": "VAN"
-    },
-    "8480800": {
-      "date": "2026-11-29",
-      "name": "Quinn Hughes",
-      "source": "yahoo",
-      "status": "out",
-      "team": "MIN"
     }
   },
   "ir_noted": [],
@@ -325,27 +291,6 @@
       "ir": {},
       "message_id": 1171,
       "type": "add"
-    },
-    "lineup-2026-11-15-1730": {
-      "assignment": {
-        "8474564": "RW",
-        "8476460": "C",
-        "8476483": "LW",
-        "8476887": "LW",
-        "8477949": "RW",
-        "8478872": "G",
-        "8480145": "D",
-        "8480807": "D",
-        "8480855": "BN",
-        "8480865": "D",
-        "8481519": "BN",
-        "8482087": "D",
-        "8482447": "G",
-        "8484801": "C"
-      },
-      "date": "2026-11-15",
-      "message_id": 1115,
-      "type": "lineup"
     },
     "lineup-2026-11-16-1731": {
       "assignment": {
@@ -623,9 +568,9 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-11-29T17:00+00:00",
+    "at": "2026-11-30T04:46+00:00",
     "moves": [],
-    "week": 9
+    "week": 10
   },
   "plan_check": false,
   "relay_alert": "2026-09-29",
@@ -819,7 +764,7 @@
     "team": "Lazy Lew"
   },
   "standings_rows": [],
-  "telegram_offset": 929785031,
+  "telegram_offset": 929785033,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -1889,13 +1834,6 @@
         "groups": [
           "f3",
           "pp2"
-        ],
-        "since": {}
-      },
-      "8477407": {
-        "groups": [
-          "f4",
-          "ir"
         ],
         "since": {}
       },
