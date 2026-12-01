@@ -604,7 +604,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-01T09:01+00:00",
+    "at": "2026-12-01T09:31+00:00",
     "moves": [],
     "week": 10
   },
@@ -868,6 +868,7 @@
       "8476479:promoted": "2026-11-13",
       "8476539:promoted": "2026-12-01",
       "8476624:promoted": "2026-11-19",
+      "8476822:ice time": "2026-12-01",
       "8476826:promoted": "2026-11-11",
       "8476853:ice time": "2026-11-22",
       "8476854:ice time": "2026-10-18",
@@ -931,6 +932,7 @@
       "8478109:ice time": "2026-11-16",
       "8478133:ice time": "2026-10-28",
       "8478133:promoted": "2026-11-19",
+      "8478233:ice time": "2026-12-01",
       "8478366:promoted": "2026-10-17",
       "8478396:ice time": "2026-11-03",
       "8478399:promoted": "2026-11-12",
@@ -1066,6 +1068,7 @@
       "8481789:promoted": "2026-11-27",
       "8482055:ice time": "2026-11-28",
       "8482055:promoted": "2026-10-22",
+      "8482062:ice time": "2026-12-01",
       "8482062:promoted": "2026-11-17",
       "8482073:ice time": "2026-11-04",
       "8482079:promoted": "2026-11-21",
@@ -7284,6 +7287,51 @@
         "value": -0.1637,
         "verdict": "-16 win-pts against the 9.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line and the first power play, and it has held for 14 days."
+      },
+      {
+        "date": "2026-12-01",
+        "id": 8482062,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Cole Smith",
+        "positions": "LW",
+        "price": 0.0907,
+        "sent": true,
+        "team": "CHI",
+        "value": -0.1404,
+        "verdict": "-14 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "Ice time 17:19 a game in his last 3, up from 14:15. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-01",
+        "id": 8478233,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Andrew Mangiapane",
+        "positions": "LW/RW",
+        "price": 0.0907,
+        "sent": true,
+        "team": "CHI",
+        "value": -0.1709,
+        "verdict": "-17 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "Ice time 14:46 a game in his last 3, up from 11:29. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-01",
+        "id": 8476822,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Luke Glendening",
+        "positions": "C",
+        "price": 0.0907,
+        "sent": true,
+        "team": "CHI",
+        "value": -0.2056,
+        "verdict": "-21 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "Ice time 15:03 a game in his last 3, up from 7:37. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
