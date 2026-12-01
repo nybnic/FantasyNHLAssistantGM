@@ -665,7 +665,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-01T19:31+00:00",
+    "at": "2026-12-01T20:01+00:00",
     "moves": [],
     "week": 10
   },
@@ -1261,7 +1261,7 @@
       "8484806:ice time": "2026-11-15",
       "8484806:promoted": "2026-10-28",
       "8484821:promoted": "2026-11-24",
-      "8484829:promoted": "2026-10-14",
+      "8484829:promoted": "2026-12-01",
       "8484860:ice time": "2026-10-29",
       "8484860:promoted": "2026-11-13",
       "8484901:promoted": "2026-11-29",
@@ -1352,6 +1352,12 @@
         "groups": [
           "d2",
           "pk1"
+        ],
+        "since": {}
+      },
+      "8474102": {
+        "groups": [
+          "f4"
         ],
         "since": {}
       },
@@ -1496,6 +1502,12 @@
         ],
         "since": {}
       },
+      "8475462": {
+        "groups": [
+          "d3"
+        ],
+        "since": {}
+      },
       "8475692": {
         "groups": [
           "f2",
@@ -1595,12 +1607,6 @@
         }
       },
       "8475842": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
-      },
-      "8476278": {
         "groups": [
           "f4"
         ],
@@ -1787,6 +1793,12 @@
           "d2",
           "pk1",
           "pp2"
+        ],
+        "since": {}
+      },
+      "8476872": {
+        "groups": [
+          "f4"
         ],
         "since": {}
       },
@@ -2469,12 +2481,10 @@
       },
       "8479351": {
         "groups": [
-          "f1",
+          "f3",
           "pk1"
         ],
-        "since": {
-          "f1": "2026-11-24"
-        }
+        "since": {}
       },
       "8479353": {
         "groups": [
@@ -3057,12 +3067,6 @@
         "groups": [
           "d3",
           "pk1"
-        ],
-        "since": {}
-      },
-      "8481532": {
-        "groups": [
-          "f4"
         ],
         "since": {}
       },
@@ -4047,12 +4051,6 @@
         ],
         "since": {}
       },
-      "8484304": {
-        "groups": [
-          "d3"
-        ],
-        "since": {}
-      },
       "8484305": {
         "groups": [
           "d3",
@@ -4153,11 +4151,13 @@
       },
       "8484829": {
         "groups": [
-          "f3",
+          "f2",
           "pk2",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-01"
+        }
       },
       "8484859": {
         "groups": [
@@ -4194,12 +4194,12 @@
       },
       "8484938": {
         "groups": [
-          "f2",
+          "f1",
           "pk1",
           "pp2"
         ],
         "since": {
-          "f2": "2026-11-15"
+          "f1": "2026-12-01"
         }
       },
       "8484958": {
@@ -7436,6 +7436,21 @@
         "value": 0.0254,
         "verdict": "+3 win-pts against the 9.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the top D pair."
+      },
+      {
+        "date": "2026-12-01",
+        "id": 8484829,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Justin Hryckowian",
+        "positions": "C/LW",
+        "price": 0.0907,
+        "sent": false,
+        "team": "DAL",
+        "value": -0.0895,
+        "verdict": "-9 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
       }
     ]
   },
