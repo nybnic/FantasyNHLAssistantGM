@@ -1234,6 +1234,41 @@ def test_a_mid_games_screenshot_keeps_the_last_yahoo_score_as_the_anchor(monkeyp
     assert wk.so_far == (1.0 * 3, 0.5, 1)
 
 
+def test_a_mid_games_score_from_a_day_already_planned_past_is_a_floor(monkeypatch, tmp_path):
+    """2026-12-01, 23:04 in New York: Yahoo said 71.65 - 65.75 with Tuesday's late games
+    on, the plan had turned to Wednesday, and Monday's Yahoo score plus Tuesday's box
+    scores (its finished games only) banked 69.1 - 43.85. Yahoo's score is the floor."""
+    from engine import matchup
+    _, state, players, _, _ = _setup(monkeypatch, tmp_path, [])
+    state["live_score"] = {"week": 1, "opponent": "Bahelin Boys", "through": None, "score": [71.65, 65.75],
+                           "projected": [296.0, 234.0], "goalies": [0.0, 0.0], "at": "2026-10-01T03:04:00+00:00"}
+    state["results"]["1"] = {"opponent": "Bahelin Boys", "live": [
+        {"through": "2026-09-30", "yahoo": [46.4, 38.0], "box": [47.6, 39.15]}]}
+    monkeypatch.setattr(nhl_client, "games_on", lambda d: [])
+    monkeypatch.setattr(nhl_client, "current_teams", lambda: [])
+    monkeypatch.setattr(nhl_client, "current_rosters", lambda: [])
+    monkeypatch.setattr(goalie_client, "get_starters", lambda d: {})
+    tuesday = dt.date(2026, 9, 30)
+    box = {tuesday: 10.0, dt.date(2026, 10, 1): 4.0}  # Tuesday's partial box scores; Wednesday's, when done
+
+    class Ctx:
+        today = dt.date(2026, 10, 1)
+    monkeypatch.setattr(matchup, "_so_far", lambda roster, ctx, days, history=None:
+                        (sum(box.get(d, 0.0) for d in days if d < ctx.today), 0.0, 0))
+    league = {"teams": {}, "taken": []}
+    wk = weekly.week_inputs(dt.date(2026, 10, 1), 1, players, league, state, lambda d: Ctx(), "Bahelin Boys")
+    assert wk.so_far == (71.65, 0.0, 0)  # not 46.4 + 10
+    Ctx.today = dt.date(2026, 10, 2)  # a day on: Yahoo's floor plus Wednesday's box scores
+    wk = weekly.week_inputs(dt.date(2026, 10, 2), 1, players, league, state, lambda d: Ctx(), "Bahelin Boys")
+    assert wk.so_far == (75.65, 0.0, 0)
+    box[tuesday] = 40.0  # Tuesday's finished box scores beat the mid-games score: they stand
+    wk = weekly.week_inputs(dt.date(2026, 10, 2), 1, players, league, state, lambda d: Ctx(), "Bahelin Boys")
+    assert wk.so_far == (46.4 + 40.0 + 4.0, 0.0, 0)
+    Ctx.today = dt.date(2026, 9, 30)  # taken on the plan's own day: today's games are still to come
+    wk = weekly.week_inputs(dt.date(2026, 9, 30), 1, players, league, state, lambda d: Ctx(), "Bahelin Boys")
+    assert wk.so_far == (46.4, 0.0, 0)
+
+
 def test_with_this_weeks_adds_spent_free_agents_join_on_monday(monkeypatch, tmp_path):
     from engine import matchup
     _, state, players, _, _ = _setup(monkeypatch, tmp_path, [])

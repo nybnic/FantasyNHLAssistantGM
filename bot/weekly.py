@@ -124,6 +124,10 @@ def week_inputs(date: dt.date, week: int, players: list, league: dict, state: di
     else:
         mine = matchup._so_far(roster_mod.active(players), ctx, days, my_days)
         theirs = matchup._so_far(them_roster, ctx, days, their_days)
+    floor = mid_games_score(state, week, opponent, date)
+    if floor:
+        mine = _at_least(mine, floor, 0, players, ctx, days, my_days)
+        theirs = _at_least(theirs, floor, 1, them_roster, ctx, days, their_days)
     if is_live:
         box = [sum(matchup._so_far(roster_mod.active(players), ctx, days, my_days)[:2]),
                sum(matchup._so_far(them_roster, ctx, days, their_days)[:2])]
@@ -180,6 +184,35 @@ def yahoo_anchor(state: dict, week: int, opponent: str | None, date: dt.date) ->
         return None
     last = max(marks, key=lambda c: c["through"])
     return {"through": last["through"], "score": list(last["yahoo"]), "goalies": [None, None]}
+
+
+def mid_games_score(state: dict, week: int, opponent: str | None, date: dt.date) -> dict | None:
+    """The latest matchup screenshot, when it was taken while games were on (through
+    None) on a day before `date`: Yahoo's score then is a floor for the points banked
+    through that day ({"day", "score", "goalies"}). 2026-12-01, 23:04 in New York:
+    Yahoo said 71.65 - 65.75 with Tuesday's late games on; the plan had turned to
+    Wednesday, Tuesday's box scores held only its finished games, and the bot banked
+    69.1 - 43.85."""
+    live = state["live_score"]
+    if not (live and live.get("week") == week and live.get("opponent") == opponent
+            and live.get("through") is None and live.get("score") and live.get("at")):
+        return None
+    day = dt.datetime.fromisoformat(live["at"]).astimezone(common.NHL_TIME).date()
+    if day >= date:
+        return None  # today's games still count as to come: Yahoo's part of them would count twice
+    return {"day": day, "score": list(live["score"]), "goalies": list(live.get("goalies") or [None, None])}
+
+
+def _at_least(banked: tuple, floor: dict, k: int, roster: list, ctx, days: list[dt.date],
+              history: dict | None) -> tuple[float, float, int]:
+    """Side k's banked points, at least Yahoo's mid-games score plus the box scores
+    of the finished days after it (Yahoo is right when they disagree)."""
+    later = matchup._so_far(roster_mod.active(roster), ctx, [d for d in days if d > floor["day"]], history)
+    least = floor["score"][k] + later[0] + later[1]
+    if sum(banked[:2]) >= least:
+        return banked
+    goalie = banked[1] if floor["goalies"][k] is None else floor["goalies"][k] + later[1]
+    return least - goalie, goalie, banked[2]
 
 
 def race_days(ctx, days: list[dt.date], date: dt.date, *sides, checkpoints: list[dict] = ()) -> dict:
