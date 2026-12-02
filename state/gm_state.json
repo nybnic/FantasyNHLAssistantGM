@@ -277,7 +277,7 @@
         "goalie_name": "Arturs Silovs"
       },
       "STL": {
-        "confirmed": false,
+        "confirmed": true,
         "goalie_name": "Joel Hofer"
       },
       "TBL": {
@@ -629,7 +629,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-02T18:31+00:00",
+    "at": "2026-12-02T19:31+00:00",
     "moves": [],
     "week": 10
   },
@@ -1028,7 +1028,7 @@
       "8480185:promoted": "2026-11-18",
       "8480188:promoted": "2026-12-02",
       "8480193:no1": "2026-10-13",
-      "8480220:promoted": "2026-11-16",
+      "8480220:promoted": "2026-12-02",
       "8480259:promoted": "2026-10-23",
       "8480289:promoted": "2026-11-30",
       "8480426:promoted": "2026-12-02",
@@ -2121,13 +2121,11 @@
       },
       "8477989": {
         "groups": [
-          "f1",
+          "f3",
           "pk2",
           "pp2"
         ],
-        "since": {
-          "f1": "2026-11-21"
-        }
+        "since": {}
       },
       "8478013": {
         "groups": [
@@ -2602,7 +2600,8 @@
       },
       "8480009": {
         "groups": [
-          "f3"
+          "f3",
+          "pp2"
         ],
         "since": {}
       },
@@ -2709,10 +2708,12 @@
       },
       "8480220": {
         "groups": [
-          "f3",
+          "f1",
           "pk1"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-02"
+        }
       },
       "8480246": {
         "groups": [
@@ -3196,8 +3197,7 @@
       "8481789": {
         "groups": [
           "f2",
-          "pk1",
-          "pp2"
+          "pk1"
         ],
         "since": {
           "f2": "2026-11-30"
@@ -3320,13 +3320,11 @@
       },
       "8482159": {
         "groups": [
-          "f1",
+          "f3",
           "pk2",
           "pp2"
         ],
-        "since": {
-          "f1": "2026-11-14"
-        }
+        "since": {}
       },
       "8482165": {
         "groups": [
@@ -4204,11 +4202,10 @@
       },
       "8485406": {
         "groups": [
-          "f2",
+          "f4",
           "pp1"
         ],
         "since": {
-          "f2": "2026-11-30",
           "pp1": "2026-11-30"
         }
       },
@@ -7430,6 +7427,21 @@
         "value": -0.0943,
         "verdict": "-9 win-pts against the 9.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line."
+      },
+      {
+        "date": "2026-12-02",
+        "id": 8480220,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Noah Cates",
+        "positions": "C",
+        "price": 0.0907,
+        "sent": false,
+        "team": "PHI",
+        "value": -0.1159,
+        "verdict": "-12 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first line."
       }
     ]
   },
