@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T18:00+00:00",
+ "generated": "2026-12-03T18:31+00:00",
  "date": "2026-12-03",
  "week": 10,
  "opponent": "Lazy Lew",
@@ -165,7 +165,7 @@
  "plan": [],
  "plan_empty": "No add is worth one of yours now.",
  "changed": "",
- "this_week_line": "For this week alone, the best is Joey Daccord for Karel Vejmelka: win 85% -> 88%. Not worth an add: 4 win-pts in all, against the 9 an add costs.",
+ "this_week_line": "For this week alone, the best is Alex Nedeljkovic for Karel Vejmelka: win 85% -> 88%. Not worth an add: -6 win-pts in all, as dropping Karel Vejmelka costs 8 later, against the 9 an add costs.",
  "weeks": [
   {
    "week": 10,
@@ -190,61 +190,6 @@
   }
  ],
  "moves": [
-  {
-   "key": "8478916:8482447",
-   "add": {
-    "id": 8478916,
-    "name": "Joey Daccord",
-    "team": "SEA",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8482447,
-    "name": "Leevi Meriläinen"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 3,
-   "week_pts": 4.57,
-   "next_two_pts": 5.34,
-   "later_pts": 0.07,
-   "win": [
-    0.8525,
-    0.8759
-   ],
-   "now_wins": 0.0234,
-   "ahead_wins": [
-    0.0021,
-    0.0228
-   ],
-   "ahead_pts": 3.2,
-   "ahead_week_pts": [
-    0.26,
-    2.94
-   ],
-   "held": false,
-   "keep": 0.27,
-   "bin": "goalie",
-   "stays": [
-    0.506,
-    0.27,
-    0.163
-   ],
-   "later_wins": 0.0005,
-   "value": 0.0489,
-   "status": "fails",
-   "why": "worth 4.9 win-pts, under the 9.1 an add costs",
-   "nights": {
-    "from": "2026-12-03",
-    "cells": "74.7.7.b.b..7.74.7"
-   }
-  },
   {
    "key": "8480796:8480145",
    "add": {
@@ -298,61 +243,6 @@
    "nights": {
     "from": "2026-12-03",
     "cells": "s.s.s..s.s..s.s.s"
-   }
-  },
-  {
-   "key": "8478916:8478872",
-   "add": {
-    "id": 8478916,
-    "name": "Joey Daccord",
-    "team": "SEA",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8478872,
-    "name": "Karel Vejmelka"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 3,
-   "week_pts": 5.25,
-   "next_two_pts": 5.9,
-   "later_pts": -3.46,
-   "win": [
-    0.8525,
-    0.8794
-   ],
-   "now_wins": 0.0268,
-   "ahead_wins": [
-    0.0441,
-    -0.0019
-   ],
-   "ahead_pts": 5.1,
-   "ahead_week_pts": [
-    5.35,
-    -0.25
-   ],
-   "held": false,
-   "keep": 0.27,
-   "bin": "goalie",
-   "stays": [
-    0.506,
-    0.27,
-    0.163
-   ],
-   "later_wins": -0.0264,
-   "value": 0.0426,
-   "status": "fails",
-   "why": "dropping Karel Vejmelka costs about 3 pts later, more than this week's +3 win-pts make up for",
-   "nights": {
-    "from": "2026-12-03",
-    "cells": "74.7.7.7.7..7.74.7"
    }
   },
   {
@@ -466,6 +356,61 @@
    }
   },
   {
+   "key": "8478916:8482447",
+   "add": {
+    "id": 8478916,
+    "name": "Joey Daccord",
+    "team": "SEA",
+    "positions": [
+     "G"
+    ]
+   },
+   "drop": {
+    "id": 8482447,
+    "name": "Leevi Meriläinen"
+   },
+   "ir_slot": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 3,
+   "week_pts": 0.14,
+   "next_two_pts": 5.34,
+   "later_pts": 0.07,
+   "win": [
+    0.8525,
+    0.8521
+   ],
+   "now_wins": -0.0004,
+   "ahead_wins": [
+    0.0021,
+    0.0228
+   ],
+   "ahead_pts": 3.2,
+   "ahead_week_pts": [
+    0.26,
+    2.94
+   ],
+   "held": false,
+   "keep": 0.27,
+   "bin": "goalie",
+   "stays": [
+    0.506,
+    0.27,
+    0.163
+   ],
+   "later_wins": 0.0005,
+   "value": 0.0251,
+   "status": "fails",
+   "why": "worth 2.5 win-pts, under the 9.1 an add costs",
+   "nights": {
+    "from": "2026-12-03",
+    "cells": "24.7.7.b.b..7.74.7"
+   }
+  },
+  {
    "key": "8481789:8476483",
    "add": {
     "id": 8481789,
@@ -573,6 +518,61 @@
    "nights": {
     "from": "2026-12-07",
     "cells": "s..s.ss.s.s.s"
+   }
+  },
+  {
+   "key": "8478916:8478872",
+   "add": {
+    "id": 8478916,
+    "name": "Joey Daccord",
+    "team": "SEA",
+    "positions": [
+     "G"
+    ]
+   },
+   "drop": {
+    "id": 8478872,
+    "name": "Karel Vejmelka"
+   },
+   "ir_slot": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 3,
+   "week_pts": 0.83,
+   "next_two_pts": 5.9,
+   "later_pts": -3.46,
+   "win": [
+    0.8525,
+    0.8561
+   ],
+   "now_wins": 0.0036,
+   "ahead_wins": [
+    0.0441,
+    -0.0019
+   ],
+   "ahead_pts": 5.1,
+   "ahead_week_pts": [
+    5.35,
+    -0.25
+   ],
+   "held": false,
+   "keep": 0.27,
+   "bin": "goalie",
+   "stays": [
+    0.506,
+    0.27,
+    0.163
+   ],
+   "later_wins": -0.0264,
+   "value": 0.0193,
+   "status": "fails",
+   "why": "dropping Karel Vejmelka costs about 3 pts later, more than this week's +0 win-pts make up for",
+   "nights": {
+    "from": "2026-12-03",
+    "cells": "24.7.7.7.7..7.74.7"
    }
   },
   {
@@ -8265,145 +8265,6 @@
    "kept": 0.999,
    "replacement": 5.777
   },
-  "8478916": {
-   "id": 8478916,
-   "name": "Joey Daccord",
-   "team": "SEA",
-   "positions": "G",
-   "owner": "fa",
-   "goalie": true,
-   "season": {
-    "gp": 15,
-    "pts": 107.7,
-    "proj": 116.3,
-    "pts_projected": 98.7,
-    "stats": {
-     "Wins": [
-      5.0,
-      5.9
-     ],
-     "Saves": [
-      302.0,
-      321.6
-     ],
-     "Goals against": [
-      40.0,
-      36.0
-     ],
-     "Shutouts": [
-      0.0,
-      0.6
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-01",
-      "opp": "DAL",
-      "pts": 8.5,
-      "proj": 8.4
-     },
-     {
-      "date": "2026-11-28",
-      "opp": "EDM",
-      "pts": 6.8,
-      "proj": 8.7
-     },
-     {
-      "date": "2026-11-27",
-      "opp": "@EDM",
-      "pts": 7.2,
-      "proj": null
-     },
-     {
-      "date": "2026-11-25",
-      "opp": "CHI",
-      "pts": 4.6,
-      "proj": 8.6
-     },
-     {
-      "date": "2026-11-23",
-      "opp": "ANA",
-      "pts": 11.4,
-      "proj": 9.2
-     },
-     {
-      "date": "2026-11-14",
-      "opp": "@CAR",
-      "pts": 0.5,
-      "proj": 9.1
-     },
-     {
-      "date": "2026-11-07",
-      "opp": "NYR",
-      "pts": 0.4,
-      "proj": 8.6
-     },
-     {
-      "date": "2026-11-04",
-      "opp": "CGY",
-      "pts": 12.8,
-      "proj": 9.0
-     },
-     {
-      "date": "2026-10-30",
-      "opp": "@CGY",
-      "pts": 1.8,
-      "proj": null
-     },
-     {
-      "date": "2026-10-24",
-      "opp": "MIN",
-      "pts": 7.8,
-      "proj": 8.8
-     }
-    ],
-    "starts": 13,
-    "relief": 2
-   },
-   "per_game": {
-    "Start": 1.0,
-    "Win": 1.63,
-    "Saves": 8.19,
-    "Goals against": -2.67,
-    "Shutout": 0.26
-   },
-   "stats": {
-    "Wins": 0.41,
-    "Saves": 23.4,
-    "Goals against": 2.67,
-    "Shutouts": 0.05
-   },
-   "xfp": 8.41,
-   "share": 0.724,
-   "starts": [
-    {
-     "date": "2026-12-03",
-     "opp": "DAL",
-     "prob": 0.724,
-     "xfp": 8.41,
-     "why": null
-    },
-    {
-     "date": "2026-12-04",
-     "opp": "@ANA",
-     "prob": 0.359,
-     "xfp": 9.16,
-     "why": null
-    },
-    {
-     "date": "2026-12-06",
-     "opp": "BUF",
-     "prob": 0.689,
-     "xfp": 8.96,
-     "why": null
-    }
-   ],
-   "next": {
-    "date": "2026-12-03",
-    "opp": "DAL"
-   },
-   "gp": 15
-  },
   "8480796": {
    "id": 8480796,
    "name": "Martin Fehérváry",
@@ -8723,6 +8584,145 @@
    "durability": 1.0,
    "kept": 1.0,
    "replacement": 5.777
+  },
+  "8478916": {
+   "id": 8478916,
+   "name": "Joey Daccord",
+   "team": "SEA",
+   "positions": "G",
+   "owner": "fa",
+   "goalie": true,
+   "season": {
+    "gp": 15,
+    "pts": 107.7,
+    "proj": 116.3,
+    "pts_projected": 98.7,
+    "stats": {
+     "Wins": [
+      5.0,
+      5.9
+     ],
+     "Saves": [
+      302.0,
+      321.6
+     ],
+     "Goals against": [
+      40.0,
+      36.0
+     ],
+     "Shutouts": [
+      0.0,
+      0.6
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-01",
+      "opp": "DAL",
+      "pts": 8.5,
+      "proj": 8.4
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "EDM",
+      "pts": 6.8,
+      "proj": 8.7
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "@EDM",
+      "pts": 7.2,
+      "proj": null
+     },
+     {
+      "date": "2026-11-25",
+      "opp": "CHI",
+      "pts": 4.6,
+      "proj": 8.6
+     },
+     {
+      "date": "2026-11-23",
+      "opp": "ANA",
+      "pts": 11.4,
+      "proj": 9.2
+     },
+     {
+      "date": "2026-11-14",
+      "opp": "@CAR",
+      "pts": 0.5,
+      "proj": 9.1
+     },
+     {
+      "date": "2026-11-07",
+      "opp": "NYR",
+      "pts": 0.4,
+      "proj": 8.6
+     },
+     {
+      "date": "2026-11-04",
+      "opp": "CGY",
+      "pts": 12.8,
+      "proj": 9.0
+     },
+     {
+      "date": "2026-10-30",
+      "opp": "@CGY",
+      "pts": 1.8,
+      "proj": null
+     },
+     {
+      "date": "2026-10-24",
+      "opp": "MIN",
+      "pts": 7.8,
+      "proj": 8.8
+     }
+    ],
+    "starts": 13,
+    "relief": 2
+   },
+   "per_game": {
+    "Start": 1.0,
+    "Win": 1.63,
+    "Saves": 8.19,
+    "Goals against": -2.67,
+    "Shutout": 0.26
+   },
+   "stats": {
+    "Wins": 0.41,
+    "Saves": 23.4,
+    "Goals against": 2.67,
+    "Shutouts": 0.05
+   },
+   "xfp": 8.41,
+   "share": 0.724,
+   "starts": [
+    {
+     "date": "2026-12-03",
+     "opp": "DAL",
+     "prob": 0.2,
+     "xfp": 8.41,
+     "why": "Nikke Kokko likely to start"
+    },
+    {
+     "date": "2026-12-04",
+     "opp": "@ANA",
+     "prob": 0.359,
+     "xfp": 9.16,
+     "why": null
+    },
+    {
+     "date": "2026-12-06",
+     "opp": "BUF",
+     "prob": 0.689,
+     "xfp": 8.96,
+     "why": null
+    }
+   ],
+   "next": {
+    "date": "2026-12-03",
+    "opp": "DAL"
+   },
+   "gp": 15
   },
   "8481789": {
    "id": 8481789,
@@ -15578,43 +15578,6 @@
   "plan": [],
   "streamers": [
    {
-    "key": "8478916:8482447",
-    "name": "J. Daccord",
-    "positions": "G",
-    "team": "SEA",
-    "drop": "L. Meriläinen",
-    "cells": [
-     "start",
-     "start",
-     null,
-     "start",
-     null,
-     "start",
-     null,
-     "bench",
-     null,
-     "bench",
-     null,
-     null,
-     "start",
-     null,
-     "start",
-     "start",
-     null,
-     "start"
-    ],
-    "slot_games": 8,
-    "slot_starts": 4.85,
-    "gain": [
-     4.567067172513418,
-     0.30980366305436746
-    ],
-    "plan": false,
-    "when": null,
-    "recommended": false,
-    "value": 0.0489
-   },
-   {
     "key": "8475745:8476483",
     "name": "C. Coyle",
     "positions": "C",
@@ -15650,6 +15613,43 @@
     "when": null,
     "recommended": false,
     "value": 0.0302
+   },
+   {
+    "key": "8478916:8482447",
+    "name": "J. Daccord",
+    "positions": "G",
+    "team": "SEA",
+    "drop": "L. Meriläinen",
+    "cells": [
+     "start",
+     "start",
+     null,
+     "start",
+     null,
+     "start",
+     null,
+     "bench",
+     null,
+     "bench",
+     null,
+     null,
+     "start",
+     null,
+     "start",
+     "start",
+     null,
+     "start"
+    ],
+    "slot_games": 8,
+    "slot_starts": 4.32,
+    "gain": [
+     0.13906945980113505,
+     0.30980366305436746
+    ],
+    "plan": false,
+    "when": null,
+    "recommended": false,
+    "value": 0.0251
    },
    {
     "key": "8481789:8476483",
@@ -17073,6 +17073,51 @@
   "playoffs_from": 24
  },
  "watch": [
+  {
+   "date": "2026-12-03",
+   "id": 8484406,
+   "name": "Ty Mueller",
+   "team": "VAN",
+   "positions": "C",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the second line.",
+   "verdict": "-16 win-pts against the 9.1 an add costs: not yet worth one.",
+   "value": -0.1621,
+   "price": 0.0907,
+   "sent": false
+  },
+  {
+   "date": "2026-12-03",
+   "id": 8484152,
+   "name": "Luca Cagnoni",
+   "team": "SJS",
+   "positions": "D",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the first power play.",
+   "verdict": "-12 win-pts against the 9.1 an add costs: not yet worth one.",
+   "value": -0.1158,
+   "price": 0.0907,
+   "sent": false
+  },
+  {
+   "date": "2026-12-03",
+   "id": 8477018,
+   "name": "Ben Hutton",
+   "team": "NYI",
+   "positions": "D",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the top D pair.",
+   "verdict": "-10 win-pts against the 9.1 an add costs: not yet worth one.",
+   "value": -0.0965,
+   "price": 0.0907,
+   "sent": false
+  },
   {
    "date": "2026-12-03",
    "id": 8482146,
