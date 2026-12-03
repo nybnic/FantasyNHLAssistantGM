@@ -241,6 +241,26 @@
       },
       "sent": true,
       "updates": 0
+    },
+    "2026-12-03": {
+      "recommended": {
+        "8474564": "RW",
+        "8476460": "C",
+        "8476483": "BN",
+        "8476887": "LW",
+        "8477949": "LW",
+        "8478872": "G",
+        "8478911": "D",
+        "8480145": "D",
+        "8480807": "D",
+        "8480865": "D",
+        "8481519": "G",
+        "8482089": "RW",
+        "8482447": "BN",
+        "8484801": "C"
+      },
+      "sent": true,
+      "updates": 0
     }
   },
   "daily_plan": "2026-11-26",
@@ -260,9 +280,13 @@
         "confirmed": true,
         "goalie_name": "Dustin Wolf"
       },
-      "COL": {
+      "CHI": {
         "confirmed": false,
-        "goalie_name": "Mackenzie Blackwood"
+        "goalie_name": "Spencer Knight"
+      },
+      "COL": {
+        "confirmed": true,
+        "goalie_name": "Scott Wedgewood"
       },
       "DET": {
         "confirmed": true,
@@ -277,7 +301,7 @@
         "goalie_name": "Juuse Saros"
       },
       "NYI": {
-        "confirmed": false,
+        "confirmed": true,
         "goalie_name": "Ilya Sorokin"
       },
       "NYR": {
@@ -320,7 +344,7 @@
   "ir_noted": [],
   "last_error": "2026-11-25",
   "matchup_shots": null,
-  "news_checked": "2026-12-02",
+  "news_checked": "2026-12-03",
   "pending": {
     "add-2026-11-19-0627-8479671": {
       "add": {
@@ -612,11 +636,32 @@
       "date": "2026-12-02",
       "message_id": 1446,
       "type": "lineup"
+    },
+    "lineup-2026-12-03-1730": {
+      "assignment": {
+        "8474564": "RW",
+        "8476460": "C",
+        "8476483": "BN",
+        "8476887": "LW",
+        "8477949": "LW",
+        "8478872": "G",
+        "8478911": "D",
+        "8480145": "D",
+        "8480807": "D",
+        "8480865": "D",
+        "8481519": "G",
+        "8482089": "RW",
+        "8482447": "BN",
+        "8484801": "C"
+      },
+      "date": "2026-12-03",
+      "message_id": 1452,
+      "type": "lineup"
     }
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-03T17:00+00:00",
+    "at": "2026-12-03T17:30+00:00",
     "moves": [],
     "week": 10
   },
@@ -1100,7 +1145,7 @@
       "8482142:ice time": "2026-10-14",
       "8482142:promoted": "2026-10-28",
       "8482145:promoted": "2026-11-21",
-      "8482146:promoted": "2026-11-12",
+      "8482146:promoted": "2026-12-03",
       "8482148:promoted": "2026-10-22",
       "8482159:promoted": "2026-11-30",
       "8482160:promoted": "2026-10-31",
@@ -1634,12 +1679,10 @@
       },
       "8476458": {
         "groups": [
-          "f2",
+          "f3",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-11-25"
-        }
+        "since": {}
       },
       "8476461": {
         "groups": [
@@ -1673,7 +1716,8 @@
       },
       "8476474": {
         "groups": [
-          "f3"
+          "f4",
+          "pp2"
         ],
         "since": {}
       },
@@ -2118,6 +2162,14 @@
           "pp2"
         ],
         "since": {}
+      },
+      "8477998": {
+        "groups": [
+          "f2"
+        ],
+        "since": {
+          "f2": null
+        }
       },
       "8478013": {
         "groups": [
@@ -2565,7 +2617,7 @@
       },
       "8479996": {
         "groups": [
-          "f4",
+          "f3",
           "pk1"
         ],
         "since": {}
@@ -2591,7 +2643,7 @@
       },
       "8480003": {
         "groups": [
-          "f4"
+          "f3"
         ],
         "since": {}
       },
@@ -2604,10 +2656,11 @@
       },
       "8480028": {
         "groups": [
-          "f3",
+          "f2",
           "pp1"
         ],
         "since": {
+          "f2": "2026-12-03",
           "pp1": "2026-11-27"
         }
       },
@@ -2931,12 +2984,12 @@
       },
       "8481068": {
         "groups": [
-          "f1",
+          "f2",
           "pk1",
           "pp2"
         ],
         "since": {
-          "f1": "2026-11-25"
+          "f2": "2026-12-03"
         }
       },
       "8481133": {
@@ -3079,14 +3132,6 @@
           "pk1"
         ],
         "since": {}
-      },
-      "8481577": {
-        "groups": [
-          "f2"
-        ],
-        "since": {
-          "f2": null
-        }
       },
       "8481580": {
         "groups": [
@@ -3310,10 +3355,12 @@
       },
       "8482146": {
         "groups": [
-          "f3",
+          "f2",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-03"
+        }
       },
       "8482148": {
         "groups": [
@@ -3958,6 +4005,12 @@
         "groups": [
           "f4",
           "pp2"
+        ],
+        "since": {}
+      },
+      "8484177": {
+        "groups": [
+          "f4"
         ],
         "since": {}
       },
@@ -7373,6 +7426,21 @@
         "value": -0.0816,
         "verdict": "-8 win-pts against the 9.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the first line, and it has held for 3 days."
+      },
+      {
+        "date": "2026-12-03",
+        "id": 8482146,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Luke Evangelista",
+        "positions": "LW/RW",
+        "price": 0.0907,
+        "sent": false,
+        "team": "NJD",
+        "value": -0.057,
+        "verdict": "-6 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
       }
     ]
   },
