@@ -685,7 +685,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-03T19:30+00:00",
+    "at": "2026-12-03T20:00+00:00",
     "moves": [],
     "week": 10
   },
@@ -995,7 +995,7 @@
       "8477505:promoted": "2026-12-01",
       "8477506:promoted": "2026-11-16",
       "8477845:promoted": "2026-11-30",
-      "8477919:promoted": "2026-10-29",
+      "8477919:promoted": "2026-12-03",
       "8477942:promoted": "2026-11-29",
       "8477950:ice time": "2026-11-20",
       "8477953:promoted": "2026-11-13",
@@ -2125,11 +2125,13 @@
       },
       "8477919": {
         "groups": [
-          "f3",
+          "f2",
           "pk1",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-03"
+        }
       },
       "8477932": {
         "groups": [
@@ -2571,6 +2573,12 @@
         "groups": [
           "f4",
           "pp2"
+        ],
+        "since": {}
+      },
+      "8479576": {
+        "groups": [
+          "d3"
         ],
         "since": {}
       },
@@ -3550,8 +3558,7 @@
       },
       "8482641": {
         "groups": [
-          "d2",
-          "pk1"
+          "d3"
         ],
         "since": {}
       },
@@ -3654,12 +3661,10 @@
       },
       "8482751": {
         "groups": [
-          "f2",
+          "f3",
           "pk2"
         ],
-        "since": {
-          "f2": "2026-11-30"
-        }
+        "since": {}
       },
       "8482758": {
         "groups": [
@@ -3753,6 +3758,13 @@
         ],
         "since": {}
       },
+      "8483442": {
+        "groups": [
+          "f3",
+          "pp2"
+        ],
+        "since": {}
+      },
       "8483450": {
         "groups": [
           "f3",
@@ -3842,13 +3854,6 @@
         "groups": [
           "d2",
           "pk2",
-          "pp2"
-        ],
-        "since": {}
-      },
-      "8483497": {
-        "groups": [
-          "f3",
           "pp2"
         ],
         "since": {}
@@ -3950,12 +3955,6 @@
         "groups": [
           "f3",
           "pp2"
-        ],
-        "since": {}
-      },
-      "8483766": {
-        "groups": [
-          "d3"
         ],
         "since": {}
       },
@@ -7499,6 +7498,21 @@
         "team": "VAN",
         "value": -0.1621,
         "verdict": "-16 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
+      },
+      {
+        "date": "2026-12-03",
+        "id": 8477919,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Frederick Gaudreau",
+        "positions": "C",
+        "price": 0.0907,
+        "sent": false,
+        "team": "SEA",
+        "value": -0.1311,
+        "verdict": "-13 win-pts against the 9.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line."
       }
     ]
