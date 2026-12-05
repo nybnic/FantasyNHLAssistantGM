@@ -261,40 +261,65 @@
       },
       "sent": true,
       "updates": 0
+    },
+    "2026-12-05": {
+      "recommended": {
+        "8474564": "LW",
+        "8476460": "C",
+        "8476483": "RW",
+        "8476887": "LW",
+        "8477949": "RW",
+        "8478872": "G",
+        "8478911": "D",
+        "8480145": "D",
+        "8480796": "D",
+        "8480807": "BN",
+        "8480865": "D",
+        "8481519": "BN",
+        "8482089": "BN",
+        "8482447": "G",
+        "8484801": "C"
+      },
+      "sent": true,
+      "updates": 0
     }
   },
   "daily_plan": "2026-11-26",
   "dfo_archived": "2026-12-04",
   "goalie_news": {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "starters": {
-      "ANA": {
+      "BOS": {
         "confirmed": true,
-        "goalie_name": "Lukas Dostal"
+        "goalie_name": "Jeremy Swayman"
       },
-      "BUF": {
+      "CAR": {
         "confirmed": false,
-        "goalie_name": "Colten Ellis"
+        "goalie_name": "Brandon Bussi"
       },
-      "CHI": {
-        "confirmed": false,
-        "goalie_name": "Drew Commesso"
-      },
-      "NYI": {
+      "CGY": {
         "confirmed": true,
-        "goalie_name": "Semyon Varlamov"
+        "goalie_name": "Devin Cooley"
       },
-      "SEA": {
-        "confirmed": false,
-        "goalie_name": "Joey Daccord"
-      },
-      "STL": {
+      "DET": {
         "confirmed": true,
-        "goalie_name": "Joel Hofer"
+        "goalie_name": "John Gibson"
       },
-      "VAN": {
-        "confirmed": false,
-        "goalie_name": "Leevi Merilainen"
+      "FLA": {
+        "confirmed": true,
+        "goalie_name": "Akira Schmid"
+      },
+      "MTL": {
+        "confirmed": true,
+        "goalie_name": "Jacob Fowler"
+      },
+      "OTT": {
+        "confirmed": true,
+        "goalie_name": "Linus Ullmark"
+      },
+      "TOR": {
+        "confirmed": true,
+        "goalie_name": "Anthony Stolarz"
       }
     }
   },
@@ -313,10 +338,12 @@
       "team": "BUF"
     }
   },
-  "ir_noted": [],
+  "ir_noted": [
+    "8480807:IR+"
+  ],
   "last_error": "2026-11-25",
   "matchup_shots": null,
-  "news_checked": "2026-12-04",
+  "news_checked": "2026-12-05",
   "pending": {
     "add-2026-12-05-0543-8480426": {
       "add": {
@@ -631,11 +658,33 @@
       "date": "2026-12-04",
       "message_id": 1465,
       "type": "lineup"
+    },
+    "lineup-2026-12-05-1701": {
+      "assignment": {
+        "8474564": "LW",
+        "8476460": "C",
+        "8476483": "RW",
+        "8476887": "LW",
+        "8477949": "RW",
+        "8478872": "G",
+        "8478911": "D",
+        "8480145": "D",
+        "8480796": "D",
+        "8480807": "BN",
+        "8480865": "D",
+        "8481519": "BN",
+        "8482089": "BN",
+        "8482447": "G",
+        "8484801": "C"
+      },
+      "date": "2026-12-05",
+      "message_id": 1480,
+      "type": "lineup"
     }
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-05T15:07+00:00",
+    "at": "2026-12-05T17:01+00:00",
     "moves": [],
     "week": 10
   },
