@@ -635,7 +635,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-05T10:00+00:00",
+    "at": "2026-12-05T10:31+00:00",
     "moves": [
       {
         "add": {
@@ -1142,7 +1142,7 @@
       "8482124:promoted": "2026-11-26",
       "8482142:ice time": "2026-10-14",
       "8482142:promoted": "2026-10-28",
-      "8482145:promoted": "2026-11-21",
+      "8482145:promoted": "2026-12-05",
       "8482146:promoted": "2026-12-03",
       "8482148:promoted": "2026-10-22",
       "8482159:promoted": "2026-11-30",
@@ -1184,6 +1184,7 @@
       "8482802:ice time": "2026-11-29",
       "8482803:promoted": "2026-10-14",
       "8482807:ice time": "2026-11-26",
+      "8482874:ice time": "2026-12-05",
       "8482877:promoted": "2026-12-04",
       "8482929:ice time": "2026-11-28",
       "8482964:ice time": "2026-12-01",
@@ -1214,6 +1215,7 @@
       "8483524:ice time": "2026-10-31",
       "8483525:promoted": "2026-11-18",
       "8483553:ice time": "2026-10-18",
+      "8483570:ice time": "2026-12-05",
       "8483676:promoted": "2026-11-29",
       "8483678:ice time": "2026-11-17",
       "8483679:promoted": "2026-11-17",
@@ -7313,6 +7315,51 @@
         "value": 0.1421,
         "verdict": "+14 win-pts against the 9.1 an add costs: worth an add, but the plan's moves beat it.",
         "why": "Ice time 16:32 a game in his last 3, up from 12:09. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-05",
+        "id": 8482874,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Jacob Melanson",
+        "positions": "RW",
+        "price": 0.0907,
+        "sent": true,
+        "team": "SEA",
+        "value": 0.142,
+        "verdict": "+14 win-pts against the 9.1 an add costs: worth an add, but the plan's moves beat it.",
+        "why": "Ice time 11:03 a game in his last 3, up from 7:46. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-05",
+        "id": 8482145,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Mavrik Bourque",
+        "positions": "C/RW",
+        "price": 0.0907,
+        "sent": true,
+        "team": "NSH",
+        "value": 0.1336,
+        "verdict": "+13 win-pts against the 9.1 an add costs: worth an add, but the plan's moves beat it.",
+        "why": "DFO moved up to the first line, and it has held for 36 days."
+      },
+      {
+        "date": "2026-12-05",
+        "id": 8483570,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Ben Meyers",
+        "positions": "C/LW",
+        "price": 0.0907,
+        "sent": true,
+        "team": "SEA",
+        "value": 0.118,
+        "verdict": "+12 win-pts against the 9.1 an add costs: worth an add, but the plan's moves beat it.",
+        "why": "Ice time 14:28 a game in his last 3, up from 11:15. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
