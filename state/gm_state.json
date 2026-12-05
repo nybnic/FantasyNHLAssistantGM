@@ -285,7 +285,7 @@
     }
   },
   "daily_plan": "2026-11-26",
-  "dfo_archived": "2026-12-04",
+  "dfo_archived": "2026-12-05",
   "goalie_news": {
     "date": "2026-12-05",
     "starters": {
@@ -296,6 +296,10 @@
       "CAR": {
         "confirmed": false,
         "goalie_name": "Brandon Bussi"
+      },
+      "CBJ": {
+        "confirmed": true,
+        "goalie_name": "Cam Talbot"
       },
       "CGY": {
         "confirmed": true,
@@ -309,6 +313,10 @@
         "confirmed": true,
         "goalie_name": "Akira Schmid"
       },
+      "MIN": {
+        "confirmed": false,
+        "goalie_name": "Filip Gustavsson"
+      },
       "MTL": {
         "confirmed": true,
         "goalie_name": "Jacob Fowler"
@@ -316,6 +324,10 @@
       "OTT": {
         "confirmed": true,
         "goalie_name": "Linus Ullmark"
+      },
+      "PHI": {
+        "confirmed": true,
+        "goalie_name": "Joseph Woll"
       },
       "TOR": {
         "confirmed": true,
@@ -684,7 +696,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-05T17:01+00:00",
+    "at": "2026-12-05T17:31+00:00",
     "moves": [],
     "week": 10
   },
@@ -1252,6 +1264,7 @@
       "8483679:promoted": "2026-11-17",
       "8483686:ice time": "2026-11-26",
       "8483731:promoted": "2026-10-22",
+      "8483752:promoted": "2026-12-05",
       "8483787:promoted": "2026-11-18",
       "8483808:promoted": "2026-11-20",
       "8483890:ice time": "2026-10-16",
@@ -2441,12 +2454,6 @@
         ],
         "since": {}
       },
-      "8478569": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
-      },
       "8478831": {
         "groups": [
           "f4",
@@ -2641,7 +2648,7 @@
       },
       "8479705": {
         "groups": [
-          "f4"
+          "f3"
         ],
         "since": {}
       },
@@ -3035,22 +3042,9 @@
         ],
         "since": {}
       },
-      "8481161": {
-        "groups": [
-          "d3",
-          "pk1"
-        ],
-        "since": {}
-      },
       "8481163": {
         "groups": [
           "f4"
-        ],
-        "since": {}
-      },
-      "8481167": {
-        "groups": [
-          "d4"
         ],
         "since": {}
       },
@@ -3211,7 +3205,8 @@
       "8481624": {
         "groups": [
           "f2",
-          "pk1"
+          "pk1",
+          "pp2"
         ],
         "since": {
           "f2": "2026-12-01"
@@ -3543,7 +3538,8 @@
       },
       "8482518": {
         "groups": [
-          "f4"
+          "f3",
+          "pp2"
         ],
         "since": {}
       },
@@ -3801,6 +3797,13 @@
           "pp1": "2026-10-13"
         }
       },
+      "8483485": {
+        "groups": [
+          "d3",
+          "pk1"
+        ],
+        "since": {}
+      },
       "8483487": {
         "groups": [
           "f3",
@@ -3934,12 +3937,20 @@
       },
       "8483752": {
         "groups": [
-          "f3",
+          "f1",
           "pp2"
+        ],
+        "since": {
+          "f1": "2026-12-05"
+        }
+      },
+      "8483771": {
+        "groups": [
+          "f4"
         ],
         "since": {}
       },
-      "8483771": {
+      "8483787": {
         "groups": [
           "f4"
         ],
@@ -4131,12 +4142,9 @@
       },
       "8484770": {
         "groups": [
-          "f1",
-          "pp2"
+          "ir"
         ],
-        "since": {
-          "f1": "2026-12-03"
-        }
+        "since": {}
       },
       "8484783": {
         "groups": [
@@ -7382,6 +7390,21 @@
         "value": 0.118,
         "verdict": "+12 win-pts against the 9.1 an add costs: worth an add, but the plan's moves beat it.",
         "why": "Ice time 14:28 a game in his last 3, up from 11:15. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-05",
+        "id": 8483752,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Dominic James",
+        "positions": "C",
+        "price": 0.1,
+        "sent": false,
+        "team": "TBL",
+        "value": -0.1328,
+        "verdict": "-13 win-pts against the 10.0 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first line."
       }
     ]
   },
