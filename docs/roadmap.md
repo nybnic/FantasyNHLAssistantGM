@@ -108,6 +108,11 @@ one recommendation land here and are tested in batches:
 - The season odds' team means as projected, not shrunk the way margins realize (0.80 / 0.75 / 0.70 for
   team margins, ~0.74 for gaps 12+ weeks out): with this week's forecasts, playoffs 91% / 86% / 84% at 1 /
   0.8 / 0.74. Untested on standings; display only (the price is blind to leverage).
+- PP demotions (Nico 2026-12-05, D'Astous off PP1): goals and assists are rated per total ice time, so a
+  lost PP role moves only the PP bonus (0.75/0.5) and PP time's 6-game decay, not the G/A he scored on the
+  PP. D'Astous: 7 of 14 points on the PP, PP share 48% season / 36% last 5, projected 4.23 a game;
+  ~0.65 a game rests on the PP (~0.35 if PP2). Test with the DFO promotion test (item 6), both directions:
+  after a PP1 change, do G/A follow PP time beyond what the decayed average gives?
 - The add price's bar (`addprice.BAR` 0.12, live since 2026-10-22): re-check mid-December with the
   per-move scoreboard (do moves near the bar pay?) and the pace (adds used vs even).
 - Opponent streaming: no effect in weeks 1-3 (decision log, 2026-10-21). Re-run
