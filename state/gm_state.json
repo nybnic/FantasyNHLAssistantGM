@@ -635,7 +635,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-05T09:31+00:00",
+    "at": "2026-12-05T10:00+00:00",
     "moves": [
       {
         "add": {
@@ -998,6 +998,7 @@
       "8478458:promoted": "2026-11-29",
       "8478462:ice time": "2026-11-19",
       "8478462:promoted": "2026-12-03",
+      "8478472:ice time": "2026-12-05",
       "8478472:promoted": "2026-11-21",
       "8478474:promoted": "2026-11-24",
       "8478498:promoted": "2026-11-21",
@@ -1239,6 +1240,7 @@
       "8484234:promoted": "2026-11-25",
       "8484241:promoted": "2026-11-04",
       "8484242:promoted": "2026-11-30",
+      "8484305:ice time": "2026-12-05",
       "8484386:ice time": "2026-11-28",
       "8484387:promoted": "2026-10-17",
       "8484388:promoted": "2026-11-13",
@@ -1267,7 +1269,7 @@
       "8484860:promoted": "2026-11-13",
       "8484901:promoted": "2026-11-29",
       "8484911:ice time": "2026-11-21",
-      "8484911:promoted": "2026-11-07",
+      "8484911:promoted": "2026-12-05",
       "8484938:promoted": "2026-11-30",
       "8484958:promoted": "2026-11-26",
       "8484999:ice time": "2026-11-21",
@@ -7266,6 +7268,51 @@
         "value": 0.1648,
         "verdict": "+16 win-pts against the 9.1 an add costs: worth an add, but the plan's moves beat it.",
         "why": "DFO moved up to the second line and the first power play, and it has held for 5 days."
+      },
+      {
+        "date": "2026-12-05",
+        "id": 8478472,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Mathieu Joseph",
+        "positions": "RW",
+        "price": 0.0907,
+        "sent": true,
+        "team": "EDM",
+        "value": 0.1569,
+        "verdict": "+16 win-pts against the 9.1 an add costs: worth an add, but the plan's moves beat it.",
+        "why": "Ice time 14:47 a game in his last 3, up from 11:44. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-05",
+        "id": 8484911,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Collin Graf",
+        "positions": "LW/RW",
+        "price": 0.0907,
+        "sent": true,
+        "team": "SJS",
+        "value": 0.1503,
+        "verdict": "+15 win-pts against the 9.1 an add costs: worth an add, but the plan's moves beat it.",
+        "why": "DFO moved up to the second line, and it has held for 2 days."
+      },
+      {
+        "date": "2026-12-05",
+        "id": 8484305,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Zach Metsa",
+        "positions": "D",
+        "price": 0.0907,
+        "sent": true,
+        "team": "BUF",
+        "value": 0.1421,
+        "verdict": "+14 win-pts against the 9.1 an add costs: worth an add, but the plan's moves beat it.",
+        "why": "Ice time 16:32 a game in his last 3, up from 12:09. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
