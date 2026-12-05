@@ -696,7 +696,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-05T17:31+00:00",
+    "at": "2026-12-05T20:31+00:00",
     "moves": [],
     "week": 10
   },
@@ -1312,7 +1312,7 @@
       "8484821:promoted": "2026-11-24",
       "8484829:promoted": "2026-12-01",
       "8484860:ice time": "2026-10-29",
-      "8484860:promoted": "2026-11-13",
+      "8484860:promoted": "2026-12-05",
       "8484901:promoted": "2026-11-29",
       "8484911:ice time": "2026-11-21",
       "8484911:promoted": "2026-12-05",
@@ -1523,7 +1523,7 @@
       },
       "8475455": {
         "groups": [
-          "d3",
+          "d4",
           "pk2"
         ],
         "since": {}
@@ -1730,10 +1730,12 @@
       },
       "8476458": {
         "groups": [
-          "f3",
+          "f2",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-05"
+        }
       },
       "8476461": {
         "groups": [
@@ -2725,11 +2727,10 @@
       },
       "8480028": {
         "groups": [
-          "f2",
+          "f3",
           "pp1"
         ],
         "since": {
-          "f2": "2026-12-03",
           "pp1": "2026-11-27"
         }
       },
@@ -2976,7 +2977,7 @@
       },
       "8480990": {
         "groups": [
-          "d4"
+          "d3"
         ],
         "since": {}
       },
@@ -3024,13 +3025,11 @@
       },
       "8481068": {
         "groups": [
-          "f2",
+          "f3",
           "pk1",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-03"
-        }
+        "since": {}
       },
       "8481133": {
         "groups": [
@@ -3835,12 +3834,6 @@
         ],
         "since": {}
       },
-      "8483491": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
-      },
       "8483495": {
         "groups": [
           "d2",
@@ -3903,6 +3896,12 @@
         "groups": [
           "f4",
           "pk1"
+        ],
+        "since": {}
+      },
+      "8483573": {
+        "groups": [
+          "f4"
         ],
         "since": {}
       },
@@ -4201,10 +4200,11 @@
       },
       "8484860": {
         "groups": [
-          "f3",
+          "f2",
           "pp1"
         ],
         "since": {
+          "f2": "2026-12-05",
           "pp1": null
         }
       },
@@ -4272,12 +4272,6 @@
         "groups": [
           "f3",
           "pp2"
-        ],
-        "since": {}
-      },
-      "8485400": {
-        "groups": [
-          "ir"
         ],
         "since": {}
       },
@@ -7414,6 +7408,21 @@
         "value": -0.1328,
         "verdict": "-13 win-pts against the 10.0 an add costs: not yet worth one.",
         "why": "DFO moved up to the first line."
+      },
+      {
+        "date": "2026-12-05",
+        "id": 8484860,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Matvei Gridin",
+        "positions": "LW/RW",
+        "price": 0.1,
+        "sent": false,
+        "team": "CGY",
+        "value": -0.1014,
+        "verdict": "-10 win-pts against the 10.0 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
       }
     ]
   },
