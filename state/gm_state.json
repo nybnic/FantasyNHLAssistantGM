@@ -673,7 +673,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-06T06:37+00:00",
+    "at": "2026-12-06T06:39+00:00",
     "moves": [
       {
         "add": {
@@ -933,7 +933,8 @@
       "8475745:promoted": "2026-12-02",
       "8475768:ice time": "2026-11-29",
       "8475768:promoted": "2026-11-15",
-      "8475791:promoted": "2026-11-22",
+      "8475791:ice time": "2026-12-06",
+      "8475791:promoted": "2026-12-06",
       "8475794:promoted": "2026-11-15",
       "8475799:promoted": "2026-11-16",
       "8475809:goalie": "2026-12-06",
@@ -1160,6 +1161,7 @@
       "8481708:promoted": "2026-11-30",
       "8481711:promoted": "2026-12-03",
       "8481716:promoted": "2026-12-02",
+      "8481719:ice time": "2026-12-06",
       "8481721:promoted": "2026-11-26",
       "8481726:ice time": "2026-10-25",
       "8481732:promoted": "2026-11-20",
@@ -7372,6 +7374,37 @@
         "value": -0.0949,
         "verdict": "-9 win-pts against the 10.0 an add costs: not yet worth one.",
         "why": "DFO moved up to the first power play."
+      },
+      {
+        "date": "2026-12-06",
+        "id": 8475791,
+        "kinds": [
+          "promoted",
+          "ice time"
+        ],
+        "name": "Taylor Hall",
+        "positions": "LW",
+        "price": 0.1,
+        "sent": true,
+        "team": "CAR",
+        "value": -0.0671,
+        "verdict": "-7 win-pts against the 10.0 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line and the first power play, and it has held for 2 days. Ice time 16:25 a game in his last 3, up from 12:34. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-06",
+        "id": 8481719,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Max Crozier",
+        "positions": "D",
+        "price": 0.1,
+        "sent": true,
+        "team": "TBL",
+        "value": -0.198,
+        "verdict": "-20 win-pts against the 10.0 an add costs: not yet worth one.",
+        "why": "Ice time 21:38 a game in his last 3, up from 17:05. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
