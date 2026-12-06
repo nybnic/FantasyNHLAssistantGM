@@ -158,6 +158,20 @@ one recommendation land here and are tested in batches:
   player-games left, value a pure stream with a drop that's cut back later (or the drop's later points
   at the planned-drop rate), or a lower bar for last-day streams; compare wins a season and adds used.
 
+- The return after a stated date (`availability.news_back`; Nico, 2026-12-06, after asking when Blackwood is
+  assumed back: "out until about Sat 12 Dec", read as 0% before, then 19% / 29% / 41% on days 1-2 / 3-6 / 7-13,
+  which keeps Wedgewood at 60-70% of COL's starts in week 12). Tested: `scripts/check_news_return.py` on the DFO
+  archive (news from 2026-10-13 to 2026-12-05, every team game from the first read to 42 days after the last; 55
+  fresh stated dates, 55 players, mostly skaters, 2 goalies). From the stated day on players played 0.61 (SE
+  0.08) of their team's games against 0.42 predicted (by bucket 0.35 / 0.51 / 0.61 / 0.73 / 0.69 against 0.19 /
+  0.29 / 0.41 / 0.51 / 0.54), and 0.24 (0.07) in the 6 days before it, where the rule says 0. The 1-2 game
+  return curve (already fit, `fit_absence`) from the stated day predicts 0.55: Brier -0.032 (0.020), 1.6 SE.
+  Stale news (a stated date already past when first read, 5 players) runs the other way: they stay out longer
+  than either curve. So the live rule is ~2.4 SE pessimistic for fresh news; the candidate fix is the 1-2 game
+  curve from the stated day for fresh news (and some odds in the days before it), the 3-5 game curve kept for
+  stale news. An `availability.py` change: Nico to decide (engine freeze); re-run monthly as the archive grows,
+  and once more goalies are in it (their starts after a return are what move a backup's value).
+
 Parked: /trade improvements, stash candidates (old item 8). Old items 4 (points for), 5 (opponent
 streaming, into step 2 once data exists) and 6 (add-price calibration, mid-November) stand.
 
@@ -429,3 +443,4 @@ before the first game, the new week at 0.00: Yahoo's forecast for all 16 teams).
 | 2026-11-29 | Devon Toews back on Lazy Lew (Nico: "D. Toews is in Lazy Lew roster... bot did not recognize him in screenshot"): their team page (09:31 UTC) read "D. TOEWSE", a stray letter after the name, so no player matched and the roster was saved without him (he'd have counted as a free agent; no move used him yet). `state/repairs._toews_to_lazy_lew` puts him back; `league/parse.match_shown_names` now matches a last name with one extra letter if the initial and the team read agree (or he's on the team already) | (this commit) |
 | 2026-11-30 | A Sunday-night matchup of the new week (Lazy Lew) no longer lands on the week just played (Bellova): the week and team come from the players shown; repair of both rosters, week 9's final and the plan | (this commit) |
 | 2026-12-02 | A mid-games matchup screenshot is now a floor for the banked score (Nico: "Bot stated wrong points now"): at 23:04 in New York on Tue 1 Dec Yahoo said 71.65 - 65.75 with the late games on; the plan had turned to Wednesday, so Monday's Yahoo score (46.4 - 38.0) plus Tuesday's box scores, which hold only finished games, banked 69.1 - 43.85. `bot/weekly.mid_games_score`: when the latest screenshot (through None) is from a day before the plan's, each side banks at least Yahoo's score plus the box scores of the days after it | (this commit) |
+| 2026-12-06 | `scripts/check_news_return.py`: when injured players come back after the date their news states, against `availability.news_back` (Nico: "Create the return after stated date curve test"). Fresh news: played 0.61 (0.08) of team games from the stated day vs 0.42 predicted, 0.24 (0.07) in the 6 days before it vs 0; the 1-2 game curve fits better (Brier -0.032, 0.020). No engine change (freeze): in "Questions for the replay" for Nico. The NHL APIs are now allowed in the cloud environment, so it runs from a phone session with the data repo cloned | (this commit) |

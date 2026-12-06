@@ -63,8 +63,10 @@ matchup, so start odds live in `engine/availability.py`.
   add/drop band. P(win) now reads margins at their realized size; where it comes from is open.
 - Injury news timelines (`availability.news_back`, from DFO's latest news, `clients/injury_news.py`):
   "out for the season" or a stated span means 0 until then, then a 3-game absence's return curve.
-  A judgment call: when players are back after a stated span isn't fit; the DFO archive keeps the
-  news from 2026-10-13 to fit it.
+  A judgment call, and checked 2026-12-06 (`scripts/check_news_return.py`, 55 fresh stated dates):
+  too pessimistic. From the stated day players played 0.61 (0.08) of team games vs 0.42 predicted,
+  and 0.24 (0.07) in the 6 days before it vs 0; the 1-2 game curve from the stated day fits better
+  (0.55; Brier -0.032 +/- 0.020). Not changed yet (engine freeze; roadmap, "Questions for the replay").
 - Return curves are fit on skaters; injured goalies use them too (times their start share).
   Day-to-day / game-time decisions (0.6 tonight, 0.85 tomorrow, then healthy) are a judgment
   call: DFO statuses aren't archived.

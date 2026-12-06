@@ -95,6 +95,7 @@ python -m scripts.check_form                      # do early-season results coun
 python -m scripts.replay                          # 2025-26 replayed under rule variants, in wins (--leagues 8 --price 0)
 python -m scripts.sim_add_policy                  # the add price vs the old rule, simulated seasons
 python -m scripts.fit_absence                     # how fast absent players return (availability curves)
+python -m scripts.check_news_return --archive ../FantasyNHLAssistantGM-data   # do players return when their injury news says? (vs news_back)
 python -m scripts.sim_goalies                     # two goalies or three: 2025-26 replayed under each policy
 python -m scripts.third_goalie                    # a third goalie for a skater, every week left on the real schedule (--goalie NAME --drop NAME)
 python -m scripts.fit_goalie_starts               # who starts next: last result, back-to-backs
