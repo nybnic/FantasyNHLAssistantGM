@@ -63,7 +63,7 @@ matchup, so start odds live in `engine/availability.py`.
   add/drop band. P(win) now reads margins at their realized size; where it comes from is open.
 - Injury news timelines (`availability.news_back`, from DFO's latest news, `clients/injury_news.py`):
   "out for the season" means 0. A stated date still ahead (fresh): 0.13 in the 7-4 days before it,
-  0.38 in the 3 before, then a 1-2 game absence's return curve; a date already past while he's
+  0.32 in the 3 before (0.38 played, capped so the odds never fall on the stated day), then a 1-2 game absence's return curve; a date already past while he's
   still listed (stale): a 3-5 game absence's curve from it. Fit 2026-12-06 (`scripts/check_news_return.py`,
   DFO archive news 2026-10-13 to 12-05, 55 fresh stated dates): from the stated day players played 0.61
   (0.08) of team games (the rule before, 0 then the 3-5 game curve, said 0.42), 0.24 (0.07) in the 6 days

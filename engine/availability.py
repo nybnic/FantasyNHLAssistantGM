@@ -191,7 +191,9 @@ def _sidelined_dtd(info: LineInfo | None) -> bool:
 # the check monthly. A date already past while he's still listed (stale news: he
 # didn't come back on time) keeps the 3-5 game curve: those players stayed out longer
 # than either curve says (5 players).
-NEWS_EARLY = ((-3, 0.38), (-7, 0.13))  # (from this many days before the stated date, P(plays))
+# The 3 days before: 0.38 played (42 games), capped at the curve's first value
+# (0.32; days 1-2 played 0.35, 26 games) so the odds never fall on the stated day.
+NEWS_EARLY = ((-3, 0.32), (-7, 0.13))  # (from this many days before the stated date, P(plays))
 NEWS_FRESH_MISSED = 1  # the return curve from a stated date still ahead
 NEWS_STALE_MISSED = IR_MIN_MISSED  # ... and from one already past
 

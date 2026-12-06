@@ -169,7 +169,8 @@ def test_a_stated_date_still_ahead_comes_with_odds_of_beating_it():
     odds = [availability.news_back(week, TONIGHT, k) for k in range(0, 10)]
     assert odds[0] == 0.0  # listed out tonight
     assert odds[1:4] == [0.13, 0.13, 0.13]  # 6-4 days before the stated date
-    assert odds[4:7] == [0.38, 0.38, 0.38]  # 3-1 days before
+    assert odds[4:7] == [0.32, 0.32, 0.32]  # 3-1 days before: never above the stated day's
+    assert odds == sorted(odds)  # the odds only rise toward and past the stated date
     assert odds[7:10] == [0.32, 0.32, 0.44]  # the stated day on: the 1-2 game curve
     # Far before it, nothing; out for the season, nothing ever.
     month = LineInfo(groups={"ir"}, injury="ir", out_until=TONIGHT + dt.timedelta(days=30))
