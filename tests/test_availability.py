@@ -153,13 +153,40 @@ def test_a_news_timeline_beats_the_return_curve():
     assert availability.skater(out_season, True, 40, 2, TONIGHT).prob == 0.0
     assert availability.skater(four_weeks, True, 20, 0, TONIGHT).prob == 0.0
     after = availability.skater(four_weeks, True, 30, 0, TONIGHT).prob
-    assert 0 < after == availability.ahead(availability.return_curve(availability.IR_MIN_MISSED), 3, 0.0)
+    assert 0 < after == availability.ahead(availability.return_curve(1), 3, 0.0)  # fresh: a 1-2 game absence
     # No timeline, or no date to read it against: the return curve as before.
     assert availability.skater(curve_only, True, 20, 0, TONIGHT).prob == availability.skater(curve_only, True, 20).prob
     assert availability.skater(four_weeks, True, 20).prob == availability.skater(curve_only, True, 20).prob
     # A goalie out for the season starts nothing, however far ahead.
     later = TONIGHT + dt.timedelta(days=40)
     assert availability.goalie(1, "Igor Shesterkin", later, out_season, None, [], 0.7, days_ahead=40).prob == 0.0
+
+
+def test_a_stated_date_still_ahead_comes_with_odds_of_beating_it():
+    # check_news_return, 2026-12-06: players often play in the days before the stated date,
+    # and from it come back like a 1-2 game absence.
+    week = LineInfo(groups={"ir"}, injury="ir", out_until=TONIGHT + dt.timedelta(days=7))
+    odds = [availability.news_back(week, TONIGHT, k) for k in range(0, 10)]
+    assert odds[0] == 0.0  # listed out tonight
+    assert odds[1:4] == [0.13, 0.13, 0.13]  # 6-4 days before the stated date
+    assert odds[4:7] == [0.38, 0.38, 0.38]  # 3-1 days before
+    assert odds[7:10] == [0.32, 0.32, 0.44]  # the stated day on: the 1-2 game curve
+    # Far before it, nothing; out for the season, nothing ever.
+    month = LineInfo(groups={"ir"}, injury="ir", out_until=TONIGHT + dt.timedelta(days=30))
+    assert availability.news_back(month, TONIGHT, 20) == 0.0
+    season = LineInfo(groups={"ir"}, injury="out", out_until=dt.date.max)
+    assert availability.news_back(season, TONIGHT, 400) == 0.0
+
+
+def test_a_stated_date_already_past_keeps_the_slower_curve():
+    # Still listed after his date: those players stayed out longer (stale news).
+    late = LineInfo(groups={"ir"}, injury="ir", out_until=TONIGHT - dt.timedelta(days=2))
+    slow = availability.return_curve(availability.IR_MIN_MISSED)
+    assert availability.news_back(late, TONIGHT, 0) == availability.ahead(slow, 3, 0.0)
+    assert availability.news_back(late, TONIGHT, 5) == availability.ahead(slow, 8, 0.0)
+    # The stated day itself counts as past (the bot reads it during that day).
+    today = LineInfo(groups={"ir"}, injury="ir", out_until=TONIGHT)
+    assert availability.news_back(today, TONIGHT, 1) == availability.ahead(slow, 2, 0.0)
 
 
 def test_a_teammate_known_out_frees_more_of_his_starts():

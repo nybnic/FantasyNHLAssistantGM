@@ -43,9 +43,10 @@ def test_score_takes_team_games_after_first_read_through_the_horizon():
     assert [r.date for r in rows] == games[1:5]
     assert [r.played for r in rows] == [False, False, True, False]
     assert [r.days for r in rows] == [-4, 1, 3, 38]  # the stated day (Nov 8) is day 1
-    # The live odds: none before the stated day, the 3-5 game curve from it.
-    assert [r.model for r in rows] == [0.0, 0.19, 0.29, 0.59]
-    assert [cnr.short_curve(r) for r in rows] == [0.0, 0.32, 0.44, 0.67]
+    # The live odds (a fresh date): some in the days before it, the 1-2 game curve from it;
+    # the previous rule: none before, the 3-5 game curve.
+    assert [r.model for r in rows] == [0.13, 0.32, 0.44, 0.67]
+    assert [cnr.previous_rule(r) for r in rows] == [0.0, 0.19, 0.29, 0.59]
     # Stops at the last finished night.
     assert len(cnr.score([fc], {"COL": games}, played, D0 + dt.timedelta(days=8))) == 2
 

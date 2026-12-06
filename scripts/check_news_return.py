@@ -1,12 +1,14 @@
 """When do injured players come back after the date their news states?
 
 `availability.news_back` reads DailyFaceoff's injury news ("out about a week",
-"four more weeks") as the first day he could be back (`injury_news.out_until`),
-then gives him 0% before that day and the return curve of a 3-5 game absence
-from it (19% the first 2 days, 29% days 3-6, 41% days 7-13, ...): a judgment
-call, never fit. The same timeline sets how many of an injured goalie's starts
-go to his teammates (`availability.absences`), so it decides a backup's value
-(Wedgewood while Blackwood is out, 2026-12-06).
+"four more weeks") as the first day he could be back (`injury_news.out_until`).
+Until 2026-12-06 it gave 0% before that day and the return curve of a 3-5 game
+absence from it (19% the first 2 days, 29% days 3-6, 41% days 7-13, ...), a
+judgment call; this check showed it too slow, and the rule is now fit here
+(`availability.NEWS_EARLY`, the 1-2 game curve from a date still ahead). The same
+timeline sets how many of an injured goalie's starts go to his teammates
+(`availability.absences`), so it decides a backup's value (Wedgewood while
+Blackwood is out, 2026-12-06). "previous" below is the old rule, kept to compare.
 
 Here: every injured player (DFO status IR or out) whose archived news states a
 timeline (DFO archive, `bot/dfo_archive.py`, news from 2026-10-13), and each of
@@ -163,19 +165,19 @@ def rate_and_se(rows: list[Row], value) -> tuple[float, float]:
     return rate, math.sqrt(sum(v * v for v in by_player.values())) / n
 
 
-def short_curve(row: Row) -> float:
-    """The alternative: 0 before the stated date, then the return curve of a
-    1-2 game absence (already fit, `fit_absence`) instead of a 3-5 game one."""
+def previous_rule(row: Row) -> float:
+    """The rule until 2026-12-06: 0 before the stated date, then the return
+    curve of a 3-5 game absence."""
     if row.days < 1:
         return 0.0
-    return availability.ahead(availability.return_curve(1), row.days, 0.0)
+    return availability.ahead(availability.return_curve(availability.IR_MIN_MISSED), row.days, 0.0)
 
 
-CANDIDATES = (("live (3-5 game curve)", lambda r: r.model), ("1-2 game curve", short_curve))
+CANDIDATES = (("live", lambda r: r.model), ("previous (3-5 game curve)", previous_rule))
 
 
 def table(rows: list[Row], title: str) -> list[str]:
-    lines = [title, f"{'days from the stated date':26}{'played':>8}{'(SE)':>8}{'live':>7}{'1-2 curve':>10}"
+    lines = [title, f"{'days from the stated date':26}{'played':>8}{'(SE)':>8}{'live':>7}{'previous':>10}"
                     f"{'games':>7}{'players':>8}"]
     groups: dict[tuple, list[Row]] = defaultdict(list)
     for r in rows:
@@ -186,7 +188,7 @@ def table(rows: list[Row], title: str) -> list[str]:
             continue
         rate, se = rate_and_se(cell, lambda r: r.played)
         live = sum(r.model for r in cell) / len(cell)
-        short = sum(short_curve(r) for r in cell) / len(cell)
+        short = sum(previous_rule(r) for r in cell) / len(cell)
         players = len({r.forecast.player_id for r in cell})
         lines.append(f"{bucket_label(b):26}{rate:8.2f}{f'({se:.2f})':>8}{live:7.2f}{short:10.2f}"
                      f"{len(cell):7}{players:8}")
@@ -194,14 +196,14 @@ def table(rows: list[Row], title: str) -> list[str]:
 
 
 def brier(rows: list[Row]) -> list[str]:
-    """Each candidate's Brier score from the stated day on, and its difference
-    from the live curve with an SE clustered by player (lower is better)."""
-    after = [r for r in rows if r.days >= 1]
+    """Each candidate's Brier score from 7 days before the stated date, and its
+    difference from the live rule with an SE clustered by player (lower is better)."""
+    after = [r for r in rows if r.days >= -6]
     if not after:
         return []
     n = len(after)
     live = [(r.model - r.played) ** 2 for r in after]
-    lines = [f"Brier from the stated day on ({n} games, {len({r.forecast.player_id for r in after})} players):"]
+    lines = [f"Brier from 7 days before the stated date ({n} games, {len({r.forecast.player_id for r in after})} players):"]
     for name, odds in CANDIDATES:
         scores = [(odds(r) - r.played) ** 2 for r in after]
         diffs = [a - b for a, b in zip(scores, live)]
@@ -242,8 +244,8 @@ def calibration(rows: list[Row]) -> list[str]:
             continue
         rate, se = rate_and_se(part, lambda r: r.played)
         pred = sum(r.model for r in part) / len(part)
-        short = sum(short_curve(r) for r in part) / len(part)
-        lines.append(f"Pooled {label}: played {rate:.2f} ({se:.2f}), live {pred:.2f}, 1-2 curve {short:.2f}"
+        short = sum(previous_rule(r) for r in part) / len(part)
+        lines.append(f"Pooled {label}: played {rate:.2f} ({se:.2f}), live {pred:.2f}, previous {short:.2f}"
                      f" ({len(part)} games)")
     return lines
 

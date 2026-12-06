@@ -62,11 +62,13 @@ matchup, so start odds live in `engine/availability.py`.
   full this week (`check_gaps` 1.02): the overstatement is in whole teams (stars, depth), not in the
   add/drop band. P(win) now reads margins at their realized size; where it comes from is open.
 - Injury news timelines (`availability.news_back`, from DFO's latest news, `clients/injury_news.py`):
-  "out for the season" or a stated span means 0 until then, then a 3-game absence's return curve.
-  A judgment call, and checked 2026-12-06 (`scripts/check_news_return.py`, 55 fresh stated dates):
-  too pessimistic. From the stated day players played 0.61 (0.08) of team games vs 0.42 predicted,
-  and 0.24 (0.07) in the 6 days before it vs 0; the 1-2 game curve from the stated day fits better
-  (0.55; Brier -0.032 +/- 0.020). Not changed yet (engine freeze; roadmap, "Questions for the replay").
+  "out for the season" means 0. A stated date still ahead (fresh): 0.13 in the 7-4 days before it,
+  0.38 in the 3 before, then a 1-2 game absence's return curve; a date already past while he's
+  still listed (stale): a 3-5 game absence's curve from it. Fit 2026-12-06 (`scripts/check_news_return.py`,
+  DFO archive news 2026-10-13 to 12-05, 55 fresh stated dates): from the stated day players played 0.61
+  (0.08) of team games (the rule before, 0 then the 3-5 game curve, said 0.42), 0.24 (0.07) in the 6 days
+  before it (said 0); Brier from a week before 0.256 -> 0.214 (0.020). In sample, one season, 2 goalies
+  among the 55: re-run monthly. Stale news (5 players) stays out longer than either curve says.
 - Return curves are fit on skaters; injured goalies use them too (times their start share).
   Day-to-day / game-time decisions (0.6 tonight, 0.85 tomorrow, then healthy) are a judgment
   call: DFO statuses aren't archived.

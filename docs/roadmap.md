@@ -34,7 +34,8 @@ once), the dashboard (HTML, its screenshot as the Telegram image) for evaluating
    Mid-week exits would need mid-week decisions in the replay.
 6. **Role changes** (Nico, 2026-10-13): goalie starts and injury news done (see the log). Next: the
    DFO promotion test (does a move to a top line or PP1 predict points beyond ice time?) once the
-   archive has ~6 weeks (mid-November); fit the news timeline's after-part on the archived news; the
+   archive has ~6 weeks (mid-November); the news timeline's after-part (fit 2026-12-06, re-run
+   `check_news_return` monthly); the
    breakout watch's thresholds against what the flagged players then scored (`state.watch.alerted`, and
    `state.watch.log` with each one's value: is half the add price the right bar for a promotion?).
 
@@ -158,7 +159,8 @@ one recommendation land here and are tested in batches:
   player-games left, value a pure stream with a drop that's cut back later (or the drop's later points
   at the planned-drop rate), or a lower bar for last-day streams; compare wins a season and adds used.
 
-- The return after a stated date (`availability.news_back`; Nico, 2026-12-06, after asking when Blackwood is
+- (Done 2026-12-06, Nico: "Yes update the bot based on these findings": the rule is now fit, decision log.)
+  The return after a stated date (`availability.news_back`; Nico, 2026-12-06, after asking when Blackwood is
   assumed back: "out until about Sat 12 Dec", read as 0% before, then 19% / 29% / 41% on days 1-2 / 3-6 / 7-13,
   which keeps Wedgewood at 60-70% of COL's starts in week 12). Tested: `scripts/check_news_return.py` on the DFO
   archive (news from 2026-10-13 to 2026-12-05, every team game from the first read to 42 days after the last; 55
@@ -444,3 +446,4 @@ before the first game, the new week at 0.00: Yahoo's forecast for all 16 teams).
 | 2026-11-30 | A Sunday-night matchup of the new week (Lazy Lew) no longer lands on the week just played (Bellova): the week and team come from the players shown; repair of both rosters, week 9's final and the plan | (this commit) |
 | 2026-12-02 | A mid-games matchup screenshot is now a floor for the banked score (Nico: "Bot stated wrong points now"): at 23:04 in New York on Tue 1 Dec Yahoo said 71.65 - 65.75 with the late games on; the plan had turned to Wednesday, so Monday's Yahoo score (46.4 - 38.0) plus Tuesday's box scores, which hold only finished games, banked 69.1 - 43.85. `bot/weekly.mid_games_score`: when the latest screenshot (through None) is from a day before the plan's, each side banks at least Yahoo's score plus the box scores of the days after it | (this commit) |
 | 2026-12-06 | `scripts/check_news_return.py`: when injured players come back after the date their news states, against `availability.news_back` (Nico: "Create the return after stated date curve test"). Fresh news: played 0.61 (0.08) of team games from the stated day vs 0.42 predicted, 0.24 (0.07) in the 6 days before it vs 0; the 1-2 game curve fits better (Brier -0.032, 0.020). No engine change (freeze): in "Questions for the replay" for Nico. The NHL APIs are now allowed in the cloud environment, so it runs from a phone session with the data repo cloned | (this commit) |
+| 2026-12-06 | Injury news read as players really return (Nico: "Yes update the bot based on these findings"): a stated date still ahead gives 0.13 in the 7-4 days before it, 0.38 in the 3 before, then a 1-2 game absence's return curve; a date already past keeps the 3-5 game curve (`availability.news_back`, `NEWS_EARLY`; fit with `check_news_return`, Brier 0.256 -> 0.214). Wedgewood for Meriläinen 17.1 -> 14.9 win-pts, still the plan. The cloud environment now reaches the NHL APIs, DailyFaceoff and 5v5hockey, so phone sessions can run explain_week and dry runs | (this commit) |

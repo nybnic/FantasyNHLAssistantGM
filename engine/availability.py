@@ -179,18 +179,40 @@ def _sidelined_dtd(info: LineInfo | None) -> bool:
     return info is not None and info.injury == "dtd" and "ir" in info.groups
 
 
+# Injury news with a stated timeline (`news_back`), fit on the DFO archive's news
+# 2026-10-13 to 2026-12-05 against game logs (scripts/check_news_return.py, 55
+# stated dates still ahead when first read, 55 players; Nico, 2026-12-06). Players
+# often beat the stated date: P(plays) in the days before it, by days before it
+# (the day before 0.50, 3 days before ~0.38, 4-7 days ~0.13, earlier 0.07 / 0.02).
+# From the stated day on they come back like a 1-2 game absence (played 0.35 /
+# 0.51 / 0.61 / 0.73 / 0.69 by bucket; the curve 0.32 / 0.44 / 0.56 / 0.62 / 0.65),
+# not a 3-5 game one (0.19 / 0.29 / 0.41 / 0.51 / 0.54, the rule until then: 0.42
+# predicted vs 0.61 played, Brier 0.262 -> 0.230). Fit in sample, one season: re-run
+# the check monthly. A date already past while he's still listed (stale news: he
+# didn't come back on time) keeps the 3-5 game curve: those players stayed out longer
+# than either curve says (5 players).
+NEWS_EARLY = ((-3, 0.38), (-7, 0.13))  # (from this many days before the stated date, P(plays))
+NEWS_FRESH_MISSED = 1  # the return curve from a stated date still ahead
+NEWS_STALE_MISSED = IR_MIN_MISSED  # ... and from one already past
+
+
 def news_back(info: LineInfo | None, today: dt.date | None, days_ahead: int) -> float | None:
     """P(plays) `days_ahead` days on by the news's timeline (`LineInfo.out_until`),
-    or None when the news gives none: 0 until the first day he could be back,
-    then the return curve of a 3-game absence from that day (a judgment call:
-    when players come back after a stated span isn't fit yet; the DFO archive
-    keeps the news from 2026-10-13 to fit it)."""
+    or None when the news gives none. A stated date still ahead today (fresh):
+    some odds in the week before it (NEWS_EARLY, not tonight: he's listed out),
+    then the return curve of a 1-2 game absence from that day. A date already past
+    (stale): the curve of a 3-5 game absence, counted from that date."""
     if info is None or info.out_until is None or today is None:
         return None
     day = today + dt.timedelta(days=days_ahead)
+    fresh = info.out_until > today
     if day < info.out_until:
-        return 0.0
-    return ahead(return_curve(IR_MIN_MISSED), (day - info.out_until).days + 1, 0.0)
+        if not fresh or days_ahead < 1 or info.out_until == dt.date.max:
+            return 0.0
+        before = (day - info.out_until).days
+        return next((p for first, p in NEWS_EARLY if before >= first), 0.0)
+    missed = NEWS_FRESH_MISSED if fresh else NEWS_STALE_MISSED
+    return ahead(return_curve(missed), (day - info.out_until).days + 1, 0.0)
 
 
 def ahead(curve: tuple[float, ...], days_ahead: int, tonight: float) -> float:

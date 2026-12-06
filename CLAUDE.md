@@ -200,11 +200,14 @@ Full rules: `docs/league-rules.md` (kept in sync with `config/league.py` by a te
 - `clients.names.normalize_name` drops digits ("Hurt 0" -> "hurt"): mind it in test fixtures.
 
 ## Working from a cloud session (Nico on his phone)
-- **Don't try the NHL or DailyFaceoff APIs from here**: the sandbox can't reach them,
-  and every attempt wastes tokens (Nico, 2026-10-21). Go straight to the alternatives:
+- Since 2026-12-06 the Default cloud environment allows the NHL APIs (api-web.nhle.com, api.nhle.com),
+  DailyFaceoff (www.dailyfaceoff.com) and 5v5hockey.com (Nico), so `explain_week` and dry runs work
+  here (`pip install -r requirements.txt` first; a first run fills `data/cache/`, ~5 min). Other hosts
+  are still blocked: don't retry one the proxy refuses, use the alternatives:
   - The latest plan run's output is committed: `state/board.json`, `site/data.json`,
     `state/*.json` (`git pull` first, a run may have just pushed).
-  - For live numbers, run the **Check** workflow (`.github/workflows/check.yml`) with the
-    GitHub MCP tools (`actions_run_trigger`, then `get_job_logs`): `explain-week` (with
-    `players` / `ir`), `dry-run`, `trade`, `schedule`, ... (`docs/operations.md`).
+  - The **Check** workflow (`.github/workflows/check.yml`) runs `explain-week`, `dry-run`, `trade`,
+    `schedule`, ... on GitHub (`docs/operations.md`).
+  - The private data repo (DFO archive) can be attached read-only and cloned next to this one
+    (`scripts/check_news_return.py --archive`).
   - Tests run offline (`python -m pytest`).

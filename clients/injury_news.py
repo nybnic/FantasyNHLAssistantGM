@@ -6,8 +6,8 @@ miss 3-to-3.5 months").
 Only what the text states plainly: the rest of the season, or a span of days,
 weeks or months. A range counts from its low end (the earliest he could be
 back). Anything else (day-to-day, "week-to-week", no timeline) gives None and
-the return curves decide. Which day he's really back after the stated span is
-not fit yet (the archive keeps the news from 2026-10-13 to fit it).
+the return curves decide. Which day he's really back around the stated date is
+fit in `availability.news_back` (scripts/check_news_return.py, 2026-12-06).
 """
 from __future__ import annotations
 
