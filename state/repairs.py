@@ -17,6 +17,7 @@ SCHENN, MURASHOV = 8475170, 8483703
 STOLARZ, NIKISHIN, LINDHOLM = 8476932, 8482100, 8477496
 ERIKSSON_EK = 8478493
 SHERWOOD = 8480748
+NABOKOV, DIPIETRO = 8484996, 8480022
 
 
 def apply(state: dict, players: list[RosterPlayer], league: dict) -> None:
@@ -608,6 +609,18 @@ def _sherwood_in_ir(state: dict, players: list[RosterPlayer], league: dict) -> N
             state["plan_check"] = True  # the plan again on this run, against their real lineup
 
 
+def _nabokov_to_vanilla_thunder(state: dict, players: list[RosterPlayer], league: dict) -> None:
+    # 2026-12-07 (Nico: "Ilya Nabokov is a goalie (bot did not recognize him)"): Transactions
+    # read Vanilla Thunder's 19:30 add/drop as "l. Nabokov" for Michael DiPietro. The drop was
+    # applied, the add was no player by that name (league/parse.OCR_INITIALS now tries "I"),
+    # so Nabokov stayed a free agent the plan could suggest.
+    misread = "2026-12-07T19:30|add/drop|vanillathunder|lnabokov,mdipietro" in state.get("transactions_seen", {})
+    if misread and NABOKOV not in teams.rostered_ids(league) | {p.id for p in players}:
+        teams.add_player(league, "Vanilla Thunder", RosterPlayer(NABOKOV, "Ilya Nabokov", "COL", ["G"], None))
+        state["league_adds"].setdefault("Vanilla Thunder", []).append("2026-12-07")
+        state["plan_check"] = True
+
+
 REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropped", _murashov_dropped),
            ("2026-10-03 league adds from the log", _league_adds_from_log),
            ("2026-10-03 week 1 board and standings", _week_1_board),
@@ -635,4 +648,5 @@ REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropp
            ("2026-11-23 week 8 standings", _week_8_standings),
            ("2026-11-29 toews to lazy lew", _toews_to_lazy_lew),
            ("2026-11-30 lazy lew as bellova", _lazy_lew_as_bellova),
-           ("2026-12-07 sherwood in ir", _sherwood_in_ir)]
+           ("2026-12-07 sherwood in ir", _sherwood_in_ir),
+           ("2026-12-07 nabokov to vanilla thunder", _nabokov_to_vanilla_thunder)]

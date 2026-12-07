@@ -214,6 +214,18 @@ def test_a_stray_letter_after_a_last_name_matches_if_the_team_agrees():
     assert found.players == [] and len(found.problems) == 3
 
 
+def test_an_initial_i_read_as_l_still_matches():
+    # 2026-12-07: Transactions read "l. Nabokov" for Ilya Nabokov, so Vanilla Thunder's add was left out.
+    registry = [{"id": 1, "name": "Ilya Nabokov", "team": "COL", "position": "G"},
+                {"id": 2, "name": "Luke Hughes", "team": "NJD", "position": "D"},
+                {"id": 3, "name": "Ilya Hughes", "team": "XXX", "position": "C"}]
+    found = parse.match_shown_names([_row("l. Nabokov"), _row("L. NABOKOV")], registry)
+    assert [p.id for p in found.players] == [1] and not found.problems
+    # The letter read wins when it names someone.
+    assert [p.id for p in parse.match_shown_names([_row("L. Hughes")], registry).players] == [2]
+    assert [p.id for p in parse.match_shown_names([_row("I. Hughes")], registry).players] == [3]
+
+
 def test_a_shown_injury_tag_goes_with_the_player_matched():
     registry = [{"id": 1, "name": "Mattias Samuelsson", "team": "BUF", "position": "D"},
                 {"id": 2, "name": "Kaiden Guhle", "team": "MTL", "position": "D"}]

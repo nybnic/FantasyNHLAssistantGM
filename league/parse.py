@@ -142,6 +142,12 @@ CUT_NAME_SHOWN = 4
 # name matches it only if the initial and the team read agree (or he's on the team already).
 
 
+# OCR reads a capital I as a lowercase l (and back): "l. NABOKOV" for Ilya Nabokov
+# (Transactions, 2026-12-07), whose add was then left out. The other letter is tried
+# when the one read names no one.
+OCR_INITIALS = {"l": "i", "i": "l"}
+
+
 def _starts_cut_off(words: list[str], shown: str) -> bool:
     """Whether `shown` is the start of the name's last name (its last words, run
     together): "samuelss" of ["mattias", "samuelsson"], "erikss" of ["joel", "eriksson", "ek"]."""
@@ -162,6 +168,10 @@ def match_shown_names(rows: list[dict], players: list[dict], prefer: set[int] = 
             continue
         initial = shown[0] if len(shown) > 1 and len(shown[0]) == 1 else None
         last = " ".join(shown[1:] if initial else shown)
+        if initial in OCR_INITIALS and not any(
+                (" " + normalize_name(p["name"])).endswith(" " + last) and normalize_name(p["name"]).startswith(initial)
+                for p in unique):
+            initial = OCR_INITIALS[initial]  # "l. Nabokov" for "I. Nabokov"
         candidates = [p for p in unique if (" " + normalize_name(p["name"])).endswith(" " + last)
                       and (initial is None or normalize_name(p["name"]).startswith(initial))]
         if not candidates:  # a name OCR ran together: "jjpeterka", "j erikssonek" (Joel Eriksson Ek)
