@@ -11,7 +11,7 @@ from clients import goalie_client, nhl_client, screenshot
 from config.settings import load_settings
 from engine import addprice, matchup, report
 from league import parse, teams, weeks
-from league.roster import RosterPlayer
+from league.roster import RosterPlayer, active
 from notify import charts, snapshot, telegram
 from state import gm_state, repairs
 
@@ -1885,6 +1885,28 @@ def test_a_matchup_keeps_the_opponents_ir_players_and_flags_a_trade():
     lines = ingest.save_opponent(league, "Viktorios", shown, dt.date(2026, 11, 1))
     assert {q["id"] for q in league["teams"]["Viktorios"]["players"]} == {1, 3, 9}  # the drop known from waivers
     assert lines[0] == "Viktorios: new: New Guy; gone: Dropped Guy." and "trade" not in " ".join(lines)
+
+
+def test_a_matchup_keeps_the_opponents_ir_slot():
+    # 2026-12-07: Pastasauce's Sherwood was shown in IR, but every slot was cleared, so he
+    # was projected for 16.7 points he can't score.
+    p = lambda i, name: {"id": i, "name": name, "team": "SJS", "positions": ["LW"], "slot": None}
+    league = {"teams": {"Pastasauce": {"updated": "2026-12-01", "players": [p(1, "Will Cuylle"), p(2, "Kiefer Sherwood")]}},
+              "taken": []}
+    shown = [RosterPlayer(1, "Will Cuylle", "NYR", ["LW"], "RW"), RosterPlayer(2, "Kiefer Sherwood", "SJS", ["LW"], "IR")]
+    ingest.save_opponent(league, "Pastasauce", shown, dt.date(2026, 12, 7))
+    slots = {q["id"]: q["slot"] for q in league["teams"]["Pastasauce"]["players"]}
+    assert slots == {1: None, 2: "IR"}
+    assert [q.id for q in active(teams.players(league, "Pastasauce"))] == [1]
+
+
+def test_sherwood_in_ir_repair():
+    from state import repairs
+    league = {"teams": {"Pastasauce": {"updated": "2026-12-01", "players": [
+        {"id": repairs.SHERWOOD, "name": "Kiefer Sherwood", "team": "SJS", "positions": ["LW", "RW"], "slot": None}]}}}
+    state = {}
+    repairs._sherwood_in_ir(state, [], league)
+    assert league["teams"]["Pastasauce"]["players"][0]["slot"] == "IR" and state["plan_check"]
 
 
 def test_other_teams_players_follow_nhl_trades(monkeypatch):

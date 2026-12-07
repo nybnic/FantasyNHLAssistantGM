@@ -902,7 +902,16 @@ def finish_matchup(state: dict, players: list, league: dict, outbox: Outbox, sav
     outbox.send("\n".join(lines))
 
 
-UNSHOWN_KEPT = 2  # IR + IR+: the slots Yahoo's matchup view leaves out
+UNSHOWN_KEPT = 2  # IR + IR+: rows a matchup's screenshots can leave out
+
+
+def other_teams_lineup(players: list) -> None:
+    """Another team's slots as read: their lineup slots are dropped (they're assumed to set
+    their best lineup), but an IR or IR+ slot stays, as a player there can't score until he's
+    moved back (2026-12-07: Pastasauce's Sherwood, shown in IR, was projected for 16.7 points)."""
+    for p in players:
+        if p.slot not in roster_mod.IR_SLOTS:
+            p.slot = None
 
 
 def save_opponent(league: dict, opponent: str, shown: list, date: dt.date) -> list[str]:
@@ -915,8 +924,7 @@ def save_opponent(league: dict, opponent: str, shown: list, date: dt.date) -> li
     agent and was planned as an add). Returns what to tell Nico."""
     had = teams.players(league, opponent)
     owner = {p.id: t for t in league["teams"] if t != opponent for p in teams.players(league, t)}
-    for p in shown:
-        p.slot = None  # other teams are assumed to set their best lineup
+    other_teams_lineup(shown)
     seen, had_ids = {p.id for p in shown}, {p.id for p in had}
     unseen = [p for p in had if p.id not in seen]
     # Hidden in IR slots: those not shown beyond the ones new players replaced (an add/drop
@@ -1118,8 +1126,7 @@ def update_team(team: str, paste: str, league: dict, outbox: Outbox, state: dict
 
 def save_team(team: str, found: parse.Found, league: dict, outbox: Outbox, state: dict | None = None) -> None:
     learn_positions(found.players, found.tagged)
-    for p in found.players:
-        p.slot = None  # other teams are assumed to set their best lineup
+    other_teams_lineup(found.players)
     before = teams.players(league, team) if team in league["teams"] else []
     owner = {p.id: t for t in league["teams"] if t != team for p in teams.players(league, t)}
     teams.set_team(league, team, found.players, common.nhl_today())

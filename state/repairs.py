@@ -16,6 +16,7 @@ from league.roster import RosterPlayer
 SCHENN, MURASHOV = 8475170, 8483703
 STOLARZ, NIKISHIN, LINDHOLM = 8476932, 8482100, 8477496
 ERIKSSON_EK = 8478493
+SHERWOOD = 8480748
 
 
 def apply(state: dict, players: list[RosterPlayer], league: dict) -> None:
@@ -597,6 +598,16 @@ def _lazy_lew_as_bellova(state: dict, players: list[RosterPlayer], league: dict)
         state["week_requested"] = True  # week 10's plan again, against Lazy Lew's real roster
 
 
+def _sherwood_in_ir(state: dict, players: list[RosterPlayer], league: dict) -> None:
+    # 2026-12-07: Nico's week 11 matchup screenshots showed Pastasauce's Kiefer Sherwood in
+    # their IR slot, but other teams' slots were all cleared (bot/ingest.other_teams_lineup
+    # now keeps IR and IR+), so he was projected for 16.7 points he can't score.
+    for p in league["teams"].get("Pastasauce", {}).get("players", []):
+        if p["id"] == SHERWOOD and p["slot"] is None:
+            p["slot"] = "IR"
+            state["plan_check"] = True  # the plan again on this run, against their real lineup
+
+
 REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropped", _murashov_dropped),
            ("2026-10-03 league adds from the log", _league_adds_from_log),
            ("2026-10-03 week 1 board and standings", _week_1_board),
@@ -623,4 +634,5 @@ REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropp
            ("2026-11-21 stats api one page", _stats_api_one_page),
            ("2026-11-23 week 8 standings", _week_8_standings),
            ("2026-11-29 toews to lazy lew", _toews_to_lazy_lew),
-           ("2026-11-30 lazy lew as bellova", _lazy_lew_as_bellova)]
+           ("2026-11-30 lazy lew as bellova", _lazy_lew_as_bellova),
+           ("2026-12-07 sherwood in ir", _sherwood_in_ir)]
