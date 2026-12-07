@@ -717,7 +717,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-07T18:23+00:00",
+    "at": "2026-12-07T18:37+00:00",
     "moves": [
       {
         "add": {
@@ -735,7 +735,7 @@
         "key": "8479361:8478872",
         "message_id": 1516,
         "rec_id": "add-2026-12-07-1301-8479361",
-        "value": 0.1518,
+        "value": 0.2129,
         "when": "2026-12-07",
         "why": "now"
       }
@@ -773,7 +773,8 @@
     "2026-11-23 week 8 standings",
     "2026-11-29 toews to lazy lew",
     "2026-11-30 lazy lew as bellova",
-    "2026-12-07 sherwood in ir"
+    "2026-12-07 sherwood in ir",
+    "2026-12-07 nabokov to vanilla thunder"
   ],
   "scoreboard_shots": [],
   "screenshots": {
@@ -936,7 +937,7 @@
     "team": "Lazy Lew"
   },
   "standings_rows": [],
-  "telegram_offset": 929785083,
+  "telegram_offset": 929785084,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -1281,7 +1282,7 @@
       "8482929:ice time": "2026-11-28",
       "8482964:ice time": "2026-12-01",
       "8482993:promoted": "2026-11-23",
-      "8483395:promoted": "2026-11-09",
+      "8483395:promoted": "2026-12-07",
       "8483406:promoted": "2026-10-27",
       "8483432:ice time": "2026-12-02",
       "8483432:promoted": "2026-12-02",
@@ -1824,7 +1825,7 @@
       "8476467": {
         "groups": [
           "d1",
-          "pk1"
+          "pk2"
         ],
         "since": {
           "d1": "2026-12-01"
@@ -2535,7 +2536,7 @@
       },
       "8478856": {
         "groups": [
-          "ir"
+          "f4"
         ],
         "since": {}
       },
@@ -2816,12 +2817,6 @@
           "f2": "2026-12-06"
         }
       },
-      "8480078": {
-        "groups": [
-          "ir"
-        ],
-        "since": {}
-      },
       "8480084": {
         "groups": [
           "d2"
@@ -2934,12 +2929,6 @@
         ],
         "since": {}
       },
-      "8480806": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
-      },
       "8480817": {
         "groups": [
           "d2",
@@ -3027,8 +3016,7 @@
       },
       "8481024": {
         "groups": [
-          "f4",
-          "pk2",
+          "f3",
           "pp2"
         ],
         "since": {}
@@ -3042,7 +3030,8 @@
       },
       "8481032": {
         "groups": [
-          "f3"
+          "f4",
+          "pp2"
         ],
         "since": {}
       },
@@ -3060,16 +3049,10 @@
         ],
         "since": {}
       },
-      "8481133": {
+      "8481163": {
         "groups": [
           "f4",
           "pk2"
-        ],
-        "since": {}
-      },
-      "8481163": {
-        "groups": [
-          "f4"
         ],
         "since": {}
       },
@@ -3102,7 +3085,7 @@
       },
       "8481523": {
         "groups": [
-          "f3",
+          "f4",
           "pp2"
         ],
         "since": {}
@@ -3351,12 +3334,11 @@
       },
       "8482055": {
         "groups": [
-          "f1",
-          "pk1"
+          "f3",
+          "pk1",
+          "pp2"
         ],
-        "since": {
-          "f1": "2026-12-03"
-        }
+        "since": {}
       },
       "8482062": {
         "groups": [
@@ -3790,10 +3772,11 @@
       },
       "8483395": {
         "groups": [
-          "f3",
-          "pp2"
+          "f1"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-07"
+        }
       },
       "8483398": {
         "groups": [
@@ -3842,7 +3825,7 @@
       },
       "8483464": {
         "groups": [
-          "f4"
+          "f3"
         ],
         "since": {}
       },
@@ -3854,8 +3837,7 @@
       },
       "8483467": {
         "groups": [
-          "d3",
-          "pp2"
+          "d3"
         ],
         "since": {}
       },
@@ -4218,12 +4200,10 @@
       },
       "8484406": {
         "groups": [
-          "f2",
+          "f3",
           "pk1"
         ],
-        "since": {
-          "f2": "2026-12-03"
-        }
+        "since": {}
       },
       "8484471": {
         "groups": [
@@ -4265,12 +4245,6 @@
         ],
         "since": {}
       },
-      "8484798": {
-        "groups": [
-          "ir"
-        ],
-        "since": {}
-      },
       "8484800": {
         "groups": [
           "ir"
@@ -4306,8 +4280,7 @@
       },
       "8484901": {
         "groups": [
-          "f3",
-          "pp2"
+          "f4"
         ],
         "since": {}
       },
@@ -7453,6 +7426,21 @@
         "value": -0.1186,
         "verdict": "-12 win-pts against the 8.6 an add costs: not yet worth one.",
         "why": "DFO moved up to the first power play."
+      },
+      {
+        "date": "2026-12-07",
+        "id": 8483395,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Arshdeep Bains",
+        "positions": "LW",
+        "price": 0.0863,
+        "sent": false,
+        "team": "VAN",
+        "value": -0.1845,
+        "verdict": "-18 win-pts against the 8.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first line."
       }
     ]
   },
