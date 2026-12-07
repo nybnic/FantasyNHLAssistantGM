@@ -360,6 +360,24 @@
       "message_id": 1485,
       "type": "add"
     },
+    "add-2026-12-07-1301-8479361": {
+      "add": {
+        "id": 8479361,
+        "name": "Joseph Woll",
+        "positions": [
+          "G"
+        ],
+        "slot": null,
+        "team": "PHI"
+      },
+      "add_slot": null,
+      "date": "2026-12-07",
+      "drop": 8478872,
+      "drop_name": "Karel Vejmelka",
+      "ir": {},
+      "message_id": 1516,
+      "type": "add"
+    },
     "lineup-2026-11-23-1731": {
       "assignment": {
         "8474564": "LW",
@@ -658,7 +676,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-07T09:06+00:00",
+    "at": "2026-12-07T13:01+00:00",
     "moves": [
       {
         "add": {
@@ -670,14 +688,14 @@
           "team": "PHI"
         },
         "drop": {
-          "id": 8482447,
-          "name": "Leevi Meril\u00e4inen"
+          "id": 8478872,
+          "name": "Karel Vejmelka"
         },
-        "key": "8479361:8482447",
-        "message_id": null,
-        "rec_id": null,
-        "value": 0.1722,
-        "when": "2026-12-08",
+        "key": "8479361:8478872",
+        "message_id": 1516,
+        "rec_id": "add-2026-12-07-1301-8479361",
+        "value": 0.1497,
+        "when": "2026-12-07",
         "why": "now"
       }
     ],
@@ -1272,6 +1290,7 @@
       "8484201:promoted": "2026-11-24",
       "8484210:ice time": "2026-10-14",
       "8484220:promoted": "2026-11-29",
+      "8484221:promoted": "2026-12-07",
       "8484227:ice time": "2026-11-10",
       "8484234:promoted": "2026-11-25",
       "8484241:promoted": "2026-11-04",
@@ -1446,11 +1465,9 @@
       "8475170": {
         "groups": [
           "f3",
-          "pp1"
+          "pp2"
         ],
-        "since": {
-          "pp1": null
-        }
+        "since": {}
       },
       "8475171": {
         "groups": [
@@ -1685,7 +1702,7 @@
       },
       "8476419": {
         "groups": [
-          "f4"
+          "f3"
         ],
         "since": {}
       },
@@ -1918,12 +1935,10 @@
       },
       "8476917": {
         "groups": [
-          "d1",
+          "d2",
           "pk1"
         ],
-        "since": {
-          "d1": "2026-12-04"
-        }
+        "since": {}
       },
       "8476921": {
         "groups": [
@@ -2003,7 +2018,7 @@
       },
       "8477018": {
         "groups": [
-          "d2",
+          "d3",
           "pk2"
         ],
         "since": {}
@@ -2304,7 +2319,7 @@
       },
       "8478115": {
         "groups": [
-          "f3"
+          "f4"
         ],
         "since": {}
       },
@@ -2601,10 +2616,12 @@
       },
       "8479378": {
         "groups": [
-          "d3",
+          "d1",
           "pk2"
         ],
-        "since": {}
+        "since": {
+          "d1": "2026-12-07"
+        }
       },
       "8479390": {
         "groups": [
@@ -4110,9 +4127,11 @@
       "8484221": {
         "groups": [
           "f3",
-          "pp2"
+          "pp1"
         ],
-        "since": {}
+        "since": {
+          "pp1": "2026-12-07"
+        }
       },
       "8484230": {
         "groups": [
@@ -7382,6 +7401,21 @@
         "value": -0.1166,
         "verdict": "-12 win-pts against the 8.6 an add costs: not yet worth one.",
         "why": "DFO moved up to the top D pair, and it has held for 7 days."
+      },
+      {
+        "date": "2026-12-07",
+        "id": 8484221,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Calum Ritchie",
+        "positions": "C/RW",
+        "price": 0.0863,
+        "sent": false,
+        "team": "NYI",
+        "value": -0.1114,
+        "verdict": "-11 win-pts against the 8.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first power play."
       }
     ]
   },
