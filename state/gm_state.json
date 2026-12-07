@@ -2,26 +2,6 @@
   "awaiting": null,
   "awaiting_drop": null,
   "briefings": {
-    "2026-11-22": {
-      "recommended": {
-        "8474564": "BN",
-        "8476460": "C",
-        "8476483": "LW",
-        "8476887": "LW",
-        "8477949": "RW",
-        "8478872": "BN",
-        "8480145": "D",
-        "8480807": "D",
-        "8480865": "D",
-        "8481519": "G",
-        "8482087": "D",
-        "8482089": "RW",
-        "8482447": "G",
-        "8484801": "C"
-      },
-      "sent": true,
-      "updates": 0
-    },
     "2026-11-23": {
       "recommended": {
         "8474564": "LW",
@@ -322,8 +302,15 @@
     "Data archive": "2026-11-04"
   },
   "injury_tags": {
+    "8480012": {
+      "date": "2026-12-07",
+      "name": "Elias Pettersson",
+      "source": "yahoo",
+      "status": "out",
+      "team": "VAN"
+    },
     "8480807": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "name": "Mattias Samuelsson",
       "source": "yahoo",
       "status": "out",
@@ -372,27 +359,6 @@
       "ir": {},
       "message_id": 1485,
       "type": "add"
-    },
-    "lineup-2026-11-22-1631": {
-      "assignment": {
-        "8474564": "BN",
-        "8476460": "C",
-        "8476483": "LW",
-        "8476887": "LW",
-        "8477949": "RW",
-        "8478872": "BN",
-        "8480145": "D",
-        "8480807": "D",
-        "8480865": "D",
-        "8481519": "G",
-        "8482087": "D",
-        "8482089": "RW",
-        "8482447": "G",
-        "8484801": "C"
-      },
-      "date": "2026-11-22",
-      "message_id": 1223,
-      "type": "lineup"
     },
     "lineup-2026-11-23-1731": {
       "assignment": {
@@ -692,7 +658,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-06T20:01+00:00",
+    "at": "2026-12-07T04:15+00:00",
     "moves": [
       {
         "add": {
@@ -710,12 +676,12 @@
         "key": "8475809:8482447",
         "message_id": 1485,
         "rec_id": "add-2026-12-06-0637-8475809",
-        "value": 0.1498,
-        "when": "2026-12-06",
+        "value": 0.1626,
+        "when": "2026-12-07",
         "why": "spare"
       }
     ],
-    "week": 10
+    "week": 11
   },
   "plan_check": false,
   "relay_alert": "2026-09-29",
@@ -910,7 +876,7 @@
     "team": "Lazy Lew"
   },
   "standings_rows": [],
-  "telegram_offset": 929785069,
+  "telegram_offset": 929785071,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -2380,6 +2346,12 @@
         ],
         "since": {}
       },
+      "8478421": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
+      },
       "8478434": {
         "groups": [
           "f4",
@@ -3762,12 +3734,6 @@
         ],
         "since": {}
       },
-      "8482866": {
-        "groups": [
-          "d4"
-        ],
-        "since": {}
-      },
       "8482874": {
         "groups": [
           "f4"
@@ -3933,6 +3899,12 @@
           "d2",
           "pk2",
           "pp2"
+        ],
+        "since": {}
+      },
+      "8483497": {
+        "groups": [
+          "f4"
         ],
         "since": {}
       },
