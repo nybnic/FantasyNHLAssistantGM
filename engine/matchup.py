@@ -115,6 +115,13 @@ REPLACEMENT_SAMPLE = 3  # free agents averaged for a position's replacement leve
 # Per group, because per-player value ranks D low (fewer points a game), so a
 # plain bottom 4 was mostly D and never tried a weak forward (Schenn, 2026-10-01).
 DROPS_PER_GROUP = 2
+# Every goalie of mine is tried as a drop, not only the 2 cheapest to lose
+# (bug fix, Nico 2026-12-07): the ranking counts his games from today, so a
+# goalie starting tonight looked costly though the swap is timed after his
+# start (`plan.time_moves`). Meriläinen (VAN, starting tonight) fell out for
+# Vejmelka and Knight, and Woll for Meriläinen was never scored. A roster has
+# 2-3 goalies, so this costs a move or two per add.
+ALL_GOALIE_DROPS = True
 # Plus my most-benched skater: a good player behind better ones at his
 # position (Pinto, the third C-only center, Nico 2026-10-15) costs little to
 # lose, but his long-run value kept him out of the 2 cheapest forwards, so
@@ -801,8 +808,10 @@ def bench_shares(week: TeamWeek) -> dict[int, float]:
 
 def drop_candidates(mine: list[RosterPlayer], ctx, lines: dict[str, dict[str, LineInfo]],
                     costs: dict[int, float] | None = None,
-                    benched: dict[int, float] | None = None) -> list[RosterPlayer]:
-    """The players worth trying as a drop: the DROPS_PER_GROUP cheapest to lose
+                    benched: dict[int, float] | None = None,
+                    all_goalies: bool | None = None) -> list[RosterPlayer]:
+    """The players worth trying as a drop: every goalie (ALL_GOALIE_DROPS; the
+    replay passes False for its reference), else the DROPS_PER_GROUP cheapest to lose
     per group (`costs`, cut_costs: the schedule and my best lineup in; else
     the lowest long-run value a game), cheapest first; then my most-benched
     skater if not among them (`benched`, bench_shares of the long run: at
@@ -812,8 +821,10 @@ def drop_candidates(mine: list[RosterPlayer], ctx, lines: dict[str, dict[str, Li
 
     ranked = sorted(mine, key=rank)
     picked = []
+    every_goalie = ALL_GOALIE_DROPS if all_goalies is None else all_goalies
     for group in ("F", "D", "G"):
-        picked += [p for p in ranked if _group(p) == group][:DROPS_PER_GROUP]
+        members = [p for p in ranked if _group(p) == group]
+        picked += members if group == "G" and every_goalie else members[:DROPS_PER_GROUP]
     picked = sorted(picked, key=rank)
     rest = [p for p in mine if not p.is_goalie and p not in picked
             and (benched or {}).get(p.id, 0.0) >= BENCHED_SHARE]

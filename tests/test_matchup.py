@@ -279,6 +279,16 @@ def test_drops_are_tried_per_group_so_a_weak_forward_is_considered():
     assert [p.id for p in matchup.drop_candidates(mine, ctx, {})] == [2, 3, 1, 6]
 
 
+def test_every_goalie_is_tried_as_a_drop():
+    # Three goalies, the dearest to lose (by today's cost: he starts tonight)
+    # still tried, so a swap timed after his start is scored (Meriläinen, 2026-12-07).
+    ctx = FakeContext()
+    mine = [RosterPlayer(i, f"G{i}", "BOS", ["G"], "G") for i in (7, 8, 9)]
+    costs = {7: 0.01, 8: 0.02, 9: 0.05}
+    assert [p.id for p in matchup.drop_candidates(mine, ctx, {}, costs)] == [7, 8, 9]
+    assert [p.id for p in matchup.drop_candidates(mine, ctx, {}, costs, all_goalies=False)] == [7, 8]
+
+
 def test_my_most_benched_skater_is_tried_as_a_drop_too():
     ctx = FakeContext()
     ctx.xfp = {1: 2.0, 2: 1.0, 3: 5.0, 4: 6.0}

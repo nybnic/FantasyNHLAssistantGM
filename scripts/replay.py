@@ -953,7 +953,7 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
         spot_ids = matchup.streaming_spots(mine_rp, fa_rp, ctx, {})
         levels = matchup.waiver_levels(fa_rp, ctx, {})
         line = max((matchup.waiver_gap(p, levels, ctx, {}) for p in mine_rp if p.id in spot_ids), default=-math.inf)
-        drops = [p for p in matchup.drop_candidates(mine_rp, ctx, {})]
+        drops = [p for p in matchup.drop_candidates(mine_rp, ctx, {}, all_goalies=False)]
         drops += [p for p in mine_rp if p.id in leaving and p not in drops]
         pairs_tried = [(a, d) for a in fa_rp for d in drops]
         goalies = [pid for pid in roster if pid in s.goalie_ids]
