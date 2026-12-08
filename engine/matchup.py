@@ -403,6 +403,55 @@ def _at_least(probs: list[float], so_far: int, need: int) -> float:
     return sum(q for k, q in enumerate(dist) if so_far + k >= need)
 
 
+def _goalie_night(playing: list[tuple[tuple[float, float, float], int]], slots: int):
+    """One night's goalies as the lineup is set: whoever is confirmed to start
+    fills the G slots, best first, so a third goalie counts when one of the two
+    best sits (Nico sets his lineup in the evening, after the confirmations;
+    2026-12-08: the top two by expected points alone said 79% for this week's
+    minimum, 94% with the third filling in, and weeks 3-10 made 48 starts that
+    counted where the plans' Mondays said 43). `playing`: ((mean, variance, P(start)),
+    id) per goalie with a game. Returns (P(0..slots starts counted), expected
+    points, variance, {id: (expected points counted, P(counted))}), exact over
+    who starts (2^n, n at most ~4)."""
+    starts = []
+    for (m, _v, prob), pid in playing:
+        x = m / prob if prob > 0 else 0.0
+        starts.append((x, prob, pid))
+    starts.sort(key=lambda t: -t[0])
+    dist = [0.0] * (slots + 1)
+    mean = second = 0.0
+    credit = {pid: [0.0, 0.0] for _x, _p, pid in starts}
+    n = len(starts)
+    for mask in range(1 << n):
+        q = 1.0
+        for i, (_x, prob, _pid) in enumerate(starts):
+            q *= prob if mask >> i & 1 else 1 - prob
+        if q == 0.0:
+            continue
+        counted = [starts[i] for i in range(n) if mask >> i & 1][:slots]
+        dist[len(counted)] += q
+        total = sum(x for x, _p, _pid in counted)
+        mean += q * total
+        second += q * (total * total + GOALIE_START_VARIANCE * len(counted))
+        for x, _p, pid in counted:
+            credit[pid][0] += q * x
+            credit[pid][1] += q
+    return dist, mean, second - mean * mean, {pid: tuple(c) for pid, c in credit.items()}
+
+
+def _at_least_nights(nights: list[list[float]], so_far: int, need: int) -> float:
+    """P(so_far + the starts counted over the nights >= need), each night's
+    distribution of starts counted (`_goalie_night`) independent of the others."""
+    dist = [1.0]
+    for night in nights:
+        out = [0.0] * (len(dist) + len(night) - 1)
+        for i, a in enumerate(dist):
+            for j, b in enumerate(night):
+                out[i + j] += a * b
+        dist = out
+    return sum(q for k, q in enumerate(dist) if so_far + k >= need)
+
+
 def _so_far(roster, ctx, days, history: dict[dt.date, list[RosterPlayer]] | None = None) -> tuple[float, float, int]:
     """(skater points, goalie points, goalie games) in finished games this
     week, scoring each day with that day's roster from `history` (else today's)."""
@@ -542,29 +591,30 @@ def _project_week(name, roster, ctx, schedule, lines, starters, long_run, joins,
     expected_goalie = second_moment = starts_left = min_prob = goalie_mean = 0.0
     day_goalies = {d: 0.0 for d in upcoming}
     for p_state, there in _goalie_states(goalies, keep):
-        probs, mean, var, per_day = [], 0.0, 0.0, {}
+        nights, mean, var, per_day, counted_starts = [], 0.0, 0.0, {}, 0.0
         for date in upcoming:
             playing = sorted(((v, pid) for pid, v in goalie_days[date].items() if pid in there), reverse=True)
-            started = playing[:STARTERS["G"]]
-            per_day[date] = sum(v[0] for v, _ in started)
-            for (m, v, prob), pid in started:
-                mean += m
-                var += v
-                probs.append(prob)
+            dist, night_mean, night_var, credit = _goalie_night(playing, STARTERS["G"])
+            nights.append(dist)
+            per_day[date] = night_mean
+            mean += night_mean
+            var += night_var
+            for (m, v, prob), pid in playing:
+                pts, games = credit[pid]
+                counted_starts += games
                 part = by_player.setdefault(pid, [0.0, 0.0, 0.0])
-                part[0] += p_state * m
-                part[1] += p_state * prob
+                part[0] += p_state * pts
+                part[1] += p_state * games
+                part[2] += p_state * (m - pts)  # his starts that don't fit the G slots
             if len(there) == len(goalies):  # the lineup shown: everyone there
                 for rank, ((m, v, prob), pid) in enumerate(playing):
                     lineups[date][pid] = ("G" if rank < STARTERS["G"] else BENCH, prob)
-                    if rank >= STARTERS["G"]:
-                        by_player.setdefault(pid, [0.0, 0.0, 0.0])[2] += p_state * m
-                player_games += len(started)
-        p_min = _at_least(probs, goalie_games, MIN_GOALIE_GAMES_PER_WEEK)
+                player_games += min(len(playing), STARTERS["G"])
+        p_min = _at_least_nights(nights, goalie_games, MIN_GOALIE_GAMES_PER_WEEK)
         total = goalie_so_far + mean
         expected_goalie += p_state * p_min * total
         second_moment += p_state * p_min * (var + total ** 2)
-        starts_left += p_state * sum(probs)
+        starts_left += p_state * counted_starts
         min_prob += p_state * p_min
         goalie_mean += p_state * mean
         for d in upcoming:

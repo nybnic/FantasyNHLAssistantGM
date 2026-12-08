@@ -55,6 +55,23 @@ def test_at_least_counts_goalie_games_already_played():
     assert matchup._at_least([], 3, 3) == 1
 
 
+def test_a_third_goalie_fills_in_when_one_of_the_best_two_sits():
+    # Three goalies play tonight; whoever starts fills the 2 G slots, best first.
+    playing = [((0.5 * 9.0, 0.0, 0.5), 1), ((0.5 * 8.0, 0.0, 0.5), 2), ((0.5 * 7.0, 0.0, 0.5), 3)]
+    dist, mean_pts, _var, credit = matchup._goalie_night(playing, 2)
+    assert dist == pytest.approx([0.125, 0.375, 0.5])  # 2 counted unless 2+ of 3 sit
+    assert sum(k * q for k, q in enumerate(dist)) == pytest.approx(1.375)  # the old top two: 1.0
+    assert credit[1] == pytest.approx((4.5, 0.5))  # the best counts whenever he starts
+    assert credit[3] == pytest.approx((7.0 * 0.375, 0.375))  # the third when he starts and one of the others sits
+    assert mean_pts == pytest.approx(sum(pts for pts, _ in credit.values()))
+    # Two or fewer: the same as counting each start.
+    assert matchup._goalie_night(playing[:2], 2)[0] == pytest.approx([0.25, 0.5, 0.25])
+    nights = [matchup._goalie_night(playing, 2)[0]] * 2
+    assert matchup._at_least_nights(nights, 0, 3) == pytest.approx(1 - 0.125 ** 2 - 2 * 0.125 * 0.375
+                                                                   - 0.375 ** 2 - 2 * 0.125 * 0.5)
+    assert matchup._at_least_nights([], 3, 3) == 1
+
+
 def test_win_probability_is_even_for_equal_teams_and_rises_with_the_lead():
     team = matchup.TeamWeek("a", 0, 150, 400, 30, 0, 4, 1.0)
     ahead = matchup.TeamWeek("b", 0, 180, 400, 30, 0, 4, 1.0)
