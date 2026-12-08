@@ -267,31 +267,55 @@
   "daily_plan": "2026-11-26",
   "dfo_archived": "2026-12-07",
   "goalie_news": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "starters": {
-      "CBJ": {
+      "BOS": {
         "confirmed": true,
-        "goalie_name": "Jet Greaves"
+        "goalie_name": "Jeremy Swayman"
+      },
+      "CGY": {
+        "confirmed": false,
+        "goalie_name": "Devin Cooley"
+      },
+      "CHI": {
+        "confirmed": false,
+        "goalie_name": "Spencer Knight"
       },
       "COL": {
-        "confirmed": true,
-        "goalie_name": "Ilya Nabokov"
+        "confirmed": false,
+        "goalie_name": "Scott Wedgewood"
       },
-      "NJD": {
+      "FLA": {
         "confirmed": true,
-        "goalie_name": "Connor Hellebuyck"
+        "goalie_name": "Jacob Markstrom"
       },
-      "NYI": {
+      "MTL": {
         "confirmed": true,
-        "goalie_name": "Ilya Sorokin"
+        "goalie_name": "Jacob Fowler"
       },
       "NYR": {
         "confirmed": true,
-        "goalie_name": "Joonas Korpisalo"
+        "goalie_name": "Dylan Garand"
       },
-      "TBL": {
+      "OTT": {
+        "confirmed": true,
+        "goalie_name": "Linus Ullmark"
+      },
+      "PHI": {
+        "confirmed": true,
+        "goalie_name": "Joseph Woll"
+      },
+      "PIT": {
+        "confirmed": true,
+        "goalie_name": "Sergei Murashov"
+      },
+      "STL": {
         "confirmed": false,
-        "goalie_name": "Andrei Vasilevskiy"
+        "goalie_name": "Joel Hofer"
+      },
+      "WPG": {
+        "confirmed": false,
+        "goalie_name": "Nico Daws"
       }
     }
   },
@@ -669,7 +693,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-08T16:01+00:00",
+    "at": "2026-12-08T17:00+00:00",
     "moves": [],
     "week": 11
   },
@@ -1273,6 +1297,7 @@
       "8484241:promoted": "2026-11-04",
       "8484242:promoted": "2026-11-30",
       "8484305:ice time": "2026-12-05",
+      "8484321:promoted": "2026-12-08",
       "8484386:ice time": "2026-11-28",
       "8484387:promoted": "2026-10-17",
       "8484388:promoted": "2026-11-13",
@@ -1782,6 +1807,13 @@
         ],
         "since": {}
       },
+      "8476480": {
+        "groups": [
+          "f4",
+          "pp2"
+        ],
+        "since": {}
+      },
       "8476539": {
         "groups": [
           "f3",
@@ -2035,11 +2067,11 @@
       },
       "8477444": {
         "groups": [
-          "f2",
+          "f1",
           "pp2"
         ],
         "since": {
-          "f2": null
+          "f1": "2026-12-08"
         }
       },
       "8477446": {
@@ -2421,7 +2453,7 @@
       },
       "8478569": {
         "groups": [
-          "ir"
+          "f4"
         ],
         "since": {}
       },
@@ -2728,12 +2760,10 @@
       },
       "8480074": {
         "groups": [
-          "f2",
+          "f4",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-06"
-        }
+        "since": {}
       },
       "8480084": {
         "groups": [
@@ -2757,10 +2787,10 @@
       },
       "8480188": {
         "groups": [
-          "f1"
+          "f2"
         ],
         "since": {
-          "f1": "2026-11-09"
+          "f2": "2026-12-08"
         }
       },
       "8480220": {
@@ -3313,7 +3343,9 @@
       },
       "8482087": {
         "groups": [
-          "ir"
+          "d2",
+          "ir",
+          "pk1"
         ],
         "since": {}
       },
@@ -3334,7 +3366,7 @@
       "8482095": {
         "groups": [
           "d3",
-          "pk2"
+          "pk1"
         ],
         "since": {}
       },
@@ -3463,12 +3495,9 @@
       },
       "8482245": {
         "groups": [
-          "d1",
-          "pk1"
+          "ir"
         ],
-        "since": {
-          "d1": null
-        }
+        "since": {}
       },
       "8482259": {
         "groups": [
@@ -3635,16 +3664,9 @@
         ],
         "since": {}
       },
-      "8482765": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
-      },
       "8482775": {
         "groups": [
-          "f4",
-          "pp2"
+          "f4"
         ],
         "since": {}
       },
@@ -3693,7 +3715,7 @@
       "8482964": {
         "groups": [
           "d3",
-          "pk1"
+          "pk2"
         ],
         "since": {}
       },
@@ -3915,13 +3937,6 @@
         ],
         "since": {}
       },
-      "8483686": {
-        "groups": [
-          "d2",
-          "pk2"
-        ],
-        "since": {}
-      },
       "8483690": {
         "groups": [
           "f3",
@@ -3940,12 +3955,6 @@
         }
       },
       "8483771": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
-      },
-      "8483787": {
         "groups": [
           "f4"
         ],
@@ -4076,8 +4085,7 @@
       },
       "8484242": {
         "groups": [
-          "f4",
-          "pp2"
+          "f4"
         ],
         "since": {}
       },
@@ -4103,9 +4111,11 @@
       },
       "8484321": {
         "groups": [
-          "d3"
+          "d1"
         ],
-        "since": {}
+        "since": {
+          "d1": "2026-12-08"
+        }
       },
       "8484386": {
         "groups": [
@@ -4131,12 +4141,6 @@
         "groups": [
           "f3",
           "pp2"
-        ],
-        "since": {}
-      },
-      "8484403": {
-        "groups": [
-          "f4"
         ],
         "since": {}
       },
@@ -7277,6 +7281,21 @@
         "value": -0.092,
         "verdict": "-9 win-pts against the 9.6 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line."
+      },
+      {
+        "date": "2026-12-08",
+        "id": 8484321,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Nikolas Matinpalo",
+        "positions": "D",
+        "price": 0.0956,
+        "sent": false,
+        "team": "OTT",
+        "value": -0.1734,
+        "verdict": "-17 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the top D pair."
       }
     ]
   },
