@@ -450,6 +450,25 @@ def test_injury_tags_beside_a_name_are_read_on_the_team_page(monkeypatch):
         ("K. GUHLE", "DTD"), ("N. PIONK", "DTD"), ("M. SAMUELSS", "O"), ("A. TUCH", None)]
 
 
+def test_points_run_into_a_long_name_are_split_off(monkeypatch):
+    # 2026-12-08, OCR lines as read (590 px wide): the opponent's 0.00 ran into
+    # "M. BRANDSEGG-NYGÅ...", so the row read as empty and his projection was lost.
+    lines = [(207, 819, 23, "0.00"), (22, 820, 22, "R.RAKELL"), (341, 820, 19, "0.0OM.BRANDSEGG-NYGA."),
+             (284, 842, 20, "BN"), (341, 845, 23, "10.10"), (23, 846, 18, "C,LW,RWPIT"), (202, 846, 21, "16.30"),
+             (458, 846, 19, "LW,RWDET"), (23, 865, 22, "No Game"), (487, 866, 20, "No Game")]
+    monkeypatch.setattr(screenshot, "_read_lines", lambda img: lines)
+    buf = io.BytesIO()
+    Image.new("RGB", (590, 1280)).save(buf, "PNG")
+    shot = screenshot.read(buf.getvalue())
+    assert shot["kind"] == "matchup"
+    assert shot["rows"][0]["slot"] == "BN"
+    assert shot["rows"][0]["theirs"] == {"name": "M. BRANDSEGG-NYGA", "team": "DET", "positions": ["LW", "RW"],
+                                         "points": 0.0, "projected": 10.1, "status": "No Game", "tag": None}
+    assert screenshot.split_points("-1.20 M. ROY") == ("-1.20", "M. ROY")
+    assert screenshot.split_points("O.EKMAN-LARSSON") == (None, "O.EKMAN-LARSSON")  # an initial, no points
+    assert screenshot.split_points("10.10") == (None, "10.10")
+
+
 def test_injury_tags_on_a_matchup_from_text_or_an_unread_red_badge(monkeypatch):
     # Left: a "DTD" box; right: a tag run into the name; second row: a red, about square
     # badge OCR didn't read ("O"), and the centre column's "IR" slot is no player's tag.

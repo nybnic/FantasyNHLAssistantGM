@@ -178,10 +178,30 @@ def split_tag(name: str) -> tuple[str, str | None]:
     return name, None
 
 
+# OCR can run the points into the name after them: a long name on the matchup's right side
+# reaches its points column, "0.0OM.BRANDSEGG-NYGA." for 0.00 and M. Brandsegg-Nygård
+# (2026-12-08), whose row then read as empty. The points are cut off (an O read as 0).
+_GLUED_POINTS = re.compile(r"^(-?[\dO]+\.[\dO]{2})\s*(?=[A-Z]\s?\.\s?[A-Z])")
+_CHAR_WIDTH = 0.55  # an OCR character's width in line heights, about (the name's x after the points)
+
+
+def split_points(text: str) -> tuple[str | None, str]:
+    """("0.00", "M. BRANDSEGG-NYGA.") from "0.0OM.BRANDSEGG-NYGA.", else (None, text)."""
+    m = _GLUED_POINTS.match(text)
+    if not m or not _POINTS.match(points := m.group(1).replace("O", "0")):
+        return None, text
+    return points, text[m.end():]
+
+
 def _split_tags(lines: list) -> list:
-    """The lines with each tag run into a name made a line of its own, at the name's place."""
+    """The lines with each tag run into a name made a line of its own, at the name's place,
+    and points run into the front of a name a line of their own before it."""
     out = []
     for x, y, h, t in lines:
+        points, t = split_points(t)
+        if points:
+            out.append((x, y, h, points))
+            x += _CHAR_WIDTH * h * len(points)
         name, tag = split_tag(t)
         out += [(x, y, h, name), (x, y, h, tag)] if tag else [(x, y, h, t)]
     return out
