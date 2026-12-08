@@ -758,7 +758,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-08T19:31+00:00",
+    "at": "2026-12-08T20:31+00:00",
     "moves": [],
     "week": 11
   },
@@ -1337,6 +1337,7 @@
       "8483678:ice time": "2026-11-17",
       "8483679:promoted": "2026-11-17",
       "8483686:ice time": "2026-11-26",
+      "8483690:promoted": "2026-12-08",
       "8483731:promoted": "2026-10-22",
       "8483752:promoted": "2026-12-05",
       "8483787:promoted": "2026-11-18",
@@ -2582,15 +2583,15 @@
       },
       "8478874": {
         "groups": [
-          "f4",
-          "pp2"
+          "f4"
         ],
         "since": {}
       },
       "8478882": {
         "groups": [
           "d1",
-          "pk1"
+          "pk1",
+          "pp2"
         ],
         "since": {
           "d1": null
@@ -2661,7 +2662,7 @@
       },
       "8479390": {
         "groups": [
-          "f4",
+          "f3",
           "pp2"
         ],
         "since": {}
@@ -2772,13 +2773,6 @@
       "8480003": {
         "groups": [
           "f4"
-        ],
-        "since": {}
-      },
-      "8480009": {
-        "groups": [
-          "f3",
-          "ir"
         ],
         "since": {}
       },
@@ -3338,12 +3332,12 @@
       },
       "8481789": {
         "groups": [
-          "f2",
+          "f1",
           "pk1",
           "pp2"
         ],
         "since": {
-          "f2": "2026-12-07"
+          "f1": "2026-12-08"
         }
       },
       "8481806": {
@@ -3551,7 +3545,9 @@
       },
       "8482259": {
         "groups": [
-          "ir"
+          "f4",
+          "ir",
+          "pp2"
         ],
         "since": {}
       },
@@ -3648,9 +3644,11 @@
       "8482666": {
         "groups": [
           "d3",
-          "pp2"
+          "pp1"
         ],
-        "since": {}
+        "since": {
+          "pp1": "2026-12-08"
+        }
       },
       "8482679": {
         "groups": [
@@ -3904,13 +3902,6 @@
         ],
         "since": {}
       },
-      "8483497": {
-        "groups": [
-          "f4",
-          "pp2"
-        ],
-        "since": {}
-      },
       "8483499": {
         "groups": [
           "f2",
@@ -4000,10 +3991,12 @@
       },
       "8483690": {
         "groups": [
-          "f3",
+          "f2",
           "pk2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-08"
+        }
       },
       "8483752": {
         "groups": [
@@ -4035,7 +4028,7 @@
       },
       "8484136": {
         "groups": [
-          "f4"
+          "f3"
         ],
         "since": {}
       },
@@ -7383,6 +7376,21 @@
         "value": -0.0973,
         "verdict": "-10 win-pts against the 9.6 an add costs: not yet worth one.",
         "why": "DFO moved up to the top D pair."
+      },
+      {
+        "date": "2026-12-08",
+        "id": 8483690,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Noah Laba",
+        "positions": "C",
+        "price": 0.0956,
+        "sent": false,
+        "team": "NYR",
+        "value": -0.0466,
+        "verdict": "-5 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
       }
     ]
   },
