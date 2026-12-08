@@ -176,11 +176,17 @@ one recommendation land here and are tested in batches:
 
 Parked: /trade improvements, stash candidates (old item 8). Old items 4 (points for), 5 (opponent
 streaming, into step 2 once data exists) and 6 (add-price calibration, mid-November) stand.
-- Goalie start odds after the fill-in fix (found 2026-12-08, `scripts/check_goalie_min.py`): even with a third
-  goalie filling in, P(goalie minimum) predicts more misses than happen (2025-26 462 vs 327, 2024-25 524 vs 287;
-  weeks predicted ~0.49 made 0.65-0.70). The check's odds are a plain 15-start share, not the live model's: test
-  the live start odds (`availability.goalie`) the same way before changing anything. Also: PHI's starts with
-  Vladar out, a flat 77% though only Dec 20-21 is a back-to-back (Nico: "an AHL goalie instead of Woll?").
+- (Tested 2026-12-08, no change: the live odds come true.) Goalie start odds after the fill-in fix
+  (`scripts/check_goalie_min.py --odds live`): the miss excess was the check's plain 15-start share, not the
+  live model. With `availability.goalie`'s odds as of each Monday (no DFO: last season's share as the prior,
+  no confirmations or injuries), 2025-26 / 2024-25: starts that counted 4.42 / 4.31 vs 4.42 / 4.43 made;
+  misses predicted 384 / 473 vs 327 / 395 (share odds 462 / 629); Brier 0.0916 -> 0.0783 (-0.0132, 0.0021) /
+  0.0967 -> 0.0782 (-0.0186, 0.0024); the low bin ~0.50 predicted, 0.51-0.54 made. Left: ~15-20% more misses
+  predicted than happen, mostly in the 0.70-0.85 bin (0.79 predicted, 0.82-0.84 made), and each game's odds a
+  little too extreme at both ends (0.13 predicted / 0.17-0.18 started; 0.85 / 0.79-0.82), worth ~1-4 points of
+  P(min) in an uncertain week; the live bot also has DFO's confirmations and injuries, which the check lacks.
+  Revisit only with the DFO archive replayed. Still open: PHI's starts with Vladar out, a flat 77% though only
+  Dec 20-21 is a back-to-back (Nico: "an AHL goalie instead of Woll?"): injury redistribution, needs the archive.
 
 ### Previous Next (2026-10-03)
 Nico, each Monday: League > Transactions, Standings and All Matchups screenshots (All Matchups
@@ -457,3 +463,4 @@ before the first game, the new week at 0.00: Yahoo's forecast for all 16 teams).
 | 2026-12-07 | Ilya Nabokov back on Vanilla Thunder (Nico: "Ilya Nabokov is a goalie (bot did not recognize him)"). Transactions read their 19:30 add/drop as "l. Nabokov" for DiPietro: the drop was applied, the add matched no one, so he stayed a free agent. A one-letter initial read as "l" or "i" now tries the other when the one read names no one (`parse.OCR_INITIALS`); repair `2026-12-07 nabokov to vanilla thunder` (input fix) | (this commit) |
 | 2026-12-08 | Brandsegg-Nygård read from the matchup again (Nico: "Bot did not recognize brandsegg-nygård from screenshot"). OCR ran the opponent's points into his long name, "0.0OM.BRANDSEGG-NYGA.", so the line didn't start with a name and his row (BN, 0.00 / 10.10) read as empty in both of this week's matchups (Dec 7 and 8). Points run into the front of a name are now a line of their own (`screenshot.split_points`, an O read as 0). Re-reading the 160 archived matchups changes 9 rows, all fixes: him twice and Nugent-Hopkins 7 times (Nov 17-23, "O. OOR.NUGENT-HOP", the 0. taken for an initial). No state repair: he stayed on Pastasauce as an unseen player (input fix) | (this commit) |
 | 2026-12-08 | A third goalie fills in when one of the best two sits (Nico: "the risk of not getting three goalie appearances is highly over[stated]", then "Run fix and run check"). The plan counted only the 2 goalies with the most expected points each night: with all three of mine playing Wed and Sat, P(min) 79%, 94% with the starters filling the slots (`matchup._goalie_night`). `scripts/check_goalie_min.py`: starts that counted 4.42 a week vs 4.12 old / 4.37 new (2025-26), Brier -0.0060 (0.0007) and -0.0029 (0.0005, 2024-25); live 0 misses in 20 team-weeks. Decision log | (this commit) |
+| 2026-12-08 | Goalie start odds after the fill-in fix (Nico: "The latest question for roadmap - goalie start P. Run it"). `scripts/check_goalie_min.py --odds live` replays the live start odds (`availability.goalie` as `matchup._player_day` calls it, as of each Monday; DFO not archived: last season's share as the prior, no confirmations, no injuries) and checks each game's odds against who started. 2025-26 / 2024-25, 8 leagues x 3 goalies: starts that counted 4.42 / 4.31 vs 4.42 / 4.43 made, misses predicted 384 / 473 vs 327 / 395 (share odds 462 / 629), Brier -0.0132 (0.0021) / -0.0186 (0.0024) vs the share; per game Brier 0.233 -> 0.217, 0.228 -> 0.207. So the excess was the check's odds; the live model is near calibrated (slightly too extreme per game, ~15-20% more misses predicted). No engine change | (this commit) |

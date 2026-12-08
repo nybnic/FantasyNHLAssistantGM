@@ -13,7 +13,16 @@ check_sigma), their points a start the projection (`model.projections`). Then
 per rule: expected starts that count, P(3+), against the starts that counted
 (each night, at most 2 of the team's goalies who started) and whether 3+ came.
 
+`--odds live` adds the live model's start odds (`availability.goalie` as
+`matchup._player_day` calls it, as of each Monday): the last 10 blended with a
+prior, each goalie's own last start and form (`OWN_START_ODDS`, `FORM_ODDS`) by
+team games ahead, back-to-backs. Not replayed: DFO (no archive for past seasons:
+the prior is his share of last season's team games, as DFO's projected starts
+stand in for live; no confirmations, no injury news, so no absences). Also each
+game's start odds against who started (Brier, log loss, by bin).
+
     python -m scripts.check_goalie_min                       # 2025-26, 8 leagues, 3 goalies
+    python -m scripts.check_goalie_min --odds live           # the live start odds too
     python -m scripts.check_goalie_min --goalies 2 --season 20242025
     python -m scripts.check_goalie_min --live                # this season's logged plans (state/board.json's history)
 """
@@ -47,37 +56,106 @@ def new_rule(nights: list[list[tuple[float, float]]], so_far: int = 0) -> tuple[
     return sum(k * q for d in dists for k, q in enumerate(d)), _at_least_nights(dists, so_far, MIN_GOALIE_GAMES_PER_WEEK)
 
 
-def report(name: str, rows: list[tuple]) -> None:
-    """rows: (old starts, old P, new starts, new P, actual starts, made)."""
+def report(name: str, rows: list[tuple], labels: tuple[str, ...] = ("old (top 2)", "new (fills in)")) -> None:
+    """rows: (starts, P(min)) per variant in `labels`' order, then actual starts, made."""
     if not rows:
         print(f"{name}: no team-weeks")
         return
-    n = len(rows)
-    made = sum(r[5] for r in rows)
+    n, a, m = len(rows), 2 * len(labels), 2 * len(labels) + 1
+    made = sum(r[m] for r in rows)
     print(f"\n== {name}: {n} team-weeks, minimum made {made} ({made / n:.1%}), missed {n - made} ==")
-    print(f"starts that counted: actual {mean(r[4] for r in rows):.2f} a week")
-    for label, s, p in (("old (top 2)", 0, 1), ("new (fills in)", 2, 3)):
+    print(f"starts that counted: actual {mean(r[a] for r in rows):.2f} a week")
+    for i, label in enumerate(labels):
+        s, p = 2 * i, 2 * i + 1
         pred_miss = sum(1 - r[p] for r in rows)
-        brier = mean((r[p] - r[5]) ** 2 for r in rows)
-        ll = -mean(math.log(max(1e-6, r[p] if r[5] else 1 - r[p])) for r in rows)
-        bias = mean(r[s] - r[4] for r in rows)
-        se = (sum((r[s] - r[4] - bias) ** 2 for r in rows) / (n - 1) / n) ** 0.5 if n > 1 else math.nan
-        print(f"  {label:15} starts {mean(r[s] for r in rows):.2f} (vs actual {bias:+.2f} +/- {se:.2f}), "
+        brier = mean((r[p] - r[m]) ** 2 for r in rows)
+        ll = -mean(math.log(max(1e-6, r[p] if r[m] else 1 - r[p])) for r in rows)
+        bias = mean(r[s] - r[a] for r in rows)
+        se = (sum((r[s] - r[a] - bias) ** 2 for r in rows) / (n - 1) / n) ** 0.5 if n > 1 else math.nan
+        print(f"  {label:17} starts {mean(r[s] for r in rows):.2f} (vs actual {bias:+.2f} +/- {se:.2f}), "
               f"misses predicted {pred_miss:.1f} vs {n - made}, Brier {brier:.4f}, log loss {ll:.4f}")
-    diff = [(r[3] - r[5]) ** 2 - (r[1] - r[5]) ** 2 for r in rows]
-    sd = (sum((x - mean(diff)) ** 2 for x in diff) / (n - 1)) ** 0.5 if n > 1 else math.nan
-    print(f"  Brier new - old {mean(diff):+.4f} +/- {sd / n ** 0.5:.4f} (paired SE)")
-    print("  by predicted P(min)       old: n, predicted, made     new: n, predicted, made")
+    for i in range(1, len(labels)):
+        diff = [(r[2 * i + 1] - r[m]) ** 2 - (r[2 * i - 1] - r[m]) ** 2 for r in rows]
+        sd = (sum((x - mean(diff)) ** 2 for x in diff) / (n - 1)) ** 0.5 if n > 1 else math.nan
+        print(f"  Brier {labels[i]} - {labels[i - 1]} {mean(diff):+.4f} +/- {sd / n ** 0.5:.4f} (paired SE)")
+    print("  by predicted P(min): n, predicted, made per variant (" + " | ".join(labels) + ")")
     for lo, hi in ((0, .7), (.7, .85), (.85, .95), (.95, .99), (.99, 1.01)):
         cells = []
-        for p in (1, 3):
+        for i in range(len(labels)):
+            p = 2 * i + 1
             b = [r for r in rows if lo <= r[p] < hi]
-            cells.append(f"{len(b):5d} {mean(r[p] for r in b):6.3f} {mean(r[5] for r in b):6.3f}" if b
+            cells.append(f"{len(b):5d} {mean(r[p] for r in b):6.3f} {mean(r[m] for r in b):6.3f}" if b
                          else f"{0:5d} {'-':>6} {'-':>6}")
-        print(f"  {lo:.2f}-{min(hi, 1):.2f}   {cells[0]}      {cells[1]}")
+        print(f"  {lo:.2f}-{min(hi, 1):.2f}   " + "   |".join(cells))
 
 
-def seasons(args) -> list[tuple]:
+def report_games(name: str, games: dict[str, list[tuple[float, bool]]]) -> None:
+    """Each goalie-game's start odds against whether he started."""
+    print(f"\n== {name}: each game's start odds against who started ==")
+    for label, rows in games.items():
+        n = len(rows)
+        started = sum(s for _, s in rows)
+        brier = mean((p - s) ** 2 for p, s in rows)
+        ll = -mean(math.log(min(1 - 1e-6, max(1e-6, p if s else 1 - p))) for p, s in rows)
+        print(f"  {label:12} {n} goalie-games, starts predicted {sum(p for p, _ in rows):.0f} vs {started}, "
+              f"Brier {brier:.4f}, log loss {ll:.4f}")
+        for lo, hi in ((0, .2), (.2, .4), (.4, .6), (.6, .8), (.8, 1.01)):
+            b = [(p, s) for p, s in rows if lo <= p < hi]
+            if b:
+                print(f"    {lo:.1f}-{min(hi, 1):.1f}  n {len(b):6d}  predicted {mean(p for p, _ in b):.3f}  "
+                      f"started {mean(s for _, s in b):.3f}")
+
+
+def live_week(pid: int, team: str, monday: dt.date, game_days: list[dt.date], team_dates: set,
+              past: list[tuple[dt.date, int]], prior, forms: dict) -> list[float]:
+    """His live start odds for each of `game_days` (his team's games this week),
+    as of `monday`: `availability.goalie` as `matchup._player_day` calls it, with
+    no DFO (no line info, no confirmation). `past` is his team's (date, starter)
+    before Monday; `forms` each goalie's StartForm as of Monday (team, form)."""
+    from engine import availability as av
+
+    recent = {g for _, g in past[-av.RECENT_STARTS:]}
+
+    def own(g):
+        t, f = forms.get(g, (None, None))
+        return f if t == team and g in recent else None
+
+    out = []
+    for d in game_days:
+        ahead = (d - monday).days
+        games = av.games_ahead(ahead, d == game_days[0])
+        mine, mates = own(pid), []
+        if mine:
+            mates = [(av.start_share(g, d, None, past, prior(g)), av.form_odds(own(g), games))
+                     for g in recent if g != pid and own(g) is not None]
+        a = av.goalie(pid, "", d, None, None, past, prior(pid), ahead, None, form=(mine, av.form_odds(mine, games), mates))
+        prob = a.prob
+        if d > monday and d - dt.timedelta(days=1) in team_dates and prob:
+            prob = av.second_of_back_to_back(av.start_share(pid, d, None, past, prior(pid)))
+        out.append(prob)
+    return out
+
+
+def forms_as_of(monday: dt.date, starts_by_team: dict, by_goalie: dict, relieved: set, league_sv: float) -> dict:
+    """Each goalie's (team, StartForm) as of `monday`, as `model.context.build`."""
+    from engine import availability as av
+
+    out = {}
+    for pid, gs in by_goalie.items():
+        starts = [g for g in gs if g.started and g.date < monday]
+        if not starts:
+            continue
+        g = starts[-1]
+        dates = [d for d, _ in starts_by_team[g.team] if d < monday]
+        if g.date not in dates:
+            continue
+        out[pid] = (g.team, av.StartForm(
+            av.start_result(g, (g.team, g.game_id) in relieved), len(dates) - dates.index(g.date),
+            sum(x.stats["sv"] - league_sv * x.shots_against for x in starts[-av.FORM_STARTS:])))
+    return out
+
+
+def seasons(args, per_game: dict | None = None) -> list[tuple]:
     from clients import nhl_stats
     from model.projections import goalie_priors, project_goalie
     from scripts.backtest import history_of
@@ -99,6 +177,19 @@ def seasons(args) -> list[tuple]:
             starts_by_team[g.team].append((g.date, g.player_id))
             started[g.player_id].add(g.date)
     team_of = {pid: gs[-1].team for pid, gs in by_goalie.items()}
+    live = args.odds == "live"
+    if live:
+        last = nhl_stats.goalie_games(history[0])
+        league_sv = sum(g.stats["sv"] for g in last) / sum(g.shots_against for g in last)
+        last_starts = defaultdict(int)
+        for g in last:
+            last_starts[g.player_id] += g.started
+        prior_of = {pid: min(n / 82, 0.85) for pid, n in last_starts.items()}  # DFO's projected starts stand-in
+        apps = defaultdict(int)
+        for g in goalies:
+            apps[(g.team, g.game_id)] += 1
+        relieved = {k for k, n in apps.items() if n > 1}
+        forms_cache = {}
     pool = {"G": [(project_goalie(g_priors.get(pid, g_fallback), []).xfp, pid)
                   for pid, gs in by_goalie.items() if sum(g.started for g in gs) >= 15]}
     first, last = skaters[0].date, skaters[-1].date
@@ -108,6 +199,12 @@ def seasons(args) -> list[tuple]:
         weeks.append(monday)
         monday += dt.timedelta(days=7)
 
+    for seq in starts_by_team.values():
+        seq.sort()
+
+    def past_all(team, monday):
+        return [(d, g) for d, g in starts_by_team[team] if d < monday]
+
     import scripts.check_sigma as cs
     cs.SHAPE = {"C": 0, "LW": 0, "RW": 0, "D": 0, "G": args.goalies}
     rng = random.Random(args.seed)
@@ -116,22 +213,40 @@ def seasons(args) -> list[tuple]:
         for roster in draft({"C": [], "LW": [], "RW": [], "D": [], **pool}, 16, rng):
             for monday in weeks:
                 days = [monday + dt.timedelta(days=i) for i in range(7)]
-                odds = {}
+                odds, live_p = {}, {}
+                if live and monday not in forms_cache:
+                    forms_cache[monday] = forms_as_of(monday, starts_by_team, by_goalie, relieved, league_sv)
                 for pid in roster["G"]:
                     team = team_of[pid]  # his last team (trades: as check_sigma)
                     past = [(d, g) for d, g in starts_by_team[team] if d < monday][-15:]
                     share = sum(g == pid for _, g in past) / len(past) if past else 0.5
                     x = project_goalie(g_priors.get(pid, g_fallback), [g for g in by_goalie[pid] if g.date < monday]).xfp
                     odds[pid] = (team, share, x)
-                nights, counted = [], 0
+                    if live:
+                        game_days = [d for d in days if d in team_dates[team]]
+                        ps = live_week(pid, team, monday, game_days, team_dates[team], past_all(team, monday),
+                                       prior_of.get, forms_cache[monday])
+                        live_p[pid] = dict(zip(game_days, ps))
+                nights, live_nights, counted = [], [], 0
                 for d in days:
                     night = [(x, share) for pid, (team, share, x) in odds.items() if d in team_dates[team] and share > 0]
                     if night:
                         nights.append(night)
+                    if live:
+                        ln = [(odds[pid][2], ps[d]) for pid, ps in live_p.items() if d in ps and ps[d] > 0]
+                        if ln:
+                            live_nights.append(ln)
+                    for pid, (team, share, x) in odds.items():
+                        if d in team_dates[team] and per_game is not None:
+                            per_game["share (15)"].append((share, d in started[pid]))
+                            if live:
+                                per_game["live"].append((live_p[pid][d], d in started[pid]))
                     counted += min(SLOTS, sum(d in started[pid] for pid in roster["G"]))
                 if not nights and not counted:
                     continue  # no games (a break)
-                rows.append((*old_rule(nights), *new_rule(nights), counted, counted >= MIN_GOALIE_GAMES_PER_WEEK))
+                extra = new_rule(live_nights) if live else ()
+                rows.append((*old_rule(nights), *new_rule(nights), *extra, counted,
+                             counted >= MIN_GOALIE_GAMES_PER_WEEK))
     return rows
 
 
@@ -194,11 +309,17 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=11)
     parser.add_argument("--goalies", type=int, default=3, help="goalies a team carries")
     parser.add_argument("--live", action="store_true", help="this season's logged Monday plans, my team")
+    parser.add_argument("--odds", choices=("share", "live"), default="share",
+                        help="live: the live model's start odds too (availability.goalie)")
     args = parser.parse_args()
     if args.live:
         report("live, my team, Monday plans", live())
     else:
-        report(f"{args.season}, {args.leagues} leagues, {args.goalies} goalies a team", seasons(args))
+        per_game = defaultdict(list)
+        labels = ("old (top 2)", "new (fills in)") + (("new, live odds",) if args.odds == "live" else ())
+        name = f"{args.season}, {args.leagues} leagues, {args.goalies} goalies a team"
+        report(name, seasons(args, per_game), labels)
+        report_games(name, per_game)
 
 
 if __name__ == "__main__":
