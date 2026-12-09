@@ -1053,7 +1053,8 @@ def eb_factors(s: Season, at: dt.date, cands: list, this: list[dt.date], future:
 def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, discount, n_weeks, used,
               exit_rule=None, price=PRICE, leaving=(), goalie_moves=True, collect=None, parts=None,
               whole=False, table=None, day=None, banked=(0.0, 0.0), realizes=None,
-              shrink_spec=None, ranks=None):
+              shrink_spec=None, ranks=None,
+              known_until=None, scale=None, now_weight=1.0):
     """(value, add, drop, exit Monday or None) of the best swap this Monday, valued as
     matchup.candidate_moves does. `exit_rule`: EXITS; `leaving`: players whose planned exit is due,
     offered as drops too; `goalie_moves`: goalies added and dropped too, never below MIN_GOALIES.
@@ -1067,7 +1068,11 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
     `realizes`: this week's margin of the days left read at this share (SHRINK; default MARGIN_REALIZES).
     `shrink_spec`: (SHRINK_RULES' rule, the factors table) to shrink each move's gain by part before its
     value is read (scripts/shrink.py); `ranks`: a list given (roster, the best RANKS candidates with no
-    add shared: their values and predicted points this week and the next two), for the audit."""
+    add shared: their values and predicted points this week and the next two), for the audit.
+    scripts/replay_playoffs.py: `known_until`, the week index from which opponents aren't known (the
+    fantasy playoffs: a week ahead there counts a point at later_weight, as matchup.week_ahead with no
+    opponent); `scale`, day -> a weight on the gain after this week (playoff-week points x a leverage);
+    `now_weight`, this week's change in P(win) x a weight (standings leverage). Defaults: as before."""
     at = day or m
     xfp = s.proj(at)[0]
     this = [at + dt.timedelta(days=i) for i in range((m + dt.timedelta(days=7) - at).days)]
@@ -1091,6 +1096,9 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
         if w + k >= n_weeks:
             break
         me_k, v_k = mine.total(days)
+        if known_until is not None and w + k >= known_until:  # no opponent known (playoffs)
+            ahead.append(matchup.WeekAhead(w + k, frozenset(days), None, math.sqrt(v_k) or 1.0))
+            continue
         them_k, tv_k = opp(k).total(days)
         ahead.append(matchup.WeekAhead(w + k, frozenset(days), matchup.MARGIN_REALIZES_AHEAD[k] * (me_k - them_k),
                                        math.sqrt(v_k + tv_k) or 1.0))
@@ -1146,7 +1154,10 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
             week_gain = sum(mine.gain(a.id, d.id, this).values())
             if week_gain < -matchup.MAX_WEEK_COST:
                 continue
-            cands.append((a, d, week_gain, mine.gain(a.id, d.id, future)))
+            gain = mine.gain(a.id, d.id, future)
+            if scale:  # scripts/replay_playoffs.py
+                gain = {x: g * scale.get(x, 1.0) for x, g in gain.items()}
+            cands.append((a, d, week_gain, gain))
         rule_s, factor_table = shrink_spec or (None, None)
         ahead_days = [w_.days for w_ in ahead]
         eb = eb_factors(s, at, cands, this, future, rule_s == "eb goalies") if rule_s in ("eb", "eb goalies") else {}
@@ -1167,7 +1178,7 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
                                               exit_rule, price)
                 finally:
                     matchup.LONG_RUN_DISCOUNT = saved_discount
-            now = matchup._phi((margin_now + f[0] * week_gain) / sd_now) - matchup._phi(margin_now / sd_now)
+            now = now_weight * (matchup._phi((margin_now + f[0] * week_gain) / sd_now) - matchup._phi(margin_now / sd_now))
             return now + after, now, after, keep, exit_k
 
         scored = []
