@@ -33,3 +33,19 @@ def test_a_planted_streaming_effect_is_found_and_none_when_there_is_none():
     assert abs(b) < 3 * se
     lines = check_forecasts.report(check_forecasts.team_weeks(_state(0.0)))
     assert lines[0] == "48 team-weeks (3 weeks):" and lines[1].startswith("  week 1: mean miss +2")
+    assert not any("projected point" in line for line in lines)  # every forecast 200: no slope
+
+
+def test_projected_strength_realizing_at_its_planted_share_is_found():
+    """Forecasts 160-240 that come true at 0.8 of their distance from the week's mean (plus a level bias)."""
+    rng = random.Random(4)
+    lw, pf = {}, {f"T{t}": 0.0 for t in range(16)}
+    for w, start in ((1, "2026-09-29"), (2, "2026-10-05"), (3, "2026-10-12")):
+        ours = {t: {"expected": rng.uniform(160, 240), "sd": 30.0} for t in pf}
+        for t in pf:
+            pf[t] += 200.0 + 0.8 * (ours[t]["expected"] - 200.0) + 15.0 + rng.gauss(0, 5)
+        lw[str(w)] = {"ours": {"teams": ours}, "points_for": dict(pf)}
+    rows = check_forecasts.team_weeks({"league_weeks": lw, "league_adds": {}, "adds": []})
+    b, se = check_forecasts.slope(rows, "ours")
+    assert abs(1 + b - 0.8) < 3 * se and se < 0.05
+    assert any(line.startswith("  a projected point shows up as 0.") for line in check_forecasts.report(rows))

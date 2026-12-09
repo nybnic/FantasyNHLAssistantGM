@@ -72,3 +72,73 @@ def test_from_day_and_ahead_dont_mix(monkeypatch):
     monkeypatch.setattr(sys, "argv", ["check_sigma", "--ahead", "1", "--from-day", "6"])
     with pytest.raises(SystemExit):
         check_sigma.main_()
+
+
+def test_slope_se_clusters_by_week():
+    xs, ys = [-2.0, -1.0, 1.0, 2.0], [-1.6, -0.8, 0.8, 1.6]
+    b, se = check_sigma.slope_se(xs, ys, ["w1", "w1", "w2", "w2"])
+    assert (b, se) == (pytest.approx(0.8), pytest.approx(0.0))  # on a line: no error
+    # Residuals +1, -1, -1, +1 at x -2, -1, 1, 2 (slope 0 by symmetry): week sums of x * e are
+    # -2 + 1 = -1 and -1 + 2 = 1, so SE = sqrt(g / (g - 1) * 2) / Sxx = sqrt(2 * 2) / 10.
+    b, se = check_sigma.slope_se(xs, [1.0, -1.0, -1.0, 1.0], ["w1", "w1", "w2", "w2"])
+    assert b == pytest.approx(0.0)
+    assert se == pytest.approx((2 * 2) ** 0.5 / 10)
+
+
+def test_slope_difference_is_paired():
+    """The same noise in two variants cancels in their difference: only the 0.2 apart is left."""
+    xs, weeks = [-2.0, -1.0, 1.0, 2.0], ["w1", "w1", "w2", "w2"]
+    noise = [1.0, -1.0, -1.0, 1.0]
+    one = check_sigma.slope_terms(xs, [0.9 * x + e for x, e in zip(xs, noise)], weeks)
+    other = check_sigma.slope_terms(xs, [0.7 * x + e for x, e in zip(xs, noise)], weeks)
+    diff, se = check_sigma.slope_diff_se(one, other)
+    assert (diff, se) == (pytest.approx(0.2), pytest.approx(0.0))
+    assert check_sigma.slope_se(xs, [0.9 * x + e for x, e in zip(xs, noise)], weeks)[1] == pytest.approx(0.2)
+
+
+def test_third_goalie_counts_only_when_filling_in():
+    """Three goalies, two slots: the best two sit on Monday and the third starts. The plain
+    lineup (on means) leaves him on the bench; filling in (the bot since 2026-12-08) counts
+    him, in the projection (more expected starts) and in the outcome."""
+    mon, tue = D, D + dt.timedelta(days=1)
+
+    def night(acts):  # (pid, positions, mean, variance, P(start), actual)
+        return [(1, ("G",), 0.6 * 10, 21.0, 0.6, acts[0]), (2, ("G",), 0.6 * 9, 21.0, 0.6, acts[1]),
+                (3, ("G",), 0.5 * 5, 21.0, 0.5, acts[2])]
+    nights = {mon: night((None, None, 4.0)), tue: night((7.0, 6.0, None))}
+    plain = check_sigma.score_nights(nights)
+    filled = check_sigma.score_nights(nights, fill_in=True)
+    assert plain.got_g == 0.0  # 2 starts counted: under the 3-game minimum
+    assert filled.got_g == 4.0 + 7.0 + 6.0  # 3 starts: the minimum met
+    assert filled.exp_g > plain.exp_g
+    assert plain.got_sk == filled.got_sk == 0.0
+
+
+def test_variants_take_the_projection_and_the_outcome_they_name():
+    week = {k: check_sigma.Week(i, 1.0, 10 * i, i, 10 * i, 0.0, 0.0)
+            for i, k in enumerate(("now", "healthy", "now_r", "repl", "oracle", "fill", "botg", "gshare"))}
+    out = check_sigma.variants_of(week)
+    assert out["(c) daily lineup in the outcome"].expected == week["now"].expected
+    assert out["(c) daily lineup in the outcome"].got == week["oracle"].got
+    assert out["(iii-a) streamer in the outcome"].got == week["now_r"].got
+    assert out["(i) as now"] == week["now"]
+
+
+def test_replacement_level_is_the_next_half_round():
+    pool = {"D": [(float(v), v) for v in range(100)], "G": [(1.0, 0)]}
+    # 16 teams x 4 D drafted (99..36), the next 32 (35..4): their median
+    assert check_sigma.replacement_level(pool)["D"] == 19.0
+
+
+def test_decompose_runs_on_a_made_up_season(monkeypatch, capsys):
+    rng = random.Random(5)
+    seasons = {s: _season(s // 10_000, rng) for s in (20252026, 20242025, 20232024)}
+    monkeypatch.setattr(check_sigma.nhl_stats, "skater_games", lambda s: seasons[s][0])
+    monkeypatch.setattr(check_sigma.nhl_stats, "goalie_games", lambda s: seasons[s][1])
+    monkeypatch.setattr(check_sigma.nhl_stats, "skater_birth_dates", lambda s: {})
+    monkeypatch.setattr(sys, "argv", ["check_sigma", "--leagues", "1", "--decompose"])
+    check_sigma.main_()
+    out = capsys.readouterr().out
+    assert "the margin's shrink by source" in out
+    for name, _, _ in check_sigma.DECOMPOSE:
+        assert name in out
