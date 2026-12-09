@@ -302,6 +302,31 @@ positions, Monday decisions, no free-agent competition, no IR slots; goalies not
   when moves that pay come up). Every variant loses on the pooled leagues, the two halves by ~2 SE: an add
   kept for a later week is worth more than a last-day stream's few percent of a decided week. No change.
 
+- The fantasy playoffs, scored in the prize pool (2026-12-09, a review: "the engine counts playoff weeks as 3
+  ordinary later weeks though 75% of the pool is decided there"; `scripts/replay_playoffs.py`). The replay runs on
+  through weeks 24-26 (top 8 by wins then points for, reseeded, a tie to the higher seed, a 3rd-place game; 19
+  regular matchups, the Olympic break; the 6 playoff adds at the pacing price) against a field managed by the
+  reference ("tenure daily"), scored in prize share (`PRIZE_SHARES`) and a smoothed share that removes bracket
+  luck. A playoff win is worth 2.9x a regular one here (4.95 for an average team in a league like ours). Variants:
+  playoff-week points x2 / x3 / x4 in the later points, this week's P(win) change x standings leverage. Seeds 11 +
+  23 (32 leagues): x3 +0.011 (0.004) of the pool, but on 32 new leagues chosen to confirm it +0.004 (0.006) /
+  -0.000 (0.005); all 64: x3 +0.006 (0.003), smoothed +0.000 (0.002), regular-season wins -0.13 (0.05);
+  standings +0.005 (0.003), smoothed +0.001 (0.002). Open pool (an average team, 16 leagues): x2 +0.005 (0.009),
+  x3 -0.007 (0.009). No gain beyond 2 SE out of sample: playoff weeks keep their scheduled weight, and the price
+  stays blind to leverage (as the decision log's 2026-10-03 and 2026-10-17 entries). Caveats: the managed team is
+  an underdog with the pool blocked (24% playoffs; Nico 69%); one weight for all three weeks.
+- Noisy values (2026-12-09, a review's "optimizer's curse"; `scripts/shrink.py`, `replay.py --audit` and variants
+  "tenure daily goalie half / eb / eb goalies / factors"). The audit (32 leagues, 14,934 moves, "tenure daily"):
+  the best candidate realizes like ranks 2-5 (0.61 vs 0.62), so it isn't a best-of-many curse; the overvaluation
+  is one kind, goalie-for-goalie moves (29% of moves), whose this week / +1 / +2 realize 0.39 / 0.23 / 0.47 at
+  every rank (skater swaps 1.0-1.5). Later points under tenure realize 1.54x. Shrinking goalie moves, wins a
+  season vs "tenure daily", 32 leagues (seeds 11/23/37/51): goalie half +0.37 (0.06), eb goalies (by the noise
+  of the start share) +0.42 (0.08) (+0.44 (0.09) out of sample), eb on every move +0.29 (0.08), factors fit on
+  another seed +0.18 (0.07). With a start share blended like the live one (`--share-prior 4`, 16 leagues): goalie
+  half +0.25 (0.09), eb goalies +0.23 (0.10). Not live: the replay's start odds lack the live form odds and
+  confirmed starters, so the live gain is probably smaller. Next: the replay's start odds as the live model's,
+  rerun both, and check the live goalie adds' forecasts against what they brought (roadmap).
+
 ## Judgment calls (untested)
 `addprice.BAR` 0.12 (set on two weeks of live plans; re-check mid-December), `MODEL_SD_SHARE` 0.08, `addprice.DEFAULT_TAU` 20 (until rosters give a spread),
 `PLAYOFF_RESERVE` 6, `MIN_GOALIES` 2 (the floor), `MIN_WIN_GAIN` 0.02 (display only), `LONG_RUN_WEEKS` 6 (/trade only since tenure), `STREAM_WEEKS` 2 (the "next two weeks" shown), `tenure`'s bins (by rank on my roster: replayed as a whole, the cut points not tuned), `STREAM_BELOW` 0.25 (wording only), `KEEPER_WAITS_BELOW` 1.0, `plan.CHANGE_MARGIN` 0.02, `CONCEDE_BELOW` 0.10 / `COAST_ABOVE` 0.90 / `EVEN_WITHIN` 0.03 (wording only; an even week also shows the biggest swing), `trade.MIN_GAIN_PER_WEEK` 1.0, `trade.PICK_DECAY` 0.8 (how a draft round "feels" to a manager), `trade.PERCEPTION_GAMES` 20, `trade.add_cost` (the 6-week rate standing in for the gain's later rate; the incoming player's tenure for the whole gain, the free agent's share included), `availability.DTD_RETURN` (0.85 then 0.97; fit from the DFO archive once it has the cases), `matchup.RELIEF_SHARE` 0.5 (only its order matters). Revisit when we have in-season results.
