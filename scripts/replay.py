@@ -46,7 +46,10 @@ values against the wins they added.
 
 Simplifications, labeled: single NHL positions (Yahoo gives many two); goalie
 starts at each goalie's share of his team's last 10 (no form, no confirmed
-starters); decisions on Mondays only; each team manages alone (the free-agent pool
+starters), unless --start-odds live: the live bot's odds (engine/availability.goalie
+on inputs built from the game logs, LiveOdds; GOALIE_KEEP after this week), and
+--goalie-nights fill: a third goalie fills in, as matchup._goalie_night (both
+valuation only: lazy managers and the outcome are the same); decisions on Mondays only; each team manages alone (the free-agent pool
 ignores the other teams' pickups); no IR slots; lineups set knowing who plays.
 
     python -m scripts.replay                       # 4 leagues, all variants
@@ -59,6 +62,9 @@ ignores the other teams' pickups); no IR slots; lineups set knowing who plays.
         "tenure daily goalie half" --reference "tenure daily" --audit --fit-factors f11.json
     python -m scripts.replay --leagues 8 --seed 23 --variants "tenure daily" "tenure daily factors" \\
         --reference "tenure daily" --audit --factors f11.json
+    # the same with the live bot's goalie start odds (2026-12-09: does shrinking goalie moves still pay?)
+    python -m scripts.replay --leagues 8 --seed 11 --variants "tenure daily" "tenure daily goalie half" \\
+        "tenure daily eb goalies" --reference "tenure daily" --audit --start-odds live --dump live11.json
 """
 from __future__ import annotations
 
@@ -75,6 +81,7 @@ from statistics import mean
 import numpy as np
 
 from clients import nhl_stats
+from clients.dfo_lines import LineInfo
 from config.league import GOALIE_WEIGHTS, MIN_GOALIE_GAMES_PER_WEEK, SKATER_WEIGHTS, fantasy_points
 from engine import addprice, availability, matchup, tenure
 from league.roster import RosterPlayer
@@ -89,6 +96,17 @@ PRICE = 0.09  # win-pts an add must buy: about the bot's (8.9-9.1, Oct 10-11)
 LAZY_OUT_GAMES = 10  # a lazy manager replaces a skater out this many team games
 LOST_ROLE = 0.15  # a goalie under this share of his team's last 10 starts has lost his role
 SHARE_PRIOR = 0  # games of prior in a goalie's start share (--share-prior; 0: the last 10 alone, as before)
+# The valuation's goalie start odds (--start-odds): "share" (the last-10 share every day, as before) or
+# "live" (engine/availability.goalie as the live bot calls it, Season.odds / LiveOdds, and GOALIE_KEEP
+# in the weeks after this one, as matchup's long run). Lazy managers keep the share either way.
+START_ODDS = "share"
+# "live-b2b": "live" with the second night of a back-to-back spread over 3+ goalies by share (second_night),
+# where the live availability.second_of_back_to_back, which assumes two goalies, gives a third ~0.85.
+LIVE_ODDS = ("live", "live-b2b")
+# Each night's goalies in the valuation (--goalie-nights): "top2" (the two best expected starts, as
+# before) or "fill" (matchup._goalie_night: whoever starts fills the G slots, best first, the live
+# rule since 2026-12-08; the minimum by matchup._at_least_nights). The outcome (actual) always fills in.
+GOALIE_NIGHTS = "top2"
 REFERENCE = "keeper add"  # the live rule since 2026-10-20 (before: "ramp 1.0")
 # name -> (keep rule, streaming spots, long-run discount, price). keep: "add"
 # (the live matchup.keep_share since 2026-10-20: judged on the add, so a keeper
@@ -353,6 +371,214 @@ class Season:
     def played_games(self, pid: int, m: dt.date) -> int:
         return sum(1 for g in (self.by_skater.get(pid) or self.by_goalie.get(pid)) if g.date < m)
 
+    # The valuation's start odds (--start-odds). "share": the last-10 share (`share`) every day, as
+    # the harness always had. "live": engine/availability.goalie as engine/matchup._player_day calls
+    # it, the inputs built from the game logs before the decision day (LiveOdds). Lazy managers and
+    # the forced replacement of a goalie who lost his role keep `share` in both: the league is the same.
+    def odds(self, pid: int, at: dt.date, d: dt.date) -> float:
+        """P(he starts his team's game on `d`), as valued on `at`."""
+        if START_ODDS in LIVE_ODDS:
+            return self.live().odds(pid, at, d)
+        return self.share(pid, at)
+
+    def vshare(self, pid: int, at: dt.date) -> float:
+        """His share of the starts as the valuation reads it on `at` (the weakest goalie, the shortlist,
+        tenure's bin, eb's noise): `share`, or under "live" availability.start_share (blended, absences)."""
+        if START_ODDS in LIVE_ODDS:
+            return self.live().share(pid, at)
+        return self.share(pid, at)
+
+    def live(self) -> "LiveOdds":
+        if not hasattr(self, "_live"):
+            self._live = LiveOdds(self)
+        return self._live
+
+
+def second_night(share: float, mates: list[float]) -> float:
+    """--start-odds live-b2b: his odds for the second night of a back-to-back still days away with 3+
+    healthy goalies on his team. availability.second_of_back_to_back assumes two: whoever didn't start the
+    first night is "the other goalie", so a third goalie of share s gets 1 - (1 - s) x BACK_TO_BACK_REPEAT,
+    ~0.85 (2025-26 replayed: a team's start odds summed to 1.46 on those nights, 0.98 on others). Here
+    with the team's shares normalized: P(i) = s_i^2 R + sum_j s_j (1 - s_j R) s_i / (1 - s_j), R =
+    BACK_TO_BACK_REPEAT: the first night's starter repeats at R x his share, else the night goes to the
+    others by share. With two goalies it is second_of_back_to_back; summed over the team, 1."""
+    total = share + sum(mates)
+    if total <= 0:
+        return 0.0
+    r = availability.BACK_TO_BACK_REPEAT
+    s = share / total
+    others = [m / total for m in mates]
+    return s * s * r + sum(o * (1 - o * r) * s / (1 - o) for o in others if o < 1)
+
+
+def _letters(pid: int) -> str:
+    """A goalie's stand-in name for availability.dfo_start (normalize_name drops digits)."""
+    return "".join(chr(ord("a") + int(c)) for c in str(pid))
+
+
+class LiveOdds:
+    """The live bot's goalie start odds in the replay (--start-odds live): engine/availability.goalie
+    and its helpers (start_share, absences, form_odds / with_form, second_of_back_to_back, dfo_start),
+    called as engine/matchup._player_day, goalie_absences and goalie_form call them, on inputs built
+    from the game logs before the decision day `at`. Stand-ins, labeled:
+    - prior (DFO's projected starts / 82, model.context.prior_start_share): his starts last season / 82,
+      capped at 0.85 as the live one; none (no starts last season) -> availability's UNKNOWN_SHARE;
+    - injured (DFO's status): a goalie who started 5+ of his team's 10 starts up to his last appearance
+      and has missed his team's last 2+ games (no start, no relief), the absence scripts/fit_goalie_absence.py
+      fit ABSENT_TO_TEAMMATES on, read as DFO "out" (no news timeline), unless he starts tonight;
+    - tonight's starter (DFO's confirmation): on a game day, who actually started tonight, confirmed, for
+      tonight's game only (the live bot's evening read, 19-22 Helsinki, before the games);
+    - his team's goalies (ctx.team_goalies): every goalie whose last appearance before `at` was for it;
+    - form (ctx.start_forms): his last start before `at`, its result (availability.start_result, pulled =
+      a second goalie appeared), team games since, goals saved above average over his last FORM_STARTS
+      starts at last season's league save % (as model.context.build).
+    As live, the injured goalie's own return curve is called without `missed` (matchup._player_day passes
+    none), his teammates' with it (goalie_absences); `last_result` is passed but unused (form is always
+    given live). Back-to-backs: the night after his team plays, on a day after `at`, his odds are
+    second_of_back_to_back of his blended share (the day before from the real schedule)."""
+
+    def __init__(self, s: Season, last: list | None = None):
+        """`last`: last season's goalie games (default: loaded, the season before TARGET)."""
+        self.s = s
+        if last is None:
+            last = nhl_stats.goalie_games(history_of(TARGET)[0])
+        starts = defaultdict(int)
+        for g in last:
+            starts[g.player_id] += g.started
+        self.prior = {pid: min(n / 82, 0.85) for pid, n in starts.items() if n}
+        shots = sum(g.shots_against for g in last)
+        self.league_sv = sum(g.stats["sv"] for g in last) / shots if shots else 0.9
+        self.apps = defaultdict(int)  # (team, game id) -> goalies who appeared
+        self.appeared = defaultdict(set)  # goalie -> his game dates
+        for pid, gs in s.by_goalie.items():
+            for g in gs:
+                self.apps[(g.team, g.game_id)] += 1
+                self.appeared[pid].add(g.date)
+        self.starter_on = {(team, d): pid for team, seq in s.starts.items() for d, pid in seq}
+        self._odds, self._at = {}, {}
+
+    def prior_share(self, pid: int) -> float | None:
+        return self.prior.get(pid)
+
+    def _day(self, at: dt.date) -> dict:
+        """Everything as of `at`'s morning: team starts before it, each team's goalies, statuses, forms."""
+        if at not in self._at:
+            s = self.s
+            team_starts = {t: [(d, p) for d, p in seq if d < at] for t, seq in s.starts.items()}
+            goalies = defaultdict(list)
+            for pid, gs in s.by_goalie.items():
+                past = [g for g in gs if g.date < at]
+                if past:
+                    goalies[past[-1].team].append(pid)
+            status, forms = {}, {}
+            for team, pids in goalies.items():
+                dates = [d for d, _ in team_starts.get(team, [])]
+                tonight = self.starter_on.get((team, at))
+                for pid in pids:
+                    played = self.appeared[pid]
+                    missed = 0
+                    for d in reversed(dates):
+                        if d in played:
+                            break
+                        missed += 1
+                    last_app = max((d for d in played if d < at), default=None)
+                    window = [p for d, p in team_starts.get(team, []) if last_app and d <= last_app][-10:]
+                    out = missed >= 2 and window.count(pid) >= 5 and tonight != pid
+                    status[pid] = (LineInfo(injury="out") if out else None, missed)
+                    own = [g for g in s.by_goalie[pid] if g.started and g.date < at]
+                    if own and own[-1].date in dates and own[-1].team == team:
+                        g = own[-1]
+                        forms[pid] = availability.StartForm(
+                            availability.start_result(g, self.apps[(g.team, g.game_id)] > 1),
+                            len(dates) - dates.index(g.date),
+                            sum(x.stats["sv"] - self.league_sv * x.shots_against
+                                for x in own[-availability.FORM_STARTS:]))
+            last_results = {}
+            for team, seq in team_starts.items():
+                if seq:
+                    d, pid = seq[-1]
+                    g = next(x for x in s.by_goalie[pid] if x.date == d and x.started)
+                    last_results[team] = availability.start_result(g, self.apps[(g.team, g.game_id)] > 1)
+            self._at[at] = {"starts": team_starts, "goalies": goalies, "status": status, "forms": forms,
+                            "last_results": last_results}
+        return self._at[at]
+
+    def share(self, pid: int, at: dt.date) -> float:
+        """His blended share on `at` with his injured teammates' starts (availability.start_share)."""
+        day = self._day(at)
+        team = self.s.team(pid, at)
+        info = day["status"].get(pid, (None, 0))[0]
+        absent, rivals = self._absences(pid, team, at, at, day)
+        return availability.start_share(pid, at, info, day["starts"].get(team, []), self.prior_share(pid),
+                                        absent, rivals)
+
+    def _absences(self, pid: int, team: str, at: dt.date, d: dt.date, day: dict) -> tuple[float, float]:
+        """matchup.goalie_absences: (absent, rivals) for his share on `d`."""
+        team_starts = day["starts"].get(team, [])
+        mates = [(q, *day["status"].get(q, (None, 0))) for q in day["goalies"].get(team, [])]
+
+        def share_of(q, info):
+            return availability.start_share(q, d, info, team_starts, self.prior_share(q))
+
+        return availability.absences(pid, d, (d - at).days, mates, team_starts, share_of)
+
+    def _form(self, pid: int, team: str, d: dt.date, games: int, day: dict) -> tuple:
+        """matchup.goalie_form: (his own record, his odds `games` team games ahead, his healthy
+        teammates' (share, odds)), each with a start in his team's last 10."""
+        team_starts = day["starts"].get(team, [])
+        recent = {q for _, q in team_starts[-availability.RECENT_STARTS:]}
+        own = lambda q: day["forms"].get(q) if q in recent else None
+        mine, mates = own(pid), []
+        if mine:
+            for q in day["goalies"].get(team, []):
+                info = day["status"].get(q, (None, 0))[0]
+                if q == pid or own(q) is None or availability._injured(info) or availability._sidelined_dtd(info):
+                    continue
+                mates.append((availability.start_share(q, d, info, team_starts, self.prior_share(q)),
+                              availability.form_odds(own(q), games)))
+        return mine, availability.form_odds(mine, games), mates
+
+    def _healthy_shares(self, pid: int, team: str, at: dt.date, d: dt.date, day: dict) -> list[float]:
+        """Blended shares on `d` (start_share with absences) of his healthy teammates (not read out), for
+        "live-b2b"'s second night."""
+        team_starts = day["starts"].get(team, [])
+        out = []
+        for q in day["goalies"].get(team, []):
+            info = day["status"].get(q, (None, 0))[0]
+            if q == pid or availability._injured(info):
+                continue
+            out.append(availability.start_share(q, d, info, team_starts, self.prior_share(q),
+                                                *self._absences(q, team, at, d, day)))
+        return out
+
+    def odds(self, pid: int, at: dt.date, d: dt.date) -> float:
+        """matchup._player_day's start probability for a goalie on `d`, valued on `at`."""
+        key = (pid, at, d)
+        if key not in self._odds:
+            s, day = self.s, self._day(at)
+            team = s.team(pid, at)
+            team_starts = day["starts"].get(team, [])
+            info = day["status"].get(pid, (None, 0))[0]
+            prior = self.prior_share(pid)
+            days_ahead = (d - at).days
+            first = next((x for x in s.sorted_days.get(team, []) if x >= at), None)
+            next_game = d == first
+            absent, rivals = self._absences(pid, team, at, d, day)
+            form = self._form(pid, team, d, availability.games_ahead(days_ahead, next_game), day)
+            tonight = self.starter_on.get((team, at))
+            starter = {"goalie_name": _letters(tonight), "confirmed": True} if d == at and tonight else None
+            avail = availability.goalie(pid, _letters(pid), d, info, starter, team_starts, prior, days_ahead,
+                                        day["last_results"].get(team) if next_game else None, absent, rivals,
+                                        form=form)
+            prob = avail.prob
+            if d > at and d - dt.timedelta(days=1) in s.team_days[team] and prob and avail.note not in ("IR", "out"):
+                share = availability.start_share(pid, d, info, team_starts, prior, absent, rivals)
+                mates = self._healthy_shares(pid, team, at, d, day) if START_ODDS == "live-b2b" else []
+                prob = (second_night(share, mates) if len(mates) >= 2
+                        else availability.second_of_back_to_back(share))
+            self._odds[key] = prob
+        return self._odds[key]
+
 
 def _top(values: list[float], k: int) -> float:
     return sum(sorted(values, reverse=True)[:k])
@@ -365,6 +591,13 @@ def at_least(probs: list[float], k: int) -> float:
         for j in range(k, -1, -1):
             dist[j] = dist[j] * (1 - p) + (dist[j - 1] * p if j else 0.0) + (dist[j] * p if j == k else 0.0)
     return dist[k]
+
+
+class _Id:
+    """A goalie id as matchup._goalie_states asks for one (.id)."""
+
+    def __init__(self, pid: int):
+        self.id = pid
 
 
 class Week:
@@ -400,15 +633,43 @@ class Week:
                 weeks[(d - self.monday).days // 7].append(d)
             out = {}
             for k, ds in weeks.items():
-                starts = []
-                for d in ds:
-                    playing = sorted(((s.share(g, m) * self.gx.get(g, 0.0), s.share(g, m)) for g in goalies
-                                      if d in s.team_days[s.team(g, m)]), reverse=True)[:2]
-                    starts += [(prob, pts) for pts, prob in playing]
-                plain = sum(pts for _, pts in starts)
-                out[k] = (ds, plain * at_least([p for p, _ in starts], MIN_GOALIE_GAMES_PER_WEEK), plain)
+                # matchup's long run (the weeks after this one, START_ODDS "live"): each goalie there all
+                # week with GOALIE_KEEP odds at the week's midpoint, else not at all (_goalie_states).
+                keep = {}
+                if START_ODDS in LIVE_ODDS and k >= 1:
+                    mid = (ds[len(ds) // 2] - m).days
+                    keep = {g: availability.ahead(availability.GOALIE_KEEP, mid, 1.0) for g in goalies}
+                value = plain = 0.0
+                for p_state, there in matchup._goalie_states([_Id(g) for g in goalies], keep):
+                    v, pl = self._goalie_week([g for g in goalies if g in there], ds)
+                    value += p_state * v
+                    plain += p_state * pl
+                out[k] = (ds, value, plain)
             self._g[key] = out
         return self._g[key]
+
+    def _goalie_week(self, goalies: list[int], ds: list[dt.date]) -> tuple[float, float]:
+        """(expected points with the minimum, without it) of these goalies over a week's days `ds`."""
+        s, m = self.s, self.m
+        if GOALIE_NIGHTS == "fill":
+            nights, plain = [], 0.0
+            for d in ds:
+                playing = []
+                for g in goalies:
+                    if d in s.team_days[s.team(g, m)]:
+                        p, x = s.odds(g, m, d), self.gx.get(g, 0.0)
+                        playing.append(((p * x, 0.0, p), g))
+                dist, mean_, _, _ = matchup._goalie_night(playing, 2)
+                nights.append(dist)
+                plain += mean_
+            return plain * matchup._at_least_nights(nights, 0, MIN_GOALIE_GAMES_PER_WEEK), plain
+        starts = []
+        for d in ds:
+            playing = sorted(((s.odds(g, m, d) * self.gx.get(g, 0.0), s.odds(g, m, d)) for g in goalies
+                              if d in s.team_days[s.team(g, m)]), reverse=True)[:2]
+            starts += [(prob, pts) for pts, prob in playing]
+        plain = sum(pts for _, pts in starts)
+        return plain * at_least([p for p, _ in starts], MIN_GOALIE_GAMES_PER_WEEK), plain
 
     def total(self, days) -> tuple[float, float]:
         """(expected points, variance) over `days`."""
@@ -524,8 +785,10 @@ def run_league(args: tuple) -> dict:
     league_no, seed, names, managed, price_all, *rest = args
     audit = bool(rest and rest[0])
     factor_table = rest[1] if len(rest) > 1 else None  # the "factors" variant's (shrink.fit_factors)
-    global SHARE_PRIOR
+    global SHARE_PRIOR, START_ODDS, GOALIE_NIGHTS
     SHARE_PRIOR = rest[2] if len(rest) > 2 else 0
+    START_ODDS = rest[3] if len(rest) > 3 else "share"
+    GOALIE_NIGHTS = rest[4] if len(rest) > 4 else "top2"
     s = Season()
     OPP_WEEKS.clear()
     rng = random.Random(seed * 1000 + league_no)
@@ -740,7 +1003,7 @@ class TenureBins:
         s, m = self.s, self.m
         if add.is_goalie:
             after = [g for g in self.goalies if g != drop.id] + [add.id]
-            weakest = min(after, key=lambda g: s.share(g, m) * self.gx.get(g, 0.0))
+            weakest = min(after, key=lambda g: s.vshare(g, m) * self.gx.get(g, 0.0))
             return tenure.GOALIE_BINS[0] if len(after) > matchup.MIN_GOALIES and weakest == add.id \
                 else tenure.GOALIE_BINS[1]
         mine = matchup.waiver_gap(add, self.levels, self.ctx, {})
@@ -1025,7 +1288,7 @@ def eb_factors(s: Season, at: dt.date, cands: list, this: list[dt.date], future:
             games = sum(1 for d in days if d in s.team_days[s.team(pid, at)]) / weeks
             if pid in s.goalie_ids:
                 starts = sum(1 for g in s.by_goalie[pid] if g.started and g.date < at)
-                var = shrink.goalie_rate_var(s.share(pid, at), gx.get(pid, 0.0), starts)
+                var = shrink.goalie_rate_var(s.vshare(pid, at), gx.get(pid, 0.0), starts)
             else:
                 var = 0.0 if goalies_only else shrink.skater_rate_var(xfp.get(pid, 0.0), s.played_games(pid, at))
             cache[pid] = (var, games)
@@ -1134,16 +1397,20 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
         goalies = [pid for pid in roster if pid in s.goalie_ids]
         if goalie_moves and goalies:
             gx = s.proj(at)[1]
-            weakest = min(goalies, key=lambda g: s.share(g, at) * gx.get(g, 0.0))
+            weakest = min(goalies, key=lambda g: s.vshare(g, at) * gx.get(g, 0.0))
             g_rp = RosterPlayer(weakest, str(weakest), s.team(weakest, at), ["G"])
             if len(goalies) > matchup.MIN_GOALIES:
                 spot_ids = spot_ids | {weakest}  # the spare goalie streams (GOALIE_STREAMING_SPOTS)
                 pairs_tried += [(a, g_rp) for a in fa_rp]
             free = [q for q in s.goalie_ids if q not in taken and q not in roster and s.share(q, at) > 0]
-            week = {q: s.share(q, at) * gx.get(q, 0.0) * len([d for d in this if d in s.team_days[s.team(q, at)]])
-                    for q in free}
+            if START_ODDS in LIVE_ODDS:  # this week's expected starts, as valued
+                week = {q: gx.get(q, 0.0) * sum(s.odds(q, at, d) for d in this if d in s.team_days[s.team(q, at)])
+                        for q in free}
+            else:
+                week = {q: s.share(q, at) * gx.get(q, 0.0) * len([d for d in this if d in s.team_days[s.team(q, at)]])
+                        for q in free}
             picked = set(sorted(free, key=lambda q: week[q], reverse=True)[:GOALIE_SHORTLIST[0]])
-            picked |= set(sorted(free, key=lambda q: s.share(q, at) * gx.get(q, 0.0), reverse=True)[:GOALIE_SHORTLIST[1]])
+            picked |= set(sorted(free, key=lambda q: s.vshare(q, at) * gx.get(q, 0.0), reverse=True)[:GOALIE_SHORTLIST[1]])
             for q in picked:
                 a = RosterPlayer(q, str(q), s.team(q, m), ["G"])
                 pairs_tried += [(a, d) for d in drops + [g_rp]]
@@ -1250,13 +1517,20 @@ def main() -> None:
     parser.add_argument("--share-prior", type=float, default=0.0,
                         help="goalie start shares: the last 10 blended with the season so far at this many games "
                              "(live: 4 games of a DFO prior); every variant and lazy manager")
+    parser.add_argument("--start-odds", choices=("share", "live", "live-b2b"), default="share",
+                        help="the valuation's goalie start odds: the last-10 share (default, as before) or the live "
+                             "bot's (engine/availability.goalie, LiveOdds; GOALIE_KEEP after this week); "
+                             "live-b2b: live with back-to-backs' second nights shared by 3+ goalies (second_night)")
+    parser.add_argument("--goalie-nights", choices=("top2", "fill"), default="top2",
+                        help="each night's goalies as valued: the two best expected (default) or whoever starts "
+                             "fills the slots (matchup._goalie_night, live since 2026-12-08)")
     args = parser.parse_args()
     reference = args.reference
     factors = json.load(open(args.factors)) if args.factors else None
     names = [reference] + [v for v in args.variants if v != reference and (factors or SHRINK_RULES.get(v) != "factors"
                                                                            or v in sys.argv)]
-    jobs = [(k, args.seed, names, args.teams, args.price, args.audit, factors, args.share_prior)
-            for k in range(args.leagues)]
+    jobs = [(k, args.seed, names, args.teams, args.price, args.audit, factors, args.share_prior, args.start_odds,
+             args.goalie_nights) for k in range(args.leagues)]
     results = {}
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for k, out in enumerate(pool.map(run_league, jobs)):
@@ -1264,7 +1538,8 @@ def main() -> None:
     teams = sorted({(k, t) for k, t, _ in results})
     n = len(teams)
     print(f"\n{args.leagues} leagues x 16 teams, 2025-26 replayed; each team managed alone, the others lazily; "
-          f"price {PRICE if args.price is None else args.price}")
+          f"price {PRICE if args.price is None else args.price}; goalie start odds {args.start_odds}, nights "
+          f"{args.goalie_nights}, share prior {args.share_prior:g}")
     print(f"{'variant':16}{'wins':>7}{'vs ' + reference:>16}{'+/- SE':>9}{'pts/wk':>9}{'adds':>7}"
           f"{'exits planned':>15}{'made':>6}")
     ref = [results[(k, t, reference)] for k, t in teams]
