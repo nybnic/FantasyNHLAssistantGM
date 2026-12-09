@@ -359,7 +359,7 @@
     }
   },
   "ir_noted": [],
-  "last_error": "2026-11-25",
+  "last_error": "2026-12-09",
   "matchup_shots": null,
   "news_checked": "2026-12-08",
   "pending": {
@@ -717,7 +717,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-09T06:02+00:00",
+    "at": "2026-12-09T06:04+00:00",
     "moves": [
       {
         "add": {
@@ -937,7 +937,7 @@
     "team": "Lazy Lew"
   },
   "standings_rows": [],
-  "telegram_offset": 929785093,
+  "telegram_offset": 929785094,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -1075,6 +1075,7 @@
       "8478109:ice time": "2026-11-16",
       "8478133:ice time": "2026-10-28",
       "8478133:promoted": "2026-11-19",
+      "8478173:ice time": "2026-12-09",
       "8478233:ice time": "2026-12-01",
       "8478366:promoted": "2026-10-17",
       "8478396:ice time": "2026-11-03",
@@ -7396,12 +7397,27 @@
         "value": -0.2252,
         "verdict": "-23 win-pts against the 9.6 an add costs: not yet worth one.",
         "why": "DFO moved up to the first line."
+      },
+      {
+        "date": "2026-12-09",
+        "id": 8478173,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Hayden Hodgson",
+        "positions": "RW",
+        "price": 0.0956,
+        "sent": true,
+        "team": "OTT",
+        "value": -0.1792,
+        "verdict": "-18 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "Ice time 8:46 a game in his last 3, up from 5:05. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
   "watch_score": [],
   "web_matchups": [],
-  "week_requested": false,
+  "week_requested": true,
   "weeks": {
     "1": {
       "midweek": "2026-10-04T13:51+00:00",
