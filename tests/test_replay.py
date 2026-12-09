@@ -309,3 +309,103 @@ def test_a_goalies_share_blends_the_last_10_with_the_season_so_far_only_with_a_p
     assert s.share(11, MON) == 1.0 and s.share(10, MON) == 0.0
     monkeypatch.setattr(replay, "SHARE_PRIOR", 4)
     assert s.share(11, MON) == pytest.approx((4 * 0.5 + 10) / 14) and s.share(10, MON) == pytest.approx(2 / 14)
+
+
+def _goalie_season(starters: list[int], at: dt.date):
+    """Team A's goalies 10 and 11: a game every other day before `at` (`starters`, oldest first, each
+    a win), one on `at` (11 starts it) and on the second and third days after it (a back-to-back).
+    Last season 10 started 41 games, 11 20, 9 none."""
+    G = replay.nhl_stats.GoalieGame
+    s = object.__new__(replay.Season)
+    s.by_skater, s._team = {}, {}
+    days = [at - dt.timedelta(days=2 * (len(starters) - i)) for i in range(len(starters))]
+    s.by_goalie = defaultdict(list)
+    for i, (d, pid) in enumerate(zip(days, starters)):
+        s.by_goalie[pid].append(G(pid, "", "A", "B", d, i, True, True, {"w": 1, "ga": 2, "sv": 27}, 29.0))
+    s.by_goalie[11].append(G(11, "", "A", "B", at, 99, True, True, {"w": 1, "ga": 2, "sv": 27}, 29.0))
+    s.starts = defaultdict(list, {"A": sorted((g.date, g.player_id) for gs in s.by_goalie.values() for g in gs)})
+    game_days = set(days) | {at, at + dt.timedelta(days=2), at + dt.timedelta(days=3)}
+    s.team_days = defaultdict(set, {"A": game_days})
+    s.sorted_days = {"A": sorted(game_days)}
+    s.goalie_ids = {10, 11}
+    last = [G(10, "", "A", "B", MON, k, True, True, {"sv": 27}, 29.0) for k in range(41)] + \
+           [G(11, "", "A", "B", MON, 100 + k, True, True, {"sv": 27}, 29.0) for k in range(20)]
+    return s, replay.LiveOdds(s, last)
+
+
+def test_live_start_odds_call_availability_with_the_replays_inputs(monkeypatch):
+    at = MON + dt.timedelta(days=21)
+    s, live = _goalie_season([10, 10, 11, 10, 10, 10, 11, 10, 10, 11], at)
+    monkeypatch.setattr(replay, "START_ODDS", "live")
+    s._live = live
+    av = replay.availability
+    # The prior: his starts last season / 82, blended with the last 10 as availability.start_share.
+    assert live.prior_share(10) == pytest.approx(41 / 82) and live.prior_share(9) is None
+    assert s.vshare(10, at) == pytest.approx((av.SHARE_PRIOR_GAMES * 41 / 82 + 7) / (av.SHARE_PRIOR_GAMES + 10))
+    assert s.share(10, at) == pytest.approx(0.7)  # the plain last-10 share stays for the lazy managers
+    # Tonight's starter (who did start on `at`) is confirmed, for tonight only.
+    assert s.odds(11, at, at) == av.CONFIRMED_START and s.odds(10, at, at) == pytest.approx(1 - av.CONFIRMED_START)
+    later = at + dt.timedelta(days=2)
+    # His own record: 10 won his last start 2 team games ago (his turn: OWN_START_ODDS ("W", 2) > 1).
+    form = live._day(at)["forms"][10]
+    assert (form.result, form.ago) == ("W", 2)
+    assert 1 - av.CONFIRMED_START < s.vshare(10, at) < s.odds(10, at, later) < av.CONFIRMED_START
+    # The night after a game, days ahead: the second night of a back-to-back, from his blended share.
+    b2b = at + dt.timedelta(days=3)
+    assert s.odds(10, at, b2b) == pytest.approx(av.second_of_back_to_back(s.vshare(10, at)), abs=1e-3)
+
+
+def test_live_start_odds_read_a_starter_missing_two_games_as_out_and_give_his_starts_away(monkeypatch):
+    at = MON + dt.timedelta(days=21)
+    # 10 started 6 of the 10 up to his last appearance, then missed the team's last two games.
+    starters = [10, 11, 10, 10, 11, 10, 11, 10, 11, 10, 11, 11]
+    s, live = _goalie_season(starters, at)
+    monkeypatch.setattr(replay, "START_ODDS", "live")
+    s._live = live
+    av = replay.availability
+    info, missed = live._day(at)["status"][10]
+    assert info.injury == "out" and missed == 2 and live._day(at)["status"][11][0] is None
+    team_starts = live._day(at)["starts"]["A"]
+    assert s.vshare(11, at) > av.start_share(11, at, None, team_starts, live.prior_share(11))  # his partner's starts
+    later = at + dt.timedelta(days=2)
+    assert s.odds(10, at, later) < av.start_share(10, later, info, team_starts, live.prior_share(10))
+    # The night he starts himself he isn't read as out.
+    _, live2 = _goalie_season(starters, at)
+    live2.starter_on[("A", at)] = 10
+    assert live2._day(at)["status"][10][0] is None
+
+
+def test_live_odds_lose_a_goalie_for_a_week_after_this_one_and_nights_can_fill_in(monkeypatch):
+    days = [MON + dt.timedelta(days=i) for i in range(14)]
+    s = _season({1: 4.0}, {1: "C"}, {"A": set(), "C": {days[0], days[2], days[8]}, "D": {days[1], days[9], days[11]}},
+                goalies=(10, 11, 12))
+    s.team = lambda pid, m: {1: "A", 10: "C", 11: "C", 12: "D"}[pid]
+    s._live = type("L", (), {"odds": lambda self, pid, at, d: 0.5})()  # the share _season gives
+    base = replay.Week(s, [1, 10, 11, 12], MON, days).goalie_weeks([10, 11, 12], days)
+    monkeypatch.setattr(replay, "START_ODDS", "live")
+    week = replay.Week(s, [1, 10, 11, 12], MON, days)
+    live = week.goalie_weeks([10, 11, 12], days)
+    assert live[0] == base[0]  # this week: everyone there
+    # The week after: each goalie there all week at GOALIE_KEEP's odds at its midpoint, or not at all.
+    keep = replay.availability.ahead(replay.availability.GOALIE_KEEP, (live[1][0][3] - MON).days, 1.0)
+    states = replay.matchup._goalie_states([replay._Id(g) for g in (10, 11, 12)], {g: keep for g in (10, 11, 12)})
+    parts = [(p, week._goalie_week([g for g in (10, 11, 12) if g in there], live[1][0])) for p, there in states]
+    assert keep < 1 and len(states) == 8
+    assert live[1][1] == pytest.approx(sum(p * v for p, (v, _) in parts)) and live[1][1] < base[1][1]
+    assert live[1][2] == pytest.approx(sum(p * pl for p, (_, pl) in parts)) and live[1][2] < base[1][2]
+    # "fill": a night's goalies as matchup._goalie_night counts them (whoever starts fills the slots).
+    monkeypatch.setattr(replay, "GOALIE_NIGHTS", "fill")
+    _, mean_, _, _ = replay.matchup._goalie_night([((0.5 * 9.0, 0.0, 0.5), 10), ((0.5 * 9.0, 0.0, 0.5), 11)], 2)
+    value, plain = week._goalie_week([10, 11], [days[0]])
+    assert plain == pytest.approx(mean_) == pytest.approx(9.0) and value == 0.0  # one night can't make 3 starts
+
+
+def test_a_back_to_backs_second_night_is_shared_by_share_with_three_goalies():
+    av = replay.availability
+    # Two goalies: the live rule exactly.
+    assert replay.second_night(0.6, [0.4]) == pytest.approx(av.second_of_back_to_back(0.6))
+    # Three: the team's odds add up to 1, and a third goalie stays near his share (live: ~0.85).
+    shares = [0.6, 0.35, 0.05]
+    odds = [replay.second_night(x, shares[:i] + shares[i + 1:]) for i, x in enumerate(shares)]
+    assert sum(odds) == pytest.approx(1.0)
+    assert odds[2] < 0.15 < av.second_of_back_to_back(0.05) and odds[0] == pytest.approx(av.second_of_back_to_back(0.6), abs=0.05)
