@@ -22,6 +22,7 @@ import math
 import statistics as st
 
 from config.league import MY_TEAM
+from engine.matchup import MARGIN_REALIZES
 from league import weeks
 from state import gm_state
 
@@ -97,6 +98,11 @@ def report(rows: list[dict]) -> list[str]:
         out.append(f"  per add (x the week left), within weeks: {fit[0]:+.1f} +/- {fit[1]:.1f} pts")
     if fit := slope(rows, "adds"):
         out.append(f"  per add (count), within weeks: {fit[0]:+.1f} +/- {fit[1]:.1f} pts")
+    # How a projected point of team strength shows up, within weeks (a matchup's margin is the
+    # difference of two: P(win) reads it at matchup.MARGIN_REALIZES; check_sigma --decompose).
+    if fit := slope(rows, "ours"):
+        out.append(f"  a projected point shows up as {1 + fit[0]:.2f} +/- {fit[1]:.2f} pts, within weeks "
+                   f"(P(win) reads {MARGIN_REALIZES:.2f})")
     if (r := persistence(rows)) is not None:
         out.append(f"  a team's miss vs its other weeks' (team effect): correlation {r:+.2f}")
     return out
