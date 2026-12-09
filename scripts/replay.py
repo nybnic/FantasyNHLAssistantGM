@@ -54,13 +54,20 @@ ignores the other teams' pickups); no IR slots; lineups set knowing who plays.
     python -m scripts.replay --variants "ramp 1.0" "switch" "spots 2"
     python -m scripts.replay --variants "live price" "pace 0.08" --reference "live price"
     python -m scripts.replay --variants "pace 0.08 k2" --reference "pace 0.08 k2" --audit
+    # the optimizer's curse (scripts/shrink.py): fit the parts' factors on one seed, apply on another
+    python -m scripts.replay --leagues 8 --seed 11 --variants "tenure daily" "tenure daily eb" \\
+        "tenure daily goalie half" --reference "tenure daily" --audit --fit-factors f11.json
+    python -m scripts.replay --leagues 8 --seed 23 --variants "tenure daily" "tenure daily factors" \\
+        --reference "tenure daily" --audit --factors f11.json
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import math
 import random
+import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from statistics import mean
@@ -73,6 +80,7 @@ from engine import addprice, availability, matchup, tenure
 from league.roster import RosterPlayer
 from model.projections import aged, project_goalie, project_skater
 from scripts.backtest import history_of
+from scripts import shrink
 from scripts.check_sigma import POS, TARGET, draft, load
 
 SLOTS = {"C": 2, "LW": 2, "RW": 2, "D": 4}
@@ -147,14 +155,30 @@ VARIANTS = {
     "tenure daily last half": ("tenure", 3, 0.5, ("pace", 0.08, 2.0)),
     "tenure daily last free": ("tenure", 3, 0.5, ("pace", 0.08, 2.0)),
     "tenure daily weekend half": ("tenure", 3, 0.5, ("pace", 0.08, 2.0)),
+    # The optimizer's curse (review finding 2, 2026-12-09): the plan makes the best of many noisy
+    # values, so the ones it acts on run high, unevenly by part and kind. Each move's gain points
+    # are shrunk by part before its value is read (scripts/shrink.py); the price rule stays pacing.
+    # "factors": each part's realization slope by move kind, fit on another seed's audit (--factors);
+    # "eb": x S^2 / (S^2 + N^2), the move's noise from games of evidence and goalie start shares;
+    # "goalie half": later points of a move with a goalie in it x 0.5 (a crude control).
+    "tenure daily factors": ("tenure", 3, 0.5, ("pace", 0.08, 2.0)),
+    "tenure daily eb": ("tenure", 3, 0.5, ("pace", 0.08, 2.0)),
+    "tenure daily goalie half": ("tenure", 3, 0.5, ("pace", 0.08, 2.0)),
+    # Added after seed 11's audit (goalie for goalie realized ~0.5-0.6 of every part, skater swaps ~1):
+    # "eb" with the goalies' start-share and per-start noise only; skater swaps unshrunk. In sample on
+    # seed 11, so judged on the other seeds.
+    "tenure daily eb goalies": ("tenure", 3, 0.5, ("pace", 0.08, 2.0)),
 }
+SHRINK_RULES = {"tenure daily factors": "factors", "tenure daily eb": "eb", "tenure daily goalie half": "goalie half",
+                "tenure daily eb goalies": "eb goalies"}
+RANKS = 5  # the audit's winner's-curse table: the Monday's best moves with no add shared, on a frozen roster
 # The days after each Monday a variant also decides on, with the week's adds left (Thursday: MIDWEEK).
 MIDWEEK_DAY = 3
 DECISION_DAYS = {**{name: (MIDWEEK_DAY,) for name in ("tenure midweek", "tenure full ahead midweek",
                                                        "tenure stream ahead midweek")},
                  **{name: (1, 2, 3, 4, 5, 6) for name in ("tenure daily", "tenure daily shrink", "tenure daily met",
                                                           "tenure daily last half", "tenure daily last free",
-                                                          "tenure daily weekend half")}}
+                                                          "tenure daily weekend half", *SHRINK_RULES)}}
 MIDWEEK = set(DECISION_DAYS)
 # This week's margin as it realizes, by the days left to play (check_sigma --from-day, 16 leagues,
 # 2025-26 / 2024-25: 0.91 / 0.81, 0.91 / 0.76, 0.91 / 0.79, 0.87 / 0.81, 0.85 / 0.76, 0.87 / 0.88 from
@@ -490,6 +514,7 @@ def run_league(args: tuple) -> dict:
     variant), and with `audit` each move's predicted parts and what it brought (realized)."""
     league_no, seed, names, managed, price_all, *rest = args
     audit = bool(rest and rest[0])
+    factor_table = rest[1] if len(rest) > 1 else None  # the "factors" variant's (shrink.fit_factors)
     s = Season()
     OPP_WEEKS.clear()
     rng = random.Random(seed * 1000 + league_no)
@@ -525,6 +550,11 @@ def run_league(args: tuple) -> dict:
             exits = {}  # add -> the Monday his planned exit is due
             mine_taken = set(drafted)
             made, by_week, scores = [], [], []  # the audit's moves, rosters and scores by week
+            ranked = []  # the audit's Monday candidates by rank: (week, roster, records)
+            rule_s = SHRINK_RULES.get(name)
+            if rule_s == "factors" and not factor_table:
+                raise SystemExit(f"{name} needs --factors (a table from --fit-factors on another seed)")
+            spec = None if rule_s is None else (rule_s, factor_table)
             for w, m in enumerate(mondays):
                 if w:  # forced like the lazy managers: a goalie who lost his role
                     for i, pid in enumerate(list(roster)):
@@ -536,15 +566,19 @@ def run_league(args: tuple) -> dict:
                 cap = math.ceil(REGULAR_ADDS * (w + 1) / n_weeks) if fixed else REGULAR_ADDS
                 price = rule if fixed else None
                 week_adds = 0
-                for _ in range(2):
+                for i_move in range(2):
                     if used >= cap or price == math.inf:
                         break
                     leaving = {pid for pid, due in exits.items() if due <= m}
                     collect = {} if price is None else None
                     parts = {} if audit else None
+                    ranks = [] if audit and i_move == 0 else None
                     move = best_move(s, roster, m, w, t, pairs, lazy_by_week, mine_taken, keep_rule, spots,
                                      discount, n_weeks, used, EXITS.get(name), price if price is not None else PRICE,
-                                     leaving, name not in SKATERS_ONLY, collect, parts, name in WHOLE_SCHEDULE)
+                                     leaving, name not in SKATERS_ONLY, collect, parts, name in WHOLE_SCHEDULE,
+                                     shrink_spec=spec, ranks=ranks)
+                    if ranks:
+                        ranked.append((w, *ranks[0]))
                     if price is None:  # the Monday's price, before its first move
                         tops.append((w, *collect.get("top", (None, None))))
                         price = monday_price(rule, used, w, n_weeks, picks, collect if rule[0] == "live" else None)
@@ -584,7 +618,7 @@ def run_league(args: tuple) -> dict:
                         move = best_move(s, roster, m, w, t, pairs, lazy_by_week, mine_taken | this_week, keep_rule,
                                          spots, discount, n_weeks, used, None, price, (), name not in SKATERS_ONLY,
                                          None, parts, True, day=day, banked=banked,
-                                         realizes=realizes)
+                                         realizes=realizes, shrink_spec=spec)
                         if move is None or move[0] < price:
                             break
                         _, add, drop, _ = move
@@ -605,6 +639,9 @@ def run_league(args: tuple) -> dict:
                 scores.append(score)
             moves = realized(s, made, by_week, mondays, scores, [lazy_score[w][pairs[w][t]] for w in range(n_weeks)]) \
                 if audit else None
+            if audit:
+                moves = {"moves": moves, "ranks": [r for w, roster_w, recs in ranked
+                                                   for r in frozen_realized(s, roster_w, mondays, w, recs)]}
             out[(t, name)] = (wins, pts / n_weeks, used, planned, done, prices, tops, moves)
         print(f"league {league_no + 1}: team {t + 1}/{managed} done", flush=True)
     return out
@@ -733,10 +770,16 @@ def swap_kind(s: Season, add: int, drop: int) -> str:
     return "forward, other position"
 
 
+def kind_of(s: Season, add: int, drop: int) -> str:
+    """shrink.MOVE_KINDS: a goalie in it which way, else whether the skaters share a position."""
+    add_g, drop_g = add in s.goalie_ids, drop in s.goalie_ids
+    return shrink.move_kind(add_g, drop_g, None if add_g else s.position[add], None if drop_g else s.position[drop])
+
+
 def predicted_parts(s: Season, m: dt.date, add, drop, keep: float | None, gain: dict, week_gain: float,
                     now: float, future: list[dt.date], ahead: list, weeks_after: int, later_weight: float,
                     hold_days: int, value: float, bin_: str = "", table: dict | None = None,
-                    mode: str = "survival") -> dict:
+                    mode: str = "survival", value_raw: float | None = None) -> dict:
     """The audit's record of a move as the valuation saw it on its Monday (the full hold:
     planned exits aside): points this week, in each week ahead as counted, and later
     (keep share, hold and LONG_RUN_DISCOUNT applied), the 6-week rate behind them, the
@@ -753,7 +796,8 @@ def predicted_parts(s: Season, m: dt.date, add, drop, keep: float | None, gain: 
             "rate": sum(gain.get(d, 0.0) for d in future) / (len(future) / 7) if future else 0.0,
             "weeks_later": max(weeks_after - len(ahead), 0), "keep": keep, "hold_weeks": hold_days / 7,
             "bin": bin_,
-            "kind": swap_kind(s, add.id, drop.id),
+            "kind": swap_kind(s, add.id, drop.id), "move_kind": kind_of(s, add.id, drop.id),
+            "value_raw": value if value_raw is None else value_raw,
             "edge": (games(add.id) - games(drop.id)) / (len(future) / 7) if future else 0.0}
 
 
@@ -781,6 +825,21 @@ def realized(s: Season, made: list, rosters: list[list[int]], mondays: list[dt.d
                 break
         out.append({**parts, "week": w, "weeks_left": len(mondays) - w, "held": len(by_week),
                     "real": by_week, "real_wins": wins})
+    return out
+
+
+def frozen_realized(s: Season, roster: list[int], mondays: list[dt.date], w: int, recs: list[dict]) -> list[dict]:
+    """The winner's-curse check: each of a Monday's best candidates (made or not) against the roster
+    as it was that Monday, frozen: its real points this week and the next two, the swap made vs not.
+    No tenure, no other moves: the estimate's own error, by its rank among the candidates."""
+    out = []
+    for j in range(w, min(w + 3, len(mondays))):
+        base = actual(s, roster, mondays[j])
+        for r in recs:
+            swapped = [r["add"] if p == r["drop"] else p for p in roster]
+            r.setdefault("real", []).append(actual(s, swapped, mondays[j]) - base)
+    for r in recs:
+        out.append({**r, "real": (r.get("real", []) + [0.0] * 3)[:3], "weeks": min(3, len(mondays) - w)})
     return out
 
 
@@ -884,12 +943,106 @@ def audit_report(name: str, records: list[dict]) -> str:
     return "\n".join(out)
 
 
+def curse_report(name: str, records: list[dict], ranks: list[dict]) -> str:
+    """The optimizer's curse (review finding 2): how each part of the moves made comes true, by
+    move kind (ratio of means and the slope through the origin, shrink.slope), and the Monday's
+    best candidates by rank against a frozen roster (made or not, no tenure): the winner's curse
+    is the best's realized share falling below the runners-up's."""
+    out = [f"\n## The optimizer's curse: {name}, {len(records)} moves", "",
+           "Parts by move kind: n; predicted / realized points a move (ratio; slope)"]
+    out.append(f"  {'':26}{'n':>6}" + "".join(f"{c:>24}" for c in shrink.COMPONENTS))
+    for kind in ("all",) + shrink.MOVE_KINDS:
+        rs = records if kind == "all" else [r for r in records if r.get("move_kind") == kind]
+        if not rs:
+            continue
+        cells = []
+        for c in shrink.COMPONENTS:
+            pr = [shrink.parts_of(r)[c] for r in rs]
+            p, x = mean(a for a, _ in pr), mean(b for _, b in pr)
+            cells.append(f"{p:+6.2f}/{x:+6.2f} ({_ratio(x, p).strip():>5};{shrink.slope([a for a, _ in pr], [b for _, b in pr]):5.2f})")
+        out.append(f"  {kind:26}{len(rs):6}" + "".join(f"{cell:>24}" for cell in cells))
+    if records and "value_raw" in records[0]:
+        out.extend(["", "In wins by the raw value (unshrunk): n, raw value, value as ranked, wins added (SE)"])
+        for lo, hi in ((-9, 0.1), (0.1, 0.2), (0.2, 0.4), (0.4, 9)):
+            rs = [r for r in records if lo <= r["value_raw"] < hi]
+            if rs:
+                x, se = _mean_se([r["real_wins"] for r in rs])
+                out.append(f"  raw {max(lo, 0):.1f}-{hi if hi < 9 else '':<4}{len(rs):7}{mean(r['value_raw'] for r in rs):8.3f}"
+                           f"{mean(r['value'] for r in rs):8.3f}{x:+8.3f}{se:7.3f}")
+    if ranks:
+        out.extend(["", "Monday's best candidates by rank (no add shared), on the Monday's roster frozen: predicted / "
+                        "realized points (ratio), this week, +1, +2, and all three (SE of the realized sum)"])
+        groups = [("rank 1", lambda r: r["rank"] == 1), ("ranks 2-5", lambda r: r["rank"] > 1)] + \
+                 [(f"rank {k}", (lambda k: lambda r: r["rank"] == k)(k)) for k in range(2, RANKS + 1)] + \
+                 [(f"rank 1, {kind}", (lambda kind: lambda r: r["rank"] == 1 and r["kind"] == kind)(kind))
+                  for kind in shrink.MOVE_KINDS] + \
+                 [(f"ranks 2-5, {kind}", (lambda kind: lambda r: r["rank"] > 1 and r["kind"] == kind)(kind))
+                  for kind in shrink.MOVE_KINDS]
+        for label, keep in groups:
+            rs = [r for r in ranks if keep(r) and r["weeks"] == 3]
+            if len(rs) < 2:
+                continue
+            cells = []
+            for i in range(3):
+                p, x = mean(r["pred"][i] for r in rs), mean(r["real"][i] for r in rs)
+                cells.append(f"{p:+6.2f}/{x:+6.2f} ({_ratio(x, p).strip()})")
+            p, (x, se) = mean(sum(r["pred"]) for r in rs), _mean_se([sum(r["real"]) for r in rs])
+            out.append(f"  {label:38}{len(rs):6}" + "".join(f"{c:>22}" for c in cells)
+                       + f"   all {p:+6.2f}/{x:+6.2f} ({se:.2f}) ratio {_ratio(x, p).strip()}")
+    return "\n".join(out)
+
+
 GOALIE_SHORTLIST = (4, 3)  # free agent goalies tried: the best by this week's points, by points a start x share
+UNSHRUNK = (1.0, 1.0, 1.0, 1.0)  # a move's parts as valued: this week, week +1, week +2, later
+
+
+def eb_factors(s: Season, at: dt.date, cands: list, this: list[dt.date], future: list[dt.date],
+               goalies_only: bool = False) -> dict[tuple[int, int], float]:
+    """Variant "eb": each candidate's shrink S^2 / (S^2 + N^2) (shrink.eb_factor). N^2: the noise
+    of its gain a week (shrink.move_noise) from the add's and the drop's rate noise (a skater's
+    games of evidence, a goalie's start share and starts) over their team games a week; S^2: the
+    candidates' mean square rate a week less their mean noise (shrink.signal_var), skater swaps and
+    goalie moves apart, over the candidates with a positive rate (all of the class if under 3).
+    `goalies_only` ("eb goalies"): only the goalies' noise counts and skater swaps keep 1."""
+    xfp, gx = s.proj(at)
+    days = future or this
+    weeks = len(days) / 7 or 1.0
+    cache = {}
+
+    def player(pid: int) -> tuple[float, float]:  # (rate noise a game, team games a week)
+        if pid not in cache:
+            games = sum(1 for d in days if d in s.team_days[s.team(pid, at)]) / weeks
+            if pid in s.goalie_ids:
+                starts = sum(1 for g in s.by_goalie[pid] if g.started and g.date < at)
+                var = shrink.goalie_rate_var(s.share(pid, at), gx.get(pid, 0.0), starts)
+            else:
+                var = 0.0 if goalies_only else shrink.skater_rate_var(xfp.get(pid, 0.0), s.played_games(pid, at))
+            cache[pid] = (var, games)
+        return cache[pid]
+
+    rows = []
+    for a, d, week_gain, gain in cands:
+        rate = sum(gain.get(x, 0.0) for x in future) / weeks if future else week_gain / weeks
+        noise = shrink.move_noise(*player(a.id), *player(d.id))
+        rows.append(((a.id, d.id), shrink.move_kind(a.id in s.goalie_ids, d.id in s.goalie_ids) in shrink.GOALIE_KINDS,
+                     rate, noise))
+    out = {}
+    for goalie in (False, True):
+        group = [r for r in rows if r[1] == goalie]
+        if goalies_only and not goalie:
+            out.update({key: 1.0 for key, *_ in group})
+            continue
+        basis = [r for r in group if r[2] > 0]
+        basis = basis if len(basis) >= 3 else group
+        signal = shrink.signal_var([r[2] for r in basis], [r[3] for r in basis])
+        out.update({key: shrink.eb_factor(signal, noise) for key, _, _, noise in group})
+    return out
 
 
 def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, discount, n_weeks, used,
               exit_rule=None, price=PRICE, leaving=(), goalie_moves=True, collect=None, parts=None,
-              whole=False, table=None, day=None, banked=(0.0, 0.0), realizes=None):
+              whole=False, table=None, day=None, banked=(0.0, 0.0), realizes=None,
+              shrink_spec=None, ranks=None):
     """(value, add, drop, exit Monday or None) of the best swap this Monday, valued as
     matchup.candidate_moves does. `exit_rule`: EXITS; `leaving`: players whose planned exit is due,
     offered as drops too; `goalie_moves`: goalies added and dropped too, never below MIN_GOALIES.
@@ -900,7 +1053,10 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
     over the whole season left (WHOLE_SCHEDULE); `table`: the tenure curves for keep rule
     "tenure" (default engine.tenure.SURVIVAL). `day`: a mid-week decision (MIDWEEK): projected
     from that day over the week's days left, with `banked` (mine, the opponent's) points so far.
-    `realizes`: this week's margin of the days left read at this share (SHRINK; default MARGIN_REALIZES)."""
+    `realizes`: this week's margin of the days left read at this share (SHRINK; default MARGIN_REALIZES).
+    `shrink_spec`: (SHRINK_RULES' rule, the factors table) to shrink each move's gain by part before its
+    value is read (scripts/shrink.py); `ranks`: a list given (roster, the best RANKS candidates with no
+    add shared: their values and predicted points this week and the next two), for the audit."""
     at = day or m
     xfp = s.proj(at)[0]
     this = [at + dt.timedelta(days=i) for i in range((m + dt.timedelta(days=7) - at).days)]
@@ -974,15 +1130,21 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
                 pairs_tried += [(a, d) for d in drops + [g_rp]]
         best, pool, detail = None, [], None
         bins = TenureBins(s, at, roster, mine_rp, levels, ctx)
+        cands = []
         for a, d in pairs_tried:
             week_gain = sum(mine.gain(a.id, d.id, this).values())
             if week_gain < -matchup.MAX_WEEK_COST:
                 continue
-            gain = mine.gain(a.id, d.id, future)
-            bin_ = bins.of(a, d)
+            cands.append((a, d, week_gain, mine.gain(a.id, d.id, future)))
+        rule_s, factor_table = shrink_spec or (None, None)
+        ahead_days = [w_.days for w_ in ahead]
+        eb = eb_factors(s, at, cands, this, future, rule_s == "eb goalies") if rule_s in ("eb", "eb goalies") else {}
+
+        def value_of(a, d, week_gain, gain, bin_, f):
+            g = gain if f == UNSHRUNK else shrink.scale_gain(gain, ahead_days, f)
             if keep_rule in TENURE_RULES:
                 keep, exit_k = None, None
-                ahead_wins, _, later = tenure_after(gain, m, future, ahead, later_weight, bin_, table,
+                ahead_wins, _, later = tenure_after(g, m, future, ahead, later_weight, bin_, table,
                                                     TENURE_RULES[keep_rule])
                 after = sum(ahead_wins) + later_weight * later
             else:
@@ -990,27 +1152,53 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
                 saved_discount = matchup.LONG_RUN_DISCOUNT
                 matchup.LONG_RUN_DISCOUNT = discount
                 try:
-                    after, exit_k = best_exit(gain, future, ahead, weeks_after, later_weight, hold_days, keep,
+                    after, exit_k = best_exit(g, future, ahead, weeks_after, later_weight, hold_days, keep,
                                               exit_rule, price)
                 finally:
                     matchup.LONG_RUN_DISCOUNT = saved_discount
-            now = matchup._phi((margin_now + week_gain) / sd_now) - matchup._phi(margin_now / sd_now)
-            value = now + after
+            now = matchup._phi((margin_now + f[0] * week_gain) / sd_now) - matchup._phi(margin_now / sd_now)
+            return now + after, now, after, keep, exit_k
+
+        scored = []
+        for a, d, week_gain, gain in cands:
+            bin_ = bins.of(a, d)
+            kind = kind_of(s, a.id, d.id)
+            f = (UNSHRUNK if rule_s is None else shrink.factors_for(factor_table, kind) if rule_s == "factors"
+                 else shrink.goalie_half(kind) if rule_s == "goalie half" else (eb[(a.id, d.id)],) * 4)
+            value, now, after, keep, exit_k = value_of(a, d, week_gain, gain, bin_, f)
             pool.append([round(week_gain, 2), round(after / later_weight, 2), a.id, d.id, value])
+            if ranks is not None:
+                scored.append((value, a, d, week_gain, gain, kind, bin_, f))
             if best is None or value > best[0]:
                 best = (value, a.id, d.id, None if exit_k is None else m + dt.timedelta(days=7 * (exit_k + 1)))
-                detail = (a, d, keep, gain, week_gain, now, bin_)
+                detail = (a, d, keep, gain, week_gain, now, bin_, f)
         if parts is not None and detail:
+            raw = value_of(detail[0], detail[1], detail[4], detail[3], detail[6], UNSHRUNK) \
+                if detail[7] != UNSHRUNK else None
             saved_discount = matchup.LONG_RUN_DISCOUNT
             matchup.LONG_RUN_DISCOUNT = discount
             try:
-                parts.update(predicted_parts(s, m, *detail[:6], future, ahead, weeks_after, later_weight,
-                                             hold_days, best[0], bin_=detail[6],
+                parts.update(predicted_parts(s, m, *detail[:5], raw[1] if raw else detail[5], future, ahead,
+                                             weeks_after, later_weight, hold_days, best[0], bin_=detail[6],
                                              table=(table if table is not None else tenure.SURVIVAL)
                                              if keep_rule in TENURE_RULES else None,
-                                             mode=TENURE_RULES.get(keep_rule, "survival")))
+                                             mode=TENURE_RULES.get(keep_rule, "survival"),
+                                             value_raw=raw[0] if raw else None))
+                parts["factors"] = list(detail[7])
             finally:
                 matchup.LONG_RUN_DISCOUNT = saved_discount
+        if ranks is not None:
+            recs, adds = [], set()
+            for value, a, d, week_gain, gain, kind, bin_, f in sorted(scored, key=lambda x: -x[0]):
+                if a.id in adds:
+                    continue
+                adds.add(a.id)
+                pts = [week_gain] + [sum(gain.get(x, 0.0) for x in days) for days in ahead_days] + [0.0, 0.0]
+                recs.append({"rank": len(recs) + 1, "add": a.id, "drop": d.id, "kind": kind, "value": value,
+                             "pred": pts[:3], "factors": list(f)})
+                if len(recs) >= RANKS:
+                    break
+            ranks.append((list(roster), recs))
     finally:
         matchup.STREAMING_SPOTS, matchup.KEEP_RAMP = saved
     if collect is not None:
@@ -1034,10 +1222,15 @@ def main() -> None:
     parser.add_argument("--reference", default=REFERENCE, help="the variant the others are compared with")
     parser.add_argument("--audit", action="store_true",
                         help="each variant's moves: predicted parts vs what they brought, tenure (audit_report)")
+    parser.add_argument("--factors", help="variant \"tenure daily factors\": a table from --fit-factors (another seed)")
+    parser.add_argument("--fit-factors", help="with --audit: write the reference's part factors by move kind here (JSON)")
+    parser.add_argument("--dump", help="write each team's results and the audit's records here (JSON)")
     args = parser.parse_args()
     reference = args.reference
-    names = [reference] + [v for v in args.variants if v != reference]
-    jobs = [(k, args.seed, names, args.teams, args.price, args.audit) for k in range(args.leagues)]
+    factors = json.load(open(args.factors)) if args.factors else None
+    names = [reference] + [v for v in args.variants if v != reference and (factors or SHRINK_RULES.get(v) != "factors"
+                                                                           or v in sys.argv)]
+    jobs = [(k, args.seed, names, args.teams, args.price, args.audit, factors) for k in range(args.leagues)]
     results = {}
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for k, out in enumerate(pool.map(run_league, jobs)):
@@ -1087,7 +1280,20 @@ def main() -> None:
                   f" over 0.12 {sum(x >= 0.12 for x in sec) / len(sec):.0%}")
     if args.audit:
         for name in names:
-            print(audit_report(name, [x for k, t in teams for x in results[(k, t, name)][7] or []]))
+            records = [x for k, t in teams for x in results[(k, t, name)][7]["moves"]]
+            print(audit_report(name, records))
+            print(curse_report(name, records, [x for k, t in teams for x in results[(k, t, name)][7]["ranks"]]))
+        if args.fit_factors:
+            table = shrink.fit_factors([x for k, t in teams for x in results[(k, t, reference)][7]["moves"]])
+            json.dump(table, open(args.fit_factors, "w"), indent=1)
+            print(f"\nfactors by move kind ({reference}, seed {args.seed}) -> {args.fit_factors}: {table}")
+    if args.dump:
+        json.dump({"seed": args.seed, "reference": reference,
+                   "teams": {name: [list(results[(k, t, name)][:5]) for k, t in teams] for name in names},
+                   "audit": {name: results[(teams[0][0], teams[0][1], name)][7] and
+                             {"moves": [x for k, t in teams for x in results[(k, t, name)][7]["moves"]],
+                              "ranks": [x for k, t in teams for x in results[(k, t, name)][7]["ranks"]]}
+                             for name in names}}, open(args.dump, "w"))
 
 
 if __name__ == "__main__":
