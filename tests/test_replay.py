@@ -285,3 +285,27 @@ def test_last_day_variants_lower_only_that_days_price():
     assert replay.day_price("tenure daily", 6, 0.12) == 0.12
     assert all(replay.DECISION_DAYS[v] == (1, 2, 3, 4, 5, 6) for v in replay.LAST_DAY_PRICE)
     assert set(replay.LAST_DAY_PRICE) <= set(replay.VARIANTS) and set(replay.LAST_DAY_PRICE) <= replay.WHOLE_SCHEDULE
+
+
+def test_the_winners_curse_check_scores_each_candidate_on_the_mondays_roster_frozen():
+    # C slots 2: 1 and 2 play; candidate 9 (C) for 2. Week 1: 9 scores 7 for 2's 2; week 2: 9 scores 1 for 2's 3.
+    nxt, after = MON + dt.timedelta(days=7), MON + dt.timedelta(days=14)
+    points = {(1, MON): 5.0, (2, MON): 2.0, (9, MON): 7.0, (1, nxt): 5.0, (2, nxt): 3.0, (9, nxt): 1.0}
+    s = _season({1: 5.0, 2: 3.0, 9: 4.0}, {1: "C", 2: "C", 9: "C"}, {}, points)
+    s._proj.update({nxt: s._proj[MON], after: s._proj[MON]})
+    recs = [{"rank": 1, "add": 9, "drop": 2, "kind": "skater, same position", "pred": [4.0, 1.0, 0.0]}]
+    out = replay.frozen_realized(s, [1, 2], [MON, nxt, after], 0, recs)
+    assert out[0]["real"] == [5.0, -2.0, 0.0] and out[0]["weeks"] == 3
+    assert replay.frozen_realized(s, [1, 2], [MON, nxt, after], 2, [dict(recs[0])])[0]["weeks"] == 1
+    assert replay.kind_of(s, 9, 2) == "skater, same position"
+    assert set(replay.SHRINK_RULES) <= set(replay.VARIANTS) and set(replay.SHRINK_RULES) <= replay.WHOLE_SCHEDULE
+
+
+def test_a_goalies_share_blends_the_last_10_with_the_season_so_far_only_with_a_prior(monkeypatch):
+    s = object.__new__(replay.Season)
+    s.team = lambda pid, m: "A"
+    # 20 starts: goalie 10 took the first 10, goalie 11 the last 10.
+    s.starts = defaultdict(list, {"A": [(MON - dt.timedelta(days=30 - i), 10 if i < 10 else 11) for i in range(20)]})
+    assert s.share(11, MON) == 1.0 and s.share(10, MON) == 0.0
+    monkeypatch.setattr(replay, "SHARE_PRIOR", 4)
+    assert s.share(11, MON) == pytest.approx((4 * 0.5 + 10) / 14) and s.share(10, MON) == pytest.approx(2 / 14)
