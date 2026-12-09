@@ -5,7 +5,7 @@ untested because the projections weren't archived (model/CLAUDE.md):
 `PROJECTION_WEIGHT` 0.5 (the DFO / history blend), newcomers taking DFO whole
 with an implied PP time, and durability = DFO projected GP. The preseason set
 (`data/projections/dfo_<date>.json`, kept by `clients.dfo_projections.fetch`;
-also in the private data repo, `dfo_projections/<year>/`) is now scored on the
+also in the private data repo, `dfo_projections/`) is now scored on the
 season it projected. Out of sample: the priors use only past seasons and that
 file. Scored as of a date (default today), on the games before it.
 
@@ -535,7 +535,7 @@ def main_() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--asof", type=dt.date.fromisoformat, default=dt.date.today(),
                         help="score the games before this date (default today)")
-    parser.add_argument("--archive", help="the private data repo (dfo_projections/<year>/ inside)")
+    parser.add_argument("--archive", help="the private data repo (dfo_projections/ inside)")
     parser.add_argument("--projections", help="a DFO snapshot file (clients.dfo_projections.parse output)")
     args = parser.parse_args()
     season = current_season_id(args.asof)
