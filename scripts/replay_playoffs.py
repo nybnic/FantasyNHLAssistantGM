@@ -55,9 +55,25 @@ win 0.016 of the pool, playoff weeks 0.063 / 0.046 / 0.029, 2.86x a regular week
     python -m scripts.replay_playoffs --derive data/po/derive_97.json
     python -m scripts.replay_playoffs --leagues 16 --seed 11 --workers 2 --derived 3 --out data/po/main_11.json
     python -m scripts.replay_playoffs --report data/po/main_11.json data/po/main_23.json
+    python -m scripts.replay_playoffs --leagues 16 --seed 61 --open-pool --variants "tenure daily" "playoffs xD" "playoffs x2"
 
 About 4 s a team-season on one core; a managed-field league with 5 variants is 96 team-seasons
 (16 leagues on 2 workers ~1 hour).
+
+Result (2026-12-09), paired against "tenure daily", the prize share a season (+/- SE):
+- managed field, seeds 11 / 23 (32 leagues, 512 teams; the reference: playoffs 24%, title 1.2%,
+  prize 0.017, a weak team as its pool is thinner): x2 +0.005 (0.003), x4 +0.003 (0.004), x3
+  ("xD") +0.011 (0.004), standings +0.006 (0.003); the smoothed prize +0.000 / +0.000 / +0.002 /
+  +0.001 (0.002-0.003). Every variant won more titles than the reference (xD 14 gained, 1 lost).
+- the confirmation, set before it ran (seeds 37 / 51, 32 new leagues): x3 +0.004 (0.006) / -0.000
+  (0.005), standings +0.007 (0.007) / +0.002 (0.004); smoothed -0.002 / -0.001 and -0.002 / +0.003.
+- all 64 leagues: x3 +0.006 (0.003), smoothed +0.000 (0.002), playoffs -1.5 pts, title +1.6 pts,
+  regular-season wins -0.13 (0.05), adds 29.0 + 1.0 vs 28.8 + 1.2; standings +0.005 (0.003),
+  smoothed +0.001 (0.002), wins -0.00 (0.04).
+- open pool (--open-pool, seed 61, 16 leagues; the reference an average team: playoffs 53%, title
+  8.6%, prize 0.072): x2 +0.005 (0.009), x3 -0.007 (0.009); smoothed +0.001 / -0.002 (0.005).
+None gains 2 SE on the leagues it wasn't first seen on; the first seeds' title gains didn't
+come back. The playoff weeks at the weight of ordinary later weeks stay.
 
 Simplifications: replay.py's (single NHL positions, no IR slots, lineups set knowing who plays,
 decisions against a field that doesn't react), and here: 19 regular-season matchups (not 23);
@@ -510,7 +526,8 @@ def manage(L: League, field: Field, t: int, name: str, derived: float, bracket: 
 def run_league(args: tuple) -> dict:
     """One league: each managed team under each variant, through the playoffs, against the lazy
     field (replay.py's) or the managed one (every team's first-pass season under the reference)."""
-    league_no, seed, names, managed, derived, field_kind = args
+    league_no, seed, names, managed, derived, field_kind, *rest = args
+    open_pool = bool(rest and rest[0])
     s = _the_season()
     R.OPP_WEEKS.clear()
     L = League(s, league_no, seed)
@@ -519,7 +536,7 @@ def run_league(args: tuple) -> dict:
         runs = [manage(L, L.lazy, u, REFERENCE, derived, False, seed, league_no) for u in range(16)]
         field = Field([[runs[u]["firsts"][w] for u in range(16)] for w in range(L.n_weeks)],
                       [[runs[u]["laters"][w] for u in range(16)] for w in range(L.n_weeks)],
-                      [[runs[u]["scores"][w] for u in range(16)] for w in range(L.n_weeks)], taken=True)
+                      [[runs[u]["scores"][w] for u in range(16)] for w in range(L.n_weeks)], taken=not open_pool)
         R.OPP_WEEKS.clear()  # the opponents' Weeks were the lazy rosters'
         print(f"league {league_no + 1}: the managed field done", flush=True)
     out = {}
@@ -653,6 +670,8 @@ def main() -> None:
     parser.add_argument("--reference", default=REFERENCE)
     parser.add_argument("--field", choices=("managed", "lazy"), default="managed",
                         help="the other teams: every team's first-pass season under the reference, or lazy")
+    parser.add_argument("--open-pool", action="store_true",
+                        help="the managed field's players stay addable (as in its own first pass): an average team")
     parser.add_argument("--out", help="write the results (JSON) here")
     parser.add_argument("--report", nargs="*", help="report on results files instead of running")
     parser.add_argument("--derive", nargs="*", help="the derived playoff weight from results files")
@@ -664,7 +683,7 @@ def main() -> None:
         print(derive(_load(args.derive), args.reference))
         return
     names = [args.reference] + [v for v in args.variants if v != args.reference]
-    jobs = [(k, args.seed, names, args.teams, args.derived, args.field)
+    jobs = [(k, args.seed, names, args.teams, args.derived, args.field, args.open_pool)
             for k in range(args.first_league, args.first_league + args.leagues)]
     results = {}
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
