@@ -182,6 +182,27 @@ streaming, into step 2 once data exists) and 6 (add-price calibration, mid-Novem
   the live start odds (`availability.goalie`) the same way before changing anything. Also: PHI's starts with
   Vladar out, a flat 77% though only Dec 20-21 is a back-to-back (Nico: "an AHL goalie instead of Woll?").
 
+- The claim risk of waiting (found 2026-12-09, `scripts/check_claims.py`, a review; decision log 2026-10-01,
+  2026-10-03, 2026-10-20 said "untested"). The other 15 teams added 176 players Oct 5 - Dec 7 (19 a week). The
+  plan's own suggested adds went fast: of 21, 11 were taken by others, 6 by Nico first; claimed within 1 / 3 / 7
+  days 11% / 23% / 30% (+/- 7-11), above what their Monday rank predicts (2% / 7% / 14%). Top-5 skaters 5.0% a
+  day, top-3 goalies 6.8%; Mondays 10.4% (42% of Monday's claims before the noon plan); 71% of a day's claims
+  09-21 Helsinki, so a same-day wait for a goalie's confirmation loses him ~5-8% (Kuemper, 20 Oct: claimed 14 h
+  later while the card said to wait for LAK's starter); waiting from Wednesday for Monday ~16%. Test in the
+  replay: a claim hazard on the waits (keepers held for Monday, `holds_keepers`; goalie adds waiting on their
+  start, `starter_conditions`; `CHANGE_MARGIN`), the cost of a wait = P(claim) x (the move's value - the next
+  best's). The replay has no free-agent competition yet: these hazards are its first input for it.
+- Healthy availability by horizon and weekly goalie start shares (found 2026-12-09, `check_sigma --decompose`):
+  the margin shrink is games, mostly goalie start shares, and with each player's actual games and starts margins
+  realize at 0.93-1.02 (`model/CLAUDE.md`). The two levers left: availability falling with the horizon (0.96 ->
+  0.88, +0.04-0.05 two weeks ahead; `check_preseason` also finds DFO durability ~0.07 high) and better weekly
+  start shares (related to "Goalie start odds after the fill-in fix" above). Projection changes: backtest, then
+  `check_sigma`; `MARGIN_REALIZES` re-fit after.
+- (Tested 2026-12-09, no change.) A league environment factor per stat, and goals from shots x a regressed
+  shooting % (`scripts/backtest.py --environment`, `--shooting`; `model/CLAUDE.md` evidence table): neither
+  gains 2 SE in both seasons on fantasy points. `PROJECTION_WEIGHT` 0.5 confirmed on one season
+  (`check_preseason`): re-run in February, 0.25 ties it.
+
 ### Previous Next (2026-10-03)
 Nico, each Monday: League > Transactions, Standings and All Matchups screenshots (All Matchups
 before the first game, the new week at 0.00: Yahoo's forecast for all 16 teams). See `docs/data.md`.
@@ -457,3 +478,4 @@ before the first game, the new week at 0.00: Yahoo's forecast for all 16 teams).
 | 2026-12-07 | Ilya Nabokov back on Vanilla Thunder (Nico: "Ilya Nabokov is a goalie (bot did not recognize him)"). Transactions read their 19:30 add/drop as "l. Nabokov" for DiPietro: the drop was applied, the add matched no one, so he stayed a free agent. A one-letter initial read as "l" or "i" now tries the other when the one read names no one (`parse.OCR_INITIALS`); repair `2026-12-07 nabokov to vanilla thunder` (input fix) | (this commit) |
 | 2026-12-08 | Brandsegg-Nygård read from the matchup again (Nico: "Bot did not recognize brandsegg-nygård from screenshot"). OCR ran the opponent's points into his long name, "0.0OM.BRANDSEGG-NYGA.", so the line didn't start with a name and his row (BN, 0.00 / 10.10) read as empty in both of this week's matchups (Dec 7 and 8). Points run into the front of a name are now a line of their own (`screenshot.split_points`, an O read as 0). Re-reading the 160 archived matchups changes 9 rows, all fixes: him twice and Nugent-Hopkins 7 times (Nov 17-23, "O. OOR.NUGENT-HOP", the 0. taken for an initial). No state repair: he stayed on Pastasauce as an unseen player (input fix) | (this commit) |
 | 2026-12-08 | A third goalie fills in when one of the best two sits (Nico: "the risk of not getting three goalie appearances is highly over[stated]", then "Run fix and run check"). The plan counted only the 2 goalies with the most expected points each night: with all three of mine playing Wed and Sat, P(min) 79%, 94% with the starters filling the slots (`matchup._goalie_night`). `scripts/check_goalie_min.py`: starts that counted 4.42 a week vs 4.12 old / 4.37 new (2025-26), Brier -0.0060 (0.0007) and -0.0029 (0.0005, 2024-25); live 0 misses in 20 team-weeks. Decision log | (this commit) |
+| 2026-12-09 | A model and analytics review (Nico: "find some gaps and improvement opportunities"), its seven tests each run by an agent. DFO's preseason projections (Sept 23) archived in the data repo (`dfo_projections/`, 0bf6405) and every new version from now on (`bot/dfo_archive.archive_projections`). `scripts/check_preseason.py`: 0.5 blend confirmed (0.25 ties, DFO alone 2.5-3.7 SE worse), durability ranks right but ~0.07 high. `backtest.py --environment` and `--shooting`: no gain. `check_sigma.py --decompose`: the margin shrink is games, mostly goalie starts. `scripts/check_claims.py`: waiting costs a claim 5-30% (Questions for the replay). No engine change | (this commit) |

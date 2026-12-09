@@ -45,14 +45,21 @@ matchup, so start odds live in `engine/availability.py`.
 | Team margins realize below their projected size, more so further ahead (`scripts/check_sigma.py --ahead`, `--season`, 2026-10-09) | Projected on the week's Monday / a week before / two weeks before: 0.77 / 0.76 / 0.67 (2024-25), 0.84 / 0.74 / 0.73 (2025-26); the spread of results around the projection right (x0.92-1.03). In P(win) since 2026-10-09 at the averages, 0.80 / 0.75 / 0.70 (`matchup.MARGIN_REALIZES`, `MARGIN_REALIZES_AHEAD`) |
 | Gaps between fringe skaters (projected-xFP ranks 120-450: the adds and drops) do show up (`scripts/check_gaps.py`, 2026-10-09) | Within-Monday slope of actual on projected points, 2024-25 / 2025-26 (+/- 0.02-0.05): this week 1.02 / 1.02, next week 0.95 / 0.96, the week after 0.91 / 0.87, weeks 3-6 0.86 / 0.81, weeks 7-12 0.82 / 0.70, 13-20 0.76 / 0.72. So a move's gain isn't overstated this week, and a long-run edge mostly holds (the long run's 0.5 discount is below it). Weeks ahead counted at 0.95 / 0.89 (`matchup.GAP_REALIZES`) |
 | Our model vs Yahoo | 711-skater preseason export: Spearman 0.95. Free-agent D after the age fix: veterans within ~0.1-0.3 pts/game |
+| `PROJECTION_WEIGHT` 0.5 holds; the optimum is 0.25-0.5 (`scripts/check_preseason.py`, 2026-12-09, a review) | DFO's Sept 23 2026 preseason set (archived 2026-12-09, data repo `dfo_projections/`) on 2026-27 to Dec 9, skaters with history and a DFO row, differences vs 0.5 (SE, clustered by player). Season so far, 10+ GP (540): weight 1 MAE +0.023 (0.008), 0.75 +0.009 (0.004), 0.25 +0.001 (0.004), 0 +0.012 (0.0075). In season as the bot projects, next week (5,033 rows): 1 +0.0077 (0.0021), 0.75 +0.0031 (0.0010), 0.25 -0.0017 (0.0010); the band (ranks 120-450) 0.25 -0.0030 (0.0012), not over 4 weeks (-0.0016, 0.0024) or on pairwise. More DFO weight is worse by 2.5-3.7 SE everywhere; 0.25 and 0.5 tie. One season: re-run in February and at season end. Newcomers: n 6, untestable (all signs as the live rule) |
+| DFO durability ranks players right, but its level is ~0.07 high (`check_preseason`, 2026-12-09) | Every DFO row with a team (582), share of team games played so far against min(GP/82, 0.97): slope 0.82 (0.16), played - expected -0.071 (0.010), in every bin from 0.80 up (0.95-1.00: expected 0.965, played 0.887). The level matches the healthy decay (0.96 -> 0.89) below; it mostly cancels in a swap (durability counts only on the edge over replacement). Includes current injuries and AHL time; a full-season number against 27 team games |
+| A league environment factor per stat: no gain (`scripts/backtest.py --environment`, 2026-12-09) | Every prior's rate x pooled this-season actual / expected, shrunk toward 1 (grids in events and skater-games, raw, last season's carried): 2025-26 MAE +0.0003 to +0.0035 a game (2-9 SE worse), pairwise within 0.06pp; picked on one season it loses on the other both ways. 2026-27 is the strongest environment of four (points 1.047 vs history priors; PP points and hits the highest), but mostly a level; the scorer-vs-grinder gap it would move is ~0.01 a game. Hits and blocks start every season high (seasonal, not an environment) |
+| Goals from shots x a regressed shooting %: not enough (`scripts/backtest.py --shooting`, 2026-12-09) | Goals = projected SOG x SH% (career + this season, 150 pseudo-shots, fit both ways): goals' squared error -0.4% (2+ SE every skater, next week), fantasy-point MAE -0.001 to -0.003 a game (2 SE both seasons only on the outcome-picked top 400 next week), pairwise within 0.1pp; the band at 4 weeks 2024-25 pairwise -0.12pp (0.04), worse. After a role jump mixed (-0.249 -> -0.264 bias 2024-25), so it doesn't fix that under-projection. Live goals update stays |
+| The margin shrink comes from games, mostly goalie starts, not rates (`scripts/check_sigma.py --decompose`, 2026-12-09) | 16 leagues each, slope this week / +1 / +2: as now 0.78 / 0.77 / 0.69 (2024-25), 0.88 / 0.83 / 0.71 (2025-26); with each player's actual games and starts (rates projected) 0.95 / 0.94 / 0.93 and 1.02 / 1.01 / 0.98. Goalie part 0.54-0.73 as projected, 0.89-0.92 with the week's start shares known; skater part 0.86-1.01. Healthy availability by horizon (0.96 -> 0.88) +0.01 / +0.03 / +0.05; a streamer in projection and outcome -0.06 to +0.04. A bot-like projection against a realistic outcome (nightly lineup, third-goalie fill-in) reproduces 0.80 / 0.75 / 0.70, so `MARGIN_REALIZES` stays. Live, 112 logged team-weeks: 0.62 (0.16), weeks 7-10 0.75 (0.18). Sigma stays right (x0.91-1.04). Levers left: availability by horizon, weekly goalie start shares |
 
 ## Judgment calls (untested, labeled in code)
-- `PROJECTION_WEIGHT = 0.5`: DFO projections aren't archived, so they can't be backtested.
+- `PROJECTION_WEIGHT = 0.5`: checked on one season since the preseason set was archived (2026-12-09,
+  evidence table): the optimum is 0.25-0.5. Re-run `check_preseason` in February and at season end.
 - The DFO half isn't age-adjusted (the curve was fit on history only).
 - A newcomer's PP rate starts at the position's average (`with_projection(implied_pp=True)`): a fix of
   units (2026-10-14), not fit. Check in-season: newcomers' PP points per 60 PP minutes vs veterans'.
 - Durability = DFO projected GP / (82 x 0.97). It is only used for long-run value, and since
-  2026-10-09 only on a player's edge over a replacement-level free agent (`matchup.durability`).
+  2026-10-09 only on a player's edge over a replacement-level free agent (`matchup.durability`). Its ranking
+  checks out, its level runs ~0.07 high (`check_preseason`, 2026-12-09).
 
 ## Known weaknesses / open questions
 - Players with no NHL history get the position fallback prior, which over-projects them by
@@ -60,7 +67,8 @@ matchup, so start odds live in `engine/availability.py`.
   whole, so it matters only for call-ups DFO doesn't project. Unfixed.
 - Team margins realize at ~0.80 (more below further ahead) while fringe players' gaps realize in
   full this week (`check_gaps` 1.02): the overstatement is in whole teams (stars, depth), not in the
-  add/drop band. P(win) now reads margins at their realized size; where it comes from is open.
+  add/drop band. P(win) now reads margins at their realized size. Where it comes from (2026-12-09,
+  `check_sigma --decompose`): games, mostly goalie start shares; with actual games and starts it's 0.93-1.02.
 - Injury news timelines (`availability.news_back`, from DFO's latest news, `clients/injury_news.py`):
   "out for the season" means 0. A stated date still ahead (fresh): 0.13 in the 7-4 days before it,
   0.32 in the 3 before (0.38 played, capped so the odds never fall on the stated day), then a 1-2 game absence's return curve; a date already past while he's

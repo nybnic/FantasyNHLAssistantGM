@@ -99,6 +99,10 @@ python -m scripts.check_news_return --archive ../FantasyNHLAssistantGM-data   # 
 python -m scripts.sim_goalies                     # two goalies or three: 2025-26 replayed under each policy
 python -m scripts.third_goalie                    # a third goalie for a skater, every week left on the real schedule (--goalie NAME --drop NAME)
 python -m scripts.check_goalie_min                # does P(goalie minimum) come true? old top-2 rule vs fill-in (--season, --goalies, --live)
+python -m scripts.check_preseason --archive ../FantasyNHLAssistantGM-data   # DFO's preseason projections vs the season: blend weight, durability, newcomers
+python -m scripts.check_claims                    # how fast other teams claim free agents (by rank, goalies, the plan's picks): the cost of waiting
+python -m scripts.check_sigma --decompose         # why projected margins shrink: games vs rates, goalie starts, availability, streamers
+python -m scripts.backtest --environment          # a league-wide factor per stat (no gain, 2026-12-09); --shooting: goals from shots x SH%
 python -m scripts.fit_goalie_starts               # who starts next: last result, back-to-backs
 python -m scripts.depth                           # every team's depth by slot, needs, spares, 1-for-1s both sides gain (offline)
 python -m scripts.render_slides --png data/charts/slides   # docs/model-overview.pdf from its HTML
