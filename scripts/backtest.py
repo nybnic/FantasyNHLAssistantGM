@@ -21,11 +21,17 @@ Every model is scored on the same player-weeks.
     python -m scripts.backtest --season 20242025 --horizon 4 --role-grid
       (another season; the next 4 weeks, as the long run looks ahead; ice-time
       and PP-time half-lives, games of prior weight)
+    python -m scripts.backtest --environment
+      (a league-wide factor per stat on every prior, learned from this season's
+      games pooled over all skaters; fit on 2024-25, checked on 2025-26 and back;
+      the seasons' environment shifts since 2023-24)
 """
 from __future__ import annotations
 
 import argparse
+import bisect
 import datetime as dt
+import math
 from collections import defaultdict
 from statistics import mean
 
@@ -33,8 +39,10 @@ from clients import nhl_stats
 from config.league import GOALIE_WEIGHTS, SKATER_WEIGHTS, fantasy_points
 from model import games as games_model
 from model.projections import (
+    PP_STATS,
     SKATER_STATS,
     Params,
+    SkaterPrior,
     aged,
     goalie_priors,
     project_goalie,
@@ -251,13 +259,457 @@ def backtest_goalie_starts(target: int = TARGET) -> None:
     evaluate(records, ["league average", "goalie track record", "game model"], "group", min_games=1)
 
 
+# ---------------------------------------------------------------------------
+# League environment (a review's finding 4, 2026-12-09). The hypothesis: the
+# league's scoring level drifts between seasons per stat, and the per-player
+# update (each stat's prior counts as SKATER_K games) takes in a league-wide
+# shift only player by player, slowly. The variant: every prior's rate of stat s
+# times f_s = this season's pooled actual / pooled prior expectation over every
+# skater-game before the Monday (players with a history prior; expected = his
+# aged prior rate x that game's ice time, PP time for PPG/PPA), shrunk toward 1
+# by a pseudo-count, either in expected events of the stat (Poisson-like: rare
+# stats shrink more) or in skater-games; "carry" shrinks toward last season's
+# full-season ratio instead (a steady bias of the priors, not this season's drift).
+# A backtest variant only: the live model is unchanged (engine freeze).
+# Result (2026-12-09, aged history priors, every skater and the band, Mondays from
+# week 3): no shrink (events 25-6400, skater-games 2000-32000) or carry helps in both
+# seasons. The learned factor's MAE change is +0.0003 to +0.0035 a game in 2025-26
+# (paired SE 0.0001-0.0008), -0.0007 to +0.0021 in 2024-25; pairwise within 0.05 pp.
+# Fit on 2024-25 (skater-games 32000) it costs +0.0006 to +0.0010 on 2025-26; carry, fit
+# on 2025-26, costs +0.008 on 2024-25. Hits and blocks run high early in every season
+# (e.g. hits x1.09 in late October 2025, x1.00 by December): a factor learned on the
+# first weeks over-shoots. Scorers vs grinders of similar xFP: the gap moves 0.01-0.03
+# a game, the wrong way in 2024-25 and inside noise in 2025-26.
+
+ENV_SEASONS = (20242025, 20252026)
+ENV_SHIFT_SEASONS = (20232024, 20242025, 20252026, 20262027)
+ENV_EVENTS = (25, 100, 400, 1600, 6400)
+ENV_PLAYER_GAMES = (2000, 8000, 32000)
+ENV_SKIP = ("pm",)  # league plus-minus pools to ~0: a ratio of it is noise
+ENV_WINDOWS = {"next week": 7, "next 4 weeks": 28}
+ENV_BAND = (120, 450)  # projected-xFP ranks among active skaters: the adds and drops
+ENV_ACTIVE_DAYS = 30
+ENV_GAP_BIN = 0.25  # xFP a game: "similar" skaters for the scorers-vs-grinders gap
+SCORING_STATS = ("g", "a", "ppg", "ppa", "shg", "sha", "gwg")
+SHIFT_STATS = ("g", "a", "ppg", "ppa", "sog", "hit", "blk", "fow", "pim", "shg", "sha", "gwg")
+
+
+def _exposure(game, stat: str) -> float:
+    return game.pp_toi if stat in PP_STATS else game.toi
+
+
+def env_pool(games, priors: dict, pool: dict | None = None) -> dict:
+    """Add skater-games to a pool: per stat, actual and prior-expected totals, and
+    the number of skater-games. Players without a history prior are left out."""
+    pool = pool or {"actual": defaultdict(float), "expected": defaultdict(float), "n": 0}
+    for g in games:
+        prior = priors.get(g.player_id)
+        if prior is None:
+            continue
+        pool["n"] += 1
+        for s in SKATER_STATS:
+            pool["actual"][s] += g.stats.get(s, 0.0)
+            pool["expected"][s] += prior.per_toi[s] * _exposure(g, s)
+    return pool
+
+
+def env_factor(pool: dict, events: float | None = None, player_games: float | None = None,
+               toward: dict | None = None) -> dict[str, float]:
+    """Per stat, the pool's actual / expected, shrunk toward `toward` (default 1):
+    by `events` pseudo-events, (A + m c) / (E + m), or by `player_games` pseudo
+    skater-games, c + (A/E - c) n / (n + m). Neither: the raw ratio."""
+    toward = toward or {}
+    out = {}
+    for s in SKATER_STATS:
+        c = toward.get(s, 1.0)
+        actual, expected = pool["actual"].get(s, 0.0), pool["expected"].get(s, 0.0)
+        if s in ENV_SKIP or expected <= 0:
+            out[s] = 1.0
+        elif events is not None:
+            out[s] = (actual + events * c) / (expected + events)
+        elif player_games is not None:
+            out[s] = c + (actual / expected - c) * pool["n"] / (pool["n"] + player_games)
+        else:
+            out[s] = actual / expected
+    return out
+
+
+def env_parts(prior: SkaterPrior, past: list) -> tuple[dict, dict]:
+    """A projection is linear in a factor on the prior's rates: per stat, per game
+    = a x f + b, a the prior's part and b this season's (same role)."""
+    full = project_skater(prior, past).per_game
+    zero = SkaterPrior(prior.position, prior.toi, prior.pp_toi, {s: 0.0 for s in SKATER_STATS})
+    b = project_skater(zero, past).per_game
+    return {s: full[s] - b[s] for s in SKATER_STATS}, b
+
+
+def env_xfp(a: dict, b: dict, factor: dict) -> float:
+    return fantasy_points({s: a[s] * factor.get(s, 1.0) + b[s] for s in SKATER_STATS}, SKATER_WEIGHTS)
+
+
+def scoring_share(a: dict, b: dict) -> float:
+    """The share of his projected points that comes from goals and assists (all kinds)."""
+    total = env_xfp(a, b, {})
+    scoring = sum(SKATER_WEIGHTS[s] * (a[s] + b[s]) for s in SCORING_STATS)
+    return scoring / total if total > 0 else 0.0
+
+
+def env_variants(pool: dict, carry: dict | None) -> dict[str, dict]:
+    out = {"baseline": {}, "raw": env_factor(pool)}
+    for m in ENV_EVENTS:
+        out[f"events {m}"] = env_factor(pool, events=m)
+    for m in ENV_PLAYER_GAMES:
+        out[f"skater-games {m}"] = env_factor(pool, player_games=m)
+    if carry:
+        out["carry"] = dict(carry)
+        for m in ENV_EVENTS:
+            out[f"carry + events {m}"] = env_factor(pool, events=m, toward=carry)
+    return out
+
+
+def _aged_priors(season: int):
+    seasons = history_of(season)
+    priors, fallback = skater_priors([nhl_stats.skater_games(s) for s in seasons])
+    born = {}
+    for s in (season, *seasons):
+        born.update(nhl_stats.skater_birth_dates(s))
+    start = dt.date(season // 10_000, 10, 1)
+    ages = {pid: (start - day).days / 365.25 for pid, day in born.items()}
+    return {pid: aged(p, ages.get(pid)) for pid, p in priors.items()}, fallback, ages
+
+
+def season_environment(season: int) -> tuple[dict, dict]:
+    """The season's pool against its aged history priors (to date, for the season
+    under way), and its league totals: stat counts and ice time over every skater."""
+    priors, _, _ = _aged_priors(season)
+    games = nhl_stats.skater_games(season)
+    league = {"stats": defaultdict(float), "toi": 0.0, "pp_toi": 0.0, "n": len(games)}
+    for g in games:
+        league["toi"] += g.toi
+        league["pp_toi"] += g.pp_toi
+        for s in SKATER_STATS:
+            league["stats"][s] += g.stats.get(s, 0.0)
+    return env_pool(games, priors), league
+
+
+def env_records(season: int, mondays_: list[dt.date] | None = None) -> tuple[list[dict], dict]:
+    """One row per (Monday, skater active or with games ahead): every variant's
+    xFP, his games and points a game in each window, his band rank. Also the
+    factors used on each Monday."""
+    priors, fallback, ages = _aged_priors(season)
+    try:
+        carry = env_factor(season_environment(season - 10_001)[0])
+    except Exception:  # no data for the season before: no carried variants
+        carry = None
+    games = nhl_stats.skater_games(season)
+    by_player: dict[int, list] = defaultdict(list)
+    for g in games:
+        by_player[g.player_id].append(g)
+    dates = {pid: [g.date for g in gs] for pid, gs in by_player.items()}
+    if mondays_ is None:
+        mondays_ = mondays(games[0].date, games[-1].date, max(ENV_WINDOWS.values()) // 7)
+    rows, factors, pool, i = [], {}, None, 0
+    for monday in mondays_:
+        j = i
+        while j < len(games) and games[j].date < monday:
+            j += 1
+        pool = env_pool(games[i:j], priors, pool)
+        i = j
+        variants = env_variants(pool, carry)
+        factors[monday] = variants
+        week = []
+        for pid, gs in by_player.items():
+            cut = bisect.bisect_left(dates[pid], monday)
+            past = gs[:cut]
+            active = bool(past) and (monday - past[-1].date).days <= ENV_ACTIVE_DAYS
+            windows = {}
+            for name, days in ENV_WINDOWS.items():
+                ahead = gs[cut:bisect.bisect_left(dates[pid], monday + dt.timedelta(days=days))]
+                windows[name] = (len(ahead), mean(skater_fp(g) for g in ahead) if ahead else None)
+            if not active and not any(n for n, _ in windows.values()):
+                continue
+            group = "D" if gs[0].position == "D" else "F"
+            prior = priors.get(pid) or aged(fallback[group], ages.get(pid))
+            a, b = env_parts(prior, past)
+            week.append({"monday": monday, "pid": pid, "group": group, "active": active, "win": windows,
+                         "share": scoring_share(a, b),
+                         "xfp": {name: env_xfp(a, b, f) for name, f in variants.items()}})
+        ranked = sorted((r for r in week if r["active"]), key=lambda r: -r["xfp"]["baseline"])
+        for rank, r in enumerate(ranked, 1):
+            r["rank"] = rank
+        for r in week:
+            r["band"] = ENV_BAND[0] <= r.get("rank", 0) <= ENV_BAND[1]
+        rows += week
+    return rows, factors
+
+
+def _scored(rows: list[dict], window: str) -> list[dict]:
+    return [r for r in rows if r["win"][window][0]]
+
+
+def paired_mae(rows: list[dict], window: str, model: str, base: str = "baseline") -> tuple[float, float, float]:
+    """(base MAE, model MAE - base MAE, its SE clustered by player), weighted by games."""
+    rows = _scored(rows, window)
+    weight = sum(r["win"][window][0] for r in rows)
+    base_err = diff = 0.0
+    by_player = defaultdict(list)
+    for r in rows:
+        n, actual = r["win"][window]
+        d = n * (abs(r["xfp"][model] - actual) - abs(r["xfp"][base] - actual))
+        base_err += n * abs(r["xfp"][base] - actual)
+        diff += d
+        by_player[r["pid"]].append((n, d))
+    diff /= weight
+    var = sum(sum(d - n * diff for n, d in items) ** 2 for items in by_player.values())
+    return base_err / weight, diff, math.sqrt(var) / weight
+
+
+def mean_bias(rows: list[dict], window: str, model: str) -> tuple[float, float]:
+    """(projected - actual a game, weighted by games; SE clustered by Monday: the
+    level's errors are shared by everyone that week)."""
+    rows = _scored(rows, window)
+    weight = sum(r["win"][window][0] for r in rows)
+    by_monday = defaultdict(list)
+    total = 0.0
+    for r in rows:
+        n, actual = r["win"][window]
+        total += n * (r["xfp"][model] - actual)
+        by_monday[r["monday"]].append((n, n * (r["xfp"][model] - actual)))
+    bias = total / weight
+    var = sum(sum(e - n * bias for n, e in items) ** 2 for items in by_monday.values())
+    return bias, math.sqrt(var) / weight
+
+
+def paired_pairwise(rows: list[dict], window: str, models: list[str], base: str = "baseline",
+                    min_games: int = 2) -> dict[str, tuple[float, float, float]]:
+    """Per model: (share of same-position pairs ranked as the results did, minus the
+    base's, SE clustered by Monday). Pairs tied in results are left out, a tie in
+    projection counts half; every model is scored on the same pairs."""
+    import numpy as np
+    buckets = defaultdict(list)
+    for r in rows:
+        n, actual = r["win"][window]
+        if n >= min_games:
+            buckets[(r["monday"], r["group"])].append(r)
+    sums = {m: defaultdict(float) for m in {*models, base}}
+    pairs = defaultdict(int)
+    for (monday, _), items in buckets.items():
+        actual = np.array([r["win"][window][1] for r in items])
+        upper = np.triu_indices(len(items), 1)
+        da = np.sign(actual[:, None] - actual[None, :])[upper]
+        keep = da != 0
+        da = da[keep]
+        pairs[monday] += int(keep.sum())
+        for m in sums:
+            p = np.array([r["xfp"][m] for r in items])
+            dp = np.sign(p[:, None] - p[None, :])[upper][keep]
+            sums[m][monday] += float(np.where(dp == 0, 0.5, dp == da).sum())
+    total = sum(pairs.values())
+    out = {}
+    for m in models:
+        d = {k: sums[m][k] - sums[base][k] for k in pairs}
+        diff = sum(d.values()) / total
+        se = math.sqrt(sum((d[k] - diff * pairs[k]) ** 2 for k in pairs)) / total
+        out[m] = (sum(sums[m].values()) / total, diff, se)
+    return out
+
+
+def relative_gap(rows: list[dict], window: str, model: str, base: str = "baseline") -> dict:
+    """Scorers vs grinders of similar xFP in the band: within each Monday, the top and
+    bottom third by scoring share, in bins of ENV_GAP_BIN of base xFP. Per bin, the
+    change in their projected gap (model - base), and the base's and model's relative
+    miss (scorers' actual - projected, minus grinders'): + = scorers under-projected
+    relative to grinders. Pooled over bins by pairs, SE clustered by Monday."""
+    by_monday = defaultdict(list)
+    for r in _scored(rows, window):
+        if r["band"]:
+            by_monday[r["monday"]].append(r)
+    per_monday = defaultdict(lambda: [0.0, 0.0, 0.0, 0.0])  # weight, gap change, base miss, model miss
+    for monday, items in by_monday.items():
+        shares = sorted(r["share"] for r in items)
+        lo, hi = shares[len(shares) // 3], shares[2 * len(shares) // 3]
+        bins = defaultdict(lambda: ([], []))
+        for r in items:
+            side = 0 if r["share"] >= hi else 1 if r["share"] <= lo else None
+            if side is not None:
+                bins[int(r["xfp"][base] // ENV_GAP_BIN)][side].append(r)
+        for scorers, grinders in bins.values():
+            if not scorers or not grinders:
+                continue
+            w = len(scorers) * len(grinders)
+
+            def avg(group, f):
+                n = sum(r["win"][window][0] for r in group)
+                return sum(r["win"][window][0] * f(r) for r in group) / n
+
+            change = (mean(r["xfp"][model] - r["xfp"][base] for r in scorers)
+                      - mean(r["xfp"][model] - r["xfp"][base] for r in grinders))
+            miss = {m: avg(scorers, lambda r: r["win"][window][1] - r["xfp"][m])
+                    - avg(grinders, lambda r: r["win"][window][1] - r["xfp"][m]) for m in (base, model)}
+            acc = per_monday[monday]
+            acc[0] += w
+            acc[1] += w * change
+            acc[2] += w * miss[base]
+            acc[3] += w * miss[model]
+    weight = sum(v[0] for v in per_monday.values())
+    out = {"mondays": len(per_monday)}
+    for k, key in ((1, "gap change"), (2, "base miss"), (3, "model miss")):
+        value = sum(v[k] for v in per_monday.values()) / weight
+        se = math.sqrt(sum((v[k] - value * v[0]) ** 2 for v in per_monday.values())) / weight
+        out[key] = (value, se)
+    return out
+
+
+def _env_table(rows: list[dict], window: str, pool: str, models: list[str]) -> dict[str, float]:
+    """Prints one window x pool; returns each model's MAE change."""
+    sub = [r for r in rows if pool == "all" or r["band"]]
+    pairwise = paired_pairwise(sub, window, models)
+    print(f"  {window}, {pool} ({len(_scored(sub, window))} player-Mondays)")
+    print(f"    {'variant':24}{'MAE':>7}{'dMAE':>9}{'+/-':>7}{'pairwise':>10}{'dpw pp':>8}{'+/-':>6}"
+          f"{'bias':>8}{'+/-':>6}")
+    out = {}
+    for m in models:
+        base_mae, d, se = paired_mae(sub, window, m)
+        pw, dpw, sepw = pairwise[m]
+        bias, sebias = mean_bias(sub, window, m)
+        out[m] = d
+        print(f"    {m:24}{base_mae + d:7.3f}{d:+9.4f}{se:7.4f}{pw:10.1%}{100 * dpw:+8.2f}{100 * sepw:6.2f}"
+              f"{bias:+8.3f}{sebias:6.3f}")
+    return out
+
+
+def _print_factors(factors: dict, names: list[str], stats=("g", "a", "ppg", "ppa", "sog", "hit", "blk")) -> None:
+    mondays_ = sorted(factors)
+    picks = [mondays_[k] for k in sorted({0, 2, 5, 10, len(mondays_) - 1}) if k < len(mondays_)]
+    for name in names:
+        print(f"    {name}: " + "  ".join(
+            f"{m:%m-%d} " + " ".join(f"{s} {factors[m][name].get(s, 1.0):.2f}" for s in stats) for m in picks[:3]))
+        print(f"    {'':{len(name) + 2}}" + "  ".join(
+            f"{m:%m-%d} " + " ".join(f"{s} {factors[m][name].get(s, 1.0):.2f}" for s in stats) for m in picks[3:]))
+
+
+def _short(season: int) -> str:
+    return f"{season // 10_000 % 100:02d}-{season % 100:02d}"
+
+
+def environment_shifts() -> None:
+    """Each season's ratio to its priors (what a factor learns) and its league
+    rate per 60 minutes (PP minutes for PPG/PPA) over the season before."""
+    print("\nENVIRONMENT BY SEASON: actual / aged history prior, per stat (per ice time), full season "
+          "(2026-27 to date); then league rate per 60 vs the season before")
+    pools, leagues = {}, {}
+    for season in (ENV_SHIFT_SEASONS[0] - 10_001, *ENV_SHIFT_SEASONS):
+        pool, league = season_environment(season) if season in ENV_SHIFT_SEASONS else (None, None)
+        if league is None:
+            games = nhl_stats.skater_games(season)
+            league = {"stats": defaultdict(float), "toi": sum(g.toi for g in games),
+                      "pp_toi": sum(g.pp_toi for g in games), "n": len(games)}
+            for g in games:
+                for s in SKATER_STATS:
+                    league["stats"][s] += g.stats.get(s, 0.0)
+        pools[season], leagues[season] = pool, league
+    print(f"  {'':12}" + "".join(f"{s:>7}" for s in SHIFT_STATS) + f"{'pts':>7}{'toi':>7}{'pp toi':>8}")
+    for season in ENV_SHIFT_SEASONS:
+        pool = pools[season]
+        f = env_factor(pool)
+        pts = (sum(SKATER_WEIGHTS[s] * pool["actual"][s] for s in SKATER_STATS)
+               / sum(SKATER_WEIGHTS[s] * pool["expected"][s] for s in SKATER_STATS))
+        print(f"  {_short(season):<12}" + "".join(f"{f[s]:7.3f}" for s in SHIFT_STATS) + f"{pts:7.3f}")
+    for season in ENV_SHIFT_SEASONS:
+        now, before = leagues[season], leagues[season - 10_001]
+
+        def rate(lg, s):
+            return lg["stats"][s] / (lg["pp_toi"] if s in PP_STATS else lg["toi"])
+
+        pts_now = sum(SKATER_WEIGHTS[s] * now["stats"][s] for s in SKATER_STATS) / now["n"]
+        pts_before = sum(SKATER_WEIGHTS[s] * before["stats"][s] for s in SKATER_STATS) / before["n"]
+        print(f"  {_short(season - 10_001) + '>' + _short(season):<12}"
+              + "".join(f"{rate(now, s) / rate(before, s):7.3f}" for s in SHIFT_STATS)
+              + f"{pts_now / pts_before:7.3f}{(now['toi'] / now['n']) / (before['toi'] / before['n']):7.3f}"
+              f"{(now['pp_toi'] / now['n']) / (before['pp_toi'] / before['n']):8.3f}")
+    print("  (pts: league fantasy points a skater-game, ratio; toi / pp toi: a skater-game's, ratio)")
+
+
+def backtest_environment(seasons=ENV_SEASONS) -> None:
+    environment_shifts()
+    records = {s: env_records(s) for s in seasons}
+    models = None
+    deltas = {}
+    for season, (rows, factors) in records.items():
+        models = [m for m in factors[min(factors)] if m != "baseline"]
+        mondays_ = sorted(factors)
+        print(f"\nENVIRONMENT FACTOR {season}: {len(mondays_)} Mondays {mondays_[0]} - {mondays_[-1]}; "
+              f"MAE / pairwise vs the baseline (aged history prior, as check_form), paired SEs")
+        _print_factors(factors, ["raw", "events 400", "carry"] if "carry" in factors[mondays_[0]] else
+                       ["raw", "events 400"])
+        for window in ENV_WINDOWS:
+            for pool in ("all", "band"):
+                deltas[(season, window, pool)] = _env_table(rows, window, pool, ["baseline", *models])
+        for window in ENV_WINDOWS:
+            for m in ("raw", "events 400", "carry"):
+                if m not in models:
+                    continue
+                g = relative_gap(rows, window, m)
+                print(f"  relative gap, band, {window}, {m}: {g['mondays']} Mondays; scorers - grinders of similar "
+                      f"xFP, pts a game: gap change {g['gap change'][0]:+.3f} ({g['gap change'][1]:.3f}); "
+                      f"miss, base {g['base miss'][0]:+.3f} ({g['base miss'][1]:.3f}), "
+                      f"variant {g['model miss'][0]:+.3f} ({g['model miss'][1]:.3f})")
+    print("\nFIT ON ONE SEASON, CHECK ON THE OTHER (pick: lowest mean MAE change, all skaters, both windows)")
+    picks = []
+    for fit in seasons:
+        for check in seasons:
+            if check == fit:
+                continue
+            candidates = [m for m in models if m in deltas[(fit, "next week", "all")]
+                          and m in deltas[(check, "next week", "all")]]
+            pick = min(candidates, key=lambda m: mean(deltas[(fit, w, "all")][m] for w in ENV_WINDOWS))
+            picks.append(pick)
+            print(f"  fit {fit}: {pick}; on {check}: " + ", ".join(
+                f"{w} {p} {deltas[(check, w, p)][pick]:+.4f}" for w in ENV_WINDOWS for p in ("all", "band")))
+    events = [float(p.split()[-1]) for p in picks if p.startswith("events ")]
+    now_environment(pick_events=events[0] if events else 400)
+
+
+def now_environment(season: int = 20262027, pick_events: float = 400) -> None:
+    """This season so far: the factors, and what they would do to the band's
+    scorers-vs-grinders gaps on the latest Monday (projection only)."""
+    games = nhl_stats.skater_games(season)
+    last = games[-1].date
+    monday = last - dt.timedelta(days=last.weekday())
+    if monday > last:
+        monday -= dt.timedelta(days=7)
+    rows, factors = env_records(season, [monday])
+    name = f"events {pick_events:g}"
+    print(f"\nTHIS SEASON {season} through {monday}: factors raw / {name} / carry")
+    for m in ("raw", name, "carry"):
+        if m in factors[monday]:
+            print(f"  {m:12}" + " ".join(f"{s} {factors[monday][m].get(s, 1.0):.3f}" for s in SHIFT_STATS))
+    band = [r for r in rows if r["band"]]
+    shares = sorted(r["share"] for r in band)
+    lo, hi = shares[len(shares) // 3], shares[2 * len(shares) // 3]
+    for m in ("raw", name, "carry"):
+        if m not in factors[monday]:
+            continue
+        lift = {k: [r["xfp"][m] - r["xfp"]["baseline"] for r in band if test(r["share"])]
+                for k, test in (("scorers", lambda x: x >= hi), ("grinders", lambda x: x <= lo),
+                                ("all", lambda x: True))}
+        print(f"  {m:12} band xFP a game, change: scorers (top third by scoring share, >= {hi:.2f}) "
+              f"{mean(lift['scorers']):+.3f}, grinders (<= {lo:.2f}) {mean(lift['grinders']):+.3f}, "
+              f"all {mean(lift['all']):+.3f}; gap {mean(lift['scorers']) - mean(lift['grinders']):+.3f} a game")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--season", type=int, default=TARGET)
     parser.add_argument("--horizon", type=int, default=1, help="weeks ahead to score (the long run looks ~6 ahead)")
     parser.add_argument("--role-grid", action="store_true", help="ice-time half-lives x prior weight, skaters only")
     parser.add_argument("--all-players", action="store_true", help="every skater, not the top 400 by season points")
+    parser.add_argument("--environment", action="store_true",
+                        help="a league-wide factor per stat on every prior (2024-25 and 2025-26, plus the shifts)")
     args = parser.parse_args()
+    if args.environment:
+        backtest_environment()
+        raise SystemExit
     backtest_skaters(args.season, args.horizon, args.role_grid, args.all_players)
     if not args.role_grid:
         backtest_goalie_starts(args.season)
