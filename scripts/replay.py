@@ -88,6 +88,7 @@ REGULAR_ADDS = 30  # 36 less the 6 kept for the playoffs
 PRICE = 0.09  # win-pts an add must buy: about the bot's (8.9-9.1, Oct 10-11)
 LAZY_OUT_GAMES = 10  # a lazy manager replaces a skater out this many team games
 LOST_ROLE = 0.15  # a goalie under this share of his team's last 10 starts has lost his role
+SHARE_PRIOR = 0  # games of prior in a goalie's start share (--share-prior; 0: the last 10 alone, as before)
 REFERENCE = "keeper add"  # the live rule since 2026-10-20 (before: "ramp 1.0")
 # name -> (keep rule, streaming spots, long-run discount, price). keep: "add"
 # (the live matchup.keep_share since 2026-10-20: judged on the add, so a keeper
@@ -338,8 +339,16 @@ class Season:
         return availability.HEALTHY_PLAY if n == 0 else availability.skater(None, True, (d - m).days, n).prob
 
     def share(self, pid: int, m: dt.date) -> float:
-        recent = [p for d, p in self.starts[self.team(pid, m)] if d < m][-10:]
-        return recent.count(pid) / len(recent) if recent else 0.0
+        """His share of his team's last 10 starts; with SHARE_PRIOR games (--share-prior), blended
+        with his share of the team's starts so far this season, as the live bot blends the last 10
+        with a prior (availability.SHARE_PRIOR_GAMES 4, DFO's projected starts; the season so far
+        stands in for it here)."""
+        before = [p for d, p in self.starts[self.team(pid, m)] if d < m]
+        recent = before[-10:]
+        if not SHARE_PRIOR or not before:
+            return recent.count(pid) / len(recent) if recent else 0.0
+        prior = before.count(pid) / len(before)
+        return (SHARE_PRIOR * prior + recent.count(pid)) / (SHARE_PRIOR + len(recent))
 
     def played_games(self, pid: int, m: dt.date) -> int:
         return sum(1 for g in (self.by_skater.get(pid) or self.by_goalie.get(pid)) if g.date < m)
@@ -515,6 +524,8 @@ def run_league(args: tuple) -> dict:
     league_no, seed, names, managed, price_all, *rest = args
     audit = bool(rest and rest[0])
     factor_table = rest[1] if len(rest) > 1 else None  # the "factors" variant's (shrink.fit_factors)
+    global SHARE_PRIOR
+    SHARE_PRIOR = rest[2] if len(rest) > 2 else 0
     s = Season()
     OPP_WEEKS.clear()
     rng = random.Random(seed * 1000 + league_no)
@@ -1225,12 +1236,16 @@ def main() -> None:
     parser.add_argument("--factors", help="variant \"tenure daily factors\": a table from --fit-factors (another seed)")
     parser.add_argument("--fit-factors", help="with --audit: write the reference's part factors by move kind here (JSON)")
     parser.add_argument("--dump", help="write each team's results and the audit's records here (JSON)")
+    parser.add_argument("--share-prior", type=float, default=0.0,
+                        help="goalie start shares: the last 10 blended with the season so far at this many games "
+                             "(live: 4 games of a DFO prior); every variant and lazy manager")
     args = parser.parse_args()
     reference = args.reference
     factors = json.load(open(args.factors)) if args.factors else None
     names = [reference] + [v for v in args.variants if v != reference and (factors or SHRINK_RULES.get(v) != "factors"
                                                                            or v in sys.argv)]
-    jobs = [(k, args.seed, names, args.teams, args.price, args.audit, factors) for k in range(args.leagues)]
+    jobs = [(k, args.seed, names, args.teams, args.price, args.audit, factors, args.share_prior)
+            for k in range(args.leagues)]
     results = {}
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for k, out in enumerate(pool.map(run_league, jobs)):

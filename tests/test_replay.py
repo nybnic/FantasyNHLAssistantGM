@@ -299,3 +299,13 @@ def test_the_winners_curse_check_scores_each_candidate_on_the_mondays_roster_fro
     assert replay.frozen_realized(s, [1, 2], [MON, nxt, after], 2, [dict(recs[0])])[0]["weeks"] == 1
     assert replay.kind_of(s, 9, 2) == "skater, same position"
     assert set(replay.SHRINK_RULES) <= set(replay.VARIANTS) and set(replay.SHRINK_RULES) <= replay.WHOLE_SCHEDULE
+
+
+def test_a_goalies_share_blends_the_last_10_with_the_season_so_far_only_with_a_prior(monkeypatch):
+    s = object.__new__(replay.Season)
+    s.team = lambda pid, m: "A"
+    # 20 starts: goalie 10 took the first 10, goalie 11 the last 10.
+    s.starts = defaultdict(list, {"A": [(MON - dt.timedelta(days=30 - i), 10 if i < 10 else 11) for i in range(20)]})
+    assert s.share(11, MON) == 1.0 and s.share(10, MON) == 0.0
+    monkeypatch.setattr(replay, "SHARE_PRIOR", 4)
+    assert s.share(11, MON) == pytest.approx((4 * 0.5 + 10) / 14) and s.share(10, MON) == pytest.approx(2 / 14)
