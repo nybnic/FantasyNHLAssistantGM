@@ -15,7 +15,7 @@ import logging
 import os
 from pathlib import Path
 
-from clients import dfo_lines, health, nhl_client
+from clients import dfo_lines, dfo_projections, health, nhl_client
 from clients.names import normalize_name
 from bot.common import NHL_TIME, _safe
 
@@ -41,6 +41,9 @@ Written by the bot's GitHub Actions run; don't edit by hand.
   with Yahoo's week projection, both teams (bot/ingest.archive_matchup)
 - `screenshots/YYYY/TIME_MESSAGE_KIND.jpg|png` + `.json`: every screenshot Nico sends, as
   Telegram delivered it, and what the bot read from it (bot/ingest.archive_screenshot)
+- `dfo_projections/dfo_UPDATED.json`: DFO's season projections (5v5hockey.com), each version
+  as published (bot/dfo_archive.archive_projections); `dfo_Sept_23_2026.json` is the 2026-27
+  preseason set the bot's priors blend in (model/projections.PROJECTION_WEIGHT)
 """
 
 
@@ -87,6 +90,25 @@ def writable(root: Path = ARCHIVE_DIR) -> bool:
     return True
 
 
+def archive_projections(root: Path, source: Path | None = None) -> list[Path]:
+    """Copy each DFO projection version this run has (clients/dfo_projections.fetch keeps
+    one file per "updated" stamp) that the archive lacks. The preseason set is what the
+    priors blend in and what PROJECTION_WEIGHT and durability are checked against
+    (scripts/check_preseason.py), and DFO keeps no old versions (2026-12-09)."""
+    try:
+        dfo_projections.fetch()  # cached a day; writes the version's file if it's new here
+    except Exception as e:  # noqa: BLE001 - the line charts still get archived
+        logger.warning("DFO projections not archived: %s", type(e).__name__)
+    copied = []
+    for path in sorted((source or dfo_projections.SNAPSHOT_DIR).glob("dfo_*.json")):
+        target = root / "dfo_projections" / path.name
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(path.read_bytes())
+            copied.append(target)
+    return copied
+
+
 def archive_step(state: dict, now: dt.datetime, dry_run: bool, root: Path = ARCHIVE_DIR) -> None:
     writable(root)
     if not (root / ".git").exists() and not dry_run:
@@ -94,6 +116,8 @@ def archive_step(state: dict, now: dt.datetime, dry_run: bool, root: Path = ARCH
     readme = root / "README.md"
     if not dry_run and (not readme.exists() or readme.read_text(encoding="utf-8") != README):
         readme.write_text(README, encoding="utf-8")
+    if not dry_run:
+        archive_projections(root)
     date = now.astimezone(NHL_TIME).date()
     if not due(now, nhl_client.games_on(date), state["dfo_archived"]):
         return

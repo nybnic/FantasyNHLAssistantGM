@@ -1,10 +1,19 @@
 import datetime as dt
 from dataclasses import dataclass
 
+import pytest
+
 from bot import dfo_archive
 from bot.common import NHL_TIME
 
 DAY = dt.date(2026, 10, 6)
+
+
+@pytest.fixture(autouse=True)
+def _offline_projections(tmp_path, monkeypatch):
+    """No DFO fetch, and no copy of the real snapshots, in the archive tests."""
+    monkeypatch.setattr(dfo_archive.dfo_projections, "fetch", lambda: None)
+    monkeypatch.setattr(dfo_archive.dfo_projections, "SNAPSHOT_DIR", tmp_path / "no_projections")
 
 
 @dataclass
@@ -85,3 +94,27 @@ def test_the_archive_readme_lists_what_it_holds(tmp_path, monkeypatch):
     dfo_archive.archive_step({"dfo_archived": None}, dt.datetime(2026, 10, 3, 12, tzinfo=dt.timezone.utc), False,
                              tmp_path)
     assert "yahoo_matchup/" in (tmp_path / "README.md").read_text(encoding="utf-8")
+
+
+def test_archives_each_new_projection_version_once(tmp_path, monkeypatch):
+    source = tmp_path / "projections"
+    source.mkdir()
+    (source / "dfo_Sept_23_2026.json").write_text('{"updated": "Sept. 23, 2026"}', encoding="utf-8")
+    fetched = []
+    monkeypatch.setattr(dfo_archive.dfo_projections, "fetch", lambda: fetched.append(1))
+    root = tmp_path / "archive"
+    copied = dfo_archive.archive_projections(root, source)
+    assert [p.name for p in copied] == ["dfo_Sept_23_2026.json"] and fetched
+    assert (root / "dfo_projections" / "dfo_Sept_23_2026.json").read_text(encoding="utf-8").startswith('{"updated"')
+    assert dfo_archive.archive_projections(root, source) == []  # already archived: not rewritten
+
+
+def test_projection_fetch_failure_still_copies_what_is_there(tmp_path, monkeypatch):
+    source = tmp_path / "projections"
+    source.mkdir()
+    (source / "dfo_Jan_5_2027.json").write_text("{}", encoding="utf-8")
+
+    def down():
+        raise ConnectionError("5v5hockey.com down")
+    monkeypatch.setattr(dfo_archive.dfo_projections, "fetch", down)
+    assert [p.name for p in dfo_archive.archive_projections(tmp_path / "a", source)] == ["dfo_Jan_5_2027.json"]
