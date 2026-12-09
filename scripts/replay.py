@@ -889,7 +889,8 @@ GOALIE_SHORTLIST = (4, 3)  # free agent goalies tried: the best by this week's p
 
 def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, discount, n_weeks, used,
               exit_rule=None, price=PRICE, leaving=(), goalie_moves=True, collect=None, parts=None,
-              whole=False, table=None, day=None, banked=(0.0, 0.0), realizes=None):
+              whole=False, table=None, day=None, banked=(0.0, 0.0), realizes=None,
+              known_until=None, scale=None, now_weight=1.0):
     """(value, add, drop, exit Monday or None) of the best swap this Monday, valued as
     matchup.candidate_moves does. `exit_rule`: EXITS; `leaving`: players whose planned exit is due,
     offered as drops too; `goalie_moves`: goalies added and dropped too, never below MIN_GOALIES.
@@ -900,7 +901,11 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
     over the whole season left (WHOLE_SCHEDULE); `table`: the tenure curves for keep rule
     "tenure" (default engine.tenure.SURVIVAL). `day`: a mid-week decision (MIDWEEK): projected
     from that day over the week's days left, with `banked` (mine, the opponent's) points so far.
-    `realizes`: this week's margin of the days left read at this share (SHRINK; default MARGIN_REALIZES)."""
+    `realizes`: this week's margin of the days left read at this share (SHRINK; default MARGIN_REALIZES).
+    scripts/replay_playoffs.py: `known_until`, the week index from which opponents aren't known (the
+    fantasy playoffs: a week ahead there counts a point at later_weight, as matchup.week_ahead with no
+    opponent); `scale`, day -> a weight on the gain after this week (playoff-week points x a leverage);
+    `now_weight`, this week's change in P(win) x a weight (standings leverage). Defaults: as before."""
     at = day or m
     xfp = s.proj(at)[0]
     this = [at + dt.timedelta(days=i) for i in range((m + dt.timedelta(days=7) - at).days)]
@@ -924,6 +929,9 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
         if w + k >= n_weeks:
             break
         me_k, v_k = mine.total(days)
+        if known_until is not None and w + k >= known_until:  # no opponent known (playoffs)
+            ahead.append(matchup.WeekAhead(w + k, frozenset(days), None, math.sqrt(v_k) or 1.0))
+            continue
         them_k, tv_k = opp(k).total(days)
         ahead.append(matchup.WeekAhead(w + k, frozenset(days), matchup.MARGIN_REALIZES_AHEAD[k] * (me_k - them_k),
                                        math.sqrt(v_k + tv_k) or 1.0))
@@ -979,6 +987,8 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
             if week_gain < -matchup.MAX_WEEK_COST:
                 continue
             gain = mine.gain(a.id, d.id, future)
+            if scale:
+                gain = {x: g * scale.get(x, 1.0) for x, g in gain.items()}
             bin_ = bins.of(a, d)
             if keep_rule in TENURE_RULES:
                 keep, exit_k = None, None
@@ -994,7 +1004,7 @@ def best_move(s, roster, m, w, t, pairs, lazy_by_week, taken, keep_rule, spots, 
                                               exit_rule, price)
                 finally:
                     matchup.LONG_RUN_DISCOUNT = saved_discount
-            now = matchup._phi((margin_now + week_gain) / sd_now) - matchup._phi(margin_now / sd_now)
+            now = now_weight * (matchup._phi((margin_now + week_gain) / sd_now) - matchup._phi(margin_now / sd_now))
             value = now + after
             pool.append([round(week_gain, 2), round(after / later_weight, 2), a.id, d.id, value])
             if best is None or value > best[0]:
