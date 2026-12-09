@@ -21,6 +21,10 @@ Every model is scored on the same player-weeks.
     python -m scripts.backtest --season 20242025 --horizon 4 --role-grid
       (another season; the next 4 weeks, as the long run looks ahead; ice-time
       and PP-time half-lives, games of prior weight)
+    python -m scripts.backtest --shooting --season 20242025 --horizon 4
+      (goals as projected shots x a regressed shooting %, instead of a goals
+      rate of their own; scored on the top 400, every skater, the add/drop band
+      and after a role jump, with paired standard errors)
 """
 from __future__ import annotations
 
@@ -29,12 +33,16 @@ import datetime as dt
 from collections import defaultdict
 from statistics import mean
 
+import numpy as np
+
 from clients import nhl_stats
 from config.league import GOALIE_WEIGHTS, SKATER_WEIGHTS, fantasy_points
 from model import games as games_model
 from model.projections import (
+    SEASON_WEIGHTS,
     SKATER_STATS,
     Params,
+    SkaterPrior,
     aged,
     goalie_priors,
     project_goalie,
@@ -251,13 +259,221 @@ def backtest_goalie_starts(target: int = TARGET) -> None:
     evaluate(records, ["league average", "goalie track record", "game model"], "group", min_games=1)
 
 
+# Goals from shots (review finding 5, 2026-12-09). The live model updates goals on
+# their own (SKATER_K 60 games), so this season's shot volume, which settles within
+# ~20 games, never reaches goals. The variant: goals a game = projected shots a game
+# (the live model's) x a shooting % pooling his past seasons' goals and shots
+# (SEASON_WEIGHTS, times a history weight) with this season's, regressed toward his
+# position group's shooting % with `pseudo shots` of it. Every other stat stays live.
+# Two more at the fit: "all goal stats" (PP, SH and game-winning goals move with goals)
+# and "prior only" (the goals prior = the prior's shots x his past shooting %, then the
+# live update of goals on their own: what the shooting-% prior alone does, without
+# this season's shots reaching goals).
+SH_PSEUDO_SHOTS = (25, 50, 100, 150, 200, 400, 800)
+SH_HISTORY_WEIGHTS = (1.0, 0.5)
+# The fit (2026-12-09): goals' squared error, every skater, best at 150 pseudo shots and
+# history x1 on 2024-25 (next week and next 4) and within 0.1% of the best on 2025-26.
+# Result at the fit, 2024-25 / 2025-26: goals' MSE better in both (every skater, next week
+# -0.4%, 2.4 / 2.6 SE), but fantasy points barely move: MAE -0.003 / -0.002 (top 400, next
+# week), -0.002 / -0.001 (band, 1.6 / 1.1 SE), none over 2 SE in 4 weeks, pairwise within
+# 0.1 pp; after a role jump +0.001 / -0.006 (mixed), the under-projection unchanged. Not adopted.
+SH_FIT = 150
+GOAL_SUBSETS = ("ppg", "shg", "gwg")  # kinds of goals, moved with goals in the "all goal stats" variant
+BAND = (120, 450)  # projected-xFP ranks among active skaters that Monday: the adds and drops (check_gaps)
+ACTIVE_DAYS = 30
+
+
+def shooting_history(past_seasons: list[list]) -> tuple[dict[int, tuple[float, float]], dict[str, float]]:
+    """(player -> (goals, shots) over past seasons, weighted by SEASON_WEIGHTS),
+    and each position group's ("F", "D") shooting % over them."""
+    totals: dict[int, list[float]] = defaultdict(lambda: [0.0, 0.0])
+    group_totals = {"F": [0.0, 0.0], "D": [0.0, 0.0]}
+    for weight, season in zip(SEASON_WEIGHTS, past_seasons):
+        for g in season:
+            goals, shots = g.stats.get("g", 0.0), g.stats.get("sog", 0.0)
+            for acc in (totals[g.player_id], group_totals["D" if g.position == "D" else "F"]):
+                acc[0] += weight * goals
+                acc[1] += weight * shots
+    return ({pid: (gl, sh) for pid, (gl, sh) in totals.items()},
+            {grp: gl / sh if sh else 0.0 for grp, (gl, sh) in group_totals.items()})
+
+
+def shooting_pct(goals: float, shots: float, group_pct: float, pseudo_shots: float) -> float:
+    """Goals per shot, regressed toward the group's with `pseudo_shots` of it."""
+    return (goals + pseudo_shots * group_pct) / (shots + pseudo_shots)
+
+
+def goals_from_shots(per_game: dict[str, float], sh_pct: float, scale_subsets: bool = False) -> dict[str, float]:
+    """A projection's stats a game with goals = its shots x `sh_pct`. `scale_subsets`:
+    PP, SH and game-winning goals move by the same ratio (they are goals too)."""
+    out = dict(per_game)
+    out["g"] = per_game["sog"] * sh_pct
+    if scale_subsets and per_game["g"] > 0:
+        for s in GOAL_SUBSETS:
+            out[s] = per_game[s] * out["g"] / per_game["g"]
+    return out
+
+
+def with_shooting_prior(prior: SkaterPrior, sh_pct: float) -> SkaterPrior:
+    """The prior with its goals rate = its shots rate x `sh_pct` (the rest unchanged)."""
+    return SkaterPrior(prior.position, prior.toi, prior.pp_toi, {**prior.per_toi, "g": prior.per_toi["sog"] * sh_pct})
+
+
+def paired_error(records: list[dict], actual: str, proj: str, base: str, model: str,
+                 square: bool = False) -> tuple[float, float, float]:
+    """(model's mean error, its difference from base's, the difference's SE clustered
+    by player), games-weighted: r[proj][model] against r[actual], absolute (MAE) or
+    `square`d (MSE, a mean's proper score)."""
+    def loss(r: dict, name: str) -> float:
+        e = r[proj][name] - r[actual]
+        return e * e if square else abs(e)
+    w = sum(r["n"] for r in records)
+    d = [r["n"] * (loss(r, model) - loss(r, base)) for r in records]
+    diff = sum(d) / w
+    by_player: dict[int, float] = defaultdict(float)
+    for x, r in zip(d, records):
+        by_player[r["pid"]] += x - r["n"] * diff
+    error = sum(r["n"] * loss(r, model) for r in records) / w
+    return error, diff, float(np.sqrt(sum(v * v for v in by_player.values()))) / w
+
+
+def paired_pairwise(records: list[dict], base: str, model: str, min_games: int = 2) -> tuple[float, float, float]:
+    """(model's pairwise, its difference from base's, the difference's SE): the share
+    of same-position pairs (same Monday, each with `min_games`+ games, results not tied)
+    ranked as the results were, a tied projection counting half, the same pairs for
+    both. SE clustered by r["block"] (blocks of Mondays as long as the horizon, so
+    overlapping windows share a block)."""
+    buckets = defaultdict(list)
+    for r in records:
+        if r["n"] >= min_games:
+            buckets[(r["week"], r["group"])].append(r)
+    blocks: dict[int, np.ndarray] = defaultdict(lambda: np.zeros(3))
+    for rows in buckets.values():
+        if len(rows) < 2:
+            continue
+        iu = np.triu_indices(len(rows), 1)
+        actual = np.array([r["actual"] for r in rows])
+        da = np.sign(actual[:, None] - actual[None, :])[iu]
+        keep = da != 0
+        agree = []
+        for name in (base, model):
+            p = np.array([r["xfp"][name] for r in rows])
+            dp = np.sign(p[:, None] - p[None, :])[iu][keep]
+            agree.append(float(np.where(dp == 0, 0.5, dp == da[keep]).sum()))
+        blocks[rows[0]["block"]] += (agree[0], agree[1], float(keep.sum()))
+    total = sum(b[2] for b in blocks.values())
+    if not total:
+        return float("nan"), float("nan"), float("nan")
+    diff = sum(b[1] - b[0] for b in blocks.values()) / total
+    se = float(np.sqrt(sum((b[1] - b[0] - diff * b[2]) ** 2 for b in blocks.values()))) / total
+    return sum(b[1] for b in blocks.values()) / total, diff, se
+
+
+def shooting_records(target: int, horizon_weeks: int, fit_shots: float) -> tuple[list[dict], list[str]]:
+    """One record per (Monday, skater with games in the window): his actual points
+    and goals a game, the live model's projection (aged priors, as the bot) and every
+    goals-from-shots variant's, and his pools (top 400 by season points, the band that
+    Monday, a role jump)."""
+    seasons = history_of(target)
+    history = [nhl_stats.skater_games(s) for s in seasons]
+    priors, fallback = skater_priors(history)
+    shooting, group_pct = shooting_history(history)
+    games = nhl_stats.skater_games(target)
+    born = {}
+    for season_id in (target, *seasons):
+        born.update(nhl_stats.skater_birth_dates(season_id))
+    start = dt.date(target // 10_000, 10, 1)
+    ages = {pid: (start - day).days / 365.25 for pid, day in born.items()}
+    by_player: dict[int, list] = defaultdict(list)
+    for g in games:
+        by_player[g.player_id].append(g)
+    season_fpg = {pid: mean(skater_fp(g) for g in gs) for pid, gs in by_player.items()
+                  if len(gs) >= MIN_GAMES_RELEVANT}
+    relevant = set(sorted(season_fpg, key=season_fpg.get, reverse=True)[:RELEVANT_SKATERS])
+
+    grid = {f"sh% {m} shots, hist x{h:g}": (m, h, False) for h in SH_HISTORY_WEIGHTS for m in SH_PSEUDO_SHOTS}
+    grid[f"sh% {fit_shots:g} shots, all goal stats"] = (fit_shots, 1.0, True)
+    prior_only = f"sh% {fit_shots:g} shots, prior only"
+    print(f"{target}: shooting % over the past seasons F {group_pct['F']:.4f}, D {group_pct['D']:.4f}")
+    records = []
+    for i, monday in enumerate(mondays(games[0].date, games[-1].date, horizon_weeks)):
+        week_end = monday + dt.timedelta(days=7 * horizon_weeks)
+        week = []
+        for pid, player_games in by_player.items():
+            past = [g for g in player_games if g.date < monday]
+            upcoming = [g for g in player_games if monday <= g.date < week_end]
+            active = bool(past) and (monday - past[-1].date).days <= ACTIVE_DAYS
+            if not (upcoming or active):
+                continue
+            group = "D" if player_games[0].position == "D" else "F"
+            prior = aged(priors.get(pid) or fallback[group], ages.get(pid))
+            proj = project_skater(prior, past)
+            hist_goals, hist_shots = shooting.get(pid, (0.0, 0.0))
+            goals = sum(g.stats.get("g", 0.0) for g in past)
+            shots = sum(g.stats.get("sog", 0.0) for g in past)
+            xfp, goals_proj = {"model": proj.xfp}, {"model": proj.per_game["g"]}
+            for name, (m, h, subsets) in grid.items():
+                sh = shooting_pct(h * hist_goals + goals, h * hist_shots + shots, group_pct[group], m)
+                per_game = goals_from_shots(proj.per_game, sh, subsets)
+                xfp[name] = fantasy_points(per_game, SKATER_WEIGHTS)
+                goals_proj[name] = per_game["g"]
+            alone = project_skater(
+                with_shooting_prior(prior, shooting_pct(hist_goals, hist_shots, group_pct[group], fit_shots)), past)
+            xfp[prior_only], goals_proj[prior_only] = alone.xfp, alone.per_game["g"]
+            week.append({
+                "week": monday, "block": i // horizon_weeks, "pid": pid, "group": group, "n": len(upcoming),
+                "active": active, "top": pid in relevant, "jump": role_jump(past), "band": False,
+                "actual": mean(skater_fp(g) for g in upcoming) if upcoming else None,
+                "goals": mean(g.stats.get("g", 0.0) for g in upcoming) if upcoming else None,
+                "xfp": xfp, "goals_proj": goals_proj,
+            })
+        ranked = sorted((r for r in week if r["active"]), key=lambda r: -r["xfp"]["model"])
+        for rank, r in enumerate(ranked, 1):
+            r["band"] = BAND[0] <= rank <= BAND[1]
+        records += [r for r in week if r["n"]]
+    return records, ["model", *grid, prior_only]
+
+
+def backtest_shooting(target: int = TARGET, horizon_weeks: int = 1, fit_shots: float = SH_FIT) -> None:
+    records, models = shooting_records(target, horizon_weeks, fit_shots)
+    pools = {
+        "top 400 (season points)": [r for r in records if r["top"]],
+        "every skater": records,
+        f"band {BAND[0]}-{BAND[1]} (projected rank that Monday)": [r for r in records if r["band"]],
+    }
+    for name in list(pools):
+        pools[f"{name}, after a role jump"] = [r for r in pools[name] if r["jump"]]
+    print(f"\nGOALS FROM SHOTS {target}, next {horizon_weeks} week(s). d = variant - live model (aged priors); "
+          f"SE clustered by player (MAE), by blocks of {horizon_weeks} Monday(s) (pairwise)")
+    for pool, rows in pools.items():
+        print(f"\n{pool}: {len(rows)} player-weeks, {len({r['pid'] for r in rows})} players")
+        print(f"{'model':<32}{'MAE':>7}{'dMAE':>9}{'(SE)':>8}{'pairw':>8}{'dpw pp':>8}{'(SE)':>6}"
+              f"{'bias':>8}{'goalMAE':>9}{'d':>9}{'(SE)':>8}{'goalMSE':>9}{'d':>10}{'(SE)':>9}{'g bias':>8}")
+        w = sum(r["n"] for r in rows)
+        for model in models:
+            mae, d, se = paired_error(rows, "actual", "xfp", "model", model)
+            pw, dpw, sepw = paired_pairwise(rows, "model", model)
+            g_mae, dg, seg = paired_error(rows, "goals", "goals_proj", "model", model)
+            g_mse, dsq, sesq = paired_error(rows, "goals", "goals_proj", "model", model, square=True)
+            bias = sum(r["n"] * (r["xfp"][model] - r["actual"]) for r in rows) / w
+            g_bias = sum(r["n"] * (r["goals_proj"][model] - r["goals"]) for r in rows) / w
+            print(f"{model:<32}{mae:>7.3f}{d:>+9.4f}{se:>8.4f}{pw:>8.2%}{100 * dpw:>+8.2f}{100 * sepw:>6.2f}"
+                  f"{bias:>+8.3f}{g_mae:>9.4f}{dg:>+9.5f}{seg:>8.5f}{g_mse:>9.5f}{dsq:>+10.6f}{sesq:>9.6f}{g_bias:>+8.4f}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--season", type=int, default=TARGET)
     parser.add_argument("--horizon", type=int, default=1, help="weeks ahead to score (the long run looks ~6 ahead)")
     parser.add_argument("--role-grid", action="store_true", help="ice-time half-lives x prior weight, skaters only")
     parser.add_argument("--all-players", action="store_true", help="every skater, not the top 400 by season points")
+    parser.add_argument("--shooting", action="store_true",
+                        help="goals from projected shots x a regressed shooting %%, every pool, skaters only")
+    parser.add_argument("--sh-shots", type=float, default=SH_FIT, help="pseudo shots of the all-goal-stats variant")
     args = parser.parse_args()
+    if args.shooting:
+        backtest_shooting(args.season, args.horizon, args.sh_shots)
+        raise SystemExit
     backtest_skaters(args.season, args.horizon, args.role_grid, args.all_players)
     if not args.role_grid:
         backtest_goalie_starts(args.season)
