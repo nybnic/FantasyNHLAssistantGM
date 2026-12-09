@@ -326,6 +326,15 @@ positions, Monday decisions, no free-agent competition, no IR slots; goalies not
   half +0.25 (0.09), eb goalies +0.23 (0.10). Not live: the replay's start odds lack the live form odds and
   confirmed starters, so the live gain is probably smaller. Next: the replay's start odds as the live model's,
   rerun both, and check the live goalie adds' forecasts against what they brought (roadmap).
+  Followed up (2026-12-09, `replay.py --start-odds live`: the live `availability.goalie` with its blended share,
+  own-start and form odds, back-to-backs, injured teammates, tonight's starter confirmed; `--goalie-nights fill`:
+  the third goalie filling in, as live since 2026-12-08). The live odds alone are worth +0.48 (0.07) wins a season
+  to the reference, and they take most of the shrink's gain: 32 leagues, goalie half +0.16 (0.06), eb goalies
+  +0.07 (0.08); with a back-to-back fix +0.12 (0.06) / +0.11 (0.08); with the fill-in nights too (16 leagues,
+  the nearest to the live bot) -0.01 (0.08) / -0.13 (0.11). Goalie-for-goalie moves made now realize 0.95 of
+  predicted in all (this week 0.51, later 2.1x). No change: goalie moves keep their full value. Live, one checked
+  goalie add (Meriläinen for Pinto: this week 5 of 14 pts) and 8 goalie suggestions not made (-3.0 pts each vs
+  their drops, skaters +7.6): leaning the same way, too few to act on; re-check on the scoreboard.
 
 ## Judgment calls (untested)
 `addprice.BAR` 0.12 (set on two weeks of live plans; re-check mid-December), `MODEL_SD_SHARE` 0.08, `addprice.DEFAULT_TAU` 20 (until rosters give a spread),
