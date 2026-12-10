@@ -285,7 +285,7 @@
     }
   },
   "daily_plan": "2026-11-26",
-  "dfo_archived": "2026-12-09",
+  "dfo_archived": "2026-12-10",
   "goalie_news": {
     "date": "2026-12-10",
     "starters": {
@@ -332,6 +332,18 @@
       "OTT": {
         "confirmed": true,
         "goalie_name": "Linus Ullmark"
+      },
+      "PIT": {
+        "confirmed": true,
+        "goalie_name": "Arturs Silovs"
+      },
+      "UTA": {
+        "confirmed": false,
+        "goalie_name": "Karel Vejmelka"
+      },
+      "VAN": {
+        "confirmed": false,
+        "goalie_name": "Leevi Merilainen"
       },
       "WPG": {
         "confirmed": true,
@@ -752,7 +764,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-10T17:31+00:00",
+    "at": "2026-12-10T18:01+00:00",
     "moves": [
       {
         "add": {
@@ -775,7 +787,7 @@
         "key": "8482447:8481519",
         "message_id": 1571,
         "rec_id": "add-2026-12-10-0615-8482447",
-        "value": 0.1178,
+        "value": 0.134,
         "when": "2026-12-10",
         "why": "now"
       }
@@ -1313,7 +1325,7 @@
       "8482679:promoted": "2026-12-09",
       "8482700:ice time": "2026-11-28",
       "8482703:promoted": "2026-11-27",
-      "8482705:promoted": "2026-11-13",
+      "8482705:promoted": "2026-12-10",
       "8482713:promoted": "2026-12-10",
       "8482720:promoted": "2026-11-13",
       "8482731:ice time": "2026-10-21",
@@ -1933,13 +1945,11 @@
       },
       "8476854": {
         "groups": [
-          "d1",
-          "pk2",
+          "d3",
+          "pk1",
           "pp2"
         ],
-        "since": {
-          "d1": "2026-12-04"
-        }
+        "since": {}
       },
       "8476869": {
         "groups": [
@@ -2128,7 +2138,8 @@
       },
       "8477365": {
         "groups": [
-          "d2"
+          "d2",
+          "pk2"
         ],
         "since": {}
       },
@@ -2236,12 +2247,10 @@
       },
       "8477501": {
         "groups": [
-          "f2",
+          "f3",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-02"
-        }
+        "since": {}
       },
       "8477505": {
         "groups": [
@@ -2581,8 +2590,7 @@
       },
       "8478840": {
         "groups": [
-          "d3",
-          "pk1"
+          "ir"
         ],
         "since": {}
       },
@@ -2699,14 +2707,8 @@
       },
       "8479371": {
         "groups": [
-          "d2",
+          "d3",
           "pk2"
-        ],
-        "since": {}
-      },
-      "8479390": {
-        "groups": [
-          "f3"
         ],
         "since": {}
       },
@@ -2754,7 +2756,7 @@
       },
       "8479661": {
         "groups": [
-          "f4"
+          "ir"
         ],
         "since": {}
       },
@@ -3575,12 +3577,10 @@
       },
       "8482259": {
         "groups": [
-          "f1",
+          "f3",
           "pp2"
         ],
-        "since": {
-          "f1": "2026-12-10"
-        }
+        "since": {}
       },
       "8482408": {
         "groups": [
@@ -3700,9 +3700,11 @@
       },
       "8482705": {
         "groups": [
-          "f3"
+          "f2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-10"
+        }
       },
       "8482747": {
         "groups": [
@@ -3781,8 +3783,7 @@
       },
       "8482877": {
         "groups": [
-          "f3",
-          "pp2"
+          "f3"
         ],
         "since": {}
       },
@@ -3791,6 +3792,14 @@
           "d3"
         ],
         "since": {}
+      },
+      "8483017": {
+        "groups": [
+          "d1"
+        ],
+        "since": {
+          "d1": null
+        }
       },
       "8483395": {
         "groups": [
@@ -3834,10 +3843,11 @@
       },
       "8483442": {
         "groups": [
-          "f3",
+          "f1",
           "pp1"
         ],
         "since": {
+          "f1": "2026-12-10",
           "pp1": "2026-12-07"
         }
       },
@@ -3890,7 +3900,7 @@
       },
       "8483485": {
         "groups": [
-          "d3"
+          "d2"
         ],
         "since": {}
       },
@@ -3954,10 +3964,12 @@
       },
       "8483505": {
         "groups": [
-          "f3",
+          "f2",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-10"
+        }
       },
       "8483510": {
         "groups": [
@@ -4025,12 +4037,9 @@
       },
       "8483690": {
         "groups": [
-          "f2",
-          "pk2"
+          "f3"
         ],
-        "since": {
-          "f2": "2026-12-08"
-        }
+        "since": {}
       },
       "8483766": {
         "groups": [
@@ -4332,12 +4341,10 @@
       },
       "8485395": {
         "groups": [
-          "f1",
+          "f3",
           "pp2"
         ],
-        "since": {
-          "f1": "2026-12-10"
-        }
+        "since": {}
       },
       "8485402": {
         "groups": [
@@ -7368,6 +7375,21 @@
         "value": -0.0205,
         "verdict": "-2 win-pts against the 9.6 an add costs: not yet worth one.",
         "why": "DFO moved up to the first line."
+      },
+      {
+        "date": "2026-12-10",
+        "id": 8482705,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Cole Sillinger",
+        "positions": "C/RW",
+        "price": 0.0956,
+        "sent": false,
+        "team": "CBJ",
+        "value": 0.0175,
+        "verdict": "+2 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
       }
     ]
   },
