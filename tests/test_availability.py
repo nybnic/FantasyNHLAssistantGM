@@ -221,3 +221,29 @@ def test_each_goalies_own_record_moves_who_starts_and_keeps_the_teams_total():
     assert availability.games_ahead(30, False) == 14
     out = availability.goalie(1, "K", TONIGHT, None, None, [], 0.6, form=(pulled, 0.5, [(0.4, 1.0)]))
     assert out.prob == pytest.approx(0.3 / 0.7) and "pulled or 5+ goals against in his last start, 2 games ago" in out.note
+
+
+def test_back_to_back_with_three_goalies_splits_the_night_by_share():
+    # Bug fix 2026-12-10: the two-goalie rule handed a third goalie (share 0.1) ~0.78 of a back-to-back's
+    # second night, and a team's odds summed to 1.46 on those nights (scripts/replay.py --start-odds live-b2b).
+    r = availability.BACK_TO_BACK_REPEAT
+    assert availability.second_of_back_to_back(0.6) == pytest.approx(0.36 * r + 0.4 * (1 - 0.4 * r))
+    assert availability.second_of_back_to_back(0.6, {2: 0.4}) == availability.second_of_back_to_back(0.6)
+    shares = {1: 0.6, 2: 0.3, 3: 0.1}
+    odds = {i: availability.second_of_back_to_back(s, {j: m for j, m in shares.items() if j != i})
+            for i, s in shares.items()}
+    assert sum(odds.values()) == pytest.approx(1.0)
+    assert odds[3] < 0.2 < availability.second_of_back_to_back(0.1)
+    # The starter known: the night goes to the others by share, not all to a third goalie.
+    starts = [(TONIGHT - dt.timedelta(days=3), 2), (TONIGHT - dt.timedelta(days=1), 1)]
+    third = availability.goalie(3, "C", TONIGHT, None, None, starts, 0.1, mates={1: 0.6, 2: 0.3}).prob
+    backup = availability.goalie(2, "B", TONIGHT, None, None, starts, 0.3, mates={1: 0.6, 3: 0.1}).prob
+    starter = availability.goalie(1, "A", TONIGHT, None, None, starts, 0.6, mates={2: 0.3, 3: 0.1}).prob
+    s3 = availability.start_share(3, TONIGHT, None, starts, 0.1)  # 0.1 blended with the team's last starts
+    starter_scaled = (1 - s3) * 0.6 / 0.9  # the mates' shares fill the 1 - s3 he leaves
+    assert third == pytest.approx((1 - starter_scaled * r) * s3 / (1 - starter_scaled))
+    assert third < 0.2 < 1 - (1 - s3) * r  # the old rule
+    assert third + backup + starter == pytest.approx(1.0, abs=0.05)  # each share blends its own prior
+    # Two goalies: as before.
+    two = availability.goalie(2, "B", TONIGHT, None, None, starts, 0.3, mates={1: 0.7}).prob
+    assert two == pytest.approx(availability.goalie(2, "B", TONIGHT, None, None, starts, 0.3).prob)

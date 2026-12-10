@@ -988,3 +988,31 @@ def test_a_skaters_lineup_night_carries_his_odds_to_play(monkeypatch):
     week = matchup.project("me", roster, FakeContext(), schedule, {}, {})
     assert week.lineups[MON][1][1] == 0.0 and week.expected == 0.0
     assert matchup.night_kind(*week.lineups[MON][1], False) == "out"
+
+
+def test_an_injured_goalies_own_return_reads_how_long_hes_been_out():
+    # Bug fix 2026-12-10: _player_day didn't pass `missed`, so a goalie out a month came back on the
+    # 1-2 game curve, while his teammates' share of his starts read the games he'd missed.
+    from clients.dfo_lines import LineInfo
+    ctx = FakeContext()
+    goalie = _goalie(20, "BOS")
+    later = MON + dt.timedelta(days=10)
+    lines = {"BOS": {"g": LineInfo(groups={"g2"}, injury="out")}}
+
+    def prob(missed):
+        ctx.goalie_missed = lambda pid, team: missed
+        return matchup._player_day(goalie, ctx, later, _game(later, "BOS", "TOR"), False, lines, {})[2]
+    assert prob(20) == pytest.approx(availability.goalie(20, "G20", later, lines["BOS"]["g"], None, [], 0.9,
+                                                         days_ahead=10, missed=20).prob)
+    assert 0 < prob(20) < prob(1)
+
+
+def test_a_back_to_back_days_away_splits_the_second_night_among_three_goalies():
+    ctx = FakeContext()
+    ctx.prior_start_share = lambda pid: {30: 0.6, 31: 0.3, 32: 0.1}[pid]
+    ctx.team_goalies = lambda team: [(30, "Aa"), (31, "Bb"), (32, "Cc")]
+    ctx.goalie_missed = lambda pid, team: 0
+    wed = MON + dt.timedelta(days=2)
+    third = matchup._player_day(_goalie(32, "BOS"), ctx, wed, _game(wed, "BOS", "TOR"), True, {}, {})[2]
+    assert third == pytest.approx(availability.second_of_back_to_back(0.1, {30: 0.6, 31: 0.3}))
+    assert third < 0.2 < availability.second_of_back_to_back(0.1)

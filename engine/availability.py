@@ -269,6 +269,7 @@ def goalie(
     rivals: float = 0.0,
     missed: int = 0,
     form: tuple[StartForm | None, float, list[tuple[float, float]]] | None = None,
+    mates: dict[int, float] | None = None,
 ) -> Availability:
     """`dfo_starter` is DailyFaceoff's pick for his team tonight
     ({"goalie_name", "confirmed"}) or None; `team_starts` is his team's
@@ -281,7 +282,10 @@ def goalie(
     his healthy teammates' (share, odds)), each goalie's own record moving
     who starts (OWN_START_ODDS). Without it, the old rule: `last_result`, how
     the team's last start went, for its next game (LAST_RESULT_ODDS, kept as
-    the baseline scripts/fit_goalie_form.py measures against)."""
+    the baseline scripts/fit_goalie_form.py measures against). `mates`: his
+    healthy teammates' start shares by id (`matchup.goalie_mates`), so the
+    night after a teammate started goes to the others by share
+    (`after_other_started`), not all to him when a team has 3+ goalies."""
     injured = _injured(info)
     if injured or _sidelined_dtd(info):
         news = news_back(info, date - dt.timedelta(days=days_ahead), days_ahead) if injured else None
@@ -297,7 +301,9 @@ def goalie(
     if past and past[-1][0] == date - dt.timedelta(days=1):
         if past[-1][1] == player_id:
             return Availability(share * BACK_TO_BACK_REPEAT, f"~{share * BACK_TO_BACK_REPEAT:.0%} to start (started last night)")
-        p = 1 - (1 - share) * BACK_TO_BACK_REPEAT
+        others = _others(share, mates)
+        starter = others.get(past[-1][1], 1 - share) if len(others) > 1 else 1 - share
+        p = after_other_started(share, starter)
         return Availability(p, f"~{p:.0%} to start (back-to-back, other goalie started last night)")
     if form is not None:
         own, odds, mates = form
@@ -395,7 +401,33 @@ def absences(player_id: int, date: dt.date, days_ahead: int, teammates: list[tup
     return absent, rivals
 
 
-def second_of_back_to_back(share: float) -> float:
+def _others(share: float, mates: dict[int, float] | None) -> dict[int, float]:
+    """His healthy teammates' shares, scaled to fill the 1 - `share` he leaves."""
+    total = sum((mates or {}).values())
+    return {pid: (1 - share) * m / total for pid, m in mates.items()} if total > 0 else {}
+
+
+def after_other_started(share: float, starter: float) -> float:
+    """His odds the night after a teammate of share `starter` started: the
+    starter repeats at BACK_TO_BACK_REPEAT x his share, and the rest of the
+    night goes to the others by share. With two goalies (starter = 1 - share)
+    it is 1 - (1 - share) x BACK_TO_BACK_REPEAT, the rule before 2026-12-10,
+    which handed the whole night to a team's third goalie too."""
+    if starter >= 1:
+        return 0.0
+    return (1 - starter * BACK_TO_BACK_REPEAT) * share / (1 - starter)
+
+
+def second_of_back_to_back(share: float, mates: dict[int, float] | None = None) -> float:
     """Start odds for the second night of a back-to-back that's still days
-    away, when nobody knows yet who starts the first night."""
-    return share * share * BACK_TO_BACK_REPEAT + (1 - share) * (1 - (1 - share) * BACK_TO_BACK_REPEAT)
+    away, when nobody knows yet who starts the first night: he starts both
+    (share x share x BACK_TO_BACK_REPEAT), or a teammate starts the first and
+    he the second (`after_other_started`). `mates`: his healthy teammates'
+    shares by id; without them (or with one) the other goalie holds 1 - share.
+    Bug fix 2026-12-10 (scripts/replay.py --start-odds live-b2b): the two-goalie
+    rule gave a third goalie of share 0.1 ~0.78, and a team's odds summed to
+    1.46 on those nights; by share they sum to 1."""
+    others = _others(share, mates)
+    if len(others) < 2:
+        others = {0: 1 - share}
+    return share * share * BACK_TO_BACK_REPEAT + sum(o * after_other_started(share, o) for o in others.values())
