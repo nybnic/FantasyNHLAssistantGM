@@ -332,6 +332,10 @@
       "PHI": {
         "confirmed": true,
         "goalie_name": "Joseph Woll"
+      },
+      "SJS": {
+        "confirmed": false,
+        "goalie_name": "Alex Nedeljkovic"
       }
     }
   },
@@ -761,7 +765,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-11T17:31+00:00",
+    "at": "2026-12-11T19:30+00:00",
     "moves": [
       {
         "add": {
@@ -779,7 +783,7 @@
         "key": "8480022:8481519",
         "message_id": null,
         "rec_id": null,
-        "value": 0.1054,
+        "value": 0.1047,
         "when": "2026-12-13",
         "why": "now"
       }
@@ -1473,7 +1477,7 @@
       },
       "8473422": {
         "groups": [
-          "f4"
+          "ir"
         ],
         "since": {}
       },
@@ -2169,12 +2173,10 @@
       },
       "8477451": {
         "groups": [
-          "f2",
+          "f4",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-01"
-        }
+        "since": {}
       },
       "8477456": {
         "groups": [
@@ -3986,6 +3988,15 @@
         "since": {}
       },
       "8483524": {
+        "groups": [
+          "f2",
+          "pp2"
+        ],
+        "since": {
+          "f2": null
+        }
+      },
+      "8483525": {
         "groups": [
           "f2",
           "pp2"
