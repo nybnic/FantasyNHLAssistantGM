@@ -282,6 +282,26 @@
       },
       "sent": true,
       "updates": 0
+    },
+    "2026-12-11": {
+      "recommended": {
+        "8474564": "LW",
+        "8476460": "C",
+        "8476483": "BN",
+        "8476887": "LW",
+        "8477949": "RW",
+        "8478872": "G",
+        "8478911": "D",
+        "8479361": "G",
+        "8480145": "D",
+        "8480796": "D",
+        "8480865": "D",
+        "8481519": "BN",
+        "8482089": "RW",
+        "8484801": "C"
+      },
+      "sent": true,
+      "updates": 0
     }
   },
   "daily_plan": "2026-11-26",
@@ -293,6 +313,10 @@
         "confirmed": false,
         "goalie_name": "Brandon Bussi"
       },
+      "CGY": {
+        "confirmed": true,
+        "goalie_name": "Devin Cooley"
+      },
       "DET": {
         "confirmed": true,
         "goalie_name": "Daniil Tarasov"
@@ -300,6 +324,10 @@
       "NYI": {
         "confirmed": true,
         "goalie_name": "Semyon Varlamov"
+      },
+      "NYR": {
+        "confirmed": false,
+        "goalie_name": "Joonas Korpisalo"
       },
       "PHI": {
         "confirmed": true,
@@ -317,7 +345,7 @@
   "ir_noted": [],
   "last_error": "2026-12-09",
   "matchup_shots": null,
-  "news_checked": "2026-12-10",
+  "news_checked": "2026-12-11",
   "pending": {
     "add-2026-12-05-0543-8480426": {
       "add": {
@@ -708,11 +736,32 @@
       "date": "2026-12-10",
       "message_id": 1579,
       "type": "lineup"
+    },
+    "lineup-2026-12-11-1731": {
+      "assignment": {
+        "8474564": "LW",
+        "8476460": "C",
+        "8476483": "BN",
+        "8476887": "LW",
+        "8477949": "RW",
+        "8478872": "G",
+        "8478911": "D",
+        "8479361": "G",
+        "8480145": "D",
+        "8480796": "D",
+        "8480865": "D",
+        "8481519": "BN",
+        "8482089": "RW",
+        "8484801": "C"
+      },
+      "date": "2026-12-11",
+      "message_id": 1593,
+      "type": "lineup"
     }
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-11T17:01+00:00",
+    "at": "2026-12-11T17:31+00:00",
     "moves": [
       {
         "add": {
@@ -730,7 +779,7 @@
         "key": "8480022:8481519",
         "message_id": null,
         "rec_id": null,
-        "value": 0.1046,
+        "value": 0.1054,
         "when": "2026-12-13",
         "why": "now"
       }
