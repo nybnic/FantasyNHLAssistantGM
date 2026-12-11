@@ -4702,13 +4702,15 @@
           "team": "WPG"
         },
         {
-          "id": 8484801,
-          "name": "Macklin Celebrini",
+          "id": 8474564,
+          "name": "Steven Stamkos",
           "positions": [
-            "C"
+            "C",
+            "LW",
+            "RW"
           ],
           "slot": "C",
-          "team": "SJS"
+          "team": "NSH"
         },
         {
           "id": 8482089,
@@ -4730,17 +4732,6 @@
           "team": "NSH"
         },
         {
-          "id": 8474564,
-          "name": "Steven Stamkos",
-          "positions": [
-            "C",
-            "LW",
-            "RW"
-          ],
-          "slot": "RW",
-          "team": "NSH"
-        },
-        {
           "id": 8476483,
           "name": "Rickard Rakell",
           "positions": [
@@ -4750,6 +4741,16 @@
           ],
           "slot": "RW",
           "team": "PIT"
+        },
+        {
+          "id": 8477949,
+          "name": "Alex Tuch",
+          "positions": [
+            "LW",
+            "RW"
+          ],
+          "slot": "RW",
+          "team": "WSH"
         },
         {
           "id": 8480865,
@@ -4797,32 +4798,31 @@
           "team": "CHI"
         },
         {
-          "id": 8479361,
-          "name": "Joseph Woll",
-          "positions": [
-            "G"
-          ],
-          "slot": "G",
-          "team": "PHI"
-        },
-        {
-          "id": 8477949,
-          "name": "Alex Tuch",
-          "positions": [
-            "LW",
-            "RW"
-          ],
-          "slot": "BN",
-          "team": "WSH"
-        },
-        {
           "id": 8478872,
           "name": "Karel Vejmelka",
           "positions": [
             "G"
           ],
-          "slot": "BN",
+          "slot": "G",
           "team": "UTA"
+        },
+        {
+          "id": 8484801,
+          "name": "Macklin Celebrini",
+          "positions": [
+            "C"
+          ],
+          "slot": "BN",
+          "team": "SJS"
+        },
+        {
+          "id": 8479361,
+          "name": "Joseph Woll",
+          "positions": [
+            "G"
+          ],
+          "slot": "BN",
+          "team": "PHI"
         }
       ],
       "them": {
@@ -4847,16 +4847,6 @@
             "team": "TOR"
           },
           {
-            "id": 8478414,
-            "name": "Timo Meier",
-            "positions": [
-              "LW",
-              "RW"
-            ],
-            "slot": null,
-            "team": "NJD"
-          },
-          {
             "id": 8484794,
             "name": "Michael Brandsegg-Nyg\u00e5rd",
             "positions": [
@@ -4865,6 +4855,15 @@
             ],
             "slot": null,
             "team": "DET"
+          },
+          {
+            "id": 8478398,
+            "name": "Kyle Connor",
+            "positions": [
+              "LW"
+            ],
+            "slot": null,
+            "team": "WPG"
           },
           {
             "id": 8482157,
@@ -4885,15 +4884,6 @@
             ],
             "slot": null,
             "team": "CAR"
-          },
-          {
-            "id": 8475200,
-            "name": "Dmitry Orlov",
-            "positions": [
-              "D"
-            ],
-            "slot": null,
-            "team": "SJS"
           },
           {
             "id": 8479325,
@@ -4923,6 +4913,15 @@
             "team": "DET"
           },
           {
+            "id": 8482105,
+            "name": "Jake Sanderson",
+            "positions": [
+              "D"
+            ],
+            "slot": null,
+            "team": "OTT"
+          },
+          {
             "id": 8482193,
             "name": "Dylan Garand",
             "positions": [
@@ -4941,22 +4940,23 @@
             "team": "PIT"
           },
           {
-            "id": 8478398,
-            "name": "Kyle Connor",
+            "id": 8478414,
+            "name": "Timo Meier",
             "positions": [
-              "LW"
+              "LW",
+              "RW"
             ],
             "slot": null,
-            "team": "WPG"
+            "team": "NJD"
           },
           {
-            "id": 8482105,
-            "name": "Jake Sanderson",
+            "id": 8475200,
+            "name": "Dmitry Orlov",
             "positions": [
               "D"
             ],
             "slot": null,
-            "team": "OTT"
+            "team": "SJS"
           },
           {
             "id": 8480748,
@@ -7133,21 +7133,21 @@
     }
   },
   "live_score": {
-    "at": "2026-12-10T06:15:00+00:00",
+    "at": "2026-12-11T05:25:36+00:00",
     "goalies": [
-      0.0,
+      12.75,
       0.0
     ],
     "opponent": "Pastasauce",
     "projected": [
-      250.77,
-      242.33
+      241.68,
+      250.22
     ],
     "score": [
-      76.8,
-      98.55
+      146.65,
+      137.4
     ],
-    "through": "2026-12-10",
+    "through": "2026-12-11",
     "week": 11
   },
   "move_forecasts": {
@@ -7269,6 +7269,23 @@
       "price": 0.0988,
       "value": 0.1045,
       "week_pts": 4.88
+    },
+    "8480022:8481519": {
+      "ahead_week_pts": [
+        5.68,
+        4.84
+      ],
+      "ahead_wins": [
+        0.0443,
+        0.0476
+      ],
+      "at": "2026-12-11T05:26+00:00",
+      "date": "2026-12-11",
+      "later_wins": -0.0616,
+      "now_wins": 0.0719,
+      "price": 0.0956,
+      "value": 0.1023,
+      "week_pts": 5.3
     },
     "8480426:0": {
       "ahead_week_pts": [
@@ -8730,19 +8747,19 @@
     ],
     "2026-12-11": [
       8476460,
-      8484801,
+      8474564,
       8482089,
       8476887,
-      8474564,
       8476483,
+      8477949,
       8480865,
       8480145,
       8478911,
       8480796,
       8481519,
-      8479361,
-      8477949,
-      8478872
+      8478872,
+      8484801,
+      8479361
     ]
   },
   "my_players": {
@@ -9387,6 +9404,21 @@
           "yahoo_projected": [
             250.77,
             242.33
+          ]
+        },
+        {
+          "box": [
+            96.64999999999999,
+            155.0
+          ],
+          "through": "2026-12-11",
+          "yahoo": [
+            146.65,
+            137.4
+          ],
+          "yahoo_projected": [
+            241.68,
+            250.22
           ]
         }
       ],

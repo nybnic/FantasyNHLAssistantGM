@@ -365,15 +365,7 @@
     "DailyFaceoff starting goalies": "2026-11-29",
     "Data archive": "2026-11-04"
   },
-  "injury_tags": {
-    "8480807": {
-      "date": "2026-12-07",
-      "name": "Mattias Samuelsson",
-      "source": "yahoo",
-      "status": "out",
-      "team": "BUF"
-    }
-  },
+  "injury_tags": {},
   "ir_noted": [],
   "last_error": "2026-12-09",
   "matchup_shots": null,
@@ -772,31 +764,26 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-10T19:01+00:00",
+    "at": "2026-12-11T05:26+00:00",
     "moves": [
       {
         "add": {
-          "id": 8482447,
-          "name": "Leevi Meril\u00e4inen",
+          "id": 8480022,
+          "name": "Michael DiPietro",
           "positions": [
             "G"
           ],
-          "team": "VAN"
+          "team": "BOS"
         },
         "drop": {
           "id": 8481519,
           "name": "Spencer Knight"
         },
-        "if_starts": {
-          "goalie": "Leevi Meril\u00e4inen",
-          "other": "Kevin Lankinen",
-          "team": "VAN"
-        },
-        "key": "8482447:8481519",
-        "message_id": 1571,
-        "rec_id": "add-2026-12-10-0615-8482447",
-        "value": 0.134,
-        "when": "2026-12-10",
+        "key": "8480022:8481519",
+        "message_id": null,
+        "rec_id": null,
+        "value": 0.1023,
+        "when": "2026-12-13",
         "why": "now"
       }
     ],
@@ -997,7 +984,7 @@
     "team": "Lazy Lew"
   },
   "standings_rows": [],
-  "telegram_offset": 929785103,
+  "telegram_offset": 929785105,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
