@@ -18,7 +18,7 @@ import re
 from dataclasses import dataclass, field
 
 from clients import nhl_client, nhl_stats
-from clients.names import normalize_name
+from clients.names import normalize_name, normalize_text
 from league.roster import RosterPlayer
 from model.context import current_season_id
 
@@ -77,7 +77,7 @@ def find_players(text: str, players: list[dict]) -> Found:
         if _SLOT_LINE.match(line):
             slot_above = _SLOT_LINE.match(line).group(1)
             continue
-        norm = " " + normalize_name(re.sub(r"\s", " ", line))  # table copies are tab-separated
+        norm = " " + normalize_text(re.sub(r"\s", " ", line))  # table copies are tab-separated
         hits = []
         for name in names:
             at = norm.find(" " + name)

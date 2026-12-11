@@ -14,7 +14,7 @@ from pathlib import Path
 import requests
 
 from clients import nhl_client, screenshot
-from clients.names import normalize_name
+from clients.names import normalize_name, normalize_text
 from config.league import (MAX_ADDS_PER_SEASON, MY_TEAM, SCHEDULE, SEASON_START)
 from config.settings import Settings
 from engine import briefing
@@ -1203,7 +1203,7 @@ def notmine_command(text: str, state: dict, players: list, outbox: Outbox) -> No
 
 def _named_mine(text: str, players: list) -> list[int]:
     """My players named in `text`: by full name, else by last name."""
-    words = " " + " ".join(normalize_name(text.replace(",", " ")).split()) + " "
+    words = " " + " ".join(normalize_text(text.replace(",", " ")).split()) + " "
     mine = {p.id: p.name for p in players}
     full = [pid for pid, name in mine.items() if f" {normalize_name(name)} " in words]
     return full or [pid for pid, name in mine.items() if f" {normalize_name(name).split()[-1]} " in words]

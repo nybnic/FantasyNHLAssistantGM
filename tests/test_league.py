@@ -250,3 +250,18 @@ def test_a_shown_player_without_his_slot_takes_the_one_left_he_fits():
     changes = roster.replace(players, pasted, tagged={1, 2, 3, 4})
     assert [p.slot for p in players] == ["LW", "LW", "BN", "BN"]
     assert not any("Too many" in c for c in changes)
+
+
+def test_yahoo_names_that_differ_from_the_nhls_match_the_same_player():
+    # Yahoo shows "William Borgen", the NHL "Will Borgen" (Nico, 2026-12-11).
+    from bot.ingest import _named_mine
+    from bot.messages import find_named
+    nhl = [{"id": 8478840, "name": "Will Borgen", "team": "BOS", "position": "D"},
+           {"id": 8477939, "name": "William Nylander", "team": "TOR", "position": "R"}]
+    assert [p.id for p in parse.match_shown_names([_row("William Borgen", "BOS", ["D"])], nhl).players] == [8478840]
+    assert [p.id for p in parse.match_shown_names([_row("W. BORGEN")], nhl).players] == [8478840]
+    assert [p.id for p in parse.find_players("BN\tWilliam Borgen BOS - D", nhl).players] == [8478840]
+    assert [p.id for p in parse.match_shown_names([_row("William Nylander")], nhl).players] == [8477939]
+    assert find_named({8478840: "Will Borgen"}, "William Borgen") == [8478840]
+    mine = [RosterPlayer(8478840, "Will Borgen", "BOS", ["D"], None)]
+    assert _named_mine("Done William Borgen", mine) == [8478840]
