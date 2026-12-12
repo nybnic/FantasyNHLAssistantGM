@@ -282,40 +282,76 @@
       },
       "sent": true,
       "updates": 0
+    },
+    "2026-12-12": {
+      "recommended": {
+        "8474564": "C",
+        "8476460": "C",
+        "8476483": "RW",
+        "8476887": "LW",
+        "8477949": "RW",
+        "8478872": "G",
+        "8478911": "D",
+        "8479361": "BN",
+        "8480145": "D",
+        "8480796": "D",
+        "8480865": "D",
+        "8481519": "G",
+        "8482089": "LW",
+        "8484801": "BN"
+      },
+      "sent": true,
+      "updates": 0
     }
   },
   "daily_plan": "2026-11-26",
   "dfo_archived": "2026-12-11",
   "goalie_news": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "starters": {
-      "CAR": {
+      "BOS": {
+        "confirmed": true,
+        "goalie_name": "Jeremy Swayman"
+      },
+      "BUF": {
         "confirmed": false,
-        "goalie_name": "Brandon Bussi"
+        "goalie_name": "Ukko-Pekka Luukkonen"
       },
-      "CGY": {
+      "CBJ": {
         "confirmed": true,
-        "goalie_name": "Devin Cooley"
+        "goalie_name": "Cam Talbot"
       },
-      "DET": {
-        "confirmed": true,
-        "goalie_name": "Daniil Tarasov"
-      },
-      "NYI": {
-        "confirmed": true,
-        "goalie_name": "Semyon Varlamov"
-      },
-      "NYR": {
+      "CHI": {
         "confirmed": false,
-        "goalie_name": "Joonas Korpisalo"
+        "goalie_name": "Spencer Knight"
       },
-      "PHI": {
+      "DAL": {
         "confirmed": true,
-        "goalie_name": "Joseph Woll"
+        "goalie_name": "Jake Oettinger"
       },
-      "SJS": {
-        "confirmed": false,
-        "goalie_name": "Alex Nedeljkovic"
+      "EDM": {
+        "confirmed": true,
+        "goalie_name": "Devon Levi"
+      },
+      "MIN": {
+        "confirmed": true,
+        "goalie_name": "Jesper Wallstedt"
+      },
+      "MTL": {
+        "confirmed": true,
+        "goalie_name": "Jakub Dobes"
+      },
+      "NJD": {
+        "confirmed": true,
+        "goalie_name": "Connor Hellebuyck"
+      },
+      "OTT": {
+        "confirmed": true,
+        "goalie_name": "Linus Ullmark"
+      },
+      "TOR": {
+        "confirmed": true,
+        "goalie_name": "Anthony Stolarz"
       }
     }
   },
@@ -337,7 +373,7 @@
   "ir_noted": [],
   "last_error": "2026-12-09",
   "matchup_shots": null,
-  "news_checked": "2026-12-11",
+  "news_checked": "2026-12-12",
   "pending": {
     "add-2026-12-05-0543-8480426": {
       "add": {
@@ -707,11 +743,32 @@
       "date": "2026-12-11",
       "message_id": 1593,
       "type": "lineup"
+    },
+    "lineup-2026-12-12-1700": {
+      "assignment": {
+        "8474564": "C",
+        "8476460": "C",
+        "8476483": "RW",
+        "8476887": "LW",
+        "8477949": "RW",
+        "8478872": "G",
+        "8478911": "D",
+        "8479361": "BN",
+        "8480145": "D",
+        "8480796": "D",
+        "8480865": "D",
+        "8481519": "G",
+        "8482089": "LW",
+        "8484801": "BN"
+      },
+      "date": "2026-12-12",
+      "message_id": 1604,
+      "type": "lineup"
     }
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-12T16:00+00:00",
+    "at": "2026-12-12T17:00+00:00",
     "moves": [],
     "week": 11
   },
@@ -910,7 +967,7 @@
     "team": "Lazy Lew"
   },
   "standings_rows": [],
-  "telegram_offset": 929785109,
+  "telegram_offset": 929785110,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -1467,6 +1524,7 @@
       },
       "8474189": {
         "groups": [
+          "f4",
           "ir"
         ],
         "since": {}
@@ -1589,12 +1647,6 @@
         "groups": [
           "d3",
           "pk1"
-        ],
-        "since": {}
-      },
-      "8475462": {
-        "groups": [
-          "d4"
         ],
         "since": {}
       },
@@ -2327,12 +2379,6 @@
         ],
         "since": {}
       },
-      "8478147": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
-      },
       "8478173": {
         "groups": [
           "f4"
@@ -2602,6 +2648,12 @@
         ],
         "since": {}
       },
+      "8479368": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
+      },
       "8479369": {
         "groups": [
           "d3",
@@ -2734,6 +2786,15 @@
           "pp2"
         ],
         "since": {}
+      },
+      "8480014": {
+        "groups": [
+          "f3",
+          "pp1"
+        ],
+        "since": {
+          "pp1": null
+        }
       },
       "8480028": {
         "groups": [
@@ -3687,13 +3748,6 @@
         ],
         "since": {}
       },
-      "8482759": {
-        "groups": [
-          "f4",
-          "pp2"
-        ],
-        "since": {}
-      },
       "8482765": {
         "groups": [
           "f3",
@@ -4437,7 +4491,8 @@
       },
       "8486161": {
         "groups": [
-          "f4"
+          "f4",
+          "pp2"
         ],
         "since": {}
       },
