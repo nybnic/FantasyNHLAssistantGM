@@ -325,7 +325,15 @@
     "DailyFaceoff starting goalies": "2026-11-29",
     "Data archive": "2026-11-04"
   },
-  "injury_tags": {},
+  "injury_tags": {
+    "8477492": {
+      "date": "2026-12-12",
+      "name": "Nathan MacKinnon",
+      "source": "yahoo",
+      "status": "out",
+      "team": "COL"
+    }
+  },
   "ir_noted": [],
   "last_error": "2026-12-09",
   "matchup_shots": null,
@@ -703,7 +711,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-11T19:30+00:00",
+    "at": "2026-12-12T06:10+00:00",
     "moves": [
       {
         "add": {
@@ -721,7 +729,7 @@
         "key": "8480022:8481519",
         "message_id": null,
         "rec_id": null,
-        "value": 0.1047,
+        "value": 0.0962,
         "when": "2026-12-13",
         "why": "now"
       }
@@ -923,7 +931,7 @@
     "team": "Lazy Lew"
   },
   "standings_rows": [],
-  "telegram_offset": 929785106,
+  "telegram_offset": 929785108,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -950,6 +958,7 @@
       "8474716:promoted": "2026-11-15",
       "8475151:promoted": "2026-11-16",
       "8475167:promoted": "2026-11-06",
+      "8475170:promoted": "2026-12-12",
       "8475172:promoted": "2026-11-03",
       "8475208:promoted": "2026-10-14",
       "8475231:promoted": "2026-11-02",
@@ -1004,7 +1013,7 @@
       "8476873:promoted": "2026-12-01",
       "8476878:ice time": "2026-11-13",
       "8476878:promoted": "2026-12-02",
-      "8476882:promoted": "2026-11-28",
+      "8476882:promoted": "2026-12-12",
       "8476892:ice time": "2026-11-28",
       "8476892:promoted": "2026-11-05",
       "8476902:ice time": "2026-11-06",
@@ -1177,6 +1186,7 @@
       "8481523:promoted": "2026-12-04",
       "8481527:ice time": "2026-10-18",
       "8481527:promoted": "2026-11-21",
+      "8481532:promoted": "2026-12-12",
       "8481533:promoted": "2026-12-09",
       "8481534:promoted": "2026-10-23",
       "8481535:ice time": "2026-11-18",
@@ -1196,8 +1206,9 @@
       "8481593:promoted": "2026-10-16",
       "8481596:promoted": "2026-11-09",
       "8481601:ice time": "2026-10-31",
-      "8481601:promoted": "2026-11-28",
+      "8481601:promoted": "2026-12-12",
       "8481607:ice time": "2026-11-28",
+      "8481607:promoted": "2026-12-12",
       "8481618:promoted": "2026-11-19",
       "8481624:promoted": "2026-12-02",
       "8481641:promoted": "2026-10-24",
@@ -1262,7 +1273,7 @@
       "8482665:promoted": "2026-12-06",
       "8482666:promoted": "2026-12-04",
       "8482679:promoted": "2026-12-09",
-      "8482700:ice time": "2026-11-28",
+      "8482700:ice time": "2026-12-12",
       "8482703:promoted": "2026-11-27",
       "8482705:promoted": "2026-12-10",
       "8482713:promoted": "2026-12-10",
@@ -1276,6 +1287,7 @@
       "8482802:ice time": "2026-11-29",
       "8482803:promoted": "2026-12-08",
       "8482807:ice time": "2026-11-26",
+      "8482858:promoted": "2026-12-12",
       "8482874:ice time": "2026-12-05",
       "8482877:promoted": "2026-12-04",
       "8482929:ice time": "2026-11-28",
@@ -1341,6 +1353,7 @@
       "8484305:ice time": "2026-12-05",
       "8484321:promoted": "2026-12-08",
       "8484386:ice time": "2026-11-28",
+      "8484386:promoted": "2026-12-12",
       "8484387:promoted": "2026-12-10",
       "8484388:promoted": "2026-11-13",
       "8484390:promoted": "2026-11-22",
@@ -1602,10 +1615,11 @@
       "8475692": {
         "groups": [
           "f2",
-          "pp2"
+          "pp1"
         ],
         "since": {
-          "f2": "2026-11-12"
+          "f2": "2026-11-12",
+          "pp1": "2026-12-12"
         }
       },
       "8475722": {
@@ -1893,7 +1907,8 @@
       },
       "8476872": {
         "groups": [
-          "f4"
+          "f4",
+          "pk1"
         ],
         "since": {}
       },
@@ -2685,7 +2700,8 @@
       "8479675": {
         "groups": [
           "f3",
-          "pk2"
+          "pk2",
+          "pp2"
         ],
         "since": {}
       },
@@ -3113,9 +3129,11 @@
       },
       "8481532": {
         "groups": [
-          "f4"
+          "f2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-12"
+        }
       },
       "8481533": {
         "groups": [
@@ -3622,6 +3640,12 @@
         "since": {
           "f2": "2026-12-10"
         }
+      },
+      "8482726": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
       },
       "8482745": {
         "groups": [
@@ -4418,202 +4442,6 @@
       }
     },
     "log": [
-      {
-        "date": "2026-11-28",
-        "id": 8476892,
-        "kinds": [
-          "ice time"
-        ],
-        "name": "Colton Parayko",
-        "positions": "D",
-        "price": 0.1042,
-        "sent": true,
-        "team": "STL",
-        "value": 0.0274,
-        "verdict": "+3 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "Ice time 23:52 a game in his last 3, up from 19:34. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-11-28",
-        "id": 8484386,
-        "kinds": [
-          "ice time"
-        ],
-        "name": "Dmitri Simashev",
-        "positions": "D",
-        "price": 0.1042,
-        "sent": true,
-        "team": "UTA",
-        "value": -0.0506,
-        "verdict": "-5 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "Ice time 22:33 a game in his last 3, up from 18:23. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-11-28",
-        "id": 8482700,
-        "kinds": [
-          "ice time"
-        ],
-        "name": "Nolan Allan",
-        "positions": "D",
-        "price": 0.1042,
-        "sent": true,
-        "team": "SJS",
-        "value": -0.0572,
-        "verdict": "-6 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "Ice time 18:16 a game in his last 3, up from 14:40. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-11-28",
-        "id": 8476458,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Ryan Strome",
-        "positions": "C",
-        "price": 0.1042,
-        "sent": false,
-        "team": "CGY",
-        "value": -0.1814,
-        "verdict": "-18 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "DFO moved up to the second line, and it has held for 3 days."
-      },
-      {
-        "date": "2026-11-28",
-        "id": 8476882,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Teuvo Teravainen",
-        "positions": "LW/RW",
-        "price": 0.1042,
-        "sent": false,
-        "team": "CHI",
-        "value": -0.1373,
-        "verdict": "-14 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "DFO moved up to the second line and the first power play, and it has held for 1 days."
-      },
-      {
-        "date": "2026-11-28",
-        "id": 8481601,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Simon Holmstrom",
-        "positions": "LW/RW",
-        "price": 0.1042,
-        "sent": false,
-        "team": "NYI",
-        "value": -0.1074,
-        "verdict": "-11 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "DFO moved up to the first line, and it has held for 20 days."
-      },
-      {
-        "date": "2026-11-28",
-        "id": 8478500,
-        "kinds": [
-          "ice time"
-        ],
-        "name": "Ivan Provorov",
-        "positions": "D",
-        "price": 0.1042,
-        "sent": true,
-        "team": "CBJ",
-        "value": -0.0653,
-        "verdict": "-7 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "Ice time 24:56 a game in his last 3, up from 21:28. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-11-28",
-        "id": 8482929,
-        "kinds": [
-          "ice time"
-        ],
-        "name": "Emil Lilleberg",
-        "positions": "D",
-        "price": 0.1042,
-        "sent": true,
-        "team": "TBL",
-        "value": -0.074,
-        "verdict": "-7 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "Ice time 17:11 a game in his last 3, up from 12:15. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-11-28",
-        "id": 8482055,
-        "kinds": [
-          "ice time"
-        ],
-        "name": "Drew O'Connor",
-        "positions": "LW/RW",
-        "price": 0.1042,
-        "sent": true,
-        "team": "VAN",
-        "value": -0.0961,
-        "verdict": "-10 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "Ice time 16:24 a game in his last 3, up from 13:19. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-11-28",
-        "id": 8481607,
-        "kinds": [
-          "ice time"
-        ],
-        "name": "Albert Johansson",
-        "positions": "D",
-        "price": 0.1042,
-        "sent": true,
-        "team": "DET",
-        "value": -0.0976,
-        "verdict": "-10 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "Ice time 19:37 a game in his last 3, up from 15:29. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-11-28",
-        "id": 8479390,
-        "kinds": [
-          "promoted",
-          "ice time"
-        ],
-        "name": "Taylor Raddysh",
-        "positions": "RW",
-        "price": 0.1042,
-        "sent": true,
-        "team": "NYR",
-        "value": -0.1894,
-        "verdict": "-19 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "DFO moved up to the first line, and it has held for 1 days. Ice time 11:09 a game in his last 3, up from 7:33. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-11-28",
-        "id": 8481550,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Adam Beckman",
-        "positions": "LW",
-        "price": 0.1042,
-        "sent": false,
-        "team": "COL",
-        "value": -0.1592,
-        "verdict": "-16 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "DFO moved up to the first power play."
-      },
-      {
-        "date": "2026-11-28",
-        "id": 8485010,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Gregor Biber",
-        "positions": "D",
-        "price": 0.1042,
-        "sent": false,
-        "team": "UTA",
-        "value": -0.0918,
-        "verdict": "-9 win-pts against the 10.4 an add costs: not yet worth one.",
-        "why": "DFO moved up to the top D pair."
-      },
       {
         "date": "2026-11-29",
         "id": 8475768,
@@ -7303,6 +7131,126 @@
         "value": -0.0839,
         "verdict": "-8 win-pts against the 9.6 an add costs: not yet worth one.",
         "why": "Ice time 19:15 a game in his last 3, up from 16:01. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-12",
+        "id": 8482700,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Nolan Allan",
+        "positions": "D",
+        "price": 0.0956,
+        "sent": true,
+        "team": "SJS",
+        "value": -0.1977,
+        "verdict": "-20 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "Ice time 18:45 a game in his last 3, up from 15:35. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-12",
+        "id": 8476882,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Teuvo Teravainen",
+        "positions": "LW/RW",
+        "price": 0.0956,
+        "sent": false,
+        "team": "CHI",
+        "value": -0.1691,
+        "verdict": "-17 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line, and it has held for 3 days."
+      },
+      {
+        "date": "2026-12-12",
+        "id": 8481607,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Albert Johansson",
+        "positions": "D",
+        "price": 0.0956,
+        "sent": false,
+        "team": "DET",
+        "value": -0.1283,
+        "verdict": "-13 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the top D pair, and it has held for 2 days."
+      },
+      {
+        "date": "2026-12-12",
+        "id": 8481532,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Alex Turcotte",
+        "positions": "C",
+        "price": 0.0956,
+        "sent": false,
+        "team": "LAK",
+        "value": -0.1885,
+        "verdict": "-19 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
+      },
+      {
+        "date": "2026-12-12",
+        "id": 8481601,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Simon Holmstrom",
+        "positions": "LW/RW",
+        "price": 0.0956,
+        "sent": false,
+        "team": "NYI",
+        "value": -0.0533,
+        "verdict": "-5 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first line, and it has held for 3 days."
+      },
+      {
+        "date": "2026-12-12",
+        "id": 8475170,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Brayden Schenn",
+        "positions": "C/LW",
+        "price": 0.0956,
+        "sent": false,
+        "team": "NYI",
+        "value": 0.0225,
+        "verdict": "+2 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line, and it has held for 1 days."
+      },
+      {
+        "date": "2026-12-12",
+        "id": 8482858,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Ryker Evans",
+        "positions": "D",
+        "price": 0.0956,
+        "sent": false,
+        "team": "SEA",
+        "value": -0.076,
+        "verdict": "-8 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the top D pair, and it has held for 1 days."
+      },
+      {
+        "date": "2026-12-12",
+        "id": 8484386,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Dmitri Simashev",
+        "positions": "D",
+        "price": 0.0956,
+        "sent": false,
+        "team": "UTA",
+        "value": -0.1204,
+        "verdict": "-12 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the top D pair and the first power play, and it has held for 3 days."
       }
     ]
   },
