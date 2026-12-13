@@ -734,7 +734,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-13T09:00+00:00",
+    "at": "2026-12-13T09:30+00:00",
     "moves": [],
     "week": 11
   },
@@ -977,6 +977,7 @@
       "8475745:promoted": "2026-12-02",
       "8475768:ice time": "2026-11-29",
       "8475768:promoted": "2026-11-15",
+      "8475790:ice time": "2026-12-13",
       "8475791:ice time": "2026-12-06",
       "8475791:promoted": "2026-12-06",
       "8475794:promoted": "2026-11-15",
@@ -1036,6 +1037,7 @@
       "8477015:promoted": "2026-12-01",
       "8477018:promoted": "2026-12-03",
       "8477035:goalie": "2026-10-24",
+      "8477335:ice time": "2026-12-13",
       "8477365:ice time": "2026-12-11",
       "8477402:promoted": "2026-12-12",
       "8477416:promoted": "2026-11-08",
@@ -1327,7 +1329,7 @@
       "8483553:ice time": "2026-10-18",
       "8483570:ice time": "2026-12-05",
       "8483676:promoted": "2026-12-13",
-      "8483678:ice time": "2026-11-17",
+      "8483678:ice time": "2026-12-13",
       "8483679:promoted": "2026-11-17",
       "8483686:ice time": "2026-11-26",
       "8483690:promoted": "2026-12-08",
@@ -7308,6 +7310,51 @@
         "value": -0.046,
         "verdict": "-5 win-pts against the 9.6 an add costs: not yet worth one.",
         "why": "DFO moved up to the first line, and it has held for 15 days."
+      },
+      {
+        "date": "2026-12-13",
+        "id": 8475790,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Erik Gudbranson",
+        "positions": "D",
+        "price": 0.0956,
+        "sent": true,
+        "team": "CBJ",
+        "value": -0.0751,
+        "verdict": "-8 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "Ice time 15:33 a game in his last 3, up from 11:40. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-13",
+        "id": 8477335,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Kyle Burroughs",
+        "positions": "D",
+        "price": 0.0956,
+        "sent": true,
+        "team": "DAL",
+        "value": -0.1098,
+        "verdict": "-11 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "Ice time 15:14 a game in his last 3, up from 11:06. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-13",
+        "id": 8483678,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Elias Pettersson",
+        "positions": "D",
+        "price": 0.0956,
+        "sent": true,
+        "team": "VAN",
+        "value": -0.1167,
+        "verdict": "-12 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "Ice time 20:12 a game in his last 3, up from 17:00. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
