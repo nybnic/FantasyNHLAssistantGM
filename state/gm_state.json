@@ -343,11 +343,18 @@
   },
   "injury_tags": {
     "8477492": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "name": "Nathan MacKinnon",
       "source": "yahoo",
       "status": "out",
       "team": "COL"
+    },
+    "8480807": {
+      "date": "2026-12-13",
+      "name": "Mattias Samuelsson",
+      "source": "yahoo",
+      "status": "out",
+      "team": "BUF"
     }
   },
   "ir_noted": [],
@@ -727,7 +734,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-12T20:30+00:00",
+    "at": "2026-12-13T05:41+00:00",
     "moves": [],
     "week": 11
   },
@@ -926,7 +933,7 @@
     "team": "Lazy Lew"
   },
   "standings_rows": [],
-  "telegram_offset": 929785110,
+  "telegram_offset": 929785112,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -1406,6 +1413,12 @@
         ],
         "since": {}
       },
+      "8470621": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
+      },
       "8471214": {
         "groups": [
           "f3",
@@ -1504,6 +1517,7 @@
       "8474574": {
         "groups": [
           "d3",
+          "ir",
           "pk2"
         ],
         "since": {}
@@ -1761,7 +1775,8 @@
       },
       "8476441": {
         "groups": [
-          "d3"
+          "d3",
+          "pk2"
         ],
         "since": {}
       },
@@ -1907,10 +1922,12 @@
       },
       "8476872": {
         "groups": [
-          "f4",
+          "f2",
           "pk1"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-13"
+        }
       },
       "8476873": {
         "groups": [
@@ -1934,13 +1951,6 @@
         "since": {
           "f2": "2026-12-09"
         }
-      },
-      "8476879": {
-        "groups": [
-          "d3",
-          "pk2"
-        ],
-        "since": {}
       },
       "8476882": {
         "groups": [
@@ -2030,6 +2040,15 @@
           "pk2"
         ],
         "since": {}
+      },
+      "8476979": {
+        "groups": [
+          "d3",
+          "pp1"
+        ],
+        "since": {
+          "pp1": null
+        }
       },
       "8476981": {
         "groups": [
@@ -2209,13 +2228,6 @@
       "8477527": {
         "groups": [
           "f4"
-        ],
-        "since": {}
-      },
-      "8477541": {
-        "groups": [
-          "d3",
-          "pk2"
         ],
         "since": {}
       },
@@ -2706,8 +2718,7 @@
       "8479675": {
         "groups": [
           "f3",
-          "pk2",
-          "pp2"
+          "pk2"
         ],
         "since": {}
       },
@@ -3143,14 +3154,6 @@
           "pk1"
         ],
         "since": {}
-      },
-      "8481532": {
-        "groups": [
-          "f2"
-        ],
-        "since": {
-          "f2": "2026-12-12"
-        }
       },
       "8481533": {
         "groups": [
@@ -4031,6 +4034,16 @@
           "pp1": "2026-12-04"
         }
       },
+      "8483678": {
+        "groups": [
+          "f1",
+          "pp1"
+        ],
+        "since": {
+          "f1": null,
+          "pp1": null
+        }
+      },
       "8483679": {
         "groups": [
           "d3"
@@ -4258,6 +4271,13 @@
         "groups": [
           "f3",
           "pp2"
+        ],
+        "since": {}
+      },
+      "8484805": {
+        "groups": [
+          "d3",
+          "pk2"
         ],
         "since": {}
       },
