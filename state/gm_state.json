@@ -282,56 +282,44 @@
       },
       "sent": true,
       "updates": 0
+    },
+    "2026-12-13": {
+      "recommended": {
+        "8474564": "LW",
+        "8476460": "C",
+        "8476483": "BN",
+        "8476887": "LW",
+        "8477949": "RW",
+        "8478872": "G",
+        "8478911": "D",
+        "8479361": "BN",
+        "8480145": "D",
+        "8480796": "D",
+        "8480865": "D",
+        "8481519": "G",
+        "8482089": "RW",
+        "8484801": "C"
+      },
+      "sent": true,
+      "updates": 0
     }
   },
   "daily_plan": "2026-11-26",
   "dfo_archived": "2026-12-12",
   "goalie_news": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "starters": {
       "BOS": {
         "confirmed": true,
-        "goalie_name": "Jeremy Swayman"
+        "goalie_name": "Michael DiPietro"
       },
-      "BUF": {
-        "confirmed": false,
-        "goalie_name": "Ukko-Pekka Luukkonen"
-      },
-      "CBJ": {
+      "CAR": {
         "confirmed": true,
-        "goalie_name": "Cam Talbot"
+        "goalie_name": "Pyotr Kochetkov"
       },
-      "CHI": {
-        "confirmed": false,
-        "goalie_name": "Spencer Knight"
-      },
-      "DAL": {
+      "NYR": {
         "confirmed": true,
-        "goalie_name": "Jake Oettinger"
-      },
-      "EDM": {
-        "confirmed": true,
-        "goalie_name": "Devon Levi"
-      },
-      "MIN": {
-        "confirmed": true,
-        "goalie_name": "Jesper Wallstedt"
-      },
-      "MTL": {
-        "confirmed": true,
-        "goalie_name": "Jakub Dobes"
-      },
-      "NJD": {
-        "confirmed": true,
-        "goalie_name": "Connor Hellebuyck"
-      },
-      "OTT": {
-        "confirmed": true,
-        "goalie_name": "Linus Ullmark"
-      },
-      "TOR": {
-        "confirmed": true,
-        "goalie_name": "Anthony Stolarz"
+        "goalie_name": "Dylan Garand"
       }
     }
   },
@@ -360,7 +348,7 @@
   "ir_noted": [],
   "last_error": "2026-12-09",
   "matchup_shots": null,
-  "news_checked": "2026-12-12",
+  "news_checked": "2026-12-13",
   "pending": {
     "add-2026-12-05-0543-8480426": {
       "add": {
@@ -730,11 +718,32 @@
       "date": "2026-12-12",
       "message_id": 1604,
       "type": "lineup"
+    },
+    "lineup-2026-12-13-1700": {
+      "assignment": {
+        "8474564": "LW",
+        "8476460": "C",
+        "8476483": "BN",
+        "8476887": "LW",
+        "8477949": "RW",
+        "8478872": "G",
+        "8478911": "D",
+        "8479361": "BN",
+        "8480145": "D",
+        "8480796": "D",
+        "8480865": "D",
+        "8481519": "G",
+        "8482089": "RW",
+        "8484801": "C"
+      },
+      "date": "2026-12-13",
+      "message_id": 1621,
+      "type": "lineup"
     }
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-13T10:00+00:00",
+    "at": "2026-12-13T17:00+00:00",
     "moves": [],
     "week": 11
   },
@@ -1904,9 +1913,7 @@
       },
       "8476854": {
         "groups": [
-          "d2",
-          "pk1",
-          "pp2"
+          "ir"
         ],
         "since": {}
       },
@@ -2539,7 +2546,7 @@
       "8478840": {
         "groups": [
           "d2",
-          "pk2"
+          "pk1"
         ],
         "since": {}
       },
@@ -3123,6 +3130,13 @@
         ],
         "since": {}
       },
+      "8481219": {
+        "groups": [
+          "d2",
+          "pk2"
+        ],
+        "since": {}
+      },
       "8481477": {
         "groups": [
           "f4",
@@ -3515,7 +3529,8 @@
       "8482177": {
         "groups": [
           "f3",
-          "pk1"
+          "pk1",
+          "pp2"
         ],
         "since": {}
       },
@@ -4382,10 +4397,12 @@
       },
       "8485395": {
         "groups": [
-          "f3",
+          "f1",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-13"
+        }
       },
       "8485402": {
         "groups": [
