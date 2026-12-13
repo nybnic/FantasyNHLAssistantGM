@@ -734,7 +734,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-13T09:30+00:00",
+    "at": "2026-12-13T10:00+00:00",
     "moves": [],
     "week": 11
   },
@@ -1043,7 +1043,8 @@
       "8477416:promoted": "2026-11-08",
       "8477426:promoted": "2026-12-03",
       "8477429:promoted": "2026-11-30",
-      "8477444:promoted": "2026-11-29",
+      "8477444:ice time": "2026-12-13",
+      "8477444:promoted": "2026-12-13",
       "8477446:promoted": "2026-11-19",
       "8477451:promoted": "2026-12-02",
       "8477479:promoted": "2026-11-12",
@@ -1123,6 +1124,7 @@
       "8479369:ice time": "2026-11-06",
       "8479369:promoted": "2026-11-20",
       "8479371:ice time": "2026-12-01",
+      "8479372:ice time": "2026-12-13",
       "8479378:promoted": "2026-11-24",
       "8479385:promoted": "2026-11-12",
       "8479390:ice time": "2026-11-28",
@@ -7355,6 +7357,37 @@
         "value": -0.1167,
         "verdict": "-12 win-pts against the 9.6 an add costs: not yet worth one.",
         "why": "Ice time 20:12 a game in his last 3, up from 17:00. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-13",
+        "id": 8477444,
+        "kinds": [
+          "promoted",
+          "ice time"
+        ],
+        "name": "Andre Burakovsky",
+        "positions": "LW/RW",
+        "price": 0.0956,
+        "sent": true,
+        "team": "OTT",
+        "value": -0.173,
+        "verdict": "-17 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first line, and it has held for 5 days. Ice time 14:40 a game in his last 3, up from 10:23. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-13",
+        "id": 8479372,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Josh Mahura",
+        "positions": "D",
+        "price": 0.0956,
+        "sent": true,
+        "team": "SEA",
+        "value": -0.1881,
+        "verdict": "-19 win-pts against the 9.6 an add costs: not yet worth one.",
+        "why": "Ice time 14:59 a game in his last 3, up from 11:59. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
