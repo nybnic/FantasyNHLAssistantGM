@@ -507,6 +507,29 @@ def test_a_matchup_showing_a_third_teams_players_changes_nothing(monkeypatch, tm
     assert sent == ["The right side of that matchup is Gwp, not this week's Bahelin Boys: rosters and score unchanged."]
 
 
+MONDAY_WEEK2 = int(dt.datetime(2026, 10, 5, 0, 17, tzinfo=common.NHL_TIME).timestamp())  # Yahoo's day: Sunday
+
+
+def test_last_weeks_matchup_scrolled_down_early_monday_is_last_weeks(monkeypatch, tmp_path):
+    # 2026-12-14, 00:17 in New York: the bottom of week 11's matchup (Pastasauce, no week
+    # label or team name) was refused as "not this week's Gwp".
+    shot = {**_matchup_shot([_row(i, status="No Game") for i in range(6, 12)], score=None), "labels": ([], [])}
+    state, players, league, sent = _matchup(monkeypatch, tmp_path, {"bottom": shot}, sent_at=MONDAY_WEEK2)
+    assert sent == ["Week 1 vs Bahelin Boys (a past week): its players saved; rosters and this week's score "
+                    "unchanged. For Yahoo's final, send the top of it (the score)."]
+    assert state["live_score"] is None and state["matchup_shots"] is None
+    assert all(p.slot == "BN" for p in players) and len(league["teams"]["Bahelin Boys"]["players"]) == 12
+
+
+def test_last_weeks_matchup_naming_last_weeks_opponent_is_its_final(monkeypatch, tmp_path):
+    # The top of it, its "Week 1" label not read: the score is week 1's final, not week 2's live score.
+    shot = _matchup_shot([_row(i, status="No Game") for i in range(6)], score=(201.5, 188.25))
+    state, players, league, sent = _matchup(monkeypatch, tmp_path, {"top": shot}, sent_at=MONDAY_WEEK2)
+    assert state["results"]["1"]["yahoo_final"]["score"] == [201.5, 188.25] and state["live_score"] is None
+    assert sent[0].startswith("Week 1 (a past week): 201.50 - 188.25 saved as Yahoo's final.")
+    assert all(p.slot == "BN" for p in players)
+
+
 def test_matchup_screenshots_keep_yahoos_first_forecast_and_archive_every_players(monkeypatch, tmp_path):
     import csv
     (tmp_path / "archive" / ".git").mkdir(parents=True)

@@ -778,6 +778,12 @@ def other_week(state: dict, draft: dict, opponent: str | None, current: int, out
         note = official_final(entry)
         outbox.send(f"Week {week} (a past week): {score[0]:.2f} - {score[1]:.2f} saved as Yahoo's final"
                     f"{note}. Rosters unchanged: that view shows that week's.")
+    elif week < current:
+        saved = state["results"].get(str(week), {}).get("yahoo_final")
+        outbox.send(f"Week {week} vs {opponent or '?'} (a past week): its players saved; rosters and this week's "
+                    "score unchanged. " + (f"Yahoo's final is saved: {saved['score'][0]:.2f} - "
+                                           f"{saved['score'][1]:.2f}." if saved else
+                                           "For Yahoo's final, send the top of it (the score)."))
     else:
         outbox.send(f"Those screenshots show week {week}, not this week ({current}): rosters and score unchanged.")
 
@@ -833,6 +839,16 @@ def finish_matchup(state: dict, players: list, league: dict, outbox: Outbox, sav
         upcoming = current_opponent(state, new_week)
         if draft.get("week") == new_week or (upcoming and upcoming in (*named, shown)):
             week, opponent, shifted = new_week, upcoming, True
+    team = named[0] if named else shown
+    this_weeks = current_opponent(state, week) if week else None
+    if team and this_weeks and team != this_weeks and not draft.get("week"):
+        # A past week's matchup without its week label: Yahoo's day turns at midnight
+        # Pacific, so early Monday it still shows the week just played, and a scrolled
+        # screenshot shows no label (2026-12-14, 00:17 in New York: week 11's Pastasauce,
+        # scrolled down, was refused as "not this week's Gwp"). The week they last met.
+        past = _matchup_week([MY_TEAM, team], state, day)
+        if past and past < week:
+            draft["week"], opponent = past, team
     if shown and opponent and shown != opponent and teams.players(league, opponent) and not draft.get("week"):
         state["matchup_shots"] = None
         outbox.send(f"The right side of that matchup is {shown}, not this week's {opponent}: "
