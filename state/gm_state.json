@@ -755,7 +755,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-14T18:00+00:00",
+    "at": "2026-12-14T20:00+00:00",
     "moves": [],
     "week": 12
   },
@@ -1135,7 +1135,7 @@
       "8478874:ice time": "2026-12-03",
       "8478874:promoted": "2026-11-19",
       "8478911:promoted": "2026-11-16",
-      "8478975:promoted": "2026-11-15",
+      "8478975:promoted": "2026-12-14",
       "8479292:goalie": "2026-10-26",
       "8479351:promoted": "2026-11-24",
       "8479353:promoted": "2026-11-17",
@@ -1676,13 +1676,9 @@
       },
       "8475726": {
         "groups": [
-          "f2",
-          "pp1"
+          "ir"
         ],
-        "since": {
-          "f2": "2026-11-21",
-          "pp1": "2026-11-28"
-        }
+        "since": {}
       },
       "8475753": {
         "groups": [
@@ -1749,6 +1745,12 @@
         "groups": [
           "f4",
           "pk1"
+        ],
+        "since": {}
+      },
+      "8475848": {
+        "groups": [
+          "f4"
         ],
         "since": {}
       },
@@ -1854,12 +1856,10 @@
       },
       "8476467": {
         "groups": [
-          "d1",
+          "d2",
           "pk2"
         ],
-        "since": {
-          "d1": "2026-12-01"
-        }
+        "since": {}
       },
       "8476469": {
         "groups": [
@@ -2593,6 +2593,13 @@
         ],
         "since": {}
       },
+      "8478874": {
+        "groups": [
+          "f4",
+          "pp2"
+        ],
+        "since": {}
+      },
       "8478882": {
         "groups": [
           "d1",
@@ -2613,10 +2620,12 @@
       },
       "8478975": {
         "groups": [
-          "f3",
+          "f2",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-14"
+        }
       },
       "8479324": {
         "groups": [
@@ -3070,10 +3079,12 @@
       },
       "8481032": {
         "groups": [
-          "f4",
+          "f1",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-14"
+        }
       },
       "8481043": {
         "groups": [
@@ -3416,11 +3427,11 @@
       },
       "8482079": {
         "groups": [
-          "f1",
+          "f2",
           "pp1"
         ],
         "since": {
-          "f1": "2026-11-29",
+          "f2": "2026-12-14",
           "pp1": "2026-11-21"
         }
       },
@@ -3940,7 +3951,8 @@
       },
       "8483499": {
         "groups": [
-          "f2"
+          "f2",
+          "pp2"
         ],
         "since": {
           "f2": "2026-11-29"
@@ -7248,6 +7260,21 @@
         "value": -0.0879,
         "verdict": "-9 win-pts against the 8.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line, and it has held for 1 days."
+      },
+      {
+        "date": "2026-12-14",
+        "id": 8478975,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Mason Marchment",
+        "positions": "LW",
+        "price": 0.0814,
+        "sent": false,
+        "team": "SJS",
+        "value": -0.027,
+        "verdict": "-3 win-pts against the 8.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
       }
     ]
   },
