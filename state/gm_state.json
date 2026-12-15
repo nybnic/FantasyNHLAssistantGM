@@ -287,31 +287,59 @@
   "daily_plan": "2026-11-26",
   "dfo_archived": "2026-12-14",
   "goalie_news": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "starters": {
-      "COL": {
-        "confirmed": false,
-        "goalie_name": "Scott Wedgewood"
-      },
-      "EDM": {
+      "BOS": {
         "confirmed": true,
-        "goalie_name": "Devon Levi"
+        "goalie_name": "Jeremy Swayman"
+      },
+      "BUF": {
+        "confirmed": false,
+        "goalie_name": "Ukko-Pekka Luukkonen"
+      },
+      "CBJ": {
+        "confirmed": true,
+        "goalie_name": "Jet Greaves"
+      },
+      "CGY": {
+        "confirmed": true,
+        "goalie_name": "Dustin Wolf"
+      },
+      "DET": {
+        "confirmed": true,
+        "goalie_name": "Michal Postava"
       },
       "FLA": {
         "confirmed": true,
-        "goalie_name": "Akira Schmid"
+        "goalie_name": "Jacob Markstrom"
       },
-      "MTL": {
+      "MIN": {
         "confirmed": true,
-        "goalie_name": "Jakub Dobes"
+        "goalie_name": "Jesper Wallstedt"
       },
-      "OTT": {
-        "confirmed": true,
-        "goalie_name": "Samuel Ersson"
+      "NJD": {
+        "confirmed": false,
+        "goalie_name": "Connor Hellebuyck"
       },
-      "PHI": {
+      "NSH": {
         "confirmed": true,
-        "goalie_name": "Joseph Woll"
+        "goalie_name": "Juuse Saros"
+      },
+      "NYR": {
+        "confirmed": false,
+        "goalie_name": "Joonas Korpisalo"
+      },
+      "PIT": {
+        "confirmed": true,
+        "goalie_name": "Arturs Silovs"
+      },
+      "STL": {
+        "confirmed": false,
+        "goalie_name": "Joel Hofer"
+      },
+      "TOR": {
+        "confirmed": false,
+        "goalie_name": "Anthony Stolarz"
       }
     }
   },
@@ -707,7 +735,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-15T14:01+00:00",
+    "at": "2026-12-15T17:01+00:00",
     "moves": [],
     "week": 12
   },
@@ -1161,6 +1189,7 @@
       "8481068:ice time": "2026-11-24",
       "8481068:promoted": "2026-12-08",
       "8481161:ice time": "2026-10-25",
+      "8481219:promoted": "2026-12-15",
       "8481522:ice time": "2026-11-12",
       "8481522:promoted": "2026-11-26",
       "8481523:ice time": "2026-11-20",
@@ -1237,7 +1266,7 @@
       "8482175:promoted": "2026-11-27",
       "8482176:ice time": "2026-11-01",
       "8482176:promoted": "2026-12-01",
-      "8482177:promoted": "2026-11-27",
+      "8482177:promoted": "2026-12-15",
       "8482178:promoted": "2026-12-14",
       "8482201:promoted": "2026-12-06",
       "8482245:promoted": "2026-12-10",
@@ -2692,7 +2721,7 @@
       },
       "8479661": {
         "groups": [
-          "f4",
+          "f3",
           "pk1"
         ],
         "since": {}
@@ -2749,10 +2778,11 @@
       },
       "8479999": {
         "groups": [
-          "f3",
+          "f1",
           "pp1"
         ],
         "since": {
+          "f1": "2026-12-15",
           "pp1": null
         }
       },
@@ -3087,10 +3117,12 @@
       },
       "8481219": {
         "groups": [
-          "d2",
+          "d1",
           "pk2"
         ],
-        "since": {}
+        "since": {
+          "d1": "2026-12-15"
+        }
       },
       "8481477": {
         "groups": [
@@ -3470,9 +3502,11 @@
       },
       "8482177": {
         "groups": [
-          "f3"
+          "f1"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-15"
+        }
       },
       "8482178": {
         "groups": [
@@ -3550,7 +3584,7 @@
       },
       "8482511": {
         "groups": [
-          "d3",
+          "d2",
           "pp2"
         ],
         "since": {}
@@ -3737,12 +3771,10 @@
       },
       "8483017": {
         "groups": [
-          "d1",
+          "d3",
           "pp2"
         ],
-        "since": {
-          "d1": null
-        }
+        "since": {}
       },
       "8483398": {
         "groups": [
@@ -3846,12 +3878,10 @@
       },
       "8483489": {
         "groups": [
-          "f2",
+          "f3",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-04"
-        }
+        "since": {}
       },
       "8483490": {
         "groups": [
@@ -4019,12 +4049,6 @@
         "groups": [
           "f3",
           "pp2"
-        ],
-        "since": {}
-      },
-      "8483930": {
-        "groups": [
-          "f3"
         ],
         "since": {}
       },
@@ -4298,12 +4322,10 @@
       },
       "8485395": {
         "groups": [
-          "f1",
+          "f3",
           "pp2"
         ],
-        "since": {
-          "f1": "2026-12-13"
-        }
+        "since": {}
       },
       "8485402": {
         "groups": [
@@ -7076,6 +7098,36 @@
         "value": 0.0217,
         "verdict": "+2 win-pts against the 8.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line."
+      },
+      {
+        "date": "2026-12-15",
+        "id": 8482177,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Marat Khusnutdinov",
+        "positions": "C/LW",
+        "price": 0.0814,
+        "sent": false,
+        "team": "BOS",
+        "value": -0.1101,
+        "verdict": "-11 win-pts against the 8.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first line."
+      },
+      {
+        "date": "2026-12-15",
+        "id": 8481219,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Jonathan Aspirot",
+        "positions": "D",
+        "price": 0.0814,
+        "sent": false,
+        "team": "BOS",
+        "value": -0.0608,
+        "verdict": "-6 win-pts against the 8.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the top D pair."
       }
     ]
   },
