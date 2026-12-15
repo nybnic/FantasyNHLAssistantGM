@@ -4704,17 +4704,6 @@
     "2026-12-15": {
       "me": [
         {
-          "id": 8474564,
-          "name": "Steven Stamkos",
-          "positions": [
-            "C",
-            "LW",
-            "RW"
-          ],
-          "slot": "C",
-          "team": "NSH"
-        },
-        {
           "id": 8476460,
           "name": "Mark Scheifele",
           "positions": [
@@ -4722,6 +4711,15 @@
           ],
           "slot": "C",
           "team": "WPG"
+        },
+        {
+          "id": 8484801,
+          "name": "Macklin Celebrini",
+          "positions": [
+            "C"
+          ],
+          "slot": "C",
+          "team": "SJS"
         },
         {
           "id": 8482089,
@@ -4809,31 +4807,33 @@
           "team": "UTA"
         },
         {
-          "id": 8481519,
-          "name": "Spencer Knight",
-          "positions": [
-            "G"
-          ],
-          "slot": "G",
-          "team": "CHI"
-        },
-        {
-          "id": 8484801,
-          "name": "Macklin Celebrini",
-          "positions": [
-            "C"
-          ],
-          "slot": "BN",
-          "team": "SJS"
-        },
-        {
           "id": 8479361,
           "name": "Joseph Woll",
           "positions": [
             "G"
           ],
-          "slot": "BN",
+          "slot": "G",
           "team": "PHI"
+        },
+        {
+          "id": 8474564,
+          "name": "Steven Stamkos",
+          "positions": [
+            "C",
+            "LW",
+            "RW"
+          ],
+          "slot": "BN",
+          "team": "NSH"
+        },
+        {
+          "id": 8481519,
+          "name": "Spencer Knight",
+          "positions": [
+            "G"
+          ],
+          "slot": "BN",
+          "team": "CHI"
         }
       ],
       "them": {
@@ -4848,31 +4848,33 @@
             "team": "FLA"
           },
           {
-            "id": 8480036,
-            "name": "Miro Heiskanen",
+            "id": 8478449,
+            "name": "Roope Hintz",
             "positions": [
-              "D"
+              "C"
             ],
             "slot": null,
             "team": "DAL"
           },
           {
-            "id": 8483457,
-            "name": "Lane Hutson",
+            "id": 8473419,
+            "name": "Brad Marchand",
             "positions": [
-              "D"
+              "LW",
+              "RW"
             ],
             "slot": null,
-            "team": "MTL"
+            "team": "FLA"
           },
           {
-            "id": 8480045,
-            "name": "Ukko-Pekka Luukkonen",
+            "id": 8477476,
+            "name": "Artturi Lehkonen",
             "positions": [
-              "G"
+              "LW",
+              "RW"
             ],
             "slot": null,
-            "team": "BUF"
+            "team": "COL"
           },
           {
             "id": 8477933,
@@ -4885,23 +4887,22 @@
             "team": "FLA"
           },
           {
-            "id": 8478449,
-            "name": "Roope Hintz",
+            "id": 8482097,
+            "name": "Jack Quinn",
             "positions": [
-              "C"
-            ],
-            "slot": null,
-            "team": "DAL"
-          },
-          {
-            "id": 8477476,
-            "name": "Artturi Lehkonen",
-            "positions": [
-              "LW",
               "RW"
             ],
             "slot": null,
-            "team": "COL"
+            "team": "BUF"
+          },
+          {
+            "id": 8483457,
+            "name": "Lane Hutson",
+            "positions": [
+              "D"
+            ],
+            "slot": null,
+            "team": "MTL"
           },
           {
             "id": 8476906,
@@ -4922,6 +4923,33 @@
             "team": "COL"
           },
           {
+            "id": 8480036,
+            "name": "Miro Heiskanen",
+            "positions": [
+              "D"
+            ],
+            "slot": null,
+            "team": "DAL"
+          },
+          {
+            "id": 8480045,
+            "name": "Ukko-Pekka Luukkonen",
+            "positions": [
+              "G"
+            ],
+            "slot": null,
+            "team": "BUF"
+          },
+          {
+            "id": 8475809,
+            "name": "Scott Wedgewood",
+            "positions": [
+              "G"
+            ],
+            "slot": null,
+            "team": "COL"
+          },
+          {
             "id": 8484186,
             "name": "Ryan Leonard",
             "positions": [
@@ -4932,25 +4960,6 @@
             "team": "WSH"
           },
           {
-            "id": 8482097,
-            "name": "Jack Quinn",
-            "positions": [
-              "RW"
-            ],
-            "slot": null,
-            "team": "BUF"
-          },
-          {
-            "id": 8473419,
-            "name": "Brad Marchand",
-            "positions": [
-              "LW",
-              "RW"
-            ],
-            "slot": null,
-            "team": "FLA"
-          },
-          {
             "id": 8475683,
             "name": "Sergei Bobrovsky",
             "positions": [
@@ -4958,15 +4967,6 @@
             ],
             "slot": null,
             "team": "TOR"
-          },
-          {
-            "id": 8475809,
-            "name": "Scott Wedgewood",
-            "positions": [
-              "G"
-            ],
-            "slot": null,
-            "team": "COL"
           }
         ],
         "team": "Gwp"
@@ -7241,22 +7241,22 @@
     }
   },
   "live_score": {
-    "at": "2026-12-13T05:41:10+00:00",
+    "at": "2026-12-15T05:39:30+00:00",
     "goalies": [
-      12.700000000000001,
-      11.7
+      22.15,
+      3.25
     ],
-    "opponent": "Pastasauce",
+    "opponent": "Gwp",
     "projected": [
-      241.26,
-      307.79
+      271.12,
+      255.12
     ],
     "score": [
-      236.15,
-      279.85
+      38.85,
+      28.1
     ],
-    "through": "2026-12-13",
-    "week": 11
+    "through": "2026-12-15",
+    "week": 12
   },
   "move_forecasts": {
     "8475809:8482447": {
@@ -8927,8 +8927,8 @@
       8479361
     ],
     "2026-12-15": [
-      8474564,
       8476460,
+      8484801,
       8482089,
       8476887,
       8476483,
@@ -8938,9 +8938,9 @@
       8478911,
       8480796,
       8478872,
-      8481519,
-      8484801,
-      8479361
+      8479361,
+      8474564,
+      8481519
     ]
   },
   "my_players": {
@@ -9725,7 +9725,36 @@
         ],
         "win": 0.4482
       },
-      "opponent": "Gwp"
+      "live": [
+        {
+          "box": [
+            29.75,
+            28.099999999999998
+          ],
+          "through": "2026-12-15",
+          "yahoo": [
+            38.85,
+            28.1
+          ],
+          "yahoo_projected": [
+            271.12,
+            255.12
+          ]
+        }
+      ],
+      "opponent": "Gwp",
+      "yahoo_first": {
+        "at": "2026-12-15T05:39:30+00:00",
+        "projected": [
+          271.12,
+          255.12
+        ],
+        "score": [
+          38.85,
+          28.1
+        ],
+        "through": "2026-12-15"
+      }
     },
     "2": {
       "final": {
@@ -11171,23 +11200,23 @@
     }
   },
   "seen_mine": {
-    "8474564": "2026-12-14",
+    "8474564": "2026-12-15",
     "8476455": "2026-11-03",
     "8476457": "2026-10-25",
-    "8476460": "2026-12-14",
-    "8476483": "2026-12-14",
-    "8476887": "2026-12-14",
-    "8477949": "2026-12-14",
-    "8478872": "2026-12-14",
-    "8478911": "2026-12-14",
-    "8479361": "2026-12-14",
-    "8480145": "2026-12-14",
-    "8480796": "2026-12-14",
-    "8480807": "2026-12-14",
-    "8480865": "2026-12-14",
-    "8481519": "2026-12-14",
-    "8482089": "2026-12-14",
-    "8484801": "2026-12-14",
+    "8476460": "2026-12-15",
+    "8476483": "2026-12-15",
+    "8476887": "2026-12-15",
+    "8477949": "2026-12-15",
+    "8478872": "2026-12-15",
+    "8478911": "2026-12-15",
+    "8479361": "2026-12-15",
+    "8480145": "2026-12-15",
+    "8480796": "2026-12-15",
+    "8480807": "2026-12-15",
+    "8480865": "2026-12-15",
+    "8481519": "2026-12-15",
+    "8482089": "2026-12-15",
+    "8484801": "2026-12-15",
     "8485406": "2026-10-16"
   },
   "standings": {
