@@ -305,7 +305,7 @@
     }
   },
   "daily_plan": "2026-11-26",
-  "dfo_archived": "2026-12-14",
+  "dfo_archived": "2026-12-15",
   "goalie_news": {
     "date": "2026-12-15",
     "starters": {
@@ -317,6 +317,10 @@
         "confirmed": false,
         "goalie_name": "Ukko-Pekka Luukkonen"
       },
+      "CAR": {
+        "confirmed": false,
+        "goalie_name": "Pyotr Kochetkov"
+      },
       "CBJ": {
         "confirmed": true,
         "goalie_name": "Jet Greaves"
@@ -326,7 +330,7 @@
         "goalie_name": "Dustin Wolf"
       },
       "DAL": {
-        "confirmed": false,
+        "confirmed": true,
         "goalie_name": "Jake Oettinger"
       },
       "DET": {
@@ -336,6 +340,10 @@
       "FLA": {
         "confirmed": true,
         "goalie_name": "Jacob Markstrom"
+      },
+      "LAK": {
+        "confirmed": false,
+        "goalie_name": "Darcy Kuemper"
       },
       "MIN": {
         "confirmed": true,
@@ -349,6 +357,10 @@
         "confirmed": true,
         "goalie_name": "Juuse Saros"
       },
+      "NYI": {
+        "confirmed": true,
+        "goalie_name": "Ilya Sorokin"
+      },
       "NYR": {
         "confirmed": true,
         "goalie_name": "Joonas Korpisalo"
@@ -357,6 +369,10 @@
         "confirmed": true,
         "goalie_name": "Arturs Silovs"
       },
+      "SEA": {
+        "confirmed": false,
+        "goalie_name": "Philipp Grubauer"
+      },
       "STL": {
         "confirmed": false,
         "goalie_name": "Joel Hofer"
@@ -364,6 +380,10 @@
       "TOR": {
         "confirmed": false,
         "goalie_name": "Anthony Stolarz"
+      },
+      "WPG": {
+        "confirmed": false,
+        "goalie_name": "Stuart Skinner"
       }
     }
   },
@@ -780,7 +800,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-15T17:31+00:00",
+    "at": "2026-12-15T18:01+00:00",
     "moves": [],
     "week": 12
   },
@@ -979,7 +999,7 @@
     "team": "Lazy Lew"
   },
   "standings_rows": [],
-  "telegram_offset": 929785129,
+  "telegram_offset": 929785130,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -1224,7 +1244,7 @@
       "8480878:promoted": "2026-11-06",
       "8480891:promoted": "2026-12-10",
       "8480995:promoted": "2026-11-27",
-      "8481013:promoted": "2026-11-20",
+      "8481013:promoted": "2026-12-15",
       "8481024:promoted": "2026-10-31",
       "8481030:ice time": "2026-12-04",
       "8481032:promoted": "2026-12-06",
@@ -1605,7 +1625,9 @@
       },
       "8475171": {
         "groups": [
-          "ir"
+          "d3",
+          "ir",
+          "pk2"
         ],
         "since": {}
       },
@@ -1718,7 +1740,7 @@
       },
       "8475764": {
         "groups": [
-          "d3",
+          "d2",
           "pk2"
         ],
         "since": {}
@@ -2135,11 +2157,14 @@
       },
       "8477402": {
         "groups": [
-          "f3",
+          "f1",
           "pk2",
-          "pp2"
+          "pp1"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-15",
+          "pp1": "2026-12-15"
+        }
       },
       "8477426": {
         "groups": [
@@ -2255,20 +2280,14 @@
       },
       "8477511": {
         "groups": [
-          "f3"
+          "f3",
+          "pp2"
         ],
         "since": {}
       },
       "8477527": {
         "groups": [
           "f4"
-        ],
-        "since": {}
-      },
-      "8477541": {
-        "groups": [
-          "d3",
-          "pk2"
         ],
         "since": {}
       },
@@ -2481,7 +2500,7 @@
       },
       "8478443": {
         "groups": [
-          "d3",
+          "d2",
           "pk2"
         ],
         "since": {}
@@ -2562,9 +2581,7 @@
       "8478542": {
         "groups": [
           "f3",
-          "ir",
-          "pk2",
-          "pp2"
+          "pk2"
         ],
         "since": {}
       },
@@ -2629,7 +2646,8 @@
       "8478882": {
         "groups": [
           "d1",
-          "pk1"
+          "pk1",
+          "pp2"
         ],
         "since": {
           "d1": null
@@ -2711,7 +2729,8 @@
       },
       "8479390": {
         "groups": [
-          "f4"
+          "f4",
+          "pp2"
         ],
         "since": {}
       },
@@ -2965,8 +2984,7 @@
       "8480434": {
         "groups": [
           "d2",
-          "pk1",
-          "pp2"
+          "pk1"
         ],
         "since": {}
       },
@@ -3090,9 +3108,12 @@
       },
       "8481013": {
         "groups": [
-          "f3"
+          "f2",
+          "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-15"
+        }
       },
       "8481024": {
         "groups": [
@@ -3408,8 +3429,7 @@
       "8481789": {
         "groups": [
           "f2",
-          "pk1",
-          "pp2"
+          "pk1"
         ],
         "since": {
           "f2": "2026-12-14"
@@ -3490,7 +3510,7 @@
       },
       "8482111": {
         "groups": [
-          "d2",
+          "d3",
           "pp2"
         ],
         "since": {}
@@ -4158,6 +4178,12 @@
         "since": {
           "f2": null
         }
+      },
+      "8484230": {
+        "groups": [
+          "f3"
+        ],
+        "since": {}
       },
       "8484238": {
         "groups": [
@@ -7173,6 +7199,21 @@
         "value": -0.0608,
         "verdict": "-6 win-pts against the 8.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the top D pair."
+      },
+      {
+        "date": "2026-12-15",
+        "id": 8481013,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Jonatan Berggren",
+        "positions": "RW",
+        "price": 0.0814,
+        "sent": false,
+        "team": "STL",
+        "value": -0.1218,
+        "verdict": "-12 win-pts against the 8.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
       }
     ]
   },
