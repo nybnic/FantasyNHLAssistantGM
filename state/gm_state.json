@@ -309,6 +309,22 @@
   "goalie_news": {
     "date": "2026-12-16",
     "starters": {
+      "ANA": {
+        "confirmed": true,
+        "goalie_name": "Ville Husso"
+      },
+      "COL": {
+        "confirmed": false,
+        "goalie_name": "Ilya Nabokov"
+      },
+      "NYI": {
+        "confirmed": false,
+        "goalie_name": "Semyon Varlamov"
+      },
+      "NYR": {
+        "confirmed": false,
+        "goalie_name": "Dylan Garand"
+      },
       "PHI": {
         "confirmed": true,
         "goalie_name": "Joseph Woll"
@@ -333,7 +349,7 @@
   "ir_noted": [],
   "last_error": "2026-12-14",
   "matchup_shots": null,
-  "news_checked": "2026-12-15",
+  "news_checked": "2026-12-16",
   "pending": {
     "add-2026-12-05-0543-8480426": {
       "add": {
@@ -728,7 +744,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-16T17:01+00:00",
+    "at": "2026-12-16T18:31+00:00",
     "moves": [],
     "week": 12
   },
@@ -966,7 +982,7 @@
       "8475660:no1": "2026-10-13",
       "8475692:promoted": "2026-12-10",
       "8475722:promoted": "2026-12-11",
-      "8475726:promoted": "2026-12-01",
+      "8475726:promoted": "2026-12-16",
       "8475745:ice time": "2026-10-21",
       "8475745:promoted": "2026-12-02",
       "8475768:ice time": "2026-11-29",
@@ -1649,9 +1665,13 @@
       },
       "8475726": {
         "groups": [
-          "ir"
+          "f2",
+          "pp1"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-16",
+          "pp1": "2026-12-16"
+        }
       },
       "8475753": {
         "groups": [
@@ -1854,7 +1874,7 @@
       "8476473": {
         "groups": [
           "d2",
-          "pk2"
+          "pk1"
         ],
         "since": {}
       },
@@ -2309,6 +2329,13 @@
           "f2": "2026-12-13"
         }
       },
+      "8478013": {
+        "groups": [
+          "d3",
+          "pk2"
+        ],
+        "since": {}
+      },
       "8478020": {
         "groups": [
           "f3",
@@ -2561,13 +2588,6 @@
         ],
         "since": {}
       },
-      "8478874": {
-        "groups": [
-          "f4",
-          "pp2"
-        ],
-        "since": {}
-      },
       "8478882": {
         "groups": [
           "d1",
@@ -2589,12 +2609,10 @@
       },
       "8478975": {
         "groups": [
-          "f2",
+          "f3",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-14"
-        }
+        "since": {}
       },
       "8479324": {
         "groups": [
@@ -2614,13 +2632,6 @@
         "groups": [
           "f4",
           "pk2"
-        ],
-        "since": {}
-      },
-      "8479365": {
-        "groups": [
-          "f4",
-          "pp2"
         ],
         "since": {}
       },
@@ -2948,13 +2959,6 @@
         ],
         "since": {}
       },
-      "8480834": {
-        "groups": [
-          "d3",
-          "pk1"
-        ],
-        "since": {}
-      },
       "8480835": {
         "groups": [
           "f4",
@@ -2963,6 +2967,12 @@
         "since": {}
       },
       "8480840": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
+      },
+      "8480848": {
         "groups": [
           "f4"
         ],
@@ -7061,6 +7071,21 @@
         "value": -0.1228,
         "verdict": "-12 win-pts against the 8.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the first line."
+      },
+      {
+        "date": "2026-12-16",
+        "id": 8475726,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Tyler Toffoli",
+        "positions": "LW/RW",
+        "price": 0.0814,
+        "sent": false,
+        "team": "SJS",
+        "value": -0.08,
+        "verdict": "-8 win-pts against the 8.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line and the first power play."
       }
     ]
   },
