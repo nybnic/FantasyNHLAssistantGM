@@ -313,6 +313,10 @@
         "confirmed": true,
         "goalie_name": "Jeremy Swayman"
       },
+      "CAR": {
+        "confirmed": false,
+        "goalie_name": "Brandon Bussi"
+      },
       "CBJ": {
         "confirmed": true,
         "goalie_name": "Cam Talbot"
@@ -321,9 +325,17 @@
         "confirmed": true,
         "goalie_name": "Dustin Wolf"
       },
+      "DAL": {
+        "confirmed": true,
+        "goalie_name": "Casey DeSmith"
+      },
       "DET": {
         "confirmed": true,
         "goalie_name": "Michal Postava"
+      },
+      "EDM": {
+        "confirmed": true,
+        "goalie_name": "Devon Levi"
       },
       "LAK": {
         "confirmed": false,
@@ -340,6 +352,10 @@
       "TBL": {
         "confirmed": true,
         "goalie_name": "Dennis Hildeby"
+      },
+      "UTA": {
+        "confirmed": false,
+        "goalie_name": "Karel Vejmelka"
       },
       "WSH": {
         "confirmed": false,
@@ -366,7 +382,7 @@
   "ir_noted": [],
   "last_error": "2026-12-14",
   "matchup_shots": null,
-  "news_checked": "2026-12-16",
+  "news_checked": "2026-12-17",
   "pending": {
     "add-2026-12-05-0543-8480426": {
       "add": {
@@ -761,7 +777,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-17T17:01+00:00",
+    "at": "2026-12-17T18:31+00:00",
     "moves": [],
     "week": 12
   },
@@ -2088,10 +2104,15 @@
         ],
         "since": {}
       },
+      "8477070": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
+      },
       "8477220": {
         "groups": [
-          "d2",
-          "pk2"
+          "d3"
         ],
         "since": {}
       },
@@ -2538,7 +2559,8 @@
       },
       "8478507": {
         "groups": [
-          "d2"
+          "d3",
+          "pp2"
         ],
         "since": {}
       },
@@ -2658,7 +2680,7 @@
       },
       "8479369": {
         "groups": [
-          "d3",
+          "d2",
           "pk2"
         ],
         "since": {}
@@ -2741,13 +2763,6 @@
       "8479705": {
         "groups": [
           "f4"
-        ],
-        "since": {}
-      },
-      "8479977": {
-        "groups": [
-          "f4",
-          "pp2"
         ],
         "since": {}
       },
@@ -3331,13 +3346,6 @@
         "since": {
           "f1": "2026-11-12"
         }
-      },
-      "8481708": {
-        "groups": [
-          "d3",
-          "pp2"
-        ],
-        "since": {}
       },
       "8481711": {
         "groups": [
@@ -4167,14 +4175,11 @@
       },
       "8484386": {
         "groups": [
-          "d1",
-          "pk1",
-          "pp1"
+          "d2",
+          "pk2",
+          "pp2"
         ],
-        "since": {
-          "d1": "2026-12-09",
-          "pp1": "2026-12-04"
-        }
+        "since": {}
       },
       "8484387": {
         "groups": [
