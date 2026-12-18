@@ -218,6 +218,9 @@ class Move:
     ir_slot: str | None = None  # an injured add stashed straight into this empty IR slot (no drop now)
     later_drop: RosterPlayer | None = None  # a stash's drop once he's back: the cheapest to lose
     ir_slide: RosterPlayer | None = None  # an IR+ stash's room: this IR player in IR+ moves to IR first
+    # The IR move that opens this add's spot, made with it: a day-to-day player of mine to IR+
+    # (ir.dtd_options, Nico 2026-12-18). Valued against the roster as it is, his games lost included.
+    ir_first: "ir.IrMove | None" = None
     # The weeks after this one (AHEAD_WEEKS), against their real opponents:
     # the change in each one's P(win), and the gain counted (realized size, points).
     ahead_wins: tuple[float, ...] = ()
@@ -1033,6 +1036,7 @@ def candidate_moves(
     later_weight: float = 0.0,
     ahead: list[WeekAhead] | None = None,
     only: set[int] | None = None,
+    open_only: bool = False,
 ) -> list[Move]:
     """Every add/drop worth considering, best first. Left out: dropping below
     MIN_GOALIES. A swap costing more than MAX_WEEK_COST this week if made now
@@ -1043,7 +1047,9 @@ def candidate_moves(
     playoffs (the long run, tenure_horizon); `weeks_after` is how many weeks are left.
     `available_from`: player id -> the first day he can play for me (waivers).
     `ahead`: the next weeks against their opponents (week_ahead); the long
-    run then covers the weeks after them."""
+    run then covers the weeks after them. A day-to-day player who could go to IR+
+    (ir.dtd_options) is tried too: every add into the spot that opens, valued against
+    this roster (`Move.ir_first`); `open_only`: just the open spot, no IR+ tries or stashes."""
     ahead = ahead or []
     ahead_days = {d for w in ahead for d in w.days}
     soon = set(sorted(future)[:7 * STREAM_WEEKS])
@@ -1054,11 +1060,12 @@ def candidate_moves(
     current_future = project("me", roster, ctx, future, lines, starters, True) if future else None
     levels = waiver_levels(candidates, ctx, lines)
     before = win_prob(current, opponent)
-    costs = cut_costs(roster, opponent, ctx, schedule, lines, starters, future, weeks_after, candidates, so_far,
-                      later_weight, ahead)
+    costs = {} if open_only else cut_costs(roster, opponent, ctx, schedule, lines, starters, future, weeks_after,
+                                           candidates, so_far, later_weight, ahead)
     # An open roster spot comes first: on a tie, keep everyone.
     drops: list[RosterPlayer | None] = [None] if len(mine) < ACTIVE_SPOTS else []
-    drops += drop_candidates(mine, ctx, lines, costs, bench_shares(current_future) if current_future else None)
+    if not open_only:
+        drops += drop_candidates(mine, ctx, lines, costs, bench_shares(current_future) if current_future else None)
     moves, gains = [], {}
     for add in candidates:
         if only is not None and add.id not in only:
@@ -1102,6 +1109,18 @@ def candidate_moves(
             ))
             gains[id(moves[-1])] = gain
     moves = ir_returns(moves, gains, roster, ctx, future, lines, starters, ahead, later_weight)
+    if open_only:
+        return sorted(moves, key=lambda m: m.value, reverse=True)
+    for first in ir.dtd_options(roster, lines) if len(mine) >= ACTIVE_SPOTS else []:
+        # His spot opened: each add into it on that roster, then read against this one. This
+        # week counts his games lost while he's there (none counted once he's back this week:
+        # a little low, as he can be activated mid-week); later days mix his return (ir_returns).
+        opened = ir.after(roster, [first])
+        moves += [dataclasses.replace(m, win_before=before, ir_first=first,
+                                      week_gain=m.week_gain + opened_week.expected - current.expected)
+                  for opened_week in [project("me", opened, ctx, schedule, lines, starters, so_far=so_far)]
+                  for m in candidate_moves(opened, opponent, candidates, ctx, schedule, lines, starters, future,
+                                           weeks_after, available_from, so_far, later_weight, ahead, only, True)]
     stashes = [p for p in candidates if _ir_status(p, lines) and (only is None or p.id in only)]
     if stashes and current_future and ir.free_slots(roster):
         keeps = {p.id: tenure_bin(p, None, mine, levels, ctx, lines) for p in stashes}
@@ -1516,6 +1535,9 @@ def move_text(move: Move, opened_by: str | None = None) -> str:
                       f"(long run {move.long_term:+.0f})")
     elif move.long_term < 0 or move.next_weeks < -1:
         detail.append("a streamer: drop him again when his games are done")
+    if move.ir_first:
+        detail.append(f"{move.ir_first.player.name} must be tagged DTD in Yahoo; once he's healthy he needs an "
+                      "active spot back, and the plan names the drop then")
     return f"{head}, {drop}.\n" + "; ".join(detail) + (
         ".\nTap Done once it's made in Yahoo (Other drop if you dropped someone else), or Taken if someone has him.")
 

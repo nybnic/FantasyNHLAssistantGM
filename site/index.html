@@ -627,7 +627,7 @@ const PARTS = [["now_wins", "--blue", "This week"], ["ahead", "--orange", "Weeks
 const part = (r, k) => k === "ahead" ? (r.ahead_wins || []).reduce((a, b) => a + b, 0) : r[k];
 function label(r) {
   const last = n => n.split(" ").slice(1).join(" ") || n;
-  return r.drop ? `${last(r.add.name)} for ${last(r.drop.name)}` : r.ir_slot ? `${last(r.add.name)} (${r.ir_slot})` : `${last(r.add.name)} (open spot)`;
+  return r.drop ? `${last(r.add.name)} for ${last(r.drop.name)}` : r.ir_slot ? `${last(r.add.name)} (${r.ir_slot})` : r.ir_first ? `${last(r.add.name)} (${r.ir_first})` : `${last(r.add.name)} (open spot)`;
 }
 // ---- Moves: the top moves' value by when it pays, against the add price; every move; the budget ----
 function movesBars() {
@@ -1574,7 +1574,7 @@ function swapSpan(r, fallback) {
   if (!r) { s.textContent = fallback; return s; }
   s.append(el("span", { class: "plus" }, "+ "), document.createTextNode(lastName(r.add.name)));
   if (r.drop) s.append(el("span", { class: "minus" }, "  − "), document.createTextNode(lastName(r.drop.name)));
-  else s.append(document.createTextNode(r.ir_slot ? ` (${r.ir_slot})` : " (open spot)"));
+  else s.append(document.createTextNode(r.ir_slot ? ` (${r.ir_slot})` : r.ir_first ? ` (moving ${r.ir_first})` : " (open spot)"));
   return s;
 }
 function ring(win) {
@@ -1628,7 +1628,7 @@ function todayTile(p) {
     };
     face.append(avatar(r.add.id, 48, "add"), who(person(r.add.id) || r.add, "add"));
     if (r.drop) face.append(el("span", { class: "nc-dim" }, "→"), who(person(r.drop.id) || r.drop, "drop"), avatar(r.drop.id, 48, "drop"));
-    else face.append(el("span", { class: "nc-dim" }, r.ir_slot ? `into ${r.ir_slot}` : "open spot"));
+    else face.append(el("span", { class: "nc-dim" }, r.ir_slot ? `into ${r.ir_slot}` : r.ir_first ? `moving ${r.ir_first}` : "open spot"));
     tile.append(face);
   } else {
     tile.append(el("div", { class: "nc-swap" }, p.swap));
@@ -1706,7 +1706,7 @@ function moveCard(key = CARD_KEY) {
   };
   tile.append(line(a, "add", wp(r.value)));
   if (d) tile.append(line(d, "drop"));
-  else tile.append(el("div", { class: "nc-detail" }, r.ir_slot ? `Into your empty ${r.ir_slot} slot.` : "Into your open spot."));
+  else tile.append(el("div", { class: "nc-detail" }, r.ir_slot ? `Into your empty ${r.ir_slot} slot.` : r.ir_first ? `Into the spot moving ${r.ir_first} opens.` : "Into your open spot."));
   const rate = pl => { const s = pl.season, games = s ? (pl.goalie ? s.starts : s.gp) : 0;
                        return games ? f2((pl.goalie ? s.pts_projected : s.pts) / games) : "-"; };
   const table = el("div", { class: "nc-table" });

@@ -25,6 +25,8 @@ def _pct(p: float) -> str:
 def swap(m: matchup.Move) -> str:
     if m.ir_slot:
         return f"{m.add.name} into your empty {m.ir_slot} slot"
+    if m.ir_first:
+        return f"{m.add.name}, moving {m.ir_first.moving()}"
     return m.add.name + (f" for {m.drop.name}" if m.drop else " into your open spot")
 
 
@@ -49,7 +51,8 @@ def _detail(p: Planned) -> str:
     if p.why == "monday" and m.monday and m.drop:
         when = f"made Monday, with next week's add, so {m.drop.name} plays his games left this week"
     claim = f"; a claim, plays from {date_text(m.plays_from)}" if m.plays_from else ""
-    claim += f"; holds the spot until {m.until_back} is back" if m.until_back else ""
+    claim += (f"; holds the spot until {m.until_back} {'are' if ' and ' in m.until_back else 'is'} back"
+              if m.until_back else "")
     cond = f"; {condition_text(p.condition)}" if p.condition else ""
     return head + (f"; {when}" if when else "") + (f"; {p.note}" if p.note else "") + claim + cond
 
@@ -194,6 +197,8 @@ def swap_html(m: matchup.Move) -> str:
     add = f"➕ <b>{_esc(m.add.name)}</b>"
     if m.ir_slot:
         return f"{add} into your empty {m.ir_slot} slot"
+    if m.ir_first:
+        return f"{add}, moving {_esc(m.ir_first.moving())}"
     return f"{add}  ➖ {_esc(m.drop.name)}" if m.drop else f"{add} into your open spot"
 
 
@@ -373,6 +378,8 @@ def find_named(names: dict[int, str], query: str) -> list[int]:
 def _label(r: dict) -> str:
     if r["ir_slot"]:
         return f"{r['add']['name']} into your empty {r['ir_slot']} slot"
+    if r.get("ir_first"):
+        return f"{r['add']['name']}, moving {r['ir_first']}"
     return r["add"]["name"] + (f" for {r['drop']['name']}" if r["drop"] else " into your open spot")
 
 

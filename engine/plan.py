@@ -24,7 +24,7 @@ import datetime as dt
 from dataclasses import dataclass
 from typing import Callable
 
-from engine import matchup
+from engine import ir, matchup
 from engine.addprice import AddPrice
 
 # A new plan replaces the one Nico has seen only if it's this much better, in
@@ -60,13 +60,20 @@ class Planned:
 
 def key(m: matchup.Move) -> str:
     """As report.move_key: "add id:drop id" (0 for an open spot; ":IR" for an IR stash)."""
-    return f"{m.add.id}:{m.drop.id if m.drop else 0}" + (":IR" if m.ir_slot else "")
+    return (f"{m.add.id}:{m.drop.id if m.drop else 0}" + (":IR" if m.ir_slot else "")
+            + (f":ir{m.ir_first.player.id}" if m.ir_first else ""))
 
 
 def _clash(m: matchup.Move, chosen: list[matchup.Move]) -> bool:
+    """A shared add or drop; a player sent to IR+ counts as a drop (one IR+ slot, one spot)."""
     adds = {c.add.id for c in chosen}
-    drops = {c.drop.id for c in chosen if c.drop}
-    return m.add.id in adds | drops or bool(m.drop and m.drop.id in adds | drops)
+    drops = {c.drop.id for c in chosen if c.drop} | {c.ir_first.player.id for c in chosen if c.ir_first}
+    outs = {m.drop.id} if m.drop else set()
+    if m.ir_first:
+        outs.add(m.ir_first.player.id)
+        if any(c.ir_first for c in chosen):
+            return True
+    return m.add.id in adds | drops or bool(outs & (adds | drops))
 
 
 def compose(ranked: list[matchup.Move], rerank: Callable[[list[matchup.Move]], list[matchup.Move]],
@@ -135,6 +142,8 @@ def search(roster, opponent: matchup.TeamWeek, candidates: list, ctx, schedule: 
     def rank(chosen: list[matchup.Move]) -> list[matchup.Move]:
         trial = roster
         for m in chosen:
+            if m.ir_first:
+                trial = ir.after(trial, [m.ir_first])
             trial = matchup._swap(trial, m.add, m.drop, m.ir_slot or matchup.BENCH)
         taken = {m.add.id for m in chosen}
         return matchup.candidate_moves(trial, opponent, [c for c in candidates if c.id not in taken], ctx, schedule,
@@ -168,7 +177,8 @@ def time_moves(plan: list[Planned], roster, ctx, schedule: dict, next_schedule: 
         later = p.when >= monday
         sched = next_schedule if later else schedule
         days = [p.when] if p.why == "held" else [d for d in sorted(sched) if d >= p.when] or [p.when]
-        here = matchup._swap(trial, m.add, None, m.ir_slot or matchup.BENCH)
+        here = matchup._swap(ir.after(trial, [m.ir_first]) if m.ir_first else trial, m.add, None,
+                             m.ir_slot or matchup.BENCH)
         best = None
         for d in days:
             start = max(d, m.plays_from or d)
@@ -270,4 +280,6 @@ def decide(old: list[dict] | None, new: list[Planned], current: dict[str, matchu
 
 
 def _label(o: dict) -> str:
+    if o.get("ir_first"):
+        return f"{o['add']['name']}, moving {o['ir_first']}"
     return o["add"]["name"] + (f" for {o['drop']['name']}" if o.get("drop") else "")

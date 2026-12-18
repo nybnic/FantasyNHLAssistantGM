@@ -29,7 +29,8 @@ def _last(name: str) -> str:
 
 def move_key(m: matchup.Move) -> str:
     """A move's id across views: "add id:drop id" (0 for an open spot; ":IR" for an IR stash)."""
-    return f"{m.add.id}:{m.drop.id if m.drop else 0}" + (":IR" if m.ir_slot else "")
+    return (f"{m.add.id}:{m.drop.id if m.drop else 0}" + (":IR" if m.ir_slot else "")
+            + (f":ir{m.ir_first.player.id}" if m.ir_first else ""))
 
 
 def _slots(day: dict) -> tuple[int, dict[str, int], int]:

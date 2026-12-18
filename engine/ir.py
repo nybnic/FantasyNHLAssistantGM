@@ -68,6 +68,26 @@ def slide_for(players: list[RosterPlayer], lines: dict[str, dict[str, LineInfo]]
     return next((p for p in players if p.slot == "IR+" and likely_status(_info(p, lines)) == "IR"), None)
 
 
+def day_to_day(info: LineInfo | None) -> bool:
+    """Day-to-day by Yahoo's tag, else by DFO's status: Yahoo takes him in IR+."""
+    if info is None:
+        return False
+    return info.yahoo_tag == "dtd" if info.yahoo_tag else info.injury == "dtd"
+
+
+def dtd_options(players: list[RosterPlayer], lines: dict[str, dict[str, LineInfo]]) -> list[IrMove]:
+    """Active day-to-day players who could go to IR+ (empty, or freed by an IR player
+    sliding to IR) to open a spot for an add (Nico, 2026-12-18: "the bot should always scan
+    whether there's an unoptimized situation in the roster", after Rakell, DTD, to IR+ for
+    Knies). Not made by themselves as the IR and O moves are: he may play next game, so each
+    is weighed as part of an add (matchup.candidate_moves)."""
+    free = free_slots(players)
+    slide = None if "IR+" in free else slide_for(players, lines, free)
+    if "IR+" not in free and not slide:
+        return []
+    return [IrMove(p, "IR+", "DTD", slide=slide) for p in active(players) if day_to_day(_info(p, lines))]
+
+
 def moves(players: list[RosterPlayer], lines: dict[str, dict[str, LineInfo]]) -> list[IrMove]:
     """Injured active players who fit an empty IR slot, one per slot. IR goes
     to the IR slot first, so IR+ stays free for an "O"; an "O" with IR+ taken by

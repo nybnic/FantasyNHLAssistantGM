@@ -67,3 +67,18 @@ def test_the_player_back_can_be_the_one_dropped():
     roster = [_p(1, "Healed", "IR+"), _p(3, "Fine", "C")]
     assert ir.text([], ir.returning(roster, LINES), {1: "Healed"}).endswith(
         "any other move: the plan drops him, the cheapest to lose.")
+
+
+def test_a_day_to_day_player_can_open_a_spot_in_ir_plus():
+    """Nico, 2026-12-18: "the bot should always scan whether there's an unoptimized situation in the
+    roster": Rakell, DTD, active, while IR+ could be freed by sliding Samuelsson (IR) to IR."""
+    lines = {"BOS": {**LINES, **LINES["BOS"], "dtd": LineInfo(groups={"f2"}, yahoo_tag="dtd"),
+                     "parked": LineInfo(groups={"ir"}, injury="out", yahoo_tag="ir")}}
+    roster = [_p(1, "Dtd", "C"), _p(4, "Fine", "C")]
+    assert [(m.player.id, m.slot, m.slide) for m in ir.dtd_options(roster, lines)] == [(1, "IR+", None)]
+    (m,) = ir.dtd_options(roster + [_p(5, "Parked", "IR+")], lines)
+    assert m.slide.id == 5 and m.moving() == "Parked from IR+ to IR and Dtd to IR+"
+    lines["BOS"]["parked"] = LineInfo(groups={"ir"}, yahoo_tag="out")  # an O holds IR+: no room
+    assert ir.dtd_options(roster + [_p(5, "Parked", "IR+")], lines) == []
+    assert ir.day_to_day(LineInfo(groups={"f1"}, injury="dtd"))  # DFO's status when Yahoo's isn't known
+    assert not ir.day_to_day(LineInfo(groups={"f1"}, injury="dtd", yahoo_tag="out"))  # Yahoo's tag first

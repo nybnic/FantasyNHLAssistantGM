@@ -1118,6 +1118,7 @@ def _stored(p: plan_mod.Planned, old: dict | None) -> dict:
     return {"key": p.key, "add": {"id": m.add.id, "name": m.add.name, "team": m.add.team,
                                   "positions": m.add.positions},
             "drop": {"id": m.drop.id, "name": m.drop.name} if m.drop else None,
+            **({"ir_first": m.ir_first.moving()} if m.ir_first else {}),
             "when": p.when.isoformat(), "why": p.why, "value": round(m.value, 4),
             "rec_id": (old or {}).get("rec_id"), "message_id": (old or {}).get("message_id"),
             **({"if_starts": {"team": p.condition.team, "goalie": p.condition.goalie, "other": p.condition.other}}
@@ -1251,8 +1252,10 @@ def send_cards(state: dict, p: PlanMoves, stored: list[dict], date: dt.date, now
             buttons = [b for b in buttons if b[0] != "Other drop"]
         # An add without a drop fills a spot already open, else the next IR move's
         # (an IR stash fills his IR slot instead).
-        k = sum(m.drop is None and not m.ir_slot for m in [d[0].move for d in due[:i]]) - p.open_spots
-        opens = (p.ir_moves[k] if move.drop is None and not move.ir_slot and 0 <= k < len(p.ir_moves)
+        k = sum(m.drop is None and not m.ir_slot and not m.ir_first
+                for m in [d[0].move for d in due[:i]]) - p.open_spots
+        opens = (move.ir_first if move.ir_first
+                 else p.ir_moves[k] if move.drop is None and not move.ir_slot and 0 <= k < len(p.ir_moves)
                  else None)
         text = messages.card_text(q, date, matchup.move_text(move, opens.moving() if opens else None))
         links = [(messages.WHY_BUTTON, f"{telegram.dashboard_link()}#move={q.key}")]

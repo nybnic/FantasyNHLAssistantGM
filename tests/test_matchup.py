@@ -1,3 +1,4 @@
+import dataclasses
 import math
 import datetime as dt
 from dataclasses import dataclass
@@ -5,7 +6,7 @@ from dataclasses import dataclass
 import pytest
 
 from clients.nhl_client import ScheduledGame
-from engine import availability, matchup, plan, tenure
+from engine import availability, ir, matchup, plan, tenure
 from engine.addprice import AddPrice
 from league.roster import RosterPlayer
 
@@ -695,6 +696,33 @@ def test_an_o_stash_takes_ir_plus_once_its_ir_player_slides_to_ir():
     lines["BOS"]["hurt"] = LineInfo(groups={"ir"}, injury="out", yahoo_tag="out")  # Yahoo O too: stays put
     assert not any(m.ir_slot for m in matchup.candidate_moves(_full_roster(("IR+",)), opponent, [star], ctx,
                                                               schedule, lines, {}, future, 10))
+
+
+def test_a_day_to_day_player_to_ir_plus_is_weighed_with_an_add_into_his_spot():
+    """Nico, 2026-12-18: Rakell (DTD) to IR+ and Knies into his spot was never weighed."""
+    from clients.dfo_lines import LineInfo
+    from engine import plan
+    ctx, future, schedule, lines, _, opponent = _stash_setup()
+    lines["BOS"]["dee tee"] = LineInfo(groups={"f1"}, injury="dtd", yahoo_tag="dtd")
+    free = RosterPlayer(12, "Free Agent", "BOS", ["C"])
+    ctx.xfp[12] = 3.0
+    roster = _full_roster()
+    roster[0] = RosterPlayer(100, "Dee Tee", "BOS", ["C"], "BN")  # digits drop out of names (normalize_name)
+    moves = matchup.candidate_moves(roster, opponent, [free], ctx, schedule, lines, {}, future, 10, later_weight=0.01)
+    first = [m for m in moves if m.ir_first]
+    assert first and all(m.drop is None and m.ir_first.player.id == 100 for m in first)
+    plain = next(m for m in moves if not m.ir_first)
+    assert first[0].win_before == plain.win_before  # against the roster as it is
+    opened = matchup._swap(ir.after(roster, [first[0].ir_first]), free, None)
+    assert first[0].week_gain == pytest.approx(matchup.project("me", opened, ctx, schedule, lines, {}).expected
+                                              - matchup.project("me", roster, ctx, schedule, lines, {}).expected)
+    assert plan.key(first[0]) == "12:0:ir100" and "into the spot moving Dee Tee to IR+ opens" in \
+        matchup.move_text(first[0], first[0].ir_first.moving())
+    assert "must be tagged DTD in Yahoo" in matchup.move_text(first[0], first[0].ir_first.moving())
+    # He can't go to IR+ and be dropped too, and IR+ takes one.
+    for_him = dataclasses.replace(plain, drop=roster[0])
+    assert plan._clash(first[0], [for_him]) and plan._clash(for_him, [first[0]])
+    assert plan._clash(dataclasses.replace(first[0], add=RosterPlayer(13, "Other", "BOS", ["C"])), [first[0]])
 
 
 def test_a_stash_fills_its_ir_slot_so_the_next_add_cant_use_it():

@@ -84,6 +84,7 @@ def move_row(move: matchup.Move, state: str, why: str, day: dt.date | None = Non
         "drop": {"id": move.drop.id, "name": move.drop.name} if move.drop else None,
         "ir_slot": move.ir_slot,
         "ir_slide": move.ir_slide.name if move.ir_slide else None,  # moved from IR+ to IR first
+        "ir_first": move.ir_first.moving() if move.ir_first else None,  # the IR move opening its spot
         "later_drop": move.later_drop.name if move.later_drop else None,
         "until_back": move.until_back or None,
         "plays_from": move.plays_from.isoformat() if move.plays_from else None,
@@ -214,7 +215,8 @@ def table(board: dict, top: int = 25, position: str | None = None) -> list[str]:
     out = [f"  {'add':22} {'pos':5} {'drop':18} {'gms':>3} {'week':>6} {'next2':>6} {'later':>6} "
            f"{'now':>5} {'+1/+2':>6} {'+later':>6} {'value':>6}  {'win':9} {'when':6} status  why"]
     for r in rows:
-        drop = r["drop"]["name"] if r["drop"] else f"({r['ir_slot']} stash)" if r["ir_slot"] else "(open spot)"
+        drop = (r["drop"]["name"] if r["drop"] else f"({r['ir_slot']} stash)" if r["ir_slot"]
+                else f"({r['ir_first'].split(' and ')[-1]})" if r.get("ir_first") else "(open spot)")
         win = f"{r['win'][0]:.0%}->{r['win'][1]:.0%}"
         day = dt.date.fromisoformat(r["when"]).strftime("%a %d") if r.get("when") else ("Mon" if r.get("monday") else "")
         out.append(f"  {r['add']['name'][:22]:22} {'/'.join(r['add']['positions'])[:5]:5} {drop[:18]:18} "
