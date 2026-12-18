@@ -9,7 +9,10 @@ No NHL player ids: callers match by name within a team.
 `teams()` is also how the other DailyFaceoff readers map team names to NHL
 codes. DFO's `shortName` is the NHL code except for the eight in
 DFO_TO_NHL. Matching on names instead is fragile: the NHL still calls Utah
-"Utah Hockey Club" while DFO says "Utah Mammoth".
+"Utah Hockey Club" while DFO says "Utah Mammoth". By Dec 2026 the pages list
+the teams as `nhlTeams` (slug and name only, no `sortedTeams`), so the code
+is read from each team's own page (`combinations.teamAbbreviation`, the NHL
+code: LAK, UTA).
 """
 from __future__ import annotations
 
@@ -45,18 +48,20 @@ def _page_props(path: str) -> dict:
 
 
 def teams() -> list[dict]:
-    """DFO's 32 teams: code (NHL), name ("Utah Mammoth"), mascot, slug."""
+    """DFO's 32 teams: code (NHL), name ("Utah Mammoth"), slug."""
 
     def fetch() -> list[dict]:
-        return [
-            {
-                "code": DFO_TO_NHL.get(t["shortName"], t["shortName"]),
-                "name": t["name"],
-                "mascot": t["mascot"],
-                "slug": t["slug"],
-            }
-            for t in _page_props("/teams/colorado-avalanche/line-combinations")["sortedTeams"]
-        ]
+        props = _page_props("/teams/colorado-avalanche/line-combinations")
+        if "sortedTeams" in props:  # the page as it was until late 2026
+            return [{"code": DFO_TO_NHL.get(t["shortName"], t["shortName"]), "name": t["name"], "slug": t["slug"]}
+                    for t in props["sortedTeams"]]
+        out = []
+        for t in props["nhlTeams"]:
+            code = _page_props(f"/teams/{t['slug']}/line-combinations")["combinations"]["teamAbbreviation"]
+            out.append({"code": DFO_TO_NHL.get(code, code), "name": t["name"], "slug": t["slug"]})
+        if len(out) != 32:
+            raise RuntimeError(f"DailyFaceoff lists {len(out)} teams, not 32")
+        return out
 
     return cached_json("dfo_teams", 30 * DAY, fetch)
 
