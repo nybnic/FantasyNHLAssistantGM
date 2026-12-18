@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T05:19+00:00",
+ "generated": "2026-12-18T07:17+00:00",
  "date": "2026-12-18",
  "week": 12,
  "opponent": "Gwp",
@@ -201,6 +201,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -256,6 +257,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -312,6 +314,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -353,6 +356,57 @@
    }
   },
   {
+   "key": "8484144:0:IR",
+   "add": {
+    "id": 8484144,
+    "name": "Connor Bedard",
+    "team": "CHI",
+    "positions": [
+     "C",
+     "RW"
+    ]
+   },
+   "drop": null,
+   "ir_slot": "IR+",
+   "ir_slide": "Mattias Samuelsson",
+   "later_drop": "Karel Vejmelka",
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 0.0,
+   "next_two_pts": 0.0,
+   "later_pts": 2.9,
+   "win": [
+    0.9038,
+    0.9038
+   ],
+   "now_wins": 0.0,
+   "ahead_wins": [
+    0.0,
+    0.0
+   ],
+   "ahead_pts": 0.0,
+   "ahead_week_pts": [
+    0.0,
+    0.0
+   ],
+   "held": false,
+   "keep": 0.86,
+   "bin": "skater, 7th+",
+   "stays": [
+    0.944,
+    0.86,
+    0.659
+   ],
+   "later_wins": 0.0273,
+   "value": 0.0273,
+   "status": "fails",
+   "why": "worth 2.7 win-pts, under the 8.1 an add costs",
+   "nights": null
+  },
+  {
    "key": "8482159:8476483",
    "add": {
     "id": 8482159,
@@ -368,6 +422,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -409,61 +464,6 @@
    }
   },
   {
-   "key": "8477365:8480796",
-   "add": {
-    "id": 8477365,
-    "name": "Connor Clifton",
-    "team": "BOS",
-    "positions": [
-     "D"
-    ]
-   },
-   "drop": {
-    "id": 8480796,
-    "name": "Martin Fehérváry"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": "Mattias Samuelsson",
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 4.16,
-   "next_two_pts": 0.54,
-   "later_pts": -2.16,
-   "win": [
-    0.9038,
-    0.9237
-   ],
-   "now_wins": 0.0199,
-   "ahead_wins": [
-    0.0344,
-    -0.0119
-   ],
-   "ahead_pts": 0.96,
-   "ahead_week_pts": [
-    3.68,
-    -2.72
-   ],
-   "held": false,
-   "keep": 0.518,
-   "bin": "skater, 3rd lowest",
-   "stays": [
-    0.733,
-    0.518,
-    0.255
-   ],
-   "later_wins": -0.0204,
-   "value": 0.0219,
-   "status": "fails",
-   "why": "dropping Martin Fehérváry costs about 2 pts later, more than this week's +2 win-pts make up for",
-   "nights": {
-    "from": "2026-12-19",
-    "cells": "ss.s...ss..s.ss"
-   }
-  },
-  {
    "key": "8485406:8476483",
    "add": {
     "id": 8485406,
@@ -478,6 +478,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -534,6 +535,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -575,68 +577,12 @@
    }
   },
   {
-   "key": "8480355:8476483",
+   "key": "8477365:8480796",
    "add": {
-    "id": 8480355,
-    "name": "Mark Kastelic",
+    "id": 8477365,
+    "name": "Connor Clifton",
     "team": "BOS",
     "positions": [
-     "C",
-     "RW"
-    ]
-   },
-   "drop": {
-    "id": 8476483,
-    "name": "Rickard Rakell"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": "Mattias Samuelsson",
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 5.51,
-   "next_two_pts": -6.34,
-   "later_pts": -1.58,
-   "win": [
-    0.9038,
-    0.93
-   ],
-   "now_wins": 0.0261,
-   "ahead_wins": [
-    0.0229,
-    -0.023
-   ],
-   "ahead_pts": -2.7,
-   "ahead_week_pts": [
-    2.42,
-    -5.12
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.015,
-   "value": 0.011,
-   "status": "fails",
-   "why": "dropping Rickard Rakell costs about 2 pts later, more than this week's +3 win-pts make up for",
-   "nights": {
-    "from": "2026-12-19",
-    "cells": "ss.s...ss..s.sb"
-   }
-  },
-  {
-   "key": "8482964:8480796",
-   "add": {
-    "id": 8482964,
-    "name": "Arber Xhekaj",
-    "team": "MTL",
-    "positions": [
      "D"
     ]
    },
@@ -645,194 +591,29 @@
     "name": "Martin Fehérváry"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
-   "until_back": "Mattias Samuelsson",
+   "until_back": null,
    "plays_from": null,
    "monday": false,
    "when": null,
    "games": 2,
-   "week_pts": 3.67,
-   "next_two_pts": -0.69,
-   "later_pts": -2.35,
+   "week_pts": 4.16,
+   "next_two_pts": 0.35,
+   "later_pts": -3.68,
    "win": [
     0.9038,
-    0.9216
+    0.9237
    ],
-   "now_wins": 0.0178,
+   "now_wins": 0.0199,
    "ahead_wins": [
-    0.028,
-    -0.0127
+    0.0342,
+    -0.0124
    ],
-   "ahead_pts": 0.08,
+   "ahead_pts": 0.82,
    "ahead_week_pts": [
-    2.98,
-    -2.91
-   ],
-   "held": false,
-   "keep": 0.379,
-   "bin": "skater, 2nd lowest",
-   "stays": [
-    0.656,
-    0.379,
-    0.165
-   ],
-   "later_wins": -0.0222,
-   "value": 0.0108,
-   "status": "fails",
-   "why": "dropping Martin Fehérváry costs about 2 pts later, more than this week's +2 win-pts make up for",
-   "nights": {
-    "from": "2026-12-18",
-    "cells": "ss..s...ss.s.s.s"
-   }
-  },
-  {
-   "key": "8485406:8480796",
-   "add": {
-    "id": 8485406,
-    "name": "Porter Martone",
-    "team": "PHI",
-    "positions": [
-     "RW"
-    ]
-   },
-   "drop": {
-    "id": 8480796,
-    "name": "Martin Fehérváry"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": "Mattias Samuelsson",
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 4.7,
-   "next_two_pts": -2.45,
-   "later_pts": -1.02,
-   "win": [
-    0.9038,
-    0.926
-   ],
-   "now_wins": 0.0222,
-   "ahead_wins": [
-    0.0047,
-    -0.0072
-   ],
-   "ahead_pts": -1.18,
-   "ahead_week_pts": [
-    0.49,
-    -1.67
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0097,
-   "value": 0.01,
-   "status": "fails",
-   "why": "dropping Martin Fehérváry costs about 1 pts later, more than this week's +2 win-pts make up for",
-   "nights": {
-    "from": "2026-12-18",
-    "cells": "s.ss.....s.s..s.s"
-   }
-  },
-  {
-   "key": "8482705:8476483",
-   "add": {
-    "id": 8482705,
-    "name": "Cole Sillinger",
-    "team": "CBJ",
-    "positions": [
-     "C",
-     "RW"
-    ]
-   },
-   "drop": {
-    "id": 8476483,
-    "name": "Rickard Rakell"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": "Mattias Samuelsson",
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": 0.74,
-   "next_two_pts": -2.64,
-   "later_pts": -1.41,
-   "win": [
-    0.9038,
-    0.9083
-   ],
-   "now_wins": 0.0045,
-   "ahead_wins": [
-    0.0372,
-    -0.0189
-   ],
-   "ahead_pts": -0.26,
-   "ahead_week_pts": [
-    3.99,
-    -4.25
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0133,
-   "value": 0.0094,
-   "status": "fails",
-   "why": "dropping Rickard Rakell costs about 1 pts later, more than this week's +0 win-pts make up for",
-   "nights": {
-    "from": "2026-12-19",
-    "cells": "s.ss...ss.s.s.bs"
-   }
-  },
-  {
-   "key": "8475753:8480796",
-   "add": {
-    "id": 8475753,
-    "name": "Justin Faulk",
-    "team": "DET",
-    "positions": [
-     "D"
-    ]
-   },
-   "drop": {
-    "id": 8480796,
-    "name": "Martin Fehérváry"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": "Mattias Samuelsson",
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 4.07,
-   "next_two_pts": 0.32,
-   "later_pts": -1.97,
-   "win": [
-    0.9038,
-    0.9233
-   ],
-   "now_wins": 0.0195,
-   "ahead_wins": [
-    0.0049,
-    -0.0009
-   ],
-   "ahead_pts": 0.31,
-   "ahead_week_pts": [
-    0.51,
-    -0.2
+    3.66,
+    -2.84
    ],
    "held": false,
    "keep": 0.518,
@@ -842,23 +623,22 @@
     0.518,
     0.255
    ],
-   "later_wins": -0.0186,
-   "value": 0.005,
+   "later_wins": -0.0348,
+   "value": 0.0068,
    "status": "fails",
-   "why": "dropping Martin Fehérváry costs about 2 pts later, more than this week's +2 win-pts make up for",
+   "why": "dropping Martin Fehérváry costs about 4 pts later, more than this week's +2 win-pts make up for",
    "nights": {
-    "from": "2026-12-18",
-    "cells": "s.s.s...s.ss.s.s"
+    "from": "2026-12-19",
+    "cells": "ss.s...ss..s.ss"
    }
   },
   {
-   "key": "8478042:8476483",
+   "key": "8485388:8476483",
    "add": {
-    "id": 8478042,
-    "name": "Viktor Arvidsson",
-    "team": "DET",
+    "id": 8485388,
+    "name": "Victor Eklund",
+    "team": "NYI",
     "positions": [
-     "LW",
      "RW"
     ]
    },
@@ -867,28 +647,29 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
-   "until_back": "Mattias Samuelsson",
+   "until_back": null,
    "plays_from": null,
    "monday": false,
    "when": null,
    "games": 2,
-   "week_pts": 5.68,
-   "next_two_pts": -5.97,
-   "later_pts": -0.69,
+   "week_pts": 5.32,
+   "next_two_pts": -11.89,
+   "later_pts": -0.41,
    "win": [
     0.9038,
-    0.9307
+    0.9292
    ],
-   "now_wins": 0.0268,
+   "now_wins": 0.0254,
    "ahead_wins": [
-    -0.0021,
-    -0.0134
+    0.0207,
+    -0.0368
    ],
-   "ahead_pts": -3.27,
+   "ahead_pts": -5.74,
    "ahead_week_pts": [
-    -0.22,
-    -3.04
+    2.2,
+    -7.94
    ],
    "held": true,
    "keep": 0.208,
@@ -898,14 +679,65 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0066,
-   "value": 0.0048,
+   "later_wins": -0.0039,
+   "value": 0.0054,
    "status": "fails",
-   "why": "dropping Rickard Rakell costs about 1 pts later, more than this week's +3 win-pts make up for",
+   "why": "dropping Rickard Rakell costs about 0 pts later, more than this week's +3 win-pts make up for",
    "nights": {
     "from": "2026-12-18",
-    "cells": "s.s.s...s.ss.s.b"
+    "cells": "s.s.s...ss..s..b"
    }
+  },
+  {
+   "key": "8476432:0:IR",
+   "add": {
+    "id": 8476432,
+    "name": "Boone Jenner",
+    "team": "WSH",
+    "positions": [
+     "C",
+     "LW"
+    ]
+   },
+   "drop": null,
+   "ir_slot": "IR+",
+   "ir_slide": "Mattias Samuelsson",
+   "later_drop": "Rickard Rakell",
+   "until_back": null,
+   "plays_from": "2026-12-19",
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": 1.73,
+   "next_two_pts": -4.43,
+   "later_pts": 2.33,
+   "win": [
+    0.9038,
+    0.9118
+   ],
+   "now_wins": 0.008,
+   "ahead_wins": [
+    -0.0192,
+    -0.0061
+   ],
+   "ahead_pts": -3.4,
+   "ahead_week_pts": [
+    -1.98,
+    -1.42
+   ],
+   "held": false,
+   "keep": 0.379,
+   "bin": "skater, 2nd lowest",
+   "stays": [
+    0.656,
+    0.379,
+    0.165
+   ],
+   "later_wins": 0.022,
+   "value": 0.0046,
+   "status": "fails",
+   "why": "worth 0.5 win-pts, under the 8.1 an add costs",
+   "nights": null
   },
   {
    "key": "8484390:8476483",
@@ -924,6 +756,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -979,6 +812,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -1020,11 +854,11 @@
    }
   },
   {
-   "key": "8479661:8476483",
+   "key": "8484387:8476483",
    "add": {
-    "id": 8479661,
-    "name": "Tanner Jeannot",
-    "team": "BOS",
+    "id": 8484387,
+    "name": "Matvei Michkov",
+    "team": "PHI",
     "positions": [
      "LW",
      "RW"
@@ -1035,28 +869,29 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
-   "until_back": "Mattias Samuelsson",
+   "until_back": null,
    "plays_from": null,
    "monday": false,
    "when": null,
    "games": 2,
-   "week_pts": 5.18,
-   "next_two_pts": -7.06,
-   "later_pts": -1.83,
+   "week_pts": 5.46,
+   "next_two_pts": -7.42,
+   "later_pts": 0.13,
    "win": [
     0.9038,
-    0.9287
+    0.9298
    ],
-   "now_wins": 0.0248,
+   "now_wins": 0.0259,
    "ahead_wins": [
-    0.0196,
-    -0.0237
+    -0.0079,
+    -0.015
    ],
-   "ahead_pts": -3.19,
+   "ahead_pts": -4.22,
    "ahead_week_pts": [
-    2.07,
-    -5.26
+    -0.81,
+    -3.4
    ],
    "held": true,
    "keep": 0.208,
@@ -1066,13 +901,13 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0173,
-   "value": 0.0034,
+   "later_wins": 0.0013,
+   "value": 0.0043,
    "status": "fails",
-   "why": "dropping Rickard Rakell costs about 2 pts later, more than this week's +2 win-pts make up for",
+   "why": "worth 0.4 win-pts, under the 8.1 an add costs",
    "nights": {
-    "from": "2026-12-19",
-    "cells": "ss.s...ss..s.sb"
+    "from": "2026-12-18",
+    "cells": "s.ss.....s.s..s.s"
    }
   },
   {
@@ -1090,6 +925,7 @@
     "name": "Spencer Knight"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -1131,228 +967,6 @@
    }
   },
   {
-   "key": "8484387:8480796",
-   "add": {
-    "id": 8484387,
-    "name": "Matvei Michkov",
-    "team": "PHI",
-    "positions": [
-     "LW",
-     "RW"
-    ]
-   },
-   "drop": {
-    "id": 8480796,
-    "name": "Martin Fehérváry"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": "Mattias Samuelsson",
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 4.34,
-   "next_two_pts": -3.18,
-   "later_pts": -1.34,
-   "win": [
-    0.9038,
-    0.9245
-   ],
-   "now_wins": 0.0207,
-   "ahead_wins": [
-    0.0023,
-    -0.0081
-   ],
-   "ahead_pts": -1.63,
-   "ahead_week_pts": [
-    0.24,
-    -1.88
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0127,
-   "value": 0.0022,
-   "status": "fails",
-   "why": "dropping Martin Fehérváry costs about 1 pts later, more than this week's +2 win-pts make up for",
-   "nights": {
-    "from": "2026-12-18",
-    "cells": "s.ss.....s.s..s.s"
-   }
-  },
-  {
-   "key": "8479378:8480796",
-   "add": {
-    "id": 8479378,
-    "name": "Logan Stanley",
-    "team": "NYI",
-    "positions": [
-     "D"
-    ]
-   },
-   "drop": {
-    "id": 8480796,
-    "name": "Martin Fehérváry"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": "Mattias Samuelsson",
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 3.58,
-   "next_two_pts": -3.53,
-   "later_pts": -2.31,
-   "win": [
-    0.9038,
-    0.9212
-   ],
-   "now_wins": 0.0173,
-   "ahead_wins": [
-    0.0269,
-    -0.0213
-   ],
-   "ahead_pts": -1.89,
-   "ahead_week_pts": [
-    2.87,
-    -4.76
-   ],
-   "held": false,
-   "keep": 0.379,
-   "bin": "skater, 2nd lowest",
-   "stays": [
-    0.656,
-    0.379,
-    0.165
-   ],
-   "later_wins": -0.0218,
-   "value": 0.0012,
-   "status": "fails",
-   "why": "dropping Martin Fehérváry costs about 2 pts later, more than this week's +2 win-pts make up for",
-   "nights": {
-    "from": "2026-12-18",
-    "cells": "s.s.s...ss..s..s"
-   }
-  },
-  {
-   "key": "8482076:8476483",
-   "add": {
-    "id": 8482076,
-    "name": "Nico Daws",
-    "team": "WPG",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8476483,
-    "name": "Rickard Rakell"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": "Mattias Samuelsson",
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 4.49,
-   "next_two_pts": -4.91,
-   "later_pts": -1.84,
-   "win": [
-    0.9038,
-    0.9244
-   ],
-   "now_wins": 0.0205,
-   "ahead_wins": [
-    0.0117,
-    -0.0137
-   ],
-   "ahead_pts": -1.88,
-   "ahead_week_pts": [
-    1.23,
-    -3.12
-   ],
-   "held": true,
-   "keep": 0.185,
-   "bin": "goalie, the weakest of 3+",
-   "stays": [
-    0.362,
-    0.185,
-    0.111
-   ],
-   "later_wins": -0.0174,
-   "value": 0.0012,
-   "status": "fails",
-   "why": "dropping Rickard Rakell costs about 2 pts later, more than this week's +2 win-pts make up for",
-   "nights": {
-    "from": "2026-12-19",
-    "cells": "6b.5...5.5..5.5"
-   }
-  },
-  {
-   "key": "8479525:8476483",
-   "add": {
-    "id": 8479525,
-    "name": "Ross Colton",
-    "team": "NSH",
-    "positions": [
-     "C",
-     "LW"
-    ]
-   },
-   "drop": {
-    "id": 8476483,
-    "name": "Rickard Rakell"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": "Mattias Samuelsson",
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 5.5,
-   "next_two_pts": -6.35,
-   "later_pts": -0.82,
-   "win": [
-    0.9038,
-    0.93
-   ],
-   "now_wins": 0.0261,
-   "ahead_wins": [
-    -0.0034,
-    -0.0139
-   ],
-   "ahead_pts": -3.51,
-   "ahead_week_pts": [
-    -0.36,
-    -3.16
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0077,
-   "value": 0.0011,
-   "status": "fails",
-   "why": "dropping Rickard Rakell costs about 1 pts later, more than this week's +3 win-pts make up for",
-   "nights": {
-    "from": "2026-12-18",
-    "cells": "s.s.s...s.ss..sb"
-   }
-  },
-  {
    "key": "8479671:0:IR",
    "add": {
     "id": 8479671,
@@ -1364,6 +978,7 @@
    },
    "drop": null,
    "ir_slot": "IR",
+   "ir_slide": null,
    "later_drop": "Rickard Rakell",
    "until_back": null,
    "plays_from": null,
@@ -1402,11 +1017,11 @@
    "nights": null
   },
   {
-   "key": "8484387:8476483",
+   "key": "8478042:8476483",
    "add": {
-    "id": 8484387,
-    "name": "Matvei Michkov",
-    "team": "PHI",
+    "id": 8478042,
+    "name": "Viktor Arvidsson",
+    "team": "DET",
     "positions": [
      "LW",
      "RW"
@@ -1417,28 +1032,29 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
-   "until_back": "Mattias Samuelsson",
+   "until_back": null,
    "plays_from": null,
    "monday": false,
    "when": null,
    "games": 2,
-   "week_pts": 5.46,
-   "next_two_pts": -7.8,
-   "later_pts": -0.25,
+   "week_pts": 5.68,
+   "next_two_pts": -6.87,
+   "later_pts": -0.67,
    "win": [
     0.9038,
-    0.9298
+    0.9307
    ],
-   "now_wins": 0.0259,
+   "now_wins": 0.0268,
    "ahead_wins": [
-    -0.0078,
-    -0.016
+    -0.0062,
+    -0.0142
    ],
-   "ahead_pts": -4.42,
+   "ahead_pts": -3.87,
    "ahead_week_pts": [
-    -0.8,
-    -3.62
+    -0.65,
+    -3.23
    ],
    "held": true,
    "keep": 0.208,
@@ -1448,13 +1064,13 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0023,
-   "value": -0.0001,
+   "later_wins": -0.0063,
+   "value": 0.0001,
    "status": "fails",
-   "why": "dropping Rickard Rakell costs about 0 pts later, more than this week's +3 win-pts make up for",
+   "why": "dropping Rickard Rakell costs about 1 pts later, more than this week's +3 win-pts make up for",
    "nights": {
     "from": "2026-12-18",
-    "cells": "s.ss.....s.s..s.s"
+    "cells": "s.s.s...s.ss.s.b"
    }
   },
   {
@@ -1469,6 +1085,7 @@
    },
    "drop": null,
    "ir_slot": "IR",
+   "ir_slide": null,
    "later_drop": "Steven Stamkos",
    "until_back": null,
    "plays_from": null,
@@ -1507,6 +1124,120 @@
    "nights": null
   },
   {
+   "key": "8482705:8476483",
+   "add": {
+    "id": 8482705,
+    "name": "Cole Sillinger",
+    "team": "CBJ",
+    "positions": [
+     "C",
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8476483,
+    "name": "Rickard Rakell"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": 0.74,
+   "next_two_pts": -2.74,
+   "later_pts": -2.41,
+   "win": [
+    0.9038,
+    0.9083
+   ],
+   "now_wins": 0.0045,
+   "ahead_wins": [
+    0.0366,
+    -0.0189
+   ],
+   "ahead_pts": -0.33,
+   "ahead_week_pts": [
+    3.93,
+    -4.26
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0227,
+   "value": -0.0006,
+   "status": "fails",
+   "why": "dropping Rickard Rakell costs about 2 pts later, more than this week's +0 win-pts make up for",
+   "nights": {
+    "from": "2026-12-19",
+    "cells": "s.ss...ss.s.s.bs"
+   }
+  },
+  {
+   "key": "8480355:8476483",
+   "add": {
+    "id": 8480355,
+    "name": "Mark Kastelic",
+    "team": "BOS",
+    "positions": [
+     "C",
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8476483,
+    "name": "Rickard Rakell"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 5.51,
+   "next_two_pts": -7.29,
+   "later_pts": -2.66,
+   "win": [
+    0.9038,
+    0.93
+   ],
+   "now_wins": 0.0261,
+   "ahead_wins": [
+    0.0228,
+    -0.0254
+   ],
+   "ahead_pts": -3.21,
+   "ahead_week_pts": [
+    2.42,
+    -5.63
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0251,
+   "value": -0.0016,
+   "status": "fails",
+   "why": "dropping Rickard Rakell costs about 3 pts later, more than this week's +3 win-pts make up for",
+   "nights": {
+    "from": "2026-12-19",
+    "cells": "ss.s...ss..s.sb"
+   }
+  },
+  {
    "key": "8477507:0:IR",
    "add": {
     "id": 8477507,
@@ -1518,6 +1249,7 @@
    },
    "drop": null,
    "ir_slot": "IR",
+   "ir_slide": null,
    "later_drop": "Rickard Rakell",
    "until_back": null,
    "plays_from": null,
@@ -1556,11 +1288,11 @@
    "nights": null
   },
   {
-   "key": "8477429:8476483",
+   "key": "8479525:8476483",
    "add": {
-    "id": 8477429,
-    "name": "Andrew Copp",
-    "team": "DET",
+    "id": 8479525,
+    "name": "Ross Colton",
+    "team": "NSH",
     "positions": [
      "C",
      "LW"
@@ -1571,28 +1303,29 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
-   "until_back": "Mattias Samuelsson",
+   "until_back": null,
    "plays_from": null,
    "monday": false,
    "when": null,
    "games": 2,
-   "week_pts": 5.28,
-   "next_two_pts": -6.85,
-   "later_pts": -1.03,
+   "week_pts": 5.5,
+   "next_two_pts": -7.3,
+   "later_pts": -0.84,
    "win": [
     0.9038,
-    0.929
+    0.93
    ],
-   "now_wins": 0.0252,
+   "now_wins": 0.0261,
    "ahead_wins": [
-    -0.0051,
-    -0.0145
+    -0.0075,
+    -0.0148
    ],
-   "ahead_pts": -3.83,
+   "ahead_pts": -4.15,
    "ahead_week_pts": [
-    -0.53,
-    -3.3
+    -0.78,
+    -3.37
    ],
    "held": true,
    "keep": 0.208,
@@ -1602,13 +1335,69 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0098,
-   "value": -0.0042,
+   "later_wins": -0.0079,
+   "value": -0.0041,
    "status": "fails",
    "why": "dropping Rickard Rakell costs about 1 pts later, more than this week's +3 win-pts make up for",
    "nights": {
     "from": "2026-12-18",
-    "cells": "s.s.s...s.ss.s.b"
+    "cells": "s.s.s...s.ss..sb"
+   }
+  },
+  {
+   "key": "8485406:8480796",
+   "add": {
+    "id": 8485406,
+    "name": "Porter Martone",
+    "team": "PHI",
+    "positions": [
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8480796,
+    "name": "Martin Fehérváry"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 4.7,
+   "next_two_pts": -2.39,
+   "later_pts": -2.59,
+   "win": [
+    0.9038,
+    0.926
+   ],
+   "now_wins": 0.0222,
+   "ahead_wins": [
+    0.0048,
+    -0.0071
+   ],
+   "ahead_pts": -1.14,
+   "ahead_week_pts": [
+    0.5,
+    -1.64
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0245,
+   "value": -0.0046,
+   "status": "fails",
+   "why": "dropping Martin Fehérváry costs about 3 pts later, more than this week's +2 win-pts make up for",
+   "nights": {
+    "from": "2026-12-18",
+    "cells": "s.ss.....s.s..s.s"
    }
   },
   {
@@ -1626,6 +1415,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -1667,15 +1457,13 @@
    }
   },
   {
-   "key": "8481726:8476483",
+   "key": "8482076:8476483",
    "add": {
-    "id": 8481726,
-    "name": "Adam Edstrom",
-    "team": "NSH",
+    "id": 8482076,
+    "name": "Nico Daws",
+    "team": "WPG",
     "positions": [
-     "C",
-     "LW",
-     "RW"
+     "G"
     ]
    },
    "drop": {
@@ -1683,44 +1471,45 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
-   "until_back": "Mattias Samuelsson",
+   "until_back": null,
    "plays_from": null,
    "monday": false,
    "when": null,
    "games": 2,
-   "week_pts": 5.05,
-   "next_two_pts": -7.35,
-   "later_pts": -1.2,
+   "week_pts": 4.49,
+   "next_two_pts": -5.01,
+   "later_pts": -2.82,
    "win": [
     0.9038,
-    0.9281
+    0.9244
    ],
-   "now_wins": 0.0243,
+   "now_wins": 0.0205,
    "ahead_wins": [
-    -0.0067,
-    -0.0152
+    0.0088,
+    -0.013
    ],
-   "ahead_pts": -4.15,
+   "ahead_pts": -2.03,
    "ahead_week_pts": [
-    -0.7,
-    -3.45
+    0.92,
+    -2.95
    ],
    "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
+   "keep": 0.185,
+   "bin": "goalie, the weakest of 3+",
    "stays": [
-    0.423,
-    0.208,
-    0.074
+    0.362,
+    0.185,
+    0.111
    ],
-   "later_wins": -0.0114,
-   "value": -0.009,
+   "later_wins": -0.0266,
+   "value": -0.0103,
    "status": "fails",
-   "why": "dropping Rickard Rakell costs about 1 pts later, more than this week's +2 win-pts make up for",
+   "why": "dropping Rickard Rakell costs about 3 pts later, more than this week's +2 win-pts make up for",
    "nights": {
-    "from": "2026-12-18",
-    "cells": "s.s.s...s.ss..sb"
+    "from": "2026-12-19",
+    "cells": "6b.5...5.5..5.5"
    }
   },
   {
@@ -1736,6 +1525,7 @@
    },
    "drop": null,
    "ir_slot": "IR",
+   "ir_slide": null,
    "later_drop": "Rickard Rakell",
    "until_back": null,
    "plays_from": null,
@@ -1774,6 +1564,62 @@
    "nights": null
   },
   {
+   "key": "8475753:8480796",
+   "add": {
+    "id": 8475753,
+    "name": "Justin Faulk",
+    "team": "DET",
+    "positions": [
+     "D"
+    ]
+   },
+   "drop": {
+    "id": 8480796,
+    "name": "Martin Fehérváry"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 4.07,
+   "next_two_pts": 0.09,
+   "later_pts": -3.31,
+   "win": [
+    0.9038,
+    0.9233
+   ],
+   "now_wins": 0.0195,
+   "ahead_wins": [
+    0.0003,
+    0.0002
+   ],
+   "ahead_pts": 0.07,
+   "ahead_week_pts": [
+    0.03,
+    0.05
+   ],
+   "held": false,
+   "keep": 0.518,
+   "bin": "skater, 3rd lowest",
+   "stays": [
+    0.733,
+    0.518,
+    0.255
+   ],
+   "later_wins": -0.0313,
+   "value": -0.0113,
+   "status": "fails",
+   "why": "dropping Martin Fehérváry costs about 3 pts later, more than this week's +2 win-pts make up for",
+   "nights": {
+    "from": "2026-12-18",
+    "cells": "s.s.s...s.ss.s.s"
+   }
+  },
+  {
    "key": "8482447:8481519",
    "add": {
     "id": 8482447,
@@ -1788,6 +1634,7 @@
     "name": "Spencer Knight"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -1829,6 +1676,63 @@
    }
   },
   {
+   "key": "8479661:8476483",
+   "add": {
+    "id": 8479661,
+    "name": "Tanner Jeannot",
+    "team": "BOS",
+    "positions": [
+     "LW",
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8476483,
+    "name": "Rickard Rakell"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 5.18,
+   "next_two_pts": -8.1,
+   "later_pts": -3.27,
+   "win": [
+    0.9038,
+    0.9287
+   ],
+   "now_wins": 0.0248,
+   "ahead_wins": [
+    0.0193,
+    -0.0263
+   ],
+   "ahead_pts": -3.75,
+   "ahead_week_pts": [
+    2.05,
+    -5.8
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0308,
+   "value": -0.0129,
+   "status": "fails",
+   "why": "dropping Rickard Rakell costs about 3 pts later, more than this week's +2 win-pts make up for",
+   "nights": {
+    "from": "2026-12-19",
+    "cells": "ss.s...ss..s.sb"
+   }
+  },
+  {
    "key": "8481551:8481519",
    "add": {
     "id": 8481551,
@@ -1843,6 +1747,7 @@
     "name": "Spencer Knight"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -1884,15 +1789,14 @@
    }
   },
   {
-   "key": "8481533:8476483",
+   "key": "8477429:8476483",
    "add": {
-    "id": 8481533,
-    "name": "Trevor Zegras",
-    "team": "PHI",
+    "id": 8477429,
+    "name": "Andrew Copp",
+    "team": "DET",
     "positions": [
      "C",
-     "LW",
-     "RW"
+     "LW"
     ]
    },
    "drop": {
@@ -1900,28 +1804,29 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
-   "until_back": "Mattias Samuelsson",
+   "until_back": null,
    "plays_from": null,
    "monday": false,
    "when": null,
    "games": 2,
-   "week_pts": 4.74,
-   "next_two_pts": -9.28,
-   "later_pts": -0.91,
+   "week_pts": 5.28,
+   "next_two_pts": -7.87,
+   "later_pts": -1.5,
    "win": [
     0.9038,
-    0.9268
+    0.929
    ],
-   "now_wins": 0.023,
+   "now_wins": 0.0252,
    "ahead_wins": [
-    -0.0127,
-    -0.018
+    -0.0092,
+    -0.0157
    ],
-   "ahead_pts": -5.36,
+   "ahead_pts": -4.5,
    "ahead_week_pts": [
-    -1.31,
-    -4.05
+    -0.95,
+    -3.55
    ],
    "held": true,
    "keep": 0.208,
@@ -1931,10 +1836,123 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0086,
-   "value": -0.0163,
+   "later_wins": -0.0141,
+   "value": -0.0138,
    "status": "fails",
-   "why": "dropping Rickard Rakell costs about 1 pts later, more than this week's +2 win-pts make up for",
+   "why": "dropping Rickard Rakell costs about 1 pts later, more than this week's +3 win-pts make up for",
+   "nights": {
+    "from": "2026-12-18",
+    "cells": "s.s.s...s.ss.s.b"
+   }
+  },
+  {
+   "key": "8482964:8480796",
+   "add": {
+    "id": 8482964,
+    "name": "Arber Xhekaj",
+    "team": "MTL",
+    "positions": [
+     "D"
+    ]
+   },
+   "drop": {
+    "id": 8480796,
+    "name": "Martin Fehérváry"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 3.67,
+   "next_two_pts": -1.09,
+   "later_pts": -4.86,
+   "win": [
+    0.9038,
+    0.9216
+   ],
+   "now_wins": 0.0178,
+   "ahead_wins": [
+    0.0276,
+    -0.0138
+   ],
+   "ahead_pts": -0.21,
+   "ahead_week_pts": [
+    2.94,
+    -3.14
+   ],
+   "held": false,
+   "keep": 0.379,
+   "bin": "skater, 2nd lowest",
+   "stays": [
+    0.656,
+    0.379,
+    0.165
+   ],
+   "later_wins": -0.0459,
+   "value": -0.0144,
+   "status": "fails",
+   "why": "dropping Martin Fehérváry costs about 5 pts later, more than this week's +2 win-pts make up for",
+   "nights": {
+    "from": "2026-12-18",
+    "cells": "ss..s...ss.s.s.s"
+   }
+  },
+  {
+   "key": "8484387:8480796",
+   "add": {
+    "id": 8484387,
+    "name": "Matvei Michkov",
+    "team": "PHI",
+    "positions": [
+     "LW",
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8480796,
+    "name": "Martin Fehérváry"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 4.34,
+   "next_two_pts": -3.27,
+   "later_pts": -3.36,
+   "win": [
+    0.9038,
+    0.9245
+   ],
+   "now_wins": 0.0207,
+   "ahead_wins": [
+    0.0022,
+    -0.0083
+   ],
+   "ahead_pts": -1.69,
+   "ahead_week_pts": [
+    0.23,
+    -1.92
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0317,
+   "value": -0.0171,
+   "status": "fails",
+   "why": "dropping Martin Fehérváry costs about 3 pts later, more than this week's +2 win-pts make up for",
    "nights": {
     "from": "2026-12-18",
     "cells": "s.ss.....s.s..s.s"
@@ -1952,6 +1970,7 @@
    },
    "drop": null,
    "ir_slot": "IR",
+   "ir_slide": null,
    "later_drop": "Rickard Rakell",
    "until_back": null,
    "plays_from": null,
@@ -2005,6 +2024,7 @@
     "name": "Steven Stamkos"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2046,6 +2066,120 @@
    }
   },
   {
+   "key": "8479378:8480796",
+   "add": {
+    "id": 8479378,
+    "name": "Logan Stanley",
+    "team": "NYI",
+    "positions": [
+     "D"
+    ]
+   },
+   "drop": {
+    "id": 8480796,
+    "name": "Martin Fehérváry"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 3.58,
+   "next_two_pts": -5.19,
+   "later_pts": -3.87,
+   "win": [
+    0.9038,
+    0.9212
+   ],
+   "now_wins": 0.0173,
+   "ahead_wins": [
+    0.0264,
+    -0.0265
+   ],
+   "ahead_pts": -3.04,
+   "ahead_week_pts": [
+    2.81,
+    -5.85
+   ],
+   "held": false,
+   "keep": 0.379,
+   "bin": "skater, 2nd lowest",
+   "stays": [
+    0.656,
+    0.379,
+    0.165
+   ],
+   "later_wins": -0.0365,
+   "value": -0.0193,
+   "status": "fails",
+   "why": "dropping Martin Fehérváry costs about 4 pts later, more than this week's +2 win-pts make up for",
+   "nights": {
+    "from": "2026-12-18",
+    "cells": "s.s.s...ss..s..s"
+   }
+  },
+  {
+   "key": "8481726:8476483",
+   "add": {
+    "id": 8481726,
+    "name": "Adam Edstrom",
+    "team": "NSH",
+    "positions": [
+     "C",
+     "LW",
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8476483,
+    "name": "Rickard Rakell"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 5.05,
+   "next_two_pts": -8.43,
+   "later_pts": -1.78,
+   "win": [
+    0.9038,
+    0.9281
+   ],
+   "now_wins": 0.0243,
+   "ahead_wins": [
+    -0.0108,
+    -0.0165
+   ],
+   "ahead_pts": -4.85,
+   "ahead_week_pts": [
+    -1.12,
+    -3.73
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0168,
+   "value": -0.0198,
+   "status": "fails",
+   "why": "dropping Rickard Rakell costs about 2 pts later, more than this week's +2 win-pts make up for",
+   "nights": {
+    "from": "2026-12-18",
+    "cells": "s.s.s...s.ss..sb"
+   }
+  },
+  {
    "key": "8477501:8474564",
    "add": {
     "id": 8477501,
@@ -2060,6 +2194,7 @@
     "name": "Steven Stamkos"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2101,6 +2236,121 @@
    }
   },
   {
+   "key": "8481533:8476483",
+   "add": {
+    "id": 8481533,
+    "name": "Trevor Zegras",
+    "team": "PHI",
+    "positions": [
+     "C",
+     "LW",
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8476483,
+    "name": "Rickard Rakell"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 4.74,
+   "next_two_pts": -9.22,
+   "later_pts": -1.47,
+   "win": [
+    0.9038,
+    0.9268
+   ],
+   "now_wins": 0.023,
+   "ahead_wins": [
+    -0.0132,
+    -0.0177
+   ],
+   "ahead_pts": -5.34,
+   "ahead_week_pts": [
+    -1.36,
+    -3.98
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0138,
+   "value": -0.0217,
+   "status": "fails",
+   "why": "dropping Rickard Rakell costs about 1 pts later, more than this week's +2 win-pts make up for",
+   "nights": {
+    "from": "2026-12-18",
+    "cells": "s.ss.....s.s..s.s"
+   }
+  },
+  {
+   "key": "8476455:8476483",
+   "add": {
+    "id": 8476455,
+    "name": "Gabriel Landeskog",
+    "team": "COL",
+    "positions": [
+     "LW",
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8476483,
+    "name": "Rickard Rakell"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 6.16,
+   "next_two_pts": -14.74,
+   "later_pts": 0.99,
+   "win": [
+    0.9038,
+    0.9326
+   ],
+   "now_wins": 0.0287,
+   "ahead_wins": [
+    -0.0365,
+    -0.0237
+   ],
+   "ahead_pts": -8.99,
+   "ahead_week_pts": [
+    -3.72,
+    -5.27
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": 0.0094,
+   "value": -0.0222,
+   "status": "fails",
+   "why": "worth -2.2 win-pts, under the 8.1 an add costs",
+   "nights": {
+    "from": "2026-12-18",
+    "cells": "s.s......s.s.s.b"
+   }
+  },
+  {
    "key": "8475683:8481519",
    "add": {
     "id": 8475683,
@@ -2115,6 +2365,7 @@
     "name": "Spencer Knight"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": "2026-12-19",
@@ -2171,6 +2422,7 @@
     "name": "Martin Fehérváry"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2226,6 +2478,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2281,6 +2534,7 @@
     "name": "Spencer Knight"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2336,6 +2590,7 @@
     "name": "Spencer Knight"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2391,6 +2646,7 @@
     "name": "Martin Fehérváry"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2446,6 +2702,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": "2026-12-19",
@@ -2501,6 +2758,7 @@
     "name": "Martin Fehérváry"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2556,6 +2814,7 @@
     "name": "Spencer Knight"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": "2026-12-19",
@@ -2611,6 +2870,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2666,6 +2926,7 @@
     "name": "Martin Fehérváry"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2721,6 +2982,7 @@
     "name": "Martin Fehérváry"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2776,6 +3038,7 @@
     "name": "Rickard Rakell"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": "2026-12-19",
@@ -2832,6 +3095,7 @@
     "name": "Martin Fehérváry"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2887,6 +3151,7 @@
     "name": "Martin Fehérváry"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -2943,6 +3208,7 @@
     "name": "Spencer Knight"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -3000,6 +3266,7 @@
     "name": "Martin Fehérváry"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -3041,6 +3308,63 @@
    }
   },
   {
+   "key": "8481656:8476483",
+   "add": {
+    "id": 8481656,
+    "name": "Aliaksei Protas",
+    "team": "WSH",
+    "positions": [
+     "LW",
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8476483,
+    "name": "Rickard Rakell"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": 1.01,
+   "next_two_pts": -8.68,
+   "later_pts": -2.18,
+   "win": [
+    0.9038,
+    0.9097
+   ],
+   "now_wins": 0.0059,
+   "ahead_wins": [
+    -0.0116,
+    -0.0169
+   ],
+   "ahead_pts": -5.01,
+   "ahead_week_pts": [
+    -1.19,
+    -3.81
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0206,
+   "value": -0.0431,
+   "status": "fails",
+   "why": "dropping Rickard Rakell costs about 2 pts later, more than this week's +1 win-pts make up for",
+   "nights": {
+    "from": "2026-12-19",
+    "cells": "s.s....s.s.ss.b"
+   }
+  },
+  {
    "key": "8477365:8480865",
    "add": {
     "id": 8477365,
@@ -3055,6 +3379,7 @@
     "name": "Noah Dobson"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -3112,6 +3437,7 @@
     "name": "Martin Fehérváry"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -3167,6 +3493,7 @@
     "name": "Martin Fehérváry"
    },
    "ir_slot": null,
+   "ir_slide": null,
    "later_drop": null,
    "until_back": null,
    "plays_from": null,
@@ -3205,281 +3532,6 @@
    "nights": {
     "from": "2026-12-18",
     "cells": "6.b.5...5.5.5..5"
-   }
-  },
-  {
-   "key": "8479378:8476483",
-   "add": {
-    "id": 8479378,
-    "name": "Logan Stanley",
-    "team": "NYI",
-    "positions": [
-     "D"
-    ]
-   },
-   "drop": {
-    "id": 8476483,
-    "name": "Rickard Rakell"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 4.69,
-   "next_two_pts": -16.96,
-   "later_pts": -2.29,
-   "win": [
-    0.9038,
-    0.9266
-   ],
-   "now_wins": 0.0228,
-   "ahead_wins": [
-    -0.0135,
-    -0.0377
-   ],
-   "ahead_pts": -9.5,
-   "ahead_week_pts": [
-    -1.39,
-    -8.11
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0216,
-   "value": -0.05,
-   "status": "fails",
-   "why": "dropping Rickard Rakell costs about 2 pts later, more than this week's +2 win-pts make up for",
-   "nights": {
-    "from": "2026-12-18",
-    "cells": "s.s.s...bs..s..b"
-   }
-  },
-  {
-   "key": "8477501:8481519",
-   "add": {
-    "id": 8477501,
-    "name": "Valeri Nichushkin",
-    "team": "CBJ",
-    "positions": [
-     "RW"
-    ]
-   },
-   "drop": {
-    "id": 8481519,
-    "name": "Spencer Knight"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": 0.02,
-   "next_two_pts": 4.06,
-   "later_pts": -7.4,
-   "win": [
-    0.9038,
-    0.906
-   ],
-   "now_wins": 0.0022,
-   "ahead_wins": [
-    0.0117,
-    0.0054
-   ],
-   "ahead_pts": 2.53,
-   "ahead_week_pts": [
-    1.23,
-    1.31
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0698,
-   "value": -0.0505,
-   "status": "fails",
-   "why": "dropping Spencer Knight costs about 7 pts later, more than this week's +0 win-pts make up for",
-   "nights": {
-    "from": "2026-12-19",
-    "cells": "s.sb...bs.s.s.bs"
-   }
-  },
-  {
-   "key": "8482076:8480865",
-   "add": {
-    "id": 8482076,
-    "name": "Nico Daws",
-    "team": "WPG",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8480865,
-    "name": "Noah Dobson"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 3.11,
-   "next_two_pts": -2.43,
-   "later_pts": -5.24,
-   "win": [
-    0.9038,
-    0.9176
-   ],
-   "now_wins": 0.0138,
-   "ahead_wins": [
-    -0.0143,
-    -0.0006
-   ],
-   "ahead_pts": -1.62,
-   "ahead_week_pts": [
-    -1.47,
-    -0.15
-   ],
-   "held": true,
-   "keep": 0.185,
-   "bin": "goalie, the weakest of 3+",
-   "stays": [
-    0.362,
-    0.185,
-    0.111
-   ],
-   "later_wins": -0.0495,
-   "value": -0.0506,
-   "status": "fails",
-   "why": "dropping Noah Dobson costs about 5 pts later, more than this week's +1 win-pts make up for",
-   "nights": {
-    "from": "2026-12-19",
-    "cells": "6b.5...5.5..5.5"
-   }
-  },
-  {
-   "key": "8485406:8480865",
-   "add": {
-    "id": 8485406,
-    "name": "Porter Martone",
-    "team": "PHI",
-    "positions": [
-     "RW"
-    ]
-   },
-   "drop": {
-    "id": 8480865,
-    "name": "Noah Dobson"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 0.13,
-   "next_two_pts": -3.96,
-   "later_pts": -2.22,
-   "win": [
-    0.9038,
-    0.9045
-   ],
-   "now_wins": 0.0007,
-   "ahead_wins": [
-    -0.0309,
-    0.0005
-   ],
-   "ahead_pts": -3.04,
-   "ahead_week_pts": [
-    -3.15,
-    0.11
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.021,
-   "value": -0.0507,
-   "status": "fails",
-   "why": "dropping Noah Dobson costs about 2 pts later, more than this week's +0 win-pts make up for",
-   "nights": {
-    "from": "2026-12-18",
-    "cells": "s.ss.....s.s..s.s"
-   }
-  },
-  {
-   "key": "8476923:8480796",
-   "add": {
-    "id": 8476923,
-    "name": "Damon Severson",
-    "team": "CBJ",
-    "positions": [
-     "D"
-    ]
-   },
-   "drop": {
-    "id": 8480796,
-    "name": "Martin Fehérváry"
-   },
-   "ir_slot": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": -0.68,
-   "next_two_pts": 2.61,
-   "later_pts": -8.66,
-   "win": [
-    0.9038,
-    0.9002
-   ],
-   "now_wins": -0.0036,
-   "ahead_wins": [
-    0.0417,
-    -0.0081
-   ],
-   "ahead_pts": 2.62,
-   "ahead_week_pts": [
-    4.49,
-    -1.87
-   ],
-   "held": false,
-   "keep": 0.379,
-   "bin": "skater, 2nd lowest",
-   "stays": [
-    0.656,
-    0.379,
-    0.165
-   ],
-   "later_wins": -0.0817,
-   "value": -0.0518,
-   "status": "fails",
-   "why": "dropping Martin Fehérváry costs about 9 pts later, more than this week's -0 win-pts make up for",
-   "nights": {
-    "from": "2026-12-19",
-    "cells": "s.ss...ss.s.s.ss"
    }
   }
  ],
@@ -5351,6 +5403,326 @@
    "kept": 1.0,
    "replacement": 4.257
   },
+  "8476460": {
+   "id": 8476460,
+   "name": "Mark Scheifele",
+   "team": "WPG",
+   "positions": "C",
+   "owner": "me",
+   "goalie": false,
+   "season": {
+    "gp": 36,
+    "pts": 244.7,
+    "proj": 233.7,
+    "pts_projected": 244.7,
+    "stats": {
+     "Goals": [
+      13.0,
+      13.4
+     ],
+     "Assists": [
+      28.0,
+      25.3
+     ],
+     "PP points": [
+      12.0,
+      10.5
+     ],
+     "SH points": [
+      0.0,
+      0.2
+     ],
+     "GWG": [
+      3.0,
+      2.9
+     ],
+     "Shots": [
+      76.0,
+      73.6
+     ],
+     "Hits": [
+      18.0,
+      22.8
+     ],
+     "Blocks": [
+      26.0,
+      21.7
+     ],
+     "Faceoff wins": [
+      219.0,
+      241.0
+     ],
+     "+/-": [
+      12.0,
+      1.6
+     ],
+     "PIM": [
+      18.0,
+      18.5
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-15",
+      "opp": "STL",
+      "pts": 0.8,
+      "proj": 6.7
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "MIN",
+      "pts": 6.9,
+      "proj": 6.7
+     },
+     {
+      "date": "2026-12-10",
+      "opp": "CHI",
+      "pts": 9.4,
+      "proj": 6.7
+     },
+     {
+      "date": "2026-12-08",
+      "opp": "PHI",
+      "pts": 8.8,
+      "proj": 6.7
+     },
+     {
+      "date": "2026-12-06",
+      "opp": "ANA",
+      "pts": 4.5,
+      "proj": 6.8
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "VGK",
+      "pts": 7.6,
+      "proj": 6.8
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "UTA",
+      "pts": 3.1,
+      "proj": 6.7
+     },
+     {
+      "date": "2026-11-30",
+      "opp": "CHI",
+      "pts": 4.5,
+      "proj": 6.8
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "NJD",
+      "pts": 2.4,
+      "proj": 6.8
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "NYI",
+      "pts": 7.0,
+      "proj": 6.9
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 1.563,
+    "Assists": 1.987,
+    "PP, SH, GWG": 0.33,
+    "Shots": 1.042,
+    "Hits": 0.337,
+    "Blocks": 0.553,
+    "Faceoffs": 0.631,
+    "+/- and PIM": 0.217
+   },
+   "xfp": 6.659,
+   "stats": {
+    "Goals": 0.391,
+    "Assists": 0.723,
+    "PP points": 0.27,
+    "SH points": 0.006,
+    "GWG": 0.083,
+    "Shots": 2.083,
+    "Hits": 0.562,
+    "Blocks": 0.691,
+    "Faceoff wins": 6.311,
+    "+/-": 0.105,
+    "PIM": 0.547
+   },
+   "toi": 21.63,
+   "pp_toi": 3.22,
+   "pp_share": {
+    "season": 0.728,
+    "recent": 0.734,
+    "recent_games": 5,
+    "trend": 0
+   },
+   "gp": 36,
+   "play": 0.97,
+   "note": "",
+   "durability": 1.0,
+   "kept": 1.0,
+   "replacement": 5.707
+  },
+  "8480807": {
+   "id": 8480807,
+   "name": "Mattias Samuelsson",
+   "team": "BUF",
+   "positions": "D",
+   "owner": "me",
+   "goalie": false,
+   "season": {
+    "gp": 28,
+    "pts": 147.6,
+    "proj": 126.9,
+    "pts_projected": 147.6,
+    "stats": {
+     "Goals": [
+      5.0,
+      3.1
+     ],
+     "Assists": [
+      11.0,
+      8.4
+     ],
+     "PP points": [
+      0.0,
+      0.1
+     ],
+     "SH points": [
+      1.0,
+      0.7
+     ],
+     "GWG": [
+      1.0,
+      0.8
+     ],
+     "Shots": [
+      43.0,
+      35.3
+     ],
+     "Hits": [
+      33.0,
+      41.3
+     ],
+     "Blocks": [
+      50.0,
+      48.5
+     ],
+     "Faceoff wins": [
+      0.0,
+      0.0
+     ],
+     "+/-": [
+      9.0,
+      4.4
+     ],
+     "PIM": [
+      27.0,
+      17.4
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-03",
+      "opp": "CGY",
+      "pts": 14.4,
+      "proj": 4.7
+     },
+     {
+      "date": "2026-12-01",
+      "opp": "EDM",
+      "pts": 2.2,
+      "proj": 4.7
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "PIT",
+      "pts": 6.2,
+      "proj": 4.6
+     },
+     {
+      "date": "2026-11-25",
+      "opp": "NYR",
+      "pts": 5.1,
+      "proj": 4.6
+     },
+     {
+      "date": "2026-11-22",
+      "opp": "TBL",
+      "pts": 5.0,
+      "proj": 4.6
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "FLA",
+      "pts": 2.9,
+      "proj": 4.7
+     },
+     {
+      "date": "2026-11-19",
+      "opp": "WSH",
+      "pts": 4.1,
+      "proj": 4.7
+     },
+     {
+      "date": "2026-11-17",
+      "opp": "PHI",
+      "pts": 5.8,
+      "proj": 4.7
+     },
+     {
+      "date": "2026-11-14",
+      "opp": "DAL",
+      "pts": 3.1,
+      "proj": 4.8
+     },
+     {
+      "date": "2026-11-12",
+      "opp": "CHI",
+      "pts": 5.2,
+      "proj": 4.7
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 0.517,
+    "Assists": 0.864,
+    "PP, SH, GWG": 0.101,
+    "Shots": 0.697,
+    "Hits": 0.838,
+    "Blocks": 1.446,
+    "Faceoffs": 0.0,
+    "+/- and PIM": 0.294
+   },
+   "xfp": 4.757,
+   "stats": {
+    "Goals": 0.129,
+    "Assists": 0.314,
+    "PP points": 0.005,
+    "SH points": 0.024,
+    "GWG": 0.03,
+    "Shots": 1.394,
+    "Hits": 1.396,
+    "Blocks": 1.807,
+    "Faceoff wins": 0.0,
+    "+/-": 0.209,
+    "PIM": 0.632
+   },
+   "toi": 23.41,
+   "pp_toi": 0.17,
+   "pp_share": {
+    "season": 0.034,
+    "recent": 0.128,
+    "recent_games": 5,
+    "trend": 1
+   },
+   "gp": 28,
+   "play": 0.0,
+   "note": "out",
+   "durability": 0.815,
+   "kept": 0.981,
+   "replacement": 4.257
+  },
   "8478872": {
    "id": 8478872,
    "name": "Karel Vejmelka",
@@ -5608,166 +5980,6 @@
    },
    "gp": 21
   },
-  "8476460": {
-   "id": 8476460,
-   "name": "Mark Scheifele",
-   "team": "WPG",
-   "positions": "C",
-   "owner": "me",
-   "goalie": false,
-   "season": {
-    "gp": 36,
-    "pts": 244.7,
-    "proj": 233.7,
-    "pts_projected": 244.7,
-    "stats": {
-     "Goals": [
-      13.0,
-      13.4
-     ],
-     "Assists": [
-      28.0,
-      25.3
-     ],
-     "PP points": [
-      12.0,
-      10.5
-     ],
-     "SH points": [
-      0.0,
-      0.2
-     ],
-     "GWG": [
-      3.0,
-      2.9
-     ],
-     "Shots": [
-      76.0,
-      73.6
-     ],
-     "Hits": [
-      18.0,
-      22.8
-     ],
-     "Blocks": [
-      26.0,
-      21.7
-     ],
-     "Faceoff wins": [
-      219.0,
-      241.0
-     ],
-     "+/-": [
-      12.0,
-      1.6
-     ],
-     "PIM": [
-      18.0,
-      18.5
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-15",
-      "opp": "STL",
-      "pts": 0.8,
-      "proj": 6.7
-     },
-     {
-      "date": "2026-12-12",
-      "opp": "MIN",
-      "pts": 6.9,
-      "proj": 6.7
-     },
-     {
-      "date": "2026-12-10",
-      "opp": "CHI",
-      "pts": 9.4,
-      "proj": 6.7
-     },
-     {
-      "date": "2026-12-08",
-      "opp": "PHI",
-      "pts": 8.8,
-      "proj": 6.7
-     },
-     {
-      "date": "2026-12-06",
-      "opp": "ANA",
-      "pts": 4.5,
-      "proj": 6.8
-     },
-     {
-      "date": "2026-12-05",
-      "opp": "VGK",
-      "pts": 7.6,
-      "proj": 6.8
-     },
-     {
-      "date": "2026-12-02",
-      "opp": "UTA",
-      "pts": 3.1,
-      "proj": 6.7
-     },
-     {
-      "date": "2026-11-30",
-      "opp": "CHI",
-      "pts": 4.5,
-      "proj": 6.8
-     },
-     {
-      "date": "2026-11-28",
-      "opp": "NJD",
-      "pts": 2.4,
-      "proj": 6.8
-     },
-     {
-      "date": "2026-11-27",
-      "opp": "NYI",
-      "pts": 7.0,
-      "proj": 6.9
-     }
-    ]
-   },
-   "per_game": {
-    "Goals": 1.563,
-    "Assists": 1.987,
-    "PP, SH, GWG": 0.33,
-    "Shots": 1.042,
-    "Hits": 0.337,
-    "Blocks": 0.553,
-    "Faceoffs": 0.631,
-    "+/- and PIM": 0.217
-   },
-   "xfp": 6.659,
-   "stats": {
-    "Goals": 0.391,
-    "Assists": 0.723,
-    "PP points": 0.27,
-    "SH points": 0.006,
-    "GWG": 0.083,
-    "Shots": 2.083,
-    "Hits": 0.562,
-    "Blocks": 0.691,
-    "Faceoff wins": 6.311,
-    "+/-": 0.105,
-    "PIM": 0.547
-   },
-   "toi": 21.63,
-   "pp_toi": 3.22,
-   "pp_share": {
-    "season": 0.728,
-    "recent": 0.734,
-    "recent_games": 5,
-    "trend": 0
-   },
-   "gp": 36,
-   "play": 0.97,
-   "note": "",
-   "durability": 1.0,
-   "kept": 1.0,
-   "replacement": 5.707
-  },
   "8481519": {
    "id": 8481519,
    "name": "Spencer Knight",
@@ -5899,166 +6111,6 @@
     "opp": "@OTT"
    },
    "gp": 26
-  },
-  "8480807": {
-   "id": 8480807,
-   "name": "Mattias Samuelsson",
-   "team": "BUF",
-   "positions": "D",
-   "owner": "me",
-   "goalie": false,
-   "season": {
-    "gp": 28,
-    "pts": 147.6,
-    "proj": 126.9,
-    "pts_projected": 147.6,
-    "stats": {
-     "Goals": [
-      5.0,
-      3.1
-     ],
-     "Assists": [
-      11.0,
-      8.4
-     ],
-     "PP points": [
-      0.0,
-      0.1
-     ],
-     "SH points": [
-      1.0,
-      0.7
-     ],
-     "GWG": [
-      1.0,
-      0.8
-     ],
-     "Shots": [
-      43.0,
-      35.3
-     ],
-     "Hits": [
-      33.0,
-      41.3
-     ],
-     "Blocks": [
-      50.0,
-      48.5
-     ],
-     "Faceoff wins": [
-      0.0,
-      0.0
-     ],
-     "+/-": [
-      9.0,
-      4.4
-     ],
-     "PIM": [
-      27.0,
-      17.4
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-03",
-      "opp": "CGY",
-      "pts": 14.4,
-      "proj": 4.7
-     },
-     {
-      "date": "2026-12-01",
-      "opp": "EDM",
-      "pts": 2.2,
-      "proj": 4.7
-     },
-     {
-      "date": "2026-11-27",
-      "opp": "PIT",
-      "pts": 6.2,
-      "proj": 4.6
-     },
-     {
-      "date": "2026-11-25",
-      "opp": "NYR",
-      "pts": 5.1,
-      "proj": 4.6
-     },
-     {
-      "date": "2026-11-22",
-      "opp": "TBL",
-      "pts": 5.0,
-      "proj": 4.6
-     },
-     {
-      "date": "2026-11-21",
-      "opp": "FLA",
-      "pts": 2.9,
-      "proj": 4.7
-     },
-     {
-      "date": "2026-11-19",
-      "opp": "WSH",
-      "pts": 4.1,
-      "proj": 4.7
-     },
-     {
-      "date": "2026-11-17",
-      "opp": "PHI",
-      "pts": 5.8,
-      "proj": 4.7
-     },
-     {
-      "date": "2026-11-14",
-      "opp": "DAL",
-      "pts": 3.1,
-      "proj": 4.8
-     },
-     {
-      "date": "2026-11-12",
-      "opp": "CHI",
-      "pts": 5.2,
-      "proj": 4.7
-     }
-    ]
-   },
-   "per_game": {
-    "Goals": 0.517,
-    "Assists": 0.864,
-    "PP, SH, GWG": 0.101,
-    "Shots": 0.697,
-    "Hits": 0.838,
-    "Blocks": 1.446,
-    "Faceoffs": 0.0,
-    "+/- and PIM": 0.294
-   },
-   "xfp": 4.757,
-   "stats": {
-    "Goals": 0.129,
-    "Assists": 0.314,
-    "PP points": 0.005,
-    "SH points": 0.024,
-    "GWG": 0.03,
-    "Shots": 1.394,
-    "Hits": 1.396,
-    "Blocks": 1.807,
-    "Faceoff wins": 0.0,
-    "+/-": 0.209,
-    "PIM": 0.632
-   },
-   "toi": 23.41,
-   "pp_toi": 0.17,
-   "pp_share": {
-    "season": 0.034,
-    "recent": 0.128,
-    "recent_games": 5,
-    "trend": 1
-   },
-   "gp": 28,
-   "play": 0.0,
-   "note": "out",
-   "durability": 0.815,
-   "kept": 0.981,
-   "replacement": 4.257
   },
   "8477493": {
    "id": 8477493,
@@ -8660,6 +8712,166 @@
    "kept": 1.0,
    "replacement": 5.707
   },
+  "8484144": {
+   "id": 8484144,
+   "name": "Connor Bedard",
+   "team": "CHI",
+   "positions": "C/RW",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 15,
+    "pts": 106.4,
+    "proj": 95.4,
+    "pts_projected": 106.4,
+    "stats": {
+     "Goals": [
+      7.0,
+      5.8
+     ],
+     "Assists": [
+      11.0,
+      9.4
+     ],
+     "PP points": [
+      6.0,
+      5.3
+     ],
+     "SH points": [
+      0.0,
+      0.0
+     ],
+     "GWG": [
+      0.0,
+      0.9
+     ],
+     "Shots": [
+      44.0,
+      43.1
+     ],
+     "Hits": [
+      12.0,
+      9.8
+     ],
+     "Blocks": [
+      7.0,
+      7.1
+     ],
+     "Faceoff wins": [
+      87.0,
+      71.9
+     ],
+     "+/-": [
+      -5.0,
+      -3.8
+     ],
+     "PIM": [
+      12.0,
+      10.0
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-11-17",
+      "opp": "TOR",
+      "pts": 5.9,
+      "proj": 6.6
+     },
+     {
+      "date": "2026-11-14",
+      "opp": "WPG",
+      "pts": 9.4,
+      "proj": 6.5
+     },
+     {
+      "date": "2026-11-12",
+      "opp": "BUF",
+      "pts": 5.5,
+      "proj": 6.5
+     },
+     {
+      "date": "2026-11-07",
+      "opp": "CAR",
+      "pts": 9.8,
+      "proj": 6.5
+     },
+     {
+      "date": "2026-11-05",
+      "opp": "TBL",
+      "pts": 2.9,
+      "proj": 6.6
+     },
+     {
+      "date": "2026-11-04",
+      "opp": "FLA",
+      "pts": 10.4,
+      "proj": 6.5
+     },
+     {
+      "date": "2026-11-02",
+      "opp": "COL",
+      "pts": 7.3,
+      "proj": 6.4
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "BOS",
+      "pts": 11.4,
+      "proj": 6.2
+     },
+     {
+      "date": "2026-10-29",
+      "opp": "DET",
+      "pts": 7.0,
+      "proj": 6.3
+     },
+     {
+      "date": "2026-10-27",
+      "opp": "LAK",
+      "pts": 6.3,
+      "proj": 6.3
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 1.567,
+    "Assists": 1.737,
+    "PP, SH, GWG": 0.305,
+    "Shots": 1.422,
+    "Hits": 0.422,
+    "Blocks": 0.353,
+    "Faceoffs": 0.492,
+    "+/- and PIM": 0.077
+   },
+   "xfp": 6.374,
+   "stats": {
+    "Goals": 0.392,
+    "Assists": 0.632,
+    "PP points": 0.333,
+    "SH points": 0.001,
+    "GWG": 0.054,
+    "Shots": 2.844,
+    "Hits": 0.703,
+    "Blocks": 0.441,
+    "Faceoff wins": 4.916,
+    "+/-": -0.257,
+    "PIM": 0.684
+   },
+   "toi": 20.14,
+   "pp_toi": 3.71,
+   "pp_share": {
+    "season": 0.818,
+    "recent": 0.86,
+    "recent_games": 5,
+    "trend": 0
+   },
+   "gp": 15,
+   "play": 0.0,
+   "note": "out",
+   "durability": 0.867,
+   "kept": 0.986,
+   "replacement": 5.707
+  },
   "8482159": {
    "id": 8482159,
    "name": "Tyson Foerster",
@@ -8819,166 +9031,6 @@
    "durability": 0.976,
    "kept": 1.0,
    "replacement": 5.707
-  },
-  "8477365": {
-   "id": 8477365,
-   "name": "Connor Clifton",
-   "team": "BOS",
-   "positions": "D",
-   "owner": "fa",
-   "goalie": false,
-   "season": {
-    "gp": 19,
-    "pts": 81.1,
-    "proj": 76.0,
-    "pts_projected": 81.1,
-    "stats": {
-     "Goals": [
-      0.0,
-      0.6
-     ],
-     "Assists": [
-      4.0,
-      2.9
-     ],
-     "PP points": [
-      0.0,
-      0.0
-     ],
-     "SH points": [
-      0.0,
-      0.2
-     ],
-     "GWG": [
-      0.0,
-      0.2
-     ],
-     "Shots": [
-      19.0,
-      17.8
-     ],
-     "Hits": [
-      58.0,
-      50.4
-     ],
-     "Blocks": [
-      33.0,
-      26.5
-     ],
-     "Faceoff wins": [
-      0.0,
-      0.0
-     ],
-     "+/-": [
-      -6.0,
-      0.4
-     ],
-     "PIM": [
-      8.0,
-      14.5
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-15",
-      "opp": "FLA",
-      "pts": 7.5,
-      "proj": 4.2
-     },
-     {
-      "date": "2026-12-13",
-      "opp": "CAR",
-      "pts": 2.2,
-      "proj": 4.2
-     },
-     {
-      "date": "2026-12-12",
-      "opp": "NJD",
-      "pts": 5.2,
-      "proj": 4.2
-     },
-     {
-      "date": "2026-12-10",
-      "opp": "TBL",
-      "pts": 12.4,
-      "proj": 3.8
-     },
-     {
-      "date": "2026-12-08",
-      "opp": "FLA",
-      "pts": 2.5,
-      "proj": 3.9
-     },
-     {
-      "date": "2026-12-05",
-      "opp": "DET",
-      "pts": 6.0,
-      "proj": 3.8
-     },
-     {
-      "date": "2026-11-27",
-      "opp": "TOR",
-      "pts": 2.0,
-      "proj": 3.8
-     },
-     {
-      "date": "2026-11-25",
-      "opp": "WPG",
-      "pts": 1.5,
-      "proj": 3.9
-     },
-     {
-      "date": "2026-11-21",
-      "opp": "WSH",
-      "pts": 5.7,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-11-18",
-      "opp": "DET",
-      "pts": 1.9,
-      "proj": 4.1
-     }
-    ]
-   },
-   "per_game": {
-    "Goals": 0.105,
-    "Assists": 0.459,
-    "PP, SH, GWG": 0.037,
-    "Shots": 0.448,
-    "Hits": 1.704,
-    "Blocks": 1.276,
-    "Faceoffs": 0.0,
-    "+/- and PIM": 0.194
-   },
-   "xfp": 4.224,
-   "stats": {
-    "Goals": 0.026,
-    "Assists": 0.167,
-    "PP points": 0.0,
-    "SH points": 0.012,
-    "GWG": 0.01,
-    "Shots": 0.896,
-    "Hits": 2.841,
-    "Blocks": 1.595,
-    "Faceoff wins": 0.0,
-    "+/-": -0.031,
-    "PIM": 0.698
-   },
-   "toi": 18.16,
-   "pp_toi": 0.07,
-   "pp_share": {
-    "season": 0.017,
-    "recent": 0.011,
-    "recent_games": 5,
-    "trend": 0
-   },
-   "gp": 19,
-   "play": 0.97,
-   "note": "",
-   "durability": 1.0,
-   "kept": 1.0,
-   "replacement": 4.257
   },
   "8485406": {
    "id": 8485406,
@@ -9300,30 +9352,30 @@
    "kept": 1.0,
    "replacement": 5.707
   },
-  "8480355": {
-   "id": 8480355,
-   "name": "Mark Kastelic",
+  "8477365": {
+   "id": 8477365,
+   "name": "Connor Clifton",
    "team": "BOS",
-   "positions": "C/RW",
+   "positions": "D",
    "owner": "fa",
    "goalie": false,
    "season": {
-    "gp": 33,
-    "pts": 149.2,
-    "proj": 141.7,
-    "pts_projected": 149.2,
+    "gp": 19,
+    "pts": 81.1,
+    "proj": 76.0,
+    "pts_projected": 81.1,
     "stats": {
      "Goals": [
-      5.0,
-      4.2
+      0.0,
+      0.6
      ],
      "Assists": [
-      5.0,
-      4.9
+      4.0,
+      2.9
      ],
      "PP points": [
-      1.0,
-      0.2
+      0.0,
+      0.0
      ],
      "SH points": [
       0.0,
@@ -9331,772 +9383,452 @@
      ],
      "GWG": [
       0.0,
-      0.8
+      0.2
      ],
      "Shots": [
-      38.0,
-      38.0
+      19.0,
+      17.8
      ],
      "Hits": [
-      68.0,
-      77.0
+      58.0,
+      50.4
      ],
      "Blocks": [
-      31.0,
-      26.4
+      33.0,
+      26.5
      ],
      "Faceoff wins": [
-      98.0,
-      102.0
+      0.0,
+      0.0
      ],
      "+/-": [
-      -2.0,
-      0.3
+      -6.0,
+      0.4
      ],
      "PIM": [
-      71.0,
-      42.9
+      8.0,
+      14.5
      ]
     },
     "last": [
      {
       "date": "2026-12-15",
       "opp": "FLA",
-      "pts": 2.6,
-      "proj": 4.4
+      "pts": 7.5,
+      "proj": 4.2
      },
      {
       "date": "2026-12-13",
       "opp": "CAR",
-      "pts": 3.6,
-      "proj": 4.3
+      "pts": 2.2,
+      "proj": 4.2
      },
      {
       "date": "2026-12-12",
       "opp": "NJD",
-      "pts": 3.4,
-      "proj": 4.3
+      "pts": 5.2,
+      "proj": 4.2
      },
      {
       "date": "2026-12-10",
       "opp": "TBL",
-      "pts": 10.0,
-      "proj": 4.3
+      "pts": 12.4,
+      "proj": 3.8
      },
      {
       "date": "2026-12-08",
       "opp": "FLA",
-      "pts": 7.2,
-      "proj": 4.2
+      "pts": 2.5,
+      "proj": 3.9
      },
      {
       "date": "2026-12-05",
       "opp": "DET",
-      "pts": 0.7,
-      "proj": 4.3
-     },
-     {
-      "date": "2026-12-01",
-      "opp": "COL",
-      "pts": 13.8,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-11-29",
-      "opp": "VAN",
-      "pts": 2.6,
-      "proj": 4.1
+      "pts": 6.0,
+      "proj": 3.8
      },
      {
       "date": "2026-11-27",
       "opp": "TOR",
-      "pts": 1.6,
-      "proj": 4.2
+      "pts": 2.0,
+      "proj": 3.8
      },
      {
       "date": "2026-11-25",
       "opp": "WPG",
-      "pts": 1.2,
-      "proj": 4.3
+      "pts": 1.5,
+      "proj": 3.9
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "WSH",
+      "pts": 5.7,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-11-18",
+      "opp": "DET",
+      "pts": 1.9,
+      "proj": 4.1
      }
     ]
    },
    "per_game": {
-    "Goals": 0.527,
-    "Assists": 0.37,
-    "PP, SH, GWG": 0.065,
-    "Shots": 0.58,
-    "Hits": 1.342,
-    "Blocks": 0.68,
-    "Faceoffs": 0.317,
-    "+/- and PIM": 0.466
+    "Goals": 0.105,
+    "Assists": 0.459,
+    "PP, SH, GWG": 0.037,
+    "Shots": 0.448,
+    "Hits": 1.704,
+    "Blocks": 1.276,
+    "Faceoffs": 0.0,
+    "+/- and PIM": 0.194
    },
-   "xfp": 4.348,
+   "xfp": 4.224,
    "stats": {
-    "Goals": 0.132,
-    "Assists": 0.135,
-    "PP points": 0.01,
-    "SH points": 0.006,
-    "GWG": 0.024,
-    "Shots": 1.159,
-    "Hits": 2.237,
-    "Blocks": 0.851,
-    "Faceoff wins": 3.175,
-    "+/-": -0.022,
-    "PIM": 1.591
+    "Goals": 0.026,
+    "Assists": 0.167,
+    "PP points": 0.0,
+    "SH points": 0.012,
+    "GWG": 0.01,
+    "Shots": 0.896,
+    "Hits": 2.841,
+    "Blocks": 1.595,
+    "Faceoff wins": 0.0,
+    "+/-": -0.031,
+    "PIM": 0.698
    },
-   "toi": 11.04,
-   "pp_toi": 0.06,
+   "toi": 18.16,
+   "pp_toi": 0.07,
    "pp_share": {
-    "season": 0.013,
-    "recent": 0.0,
+    "season": 0.017,
+    "recent": 0.011,
     "recent_games": 5,
     "trend": 0
    },
-   "gp": 33,
+   "gp": 19,
    "play": 0.97,
    "note": "",
-   "durability": 0.874,
+   "durability": 1.0,
    "kept": 1.0,
-   "replacement": 5.707
+   "replacement": 4.257
   },
-  "8482964": {
-   "id": 8482964,
-   "name": "Arber Xhekaj",
-   "team": "MTL",
-   "positions": "D",
+  "8485388": {
+   "id": 8485388,
+   "name": "Victor Eklund",
+   "team": "NYI",
+   "positions": "RW",
    "owner": "fa",
    "goalie": false,
    "season": {
     "gp": 34,
-    "pts": 127.2,
-    "proj": 115.0,
-    "pts_projected": 127.2,
+    "pts": 160.9,
+    "proj": 133.5,
+    "pts_projected": 160.9,
     "stats": {
      "Goals": [
-      1.0,
-      1.0
+      9.0,
+      6.5
      ],
      "Assists": [
-      4.0,
-      3.0
+      6.0,
+      8.7
      ],
      "PP points": [
-      0.0,
-      0.0
+      3.0,
+      3.6
      ],
      "SH points": [
       0.0,
-      0.0
+      0.3
      ],
      "GWG": [
-      0.0,
-      0.0
+      1.0,
+      1.0
      ],
      "Shots": [
-      31.0,
-      29.7
+      45.0,
+      47.5
      ],
      "Hits": [
-      98.0,
-      84.5
+      105.0,
+      60.7
      ],
      "Blocks": [
-      25.0,
-      27.6
+      19.0,
+      16.3
      ],
      "Faceoff wins": [
-      0.0,
-      0.0
+      1.0,
+      12.7
      ],
      "+/-": [
-      -2.0,
-      -0.9
+      0.0,
+      0.6
      ],
      "PIM": [
-      63.0,
-      50.8
+      12.0,
+      13.8
      ]
     },
     "last": [
      {
-      "date": "2026-12-14",
-      "opp": "EDM",
-      "pts": 2.6,
-      "proj": 4.1
+      "date": "2026-12-16",
+      "opp": "COL",
+      "pts": 1.8,
+      "proj": 4.4
      },
      {
-      "date": "2026-12-12",
-      "opp": "CBJ",
-      "pts": 0.6,
-      "proj": 4.1
+      "date": "2026-12-15",
+      "opp": "UTA",
+      "pts": 5.0,
+      "proj": 4.4
+     },
+     {
+      "date": "2026-12-11",
+      "opp": "CAR",
+      "pts": 3.0,
+      "proj": 4.4
      },
      {
       "date": "2026-12-10",
-      "opp": "ANA",
-      "pts": 5.8,
-      "proj": 4.0
+      "opp": "CGY",
+      "pts": 8.0,
+      "proj": 4.3
      },
      {
-      "date": "2026-12-08",
-      "opp": "VGK",
-      "pts": 3.8,
-      "proj": 4.1
+      "date": "2026-12-07",
+      "opp": "COL",
+      "pts": 1.9,
+      "proj": 4.3
      },
      {
-      "date": "2026-12-06",
-      "opp": "OTT",
-      "pts": 3.2,
-      "proj": 4.0
+      "date": "2026-12-04",
+      "opp": "SJS",
+      "pts": 0.0,
+      "proj": 4.4
      },
      {
-      "date": "2026-12-05",
+      "date": "2026-12-03",
+      "opp": "PHI",
+      "pts": 2.4,
+      "proj": 4.4
+     },
+     {
+      "date": "2026-12-01",
       "opp": "FLA",
-      "pts": 3.5,
-      "proj": 3.9
-     },
-     {
-      "date": "2026-12-02",
-      "opp": "TBL",
-      "pts": 6.7,
-      "proj": 3.8
-     },
-     {
-      "date": "2026-11-30",
-      "opp": "UTA",
-      "pts": 4.7,
-      "proj": 3.7
+      "pts": 4.2,
+      "proj": 4.5
      },
      {
       "date": "2026-11-28",
-      "opp": "VGK",
-      "pts": 7.1,
-      "proj": 3.6
+      "opp": "PHI",
+      "pts": 3.9,
+      "proj": 4.5
      },
      {
-      "date": "2026-11-25",
-      "opp": "COL",
-      "pts": 7.8,
-      "proj": 3.4
+      "date": "2026-11-27",
+      "opp": "WPG",
+      "pts": 3.2,
+      "proj": 4.5
      }
     ]
    },
    "per_game": {
-    "Goals": 0.129,
-    "Assists": 0.292,
-    "PP, SH, GWG": 0.003,
-    "Shots": 0.502,
-    "Hits": 1.862,
-    "Blocks": 0.681,
-    "Faceoffs": 0.0,
-    "+/- and PIM": 0.506
+    "Goals": 0.811,
+    "Assists": 0.663,
+    "PP, SH, GWG": 0.136,
+    "Shots": 0.674,
+    "Hits": 1.43,
+    "Blocks": 0.411,
+    "Faceoffs": 0.021,
+    "+/- and PIM": 0.103
    },
-   "xfp": 3.975,
+   "xfp": 4.249,
    "stats": {
-    "Goals": 0.032,
-    "Assists": 0.106,
-    "PP points": 0.0,
-    "SH points": 0.001,
-    "GWG": 0.001,
-    "Shots": 1.004,
-    "Hits": 3.103,
-    "Blocks": 0.851,
-    "Faceoff wins": 0.0,
-    "+/-": -0.045,
-    "PIM": 1.763
+    "Goals": 0.203,
+    "Assists": 0.241,
+    "PP points": 0.104,
+    "SH points": 0.008,
+    "GWG": 0.029,
+    "Shots": 1.347,
+    "Hits": 2.383,
+    "Blocks": 0.513,
+    "Faceoff wins": 0.21,
+    "+/-": -0.007,
+    "PIM": 0.356
    },
-   "toi": 13.7,
-   "pp_toi": 0.02,
+   "toi": 14.7,
+   "pp_toi": 1.61,
    "pp_share": {
-    "season": 0.003,
-    "recent": 0.0,
+    "season": 0.368,
+    "recent": 0.394,
     "recent_games": 5,
     "trend": 0
    },
    "gp": 34,
    "play": 0.97,
    "note": "",
-   "durability": 0.723,
-   "kept": 1.0,
-   "replacement": 4.257
-  },
-  "8482705": {
-   "id": 8482705,
-   "name": "Cole Sillinger",
-   "team": "CBJ",
-   "positions": "C/RW",
-   "owner": "fa",
-   "goalie": false,
-   "season": {
-    "gp": 32,
-    "pts": 108.7,
-    "proj": 134.5,
-    "pts_projected": 108.7,
-    "stats": {
-     "Goals": [
-      5.0,
-      5.8
-     ],
-     "Assists": [
-      6.0,
-      9.2
-     ],
-     "PP points": [
-      0.0,
-      0.3
-     ],
-     "SH points": [
-      0.0,
-      0.3
-     ],
-     "GWG": [
-      0.0,
-      0.5
-     ],
-     "Shots": [
-      41.0,
-      52.5
-     ],
-     "Hits": [
-      65.0,
-      54.5
-     ],
-     "Blocks": [
-      13.0,
-      17.1
-     ],
-     "Faceoff wins": [
-      35.0,
-      73.3
-     ],
-     "+/-": [
-      -15.0,
-      -1.8
-     ],
-     "PIM": [
-      21.0,
-      16.7
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-15",
-      "opp": "CAR",
-      "pts": -0.9,
-      "proj": 3.8
-     },
-     {
-      "date": "2026-12-13",
-      "opp": "NYR",
-      "pts": 2.6,
-      "proj": 3.9
-     },
-     {
-      "date": "2026-12-12",
-      "opp": "MTL",
-      "pts": 0.1,
-      "proj": 3.9
-     },
-     {
-      "date": "2026-12-10",
-      "opp": "MIN",
-      "pts": -0.5,
-      "proj": 4.1
-     },
-     {
-      "date": "2026-12-07",
-      "opp": "TBL",
-      "pts": 4.0,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-12-05",
-      "opp": "NSH",
-      "pts": 3.6,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-12-03",
-      "opp": "CAR",
-      "pts": 3.9,
-      "proj": 4.1
-     },
-     {
-      "date": "2026-11-30",
-      "opp": "PIT",
-      "pts": 0.3,
-      "proj": 4.2
-     },
-     {
-      "date": "2026-11-27",
-      "opp": "DET",
-      "pts": 1.2,
-      "proj": 4.2
-     },
-     {
-      "date": "2026-11-25",
-      "opp": "NJD",
-      "pts": 8.2,
-      "proj": 4.2
-     }
-    ]
-   },
-   "per_game": {
-    "Goals": 0.646,
-    "Assists": 0.69,
-    "PP, SH, GWG": 0.048,
-    "Shots": 0.712,
-    "Hits": 1.061,
-    "Blocks": 0.367,
-    "Faceoffs": 0.164,
-    "+/- and PIM": 0.089
-   },
-   "xfp": 3.776,
-   "stats": {
-    "Goals": 0.161,
-    "Assists": 0.251,
-    "PP points": 0.005,
-    "SH points": 0.009,
-    "GWG": 0.015,
-    "Shots": 1.425,
-    "Hits": 1.769,
-    "Blocks": 0.459,
-    "Faceoff wins": 1.636,
-    "+/-": -0.152,
-    "PIM": 0.55
-   },
-   "toi": 15.5,
-   "pp_toi": 0.28,
-   "pp_share": {
-    "season": 0.066,
-    "recent": 0.005,
-    "recent_games": 5,
-    "trend": -1
-   },
-   "gp": 32,
-   "play": 0.97,
-   "note": "",
-   "durability": 0.923,
+   "durability": 0.889,
    "kept": 1.0,
    "replacement": 5.707
   },
-  "8475753": {
-   "id": 8475753,
-   "name": "Justin Faulk",
-   "team": "DET",
-   "positions": "D",
+  "8476432": {
+   "id": 8476432,
+   "name": "Boone Jenner",
+   "team": "WSH",
+   "positions": "C/LW",
    "owner": "fa",
    "goalie": false,
    "season": {
-    "gp": 33,
-    "pts": 136.4,
-    "proj": 128.8,
-    "pts_projected": 136.4,
+    "gp": 31,
+    "pts": 189.3,
+    "proj": 164.9,
+    "pts_projected": 189.3,
     "stats": {
      "Goals": [
-      5.0,
-      3.7
+      15.0,
+      7.7
      ],
      "Assists": [
-      7.0,
-      9.4
+      5.0,
+      8.5
      ],
      "PP points": [
-      4.0,
-      3.6
+      0.0,
+      0.7
      ],
      "SH points": [
       0.0,
-      0.2
+      0.4
      ],
      "GWG": [
-      1.0,
-      0.8
+      3.0,
+      1.1
      ],
      "Shots": [
-      54.0,
-      50.6
+      71.0,
+      63.2
      ],
      "Hits": [
-      30.0,
-      31.2
+      37.0,
+      48.4
      ],
      "Blocks": [
-      55.0,
-      45.0
+      30.0,
+      29.0
      ],
      "Faceoff wins": [
-      0.0,
-      0.0
+      226.0,
+      191.0
      ],
      "+/-": [
-      -1.0,
-      -1.9
+      8.0,
+      0.8
      ],
      "PIM": [
-      14.0,
-      16.6
+      4.0,
+      14.0
      ]
     },
     "last": [
      {
       "date": "2026-12-15",
-      "opp": "LAK",
-      "pts": 8.6,
-      "proj": 4.1
+      "opp": "DAL",
+      "pts": 3.9,
+      "proj": 5.5
      },
      {
       "date": "2026-12-12",
-      "opp": "FLA",
+      "opp": "COL",
+      "pts": 2.2,
+      "proj": 5.5
+     },
+     {
+      "date": "2026-12-10",
+      "opp": "SEA",
+      "pts": 18.6,
+      "proj": 5.4
+     },
+     {
+      "date": "2026-12-07",
+      "opp": "VAN",
       "pts": 9.1,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-12-11",
-      "opp": "NYR",
-      "pts": 8.2,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-12-09",
-      "opp": "NJD",
-      "pts": 0.3,
-      "proj": 4.0
+      "proj": 5.4
      },
      {
       "date": "2026-12-05",
-      "opp": "BOS",
-      "pts": 1.5,
-      "proj": 4.0
+      "opp": "CGY",
+      "pts": 13.8,
+      "proj": 5.2
      },
      {
       "date": "2026-12-03",
-      "opp": "COL",
-      "pts": 2.6,
-      "proj": 4.1
+      "opp": "EDM",
+      "pts": 2.0,
+      "proj": 5.3
      },
      {
       "date": "2026-12-01",
-      "opp": "CGY",
-      "pts": 1.1,
-      "proj": 4.1
+      "opp": "VAN",
+      "pts": 6.8,
+      "proj": 5.3
      },
      {
       "date": "2026-11-28",
-      "opp": "NSH",
-      "pts": 2.8,
-      "proj": 4.1
+      "opp": "STL",
+      "pts": 7.7,
+      "proj": 5.3
      },
      {
       "date": "2026-11-27",
-      "opp": "CBJ",
-      "pts": 4.1,
-      "proj": 4.1
+      "opp": "FLA",
+      "pts": 2.3,
+      "proj": 5.3
      },
      {
       "date": "2026-11-25",
-      "opp": "VAN",
-      "pts": 5.0,
-      "proj": 4.1
+      "opp": "PHI",
+      "pts": 12.7,
+      "proj": 5.2
      }
     ]
    },
    "per_game": {
-    "Goals": 0.504,
-    "Assists": 0.738,
-    "PP, SH, GWG": 0.106,
-    "Shots": 0.829,
-    "Hits": 0.583,
-    "Blocks": 1.308,
-    "Faceoffs": 0.0,
-    "+/- and PIM": 0.112
+    "Goals": 1.201,
+    "Assists": 0.686,
+    "PP, SH, GWG": 0.113,
+    "Shots": 1.045,
+    "Hits": 0.813,
+    "Blocks": 0.743,
+    "Faceoffs": 0.654,
+    "+/- and PIM": 0.152
    },
-   "xfp": 4.18,
+   "xfp": 5.407,
    "stats": {
-    "Goals": 0.126,
-    "Assists": 0.268,
-    "PP points": 0.084,
-    "SH points": 0.007,
-    "GWG": 0.024,
-    "Shots": 1.658,
-    "Hits": 0.971,
-    "Blocks": 1.635,
-    "Faceoff wins": 0.0,
-    "+/-": -0.062,
-    "PIM": 0.477
+    "Goals": 0.3,
+    "Assists": 0.249,
+    "PP points": 0.017,
+    "SH points": 0.013,
+    "GWG": 0.04,
+    "Shots": 2.09,
+    "Hits": 1.356,
+    "Blocks": 0.929,
+    "Faceoff wins": 6.541,
+    "+/-": 0.089,
+    "PIM": 0.359
    },
-   "toi": 21.19,
-   "pp_toi": 1.41,
+   "toi": 15.5,
+   "pp_toi": 0.06,
    "pp_share": {
-    "season": 0.324,
-    "recent": 0.292,
+    "season": 0.013,
+    "recent": 0.051,
     "recent_games": 5,
     "trend": 0
    },
-   "gp": 33,
-   "play": 0.97,
-   "note": "",
-   "durability": 0.987,
-   "kept": 1.0,
-   "replacement": 4.257
-  },
-  "8478042": {
-   "id": 8478042,
-   "name": "Viktor Arvidsson",
-   "team": "DET",
-   "positions": "LW/RW",
-   "owner": "fa",
-   "goalie": false,
-   "season": {
-    "gp": 33,
-    "pts": 147.1,
-    "proj": 155.8,
-    "pts_projected": 147.1,
-    "stats": {
-     "Goals": [
-      10.0,
-      11.1
-     ],
-     "Assists": [
-      14.0,
-      11.7
-     ],
-     "PP points": [
-      10.0,
-      7.0
-     ],
-     "SH points": [
-      0.0,
-      0.0
-     ],
-     "GWG": [
-      1.0,
-      2.0
-     ],
-     "Shots": [
-      87.0,
-      86.1
-     ],
-     "Hits": [
-      9.0,
-      14.0
-     ],
-     "Blocks": [
-      15.0,
-      18.2
-     ],
-     "Faceoff wins": [
-      7.0,
-      9.7
-     ],
-     "+/-": [
-      -6.0,
-      0.2
-     ],
-     "PIM": [
-      6.0,
-      12.8
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-15",
-      "opp": "LAK",
-      "pts": 11.0,
-      "proj": 4.4
-     },
-     {
-      "date": "2026-12-12",
-      "opp": "FLA",
-      "pts": 4.3,
-      "proj": 4.4
-     },
-     {
-      "date": "2026-12-11",
-      "opp": "NYR",
-      "pts": 5.7,
-      "proj": 4.3
-     },
-     {
-      "date": "2026-12-09",
-      "opp": "NJD",
-      "pts": -1.0,
-      "proj": 4.4
-     },
-     {
-      "date": "2026-12-05",
-      "opp": "BOS",
-      "pts": 4.3,
-      "proj": 4.3
-     },
-     {
-      "date": "2026-12-03",
-      "opp": "COL",
-      "pts": 3.9,
-      "proj": 4.3
-     },
-     {
-      "date": "2026-12-01",
-      "opp": "CGY",
-      "pts": 3.8,
-      "proj": 4.4
-     },
-     {
-      "date": "2026-11-28",
-      "opp": "NSH",
-      "pts": 1.5,
-      "proj": 4.4
-     },
-     {
-      "date": "2026-11-27",
-      "opp": "CBJ",
-      "pts": 1.3,
-      "proj": 4.5
-     },
-     {
-      "date": "2026-11-25",
-      "opp": "VAN",
-      "pts": 13.1,
-      "proj": 4.5
-     }
-    ]
-   },
-   "per_game": {
-    "Goals": 1.217,
-    "Assists": 1.024,
-    "PP, SH, GWG": 0.25,
-    "Shots": 1.259,
-    "Hits": 0.209,
-    "Blocks": 0.374,
-    "Faceoffs": 0.022,
-    "+/- and PIM": 0.081
-   },
-   "xfp": 4.435,
-   "stats": {
-    "Goals": 0.304,
-    "Assists": 0.372,
-    "PP points": 0.211,
-    "SH points": 0.001,
-    "GWG": 0.059,
-    "Shots": 2.517,
-    "Hits": 0.349,
-    "Blocks": 0.467,
-    "Faceoff wins": 0.218,
-    "+/-": -0.025,
-    "PIM": 0.313
-   },
-   "toi": 17.82,
-   "pp_toi": 2.87,
-   "pp_share": {
-    "season": 0.66,
-    "recent": 0.721,
-    "recent_games": 5,
-    "trend": 1
-   },
-   "gp": 33,
-   "play": 0.97,
-   "note": "",
-   "durability": 0.878,
+   "gp": 31,
+   "play": 0.0,
+   "note": "out",
+   "durability": 0.792,
    "kept": 1.0,
    "replacement": 5.707
   },
@@ -10420,298 +10152,6 @@
    "kept": 1.0,
    "replacement": 5.707
   },
-  "8479661": {
-   "id": 8479661,
-   "name": "Tanner Jeannot",
-   "team": "BOS",
-   "positions": "LW/RW",
-   "owner": "fa",
-   "goalie": false,
-   "season": {
-    "gp": 32,
-    "pts": 133.0,
-    "proj": 122.5,
-    "pts_projected": 133.0,
-    "stats": {
-     "Goals": [
-      2.0,
-      2.8
-     ],
-     "Assists": [
-      6.0,
-      4.7
-     ],
-     "PP points": [
-      0.0,
-      0.1
-     ],
-     "SH points": [
-      0.0,
-      0.0
-     ],
-     "GWG": [
-      0.0,
-      0.4
-     ],
-     "Shots": [
-      33.0,
-      28.6
-     ],
-     "Hits": [
-      97.0,
-      94.1
-     ],
-     "Blocks": [
-      21.0,
-      19.8
-     ],
-     "Faceoff wins": [
-      14.0,
-      11.7
-     ],
-     "+/-": [
-      6.0,
-      0.1
-     ],
-     "PIM": [
-      42.0,
-      32.2
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-15",
-      "opp": "FLA",
-      "pts": 5.0,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-12-13",
-      "opp": "CAR",
-      "pts": 3.7,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-12-12",
-      "opp": "NJD",
-      "pts": 1.2,
-      "proj": 4.1
-     },
-     {
-      "date": "2026-12-08",
-      "opp": "FLA",
-      "pts": 7.3,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-12-05",
-      "opp": "DET",
-      "pts": 1.9,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-12-01",
-      "opp": "COL",
-      "pts": 4.7,
-      "proj": 3.9
-     },
-     {
-      "date": "2026-11-29",
-      "opp": "VAN",
-      "pts": 5.2,
-      "proj": 3.9
-     },
-     {
-      "date": "2026-11-27",
-      "opp": "TOR",
-      "pts": 5.0,
-      "proj": 3.8
-     },
-     {
-      "date": "2026-11-25",
-      "opp": "WPG",
-      "pts": 5.0,
-      "proj": 3.8
-     },
-     {
-      "date": "2026-11-21",
-      "opp": "WSH",
-      "pts": 7.9,
-      "proj": 3.8
-     }
-    ]
-   },
-   "per_game": {
-    "Goals": 0.344,
-    "Assists": 0.463,
-    "PP, SH, GWG": 0.025,
-    "Shots": 0.535,
-    "Hits": 1.902,
-    "Blocks": 0.539,
-    "Faceoffs": 0.041,
-    "+/- and PIM": 0.333
-   },
-   "xfp": 4.18,
-   "stats": {
-    "Goals": 0.086,
-    "Assists": 0.168,
-    "PP points": 0.002,
-    "SH points": 0.001,
-    "GWG": 0.011,
-    "Shots": 1.07,
-    "Hits": 3.171,
-    "Blocks": 0.674,
-    "Faceoff wins": 0.406,
-    "+/-": 0.027,
-    "PIM": 1.064
-   },
-   "toi": 11.39,
-   "pp_toi": 0.06,
-   "pp_share": {
-    "season": 0.011,
-    "recent": 0.007,
-    "recent_games": 5,
-    "trend": 0
-   },
-   "gp": 32,
-   "play": 0.97,
-   "note": "",
-   "durability": 0.865,
-   "kept": 1.0,
-   "replacement": 5.707
-  },
-  "8482076": {
-   "id": 8482076,
-   "name": "Nico Daws",
-   "team": "WPG",
-   "positions": "G",
-   "owner": "fa",
-   "goalie": true,
-   "season": {
-    "gp": 15,
-    "pts": 130.1,
-    "proj": 116.0,
-    "pts_projected": 119.7,
-    "stats": {
-     "Wins": [
-      7.0,
-      6.0
-     ],
-     "Saves": [
-      325.0,
-      315.8
-     ],
-     "Goals against": [
-      35.0,
-      35.1
-     ],
-     "Shutouts": [
-      0.0,
-      0.7
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-12",
-      "opp": "@MIN",
-      "pts": 9.5,
-      "proj": 8.9
-     },
-     {
-      "date": "2026-12-10",
-      "opp": "CHI",
-      "pts": 12.1,
-      "proj": 8.9
-     },
-     {
-      "date": "2026-12-08",
-      "opp": "PHI",
-      "pts": 14.9,
-      "proj": 8.8
-     },
-     {
-      "date": "2026-12-05",
-      "opp": "@VGK",
-      "pts": 8.5,
-      "proj": 9.0
-     },
-     {
-      "date": "2026-11-28",
-      "opp": "@NJD",
-      "pts": 8.8,
-      "proj": 9.3
-     },
-     {
-      "date": "2026-11-25",
-      "opp": "@BOS",
-      "pts": 10.3,
-      "proj": 8.8
-     },
-     {
-      "date": "2026-11-19",
-      "opp": "NYI",
-      "pts": 10.0,
-      "proj": 8.8
-     },
-     {
-      "date": "2026-11-14",
-      "opp": "@CHI",
-      "pts": 7.2,
-      "proj": null
-     },
-     {
-      "date": "2026-11-10",
-      "opp": "NJD",
-      "pts": 9.6,
-      "proj": 9.3
-     },
-     {
-      "date": "2026-10-30",
-      "opp": "@FLA",
-      "pts": 8.5,
-      "proj": 8.9
-     }
-    ],
-    "starts": 13,
-    "relief": 2
-   },
-   "per_game": {
-    "Start": 1.0,
-    "Win": 1.73,
-    "Saves": 8.15,
-    "Goals against": -2.54,
-    "Shutout": 0.3
-   },
-   "stats": {
-    "Wins": 0.43,
-    "Saves": 23.29,
-    "Goals against": 2.54,
-    "Shutouts": 0.06
-   },
-   "xfp": 8.65,
-   "share": 0.497,
-   "starts": [
-    {
-     "date": "2026-12-19",
-     "opp": "DAL",
-     "prob": 0.556,
-     "xfp": 8.65,
-     "why": null
-    },
-    {
-     "date": "2026-12-20",
-     "opp": "DAL",
-     "prob": 0.502,
-     "xfp": 8.65,
-     "why": null
-    }
-   ],
-   "next": {
-    "date": "2026-12-19",
-    "opp": "DAL"
-   },
-   "gp": 15
-  },
   "8484387": {
    "id": 8484387,
    "name": "Matvei Michkov",
@@ -10872,325 +10312,137 @@
    "kept": 1.0,
    "replacement": 5.707
   },
-  "8479378": {
-   "id": 8479378,
-   "name": "Logan Stanley",
-   "team": "NYI",
-   "positions": "D",
+  "8482076": {
+   "id": 8482076,
+   "name": "Nico Daws",
+   "team": "WPG",
+   "positions": "G",
    "owner": "fa",
-   "goalie": false,
+   "goalie": true,
    "season": {
-    "gp": 31,
-    "pts": 123.6,
-    "proj": 127.4,
-    "pts_projected": 123.6,
+    "gp": 15,
+    "pts": 130.1,
+    "proj": 116.0,
+    "pts_projected": 119.7,
     "stats": {
-     "Goals": [
-      1.0,
-      2.2
+     "Wins": [
+      7.0,
+      6.0
      ],
-     "Assists": [
-      8.0,
-      7.7
+     "Saves": [
+      325.0,
+      315.8
      ],
-     "PP points": [
-      0.0,
-      0.1
+     "Goals against": [
+      35.0,
+      35.1
      ],
-     "SH points": [
-      2.0,
-      0.2
-     ],
-     "GWG": [
-      0.0,
-      0.3
-     ],
-     "Shots": [
-      28.0,
-      29.4
-     ],
-     "Hits": [
-      43.0,
-      49.2
-     ],
-     "Blocks": [
-      51.0,
-      44.8
-     ],
-     "Faceoff wins": [
-      0.0,
-      0.0
-     ],
-     "+/-": [
-      4.0,
-      3.6
-     ],
-     "PIM": [
-      40.0,
-      49.3
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-16",
-      "opp": "COL",
-      "pts": 1.0,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-12-15",
-      "opp": "UTA",
-      "pts": 3.0,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-12-11",
-      "opp": "CAR",
-      "pts": 9.3,
-      "proj": 3.9
-     },
-     {
-      "date": "2026-12-10",
-      "opp": "CGY",
-      "pts": 4.9,
-      "proj": 3.8
-     },
-     {
-      "date": "2026-12-04",
-      "opp": "SJS",
-      "pts": 3.2,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-12-03",
-      "opp": "PHI",
-      "pts": 3.1,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-12-01",
-      "opp": "FLA",
-      "pts": 0.2,
-      "proj": 4.1
-     },
-     {
-      "date": "2026-11-28",
-      "opp": "PHI",
-      "pts": 6.3,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-11-27",
-      "opp": "WPG",
-      "pts": 6.5,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-11-25",
-      "opp": "STL",
-      "pts": 2.4,
-      "proj": 4.0
-     }
-    ]
-   },
-   "per_game": {
-    "Goals": 0.263,
-    "Assists": 0.655,
-    "PP, SH, GWG": 0.033,
-    "Shots": 0.491,
-    "Hits": 0.826,
-    "Blocks": 1.185,
-    "Faceoffs": 0.0,
-    "+/- and PIM": 0.471
-   },
-   "xfp": 3.925,
-   "stats": {
-    "Goals": 0.066,
-    "Assists": 0.238,
-    "PP points": 0.002,
-    "SH points": 0.011,
-    "GWG": 0.008,
-    "Shots": 0.982,
-    "Hits": 1.377,
-    "Blocks": 1.481,
-    "Faceoff wins": 0.0,
-    "+/-": 0.095,
-    "PIM": 1.412
-   },
-   "toi": 20.7,
-   "pp_toi": 0.08,
-   "pp_share": {
-    "season": 0.018,
-    "recent": 0.003,
-    "recent_games": 5,
-    "trend": 0
-   },
-   "gp": 31,
-   "play": 0.97,
-   "note": "",
-   "durability": 1.0,
-   "kept": 1.0,
-   "replacement": 4.257
-  },
-  "8479525": {
-   "id": 8479525,
-   "name": "Ross Colton",
-   "team": "NSH",
-   "positions": "C/LW",
-   "owner": "fa",
-   "goalie": false,
-   "season": {
-    "gp": 34,
-    "pts": 156.8,
-    "proj": 144.9,
-    "pts_projected": 156.8,
-    "stats": {
-     "Goals": [
-      9.0,
-      6.4
-     ],
-     "Assists": [
-      3.0,
-      6.8
-     ],
-     "PP points": [
+     "Shutouts": [
       0.0,
       0.7
-     ],
-     "SH points": [
-      0.0,
-      0.0
-     ],
-     "GWG": [
-      3.0,
-      1.1
-     ],
-     "Shots": [
-      61.0,
-      58.8
-     ],
-     "Hits": [
-      87.0,
-      76.4
-     ],
-     "Blocks": [
-      28.0,
-      21.4
-     ],
-     "Faceoff wins": [
-      4.0,
-      26.2
-     ],
-     "+/-": [
-      -5.0,
-      -0.9
-     ],
-     "PIM": [
-      12.0,
-      11.4
      ]
     },
     "last": [
      {
-      "date": "2026-12-15",
-      "opp": "SEA",
-      "pts": 1.2,
-      "proj": 4.4
-     },
-     {
       "date": "2026-12-12",
-      "opp": "SEA",
-      "pts": 3.4,
-      "proj": 4.4
+      "opp": "@MIN",
+      "pts": 9.5,
+      "proj": 8.9
      },
      {
       "date": "2026-12-10",
-      "opp": "VAN",
-      "pts": 2.8,
-      "proj": 4.4
+      "opp": "CHI",
+      "pts": 12.1,
+      "proj": 8.9
      },
      {
       "date": "2026-12-08",
-      "opp": "CGY",
-      "pts": 8.7,
-      "proj": 4.4
-     },
-     {
-      "date": "2026-12-06",
-      "opp": "STL",
-      "pts": 3.8,
-      "proj": 4.4
+      "opp": "PHI",
+      "pts": 14.9,
+      "proj": 8.8
      },
      {
       "date": "2026-12-05",
-      "opp": "CBJ",
-      "pts": 3.1,
-      "proj": 4.4
-     },
-     {
-      "date": "2026-12-03",
-      "opp": "CHI",
-      "pts": 9.4,
-      "proj": 4.4
-     },
-     {
-      "date": "2026-11-30",
-      "opp": "OTT",
-      "pts": 2.8,
-      "proj": 4.5
+      "opp": "@VGK",
+      "pts": 8.5,
+      "proj": 9.0
      },
      {
       "date": "2026-11-28",
-      "opp": "DET",
-      "pts": 3.0,
-      "proj": 4.4
+      "opp": "@NJD",
+      "pts": 8.8,
+      "proj": 9.3
      },
      {
-      "date": "2026-11-27",
-      "opp": "UTA",
-      "pts": 11.3,
-      "proj": 4.3
+      "date": "2026-11-25",
+      "opp": "@BOS",
+      "pts": 10.3,
+      "proj": 8.8
+     },
+     {
+      "date": "2026-11-19",
+      "opp": "NYI",
+      "pts": 10.0,
+      "proj": 8.8
+     },
+     {
+      "date": "2026-11-14",
+      "opp": "@CHI",
+      "pts": 7.2,
+      "proj": null
+     },
+     {
+      "date": "2026-11-10",
+      "opp": "NJD",
+      "pts": 9.6,
+      "proj": 9.3
+     },
+     {
+      "date": "2026-10-30",
+      "opp": "@FLA",
+      "pts": 8.5,
+      "proj": 8.9
      }
-    ]
+    ],
+    "starts": 13,
+    "relief": 2
    },
    "per_game": {
-    "Goals": 0.828,
-    "Assists": 0.453,
-    "PP, SH, GWG": 0.087,
-    "Shots": 0.894,
-    "Hits": 1.402,
-    "Blocks": 0.56,
-    "Faceoffs": 0.045,
-    "+/- and PIM": 0.077
+    "Start": 1.0,
+    "Win": 1.73,
+    "Saves": 8.15,
+    "Goals against": -2.54,
+    "Shutout": 0.3
    },
-   "xfp": 4.345,
    "stats": {
-    "Goals": 0.207,
-    "Assists": 0.165,
-    "PP points": 0.013,
-    "SH points": 0.001,
-    "GWG": 0.039,
-    "Shots": 1.788,
-    "Hits": 2.336,
-    "Blocks": 0.7,
-    "Faceoff wins": 0.447,
-    "+/-": -0.051,
-    "PIM": 0.341
+    "Wins": 0.43,
+    "Saves": 23.29,
+    "Goals against": 2.54,
+    "Shutouts": 0.06
    },
-   "toi": 13.06,
-   "pp_toi": 0.37,
-   "pp_share": {
-    "season": 0.075,
-    "recent": 0.003,
-    "recent_games": 5,
-    "trend": -1
+   "xfp": 8.65,
+   "share": 0.497,
+   "starts": [
+    {
+     "date": "2026-12-19",
+     "opp": "DAL",
+     "prob": 0.556,
+     "xfp": 8.65,
+     "why": null
+    },
+    {
+     "date": "2026-12-20",
+     "opp": "DAL",
+     "prob": 0.502,
+     "xfp": 8.65,
+     "why": null
+    }
+   ],
+   "next": {
+    "date": "2026-12-19",
+    "opp": "DAL"
    },
-   "gp": 34,
-   "play": 0.97,
-   "note": "",
-   "durability": 0.984,
-   "kept": 1.0,
-   "replacement": 5.707
+   "gp": 15
   },
   "8479671": {
    "id": 8479671,
@@ -11349,6 +10601,166 @@
    "play": 0.0,
    "note": "IR",
    "durability": 0.827,
+   "kept": 1.0,
+   "replacement": 5.707
+  },
+  "8478042": {
+   "id": 8478042,
+   "name": "Viktor Arvidsson",
+   "team": "DET",
+   "positions": "LW/RW",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 33,
+    "pts": 147.1,
+    "proj": 155.8,
+    "pts_projected": 147.1,
+    "stats": {
+     "Goals": [
+      10.0,
+      11.1
+     ],
+     "Assists": [
+      14.0,
+      11.7
+     ],
+     "PP points": [
+      10.0,
+      7.0
+     ],
+     "SH points": [
+      0.0,
+      0.0
+     ],
+     "GWG": [
+      1.0,
+      2.0
+     ],
+     "Shots": [
+      87.0,
+      86.1
+     ],
+     "Hits": [
+      9.0,
+      14.0
+     ],
+     "Blocks": [
+      15.0,
+      18.2
+     ],
+     "Faceoff wins": [
+      7.0,
+      9.7
+     ],
+     "+/-": [
+      -6.0,
+      0.2
+     ],
+     "PIM": [
+      6.0,
+      12.8
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-15",
+      "opp": "LAK",
+      "pts": 11.0,
+      "proj": 4.4
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "FLA",
+      "pts": 4.3,
+      "proj": 4.4
+     },
+     {
+      "date": "2026-12-11",
+      "opp": "NYR",
+      "pts": 5.7,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-12-09",
+      "opp": "NJD",
+      "pts": -1.0,
+      "proj": 4.4
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "BOS",
+      "pts": 4.3,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-12-03",
+      "opp": "COL",
+      "pts": 3.9,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-12-01",
+      "opp": "CGY",
+      "pts": 3.8,
+      "proj": 4.4
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "NSH",
+      "pts": 1.5,
+      "proj": 4.4
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "CBJ",
+      "pts": 1.3,
+      "proj": 4.5
+     },
+     {
+      "date": "2026-11-25",
+      "opp": "VAN",
+      "pts": 13.1,
+      "proj": 4.5
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 1.217,
+    "Assists": 1.024,
+    "PP, SH, GWG": 0.25,
+    "Shots": 1.259,
+    "Hits": 0.209,
+    "Blocks": 0.374,
+    "Faceoffs": 0.022,
+    "+/- and PIM": 0.081
+   },
+   "xfp": 4.435,
+   "stats": {
+    "Goals": 0.304,
+    "Assists": 0.372,
+    "PP points": 0.211,
+    "SH points": 0.001,
+    "GWG": 0.059,
+    "Shots": 2.517,
+    "Hits": 0.349,
+    "Blocks": 0.467,
+    "Faceoff wins": 0.218,
+    "+/-": -0.025,
+    "PIM": 0.313
+   },
+   "toi": 17.82,
+   "pp_toi": 2.87,
+   "pp_share": {
+    "season": 0.66,
+    "recent": 0.721,
+    "recent_games": 5,
+    "trend": 1
+   },
+   "gp": 33,
+   "play": 0.97,
+   "note": "",
+   "durability": 0.878,
    "kept": 1.0,
    "replacement": 5.707
   },
@@ -11512,6 +10924,326 @@
    "kept": 1.0,
    "replacement": 5.707
   },
+  "8482705": {
+   "id": 8482705,
+   "name": "Cole Sillinger",
+   "team": "CBJ",
+   "positions": "C/RW",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 32,
+    "pts": 108.7,
+    "proj": 134.5,
+    "pts_projected": 108.7,
+    "stats": {
+     "Goals": [
+      5.0,
+      5.8
+     ],
+     "Assists": [
+      6.0,
+      9.2
+     ],
+     "PP points": [
+      0.0,
+      0.3
+     ],
+     "SH points": [
+      0.0,
+      0.3
+     ],
+     "GWG": [
+      0.0,
+      0.5
+     ],
+     "Shots": [
+      41.0,
+      52.5
+     ],
+     "Hits": [
+      65.0,
+      54.5
+     ],
+     "Blocks": [
+      13.0,
+      17.1
+     ],
+     "Faceoff wins": [
+      35.0,
+      73.3
+     ],
+     "+/-": [
+      -15.0,
+      -1.8
+     ],
+     "PIM": [
+      21.0,
+      16.7
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-15",
+      "opp": "CAR",
+      "pts": -0.9,
+      "proj": 3.8
+     },
+     {
+      "date": "2026-12-13",
+      "opp": "NYR",
+      "pts": 2.6,
+      "proj": 3.9
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "MTL",
+      "pts": 0.1,
+      "proj": 3.9
+     },
+     {
+      "date": "2026-12-10",
+      "opp": "MIN",
+      "pts": -0.5,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-12-07",
+      "opp": "TBL",
+      "pts": 4.0,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "NSH",
+      "pts": 3.6,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-03",
+      "opp": "CAR",
+      "pts": 3.9,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-11-30",
+      "opp": "PIT",
+      "pts": 0.3,
+      "proj": 4.2
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "DET",
+      "pts": 1.2,
+      "proj": 4.2
+     },
+     {
+      "date": "2026-11-25",
+      "opp": "NJD",
+      "pts": 8.2,
+      "proj": 4.2
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 0.646,
+    "Assists": 0.69,
+    "PP, SH, GWG": 0.048,
+    "Shots": 0.712,
+    "Hits": 1.061,
+    "Blocks": 0.367,
+    "Faceoffs": 0.164,
+    "+/- and PIM": 0.089
+   },
+   "xfp": 3.776,
+   "stats": {
+    "Goals": 0.161,
+    "Assists": 0.251,
+    "PP points": 0.005,
+    "SH points": 0.009,
+    "GWG": 0.015,
+    "Shots": 1.425,
+    "Hits": 1.769,
+    "Blocks": 0.459,
+    "Faceoff wins": 1.636,
+    "+/-": -0.152,
+    "PIM": 0.55
+   },
+   "toi": 15.5,
+   "pp_toi": 0.28,
+   "pp_share": {
+    "season": 0.066,
+    "recent": 0.005,
+    "recent_games": 5,
+    "trend": -1
+   },
+   "gp": 32,
+   "play": 0.97,
+   "note": "",
+   "durability": 0.923,
+   "kept": 1.0,
+   "replacement": 5.707
+  },
+  "8480355": {
+   "id": 8480355,
+   "name": "Mark Kastelic",
+   "team": "BOS",
+   "positions": "C/RW",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 33,
+    "pts": 149.2,
+    "proj": 141.7,
+    "pts_projected": 149.2,
+    "stats": {
+     "Goals": [
+      5.0,
+      4.2
+     ],
+     "Assists": [
+      5.0,
+      4.9
+     ],
+     "PP points": [
+      1.0,
+      0.2
+     ],
+     "SH points": [
+      0.0,
+      0.2
+     ],
+     "GWG": [
+      0.0,
+      0.8
+     ],
+     "Shots": [
+      38.0,
+      38.0
+     ],
+     "Hits": [
+      68.0,
+      77.0
+     ],
+     "Blocks": [
+      31.0,
+      26.4
+     ],
+     "Faceoff wins": [
+      98.0,
+      102.0
+     ],
+     "+/-": [
+      -2.0,
+      0.3
+     ],
+     "PIM": [
+      71.0,
+      42.9
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-15",
+      "opp": "FLA",
+      "pts": 2.6,
+      "proj": 4.4
+     },
+     {
+      "date": "2026-12-13",
+      "opp": "CAR",
+      "pts": 3.6,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "NJD",
+      "pts": 3.4,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-12-10",
+      "opp": "TBL",
+      "pts": 10.0,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-12-08",
+      "opp": "FLA",
+      "pts": 7.2,
+      "proj": 4.2
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "DET",
+      "pts": 0.7,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-12-01",
+      "opp": "COL",
+      "pts": 13.8,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-11-29",
+      "opp": "VAN",
+      "pts": 2.6,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "TOR",
+      "pts": 1.6,
+      "proj": 4.2
+     },
+     {
+      "date": "2026-11-25",
+      "opp": "WPG",
+      "pts": 1.2,
+      "proj": 4.3
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 0.527,
+    "Assists": 0.37,
+    "PP, SH, GWG": 0.065,
+    "Shots": 0.58,
+    "Hits": 1.342,
+    "Blocks": 0.68,
+    "Faceoffs": 0.317,
+    "+/- and PIM": 0.466
+   },
+   "xfp": 4.348,
+   "stats": {
+    "Goals": 0.132,
+    "Assists": 0.135,
+    "PP points": 0.01,
+    "SH points": 0.006,
+    "GWG": 0.024,
+    "Shots": 1.159,
+    "Hits": 2.237,
+    "Blocks": 0.851,
+    "Faceoff wins": 3.175,
+    "+/-": -0.022,
+    "PIM": 1.591
+   },
+   "toi": 11.04,
+   "pp_toi": 0.06,
+   "pp_share": {
+    "season": 0.013,
+    "recent": 0.0,
+    "recent_games": 5,
+    "trend": 0
+   },
+   "gp": 33,
+   "play": 0.97,
+   "note": "",
+   "durability": 0.874,
+   "kept": 1.0,
+   "replacement": 5.707
+  },
   "8477507": {
    "id": 8477507,
    "name": "Nikita Zadorov",
@@ -11672,163 +11404,163 @@
    "kept": 1.0,
    "replacement": 4.257
   },
-  "8477429": {
-   "id": 8477429,
-   "name": "Andrew Copp",
-   "team": "DET",
+  "8479525": {
+   "id": 8479525,
+   "name": "Ross Colton",
+   "team": "NSH",
    "positions": "C/LW",
    "owner": "fa",
    "goalie": false,
    "season": {
-    "gp": 33,
-    "pts": 139.1,
-    "proj": 135.3,
-    "pts_projected": 139.1,
+    "gp": 34,
+    "pts": 156.8,
+    "proj": 144.9,
+    "pts_projected": 156.8,
     "stats": {
      "Goals": [
-      7.0,
-      5.1
+      9.0,
+      6.4
      ],
      "Assists": [
-      8.0,
-      10.3
+      3.0,
+      6.8
      ],
      "PP points": [
-      4.0,
-      3.5
+      0.0,
+      0.7
      ],
      "SH points": [
       0.0,
-      0.4
+      0.0
      ],
      "GWG": [
-      1.0,
-      0.9
+      3.0,
+      1.1
      ],
      "Shots": [
-      53.0,
-      49.0
+      61.0,
+      58.8
      ],
      "Hits": [
-      26.0,
-      21.2
+      87.0,
+      76.4
      ],
      "Blocks": [
-      17.0,
-      22.3
+      28.0,
+      21.4
      ],
      "Faceoff wins": [
-      277.0,
-      247.6
+      4.0,
+      26.2
      ],
      "+/-": [
-      -2.0,
-      -1.6
+      -5.0,
+      -0.9
      ],
      "PIM": [
-      8.0,
-      10.8
+      12.0,
+      11.4
      ]
     },
     "last": [
      {
       "date": "2026-12-15",
-      "opp": "LAK",
-      "pts": 4.0,
-      "proj": 4.3
+      "opp": "SEA",
+      "pts": 1.2,
+      "proj": 4.4
      },
      {
       "date": "2026-12-12",
-      "opp": "FLA",
-      "pts": 7.4,
-      "proj": 4.2
+      "opp": "SEA",
+      "pts": 3.4,
+      "proj": 4.4
      },
      {
-      "date": "2026-12-11",
-      "opp": "NYR",
-      "pts": 1.7,
-      "proj": 4.2
+      "date": "2026-12-10",
+      "opp": "VAN",
+      "pts": 2.8,
+      "proj": 4.4
      },
      {
-      "date": "2026-12-09",
-      "opp": "NJD",
-      "pts": 1.8,
-      "proj": 4.2
+      "date": "2026-12-08",
+      "opp": "CGY",
+      "pts": 8.7,
+      "proj": 4.4
+     },
+     {
+      "date": "2026-12-06",
+      "opp": "STL",
+      "pts": 3.8,
+      "proj": 4.4
      },
      {
       "date": "2026-12-05",
-      "opp": "BOS",
-      "pts": 13.4,
-      "proj": 4.0
+      "opp": "CBJ",
+      "pts": 3.1,
+      "proj": 4.4
      },
      {
       "date": "2026-12-03",
-      "opp": "COL",
-      "pts": 2.2,
-      "proj": 4.1
+      "opp": "CHI",
+      "pts": 9.4,
+      "proj": 4.4
      },
      {
-      "date": "2026-12-01",
-      "opp": "CGY",
-      "pts": 2.3,
-      "proj": 4.1
+      "date": "2026-11-30",
+      "opp": "OTT",
+      "pts": 2.8,
+      "proj": 4.5
      },
      {
       "date": "2026-11-28",
-      "opp": "NSH",
-      "pts": 5.9,
-      "proj": 4.1
+      "opp": "DET",
+      "pts": 3.0,
+      "proj": 4.4
      },
      {
       "date": "2026-11-27",
-      "opp": "CBJ",
-      "pts": 3.2,
-      "proj": 4.1
-     },
-     {
-      "date": "2026-11-25",
-      "opp": "VAN",
-      "pts": 1.5,
-      "proj": 4.2
+      "opp": "UTA",
+      "pts": 11.3,
+      "proj": 4.3
      }
     ]
    },
    "per_game": {
-    "Goals": 0.728,
-    "Assists": 0.822,
-    "PP, SH, GWG": 0.13,
-    "Shots": 0.776,
-    "Hits": 0.428,
-    "Blocks": 0.473,
-    "Faceoffs": 0.796,
-    "+/- and PIM": 0.075
+    "Goals": 0.828,
+    "Assists": 0.453,
+    "PP, SH, GWG": 0.087,
+    "Shots": 0.894,
+    "Hits": 1.402,
+    "Blocks": 0.56,
+    "Faceoffs": 0.045,
+    "+/- and PIM": 0.077
    },
-   "xfp": 4.229,
+   "xfp": 4.345,
    "stats": {
-    "Goals": 0.182,
-    "Assists": 0.299,
-    "PP points": 0.105,
-    "SH points": 0.011,
-    "GWG": 0.027,
-    "Shots": 1.553,
-    "Hits": 0.714,
-    "Blocks": 0.591,
-    "Faceoff wins": 7.962,
-    "+/-": -0.03,
-    "PIM": 0.301
+    "Goals": 0.207,
+    "Assists": 0.165,
+    "PP points": 0.013,
+    "SH points": 0.001,
+    "GWG": 0.039,
+    "Shots": 1.788,
+    "Hits": 2.336,
+    "Blocks": 0.7,
+    "Faceoff wins": 0.447,
+    "+/-": -0.051,
+    "PIM": 0.341
    },
-   "toi": 18.96,
-   "pp_toi": 1.67,
+   "toi": 13.06,
+   "pp_toi": 0.37,
    "pp_share": {
-    "season": 0.383,
-    "recent": 0.54,
+    "season": 0.075,
+    "recent": 0.003,
     "recent_games": 5,
-    "trend": 1
+    "trend": -1
    },
-   "gp": 33,
+   "gp": 34,
    "play": 0.97,
    "note": "",
-   "durability": 0.981,
+   "durability": 0.984,
    "kept": 1.0,
    "replacement": 5.707
   },
@@ -11992,166 +11724,6 @@
    "kept": 1.0,
    "replacement": 5.707
   },
-  "8481726": {
-   "id": 8481726,
-   "name": "Adam Edstrom",
-   "team": "NSH",
-   "positions": "C/LW/RW",
-   "owner": "fa",
-   "goalie": false,
-   "season": {
-    "gp": 34,
-    "pts": 161.1,
-    "proj": 145.6,
-    "pts_projected": 161.1,
-    "stats": {
-     "Goals": [
-      6.0,
-      5.9
-     ],
-     "Assists": [
-      2.0,
-      3.4
-     ],
-     "PP points": [
-      0.0,
-      0.0
-     ],
-     "SH points": [
-      3.0,
-      0.4
-     ],
-     "GWG": [
-      1.0,
-      1.3
-     ],
-     "Shots": [
-      50.0,
-      44.1
-     ],
-     "Hits": [
-      121.0,
-      101.8
-     ],
-     "Blocks": [
-      26.0,
-      26.3
-     ],
-     "Faceoff wins": [
-      3.0,
-      9.4
-     ],
-     "+/-": [
-      -2.0,
-      -0.3
-     ],
-     "PIM": [
-      23.0,
-      13.9
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-15",
-      "opp": "SEA",
-      "pts": 4.6,
-      "proj": 4.1
-     },
-     {
-      "date": "2026-12-12",
-      "opp": "SEA",
-      "pts": 3.9,
-      "proj": 4.1
-     },
-     {
-      "date": "2026-12-10",
-      "opp": "VAN",
-      "pts": 1.9,
-      "proj": 4.1
-     },
-     {
-      "date": "2026-12-08",
-      "opp": "CGY",
-      "pts": 4.1,
-      "proj": 4.2
-     },
-     {
-      "date": "2026-12-06",
-      "opp": "STL",
-      "pts": 1.2,
-      "proj": 4.3
-     },
-     {
-      "date": "2026-12-05",
-      "opp": "CBJ",
-      "pts": 2.5,
-      "proj": 4.3
-     },
-     {
-      "date": "2026-12-03",
-      "opp": "CHI",
-      "pts": 3.9,
-      "proj": 4.3
-     },
-     {
-      "date": "2026-11-30",
-      "opp": "OTT",
-      "pts": 3.3,
-      "proj": 4.3
-     },
-     {
-      "date": "2026-11-28",
-      "opp": "DET",
-      "pts": 0.8,
-      "proj": 4.4
-     },
-     {
-      "date": "2026-11-27",
-      "opp": "UTA",
-      "pts": 6.0,
-      "proj": 4.4
-     }
-    ]
-   },
-   "per_game": {
-    "Goals": 0.612,
-    "Assists": 0.248,
-    "PP, SH, GWG": 0.106,
-    "Shots": 0.649,
-    "Hits": 1.787,
-    "Blocks": 0.564,
-    "Faceoffs": 0.016,
-    "+/- and PIM": 0.131
-   },
-   "xfp": 4.113,
-   "stats": {
-    "Goals": 0.153,
-    "Assists": 0.09,
-    "PP points": 0.001,
-    "SH points": 0.018,
-    "GWG": 0.037,
-    "Shots": 1.298,
-    "Hits": 2.979,
-    "Blocks": 0.705,
-    "Faceoff wins": 0.163,
-    "+/-": -0.036,
-    "PIM": 0.498
-   },
-   "toi": 14.54,
-   "pp_toi": 0.05,
-   "pp_share": {
-    "season": 0.011,
-    "recent": 0.0,
-    "recent_games": 5,
-    "trend": 0
-   },
-   "gp": 34,
-   "play": 0.97,
-   "note": "",
-   "durability": 1.0,
-   "kept": 1.0,
-   "replacement": 5.707
-  },
   "8477955": {
    "id": 8477955,
    "name": "Jared McCann",
@@ -12312,6 +11884,166 @@
    "kept": 1.0,
    "replacement": 5.707
   },
+  "8475753": {
+   "id": 8475753,
+   "name": "Justin Faulk",
+   "team": "DET",
+   "positions": "D",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 33,
+    "pts": 136.4,
+    "proj": 128.8,
+    "pts_projected": 136.4,
+    "stats": {
+     "Goals": [
+      5.0,
+      3.7
+     ],
+     "Assists": [
+      7.0,
+      9.4
+     ],
+     "PP points": [
+      4.0,
+      3.6
+     ],
+     "SH points": [
+      0.0,
+      0.2
+     ],
+     "GWG": [
+      1.0,
+      0.8
+     ],
+     "Shots": [
+      54.0,
+      50.6
+     ],
+     "Hits": [
+      30.0,
+      31.2
+     ],
+     "Blocks": [
+      55.0,
+      45.0
+     ],
+     "Faceoff wins": [
+      0.0,
+      0.0
+     ],
+     "+/-": [
+      -1.0,
+      -1.9
+     ],
+     "PIM": [
+      14.0,
+      16.6
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-15",
+      "opp": "LAK",
+      "pts": 8.6,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "FLA",
+      "pts": 9.1,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-11",
+      "opp": "NYR",
+      "pts": 8.2,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-09",
+      "opp": "NJD",
+      "pts": 0.3,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "BOS",
+      "pts": 1.5,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-03",
+      "opp": "COL",
+      "pts": 2.6,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-12-01",
+      "opp": "CGY",
+      "pts": 1.1,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "NSH",
+      "pts": 2.8,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "CBJ",
+      "pts": 4.1,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-11-25",
+      "opp": "VAN",
+      "pts": 5.0,
+      "proj": 4.1
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 0.504,
+    "Assists": 0.738,
+    "PP, SH, GWG": 0.106,
+    "Shots": 0.829,
+    "Hits": 0.583,
+    "Blocks": 1.308,
+    "Faceoffs": 0.0,
+    "+/- and PIM": 0.112
+   },
+   "xfp": 4.18,
+   "stats": {
+    "Goals": 0.126,
+    "Assists": 0.268,
+    "PP points": 0.084,
+    "SH points": 0.007,
+    "GWG": 0.024,
+    "Shots": 1.658,
+    "Hits": 0.971,
+    "Blocks": 1.635,
+    "Faceoff wins": 0.0,
+    "+/-": -0.062,
+    "PIM": 0.477
+   },
+   "toi": 21.19,
+   "pp_toi": 1.41,
+   "pp_share": {
+    "season": 0.324,
+    "recent": 0.292,
+    "recent_games": 5,
+    "trend": 0
+   },
+   "gp": 33,
+   "play": 0.97,
+   "note": "",
+   "durability": 0.987,
+   "kept": 1.0,
+   "replacement": 4.257
+  },
   "8482447": {
    "id": 8482447,
    "name": "Leevi Meriläinen",
@@ -12436,6 +12168,166 @@
     "opp": "SJS"
    },
    "gp": 25
+  },
+  "8479661": {
+   "id": 8479661,
+   "name": "Tanner Jeannot",
+   "team": "BOS",
+   "positions": "LW/RW",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 32,
+    "pts": 133.0,
+    "proj": 122.5,
+    "pts_projected": 133.0,
+    "stats": {
+     "Goals": [
+      2.0,
+      2.8
+     ],
+     "Assists": [
+      6.0,
+      4.7
+     ],
+     "PP points": [
+      0.0,
+      0.1
+     ],
+     "SH points": [
+      0.0,
+      0.0
+     ],
+     "GWG": [
+      0.0,
+      0.4
+     ],
+     "Shots": [
+      33.0,
+      28.6
+     ],
+     "Hits": [
+      97.0,
+      94.1
+     ],
+     "Blocks": [
+      21.0,
+      19.8
+     ],
+     "Faceoff wins": [
+      14.0,
+      11.7
+     ],
+     "+/-": [
+      6.0,
+      0.1
+     ],
+     "PIM": [
+      42.0,
+      32.2
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-15",
+      "opp": "FLA",
+      "pts": 5.0,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-13",
+      "opp": "CAR",
+      "pts": 3.7,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "NJD",
+      "pts": 1.2,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-12-08",
+      "opp": "FLA",
+      "pts": 7.3,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "DET",
+      "pts": 1.9,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-01",
+      "opp": "COL",
+      "pts": 4.7,
+      "proj": 3.9
+     },
+     {
+      "date": "2026-11-29",
+      "opp": "VAN",
+      "pts": 5.2,
+      "proj": 3.9
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "TOR",
+      "pts": 5.0,
+      "proj": 3.8
+     },
+     {
+      "date": "2026-11-25",
+      "opp": "WPG",
+      "pts": 5.0,
+      "proj": 3.8
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "WSH",
+      "pts": 7.9,
+      "proj": 3.8
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 0.344,
+    "Assists": 0.463,
+    "PP, SH, GWG": 0.025,
+    "Shots": 0.535,
+    "Hits": 1.902,
+    "Blocks": 0.539,
+    "Faceoffs": 0.041,
+    "+/- and PIM": 0.333
+   },
+   "xfp": 4.18,
+   "stats": {
+    "Goals": 0.086,
+    "Assists": 0.168,
+    "PP points": 0.002,
+    "SH points": 0.001,
+    "GWG": 0.011,
+    "Shots": 1.07,
+    "Hits": 3.171,
+    "Blocks": 0.674,
+    "Faceoff wins": 0.406,
+    "+/-": 0.027,
+    "PIM": 1.064
+   },
+   "toi": 11.39,
+   "pp_toi": 0.06,
+   "pp_share": {
+    "season": 0.011,
+    "recent": 0.007,
+    "recent_games": 5,
+    "trend": 0
+   },
+   "gp": 32,
+   "play": 0.97,
+   "note": "",
+   "durability": 0.865,
+   "kept": 1.0,
+   "replacement": 5.707
   },
   "8481551": {
    "id": 8481551,
@@ -12568,6 +12460,688 @@
     "opp": "MTL"
    },
    "gp": 12
+  },
+  "8477429": {
+   "id": 8477429,
+   "name": "Andrew Copp",
+   "team": "DET",
+   "positions": "C/LW",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 33,
+    "pts": 139.1,
+    "proj": 135.3,
+    "pts_projected": 139.1,
+    "stats": {
+     "Goals": [
+      7.0,
+      5.1
+     ],
+     "Assists": [
+      8.0,
+      10.3
+     ],
+     "PP points": [
+      4.0,
+      3.5
+     ],
+     "SH points": [
+      0.0,
+      0.4
+     ],
+     "GWG": [
+      1.0,
+      0.9
+     ],
+     "Shots": [
+      53.0,
+      49.0
+     ],
+     "Hits": [
+      26.0,
+      21.2
+     ],
+     "Blocks": [
+      17.0,
+      22.3
+     ],
+     "Faceoff wins": [
+      277.0,
+      247.6
+     ],
+     "+/-": [
+      -2.0,
+      -1.6
+     ],
+     "PIM": [
+      8.0,
+      10.8
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-15",
+      "opp": "LAK",
+      "pts": 4.0,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "FLA",
+      "pts": 7.4,
+      "proj": 4.2
+     },
+     {
+      "date": "2026-12-11",
+      "opp": "NYR",
+      "pts": 1.7,
+      "proj": 4.2
+     },
+     {
+      "date": "2026-12-09",
+      "opp": "NJD",
+      "pts": 1.8,
+      "proj": 4.2
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "BOS",
+      "pts": 13.4,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-03",
+      "opp": "COL",
+      "pts": 2.2,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-12-01",
+      "opp": "CGY",
+      "pts": 2.3,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "NSH",
+      "pts": 5.9,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "CBJ",
+      "pts": 3.2,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-11-25",
+      "opp": "VAN",
+      "pts": 1.5,
+      "proj": 4.2
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 0.728,
+    "Assists": 0.822,
+    "PP, SH, GWG": 0.13,
+    "Shots": 0.776,
+    "Hits": 0.428,
+    "Blocks": 0.473,
+    "Faceoffs": 0.796,
+    "+/- and PIM": 0.075
+   },
+   "xfp": 4.229,
+   "stats": {
+    "Goals": 0.182,
+    "Assists": 0.299,
+    "PP points": 0.105,
+    "SH points": 0.011,
+    "GWG": 0.027,
+    "Shots": 1.553,
+    "Hits": 0.714,
+    "Blocks": 0.591,
+    "Faceoff wins": 7.962,
+    "+/-": -0.03,
+    "PIM": 0.301
+   },
+   "toi": 18.96,
+   "pp_toi": 1.67,
+   "pp_share": {
+    "season": 0.383,
+    "recent": 0.54,
+    "recent_games": 5,
+    "trend": 1
+   },
+   "gp": 33,
+   "play": 0.97,
+   "note": "",
+   "durability": 0.981,
+   "kept": 1.0,
+   "replacement": 5.707
+  },
+  "8482964": {
+   "id": 8482964,
+   "name": "Arber Xhekaj",
+   "team": "MTL",
+   "positions": "D",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 34,
+    "pts": 127.2,
+    "proj": 115.0,
+    "pts_projected": 127.2,
+    "stats": {
+     "Goals": [
+      1.0,
+      1.0
+     ],
+     "Assists": [
+      4.0,
+      3.0
+     ],
+     "PP points": [
+      0.0,
+      0.0
+     ],
+     "SH points": [
+      0.0,
+      0.0
+     ],
+     "GWG": [
+      0.0,
+      0.0
+     ],
+     "Shots": [
+      31.0,
+      29.7
+     ],
+     "Hits": [
+      98.0,
+      84.5
+     ],
+     "Blocks": [
+      25.0,
+      27.6
+     ],
+     "Faceoff wins": [
+      0.0,
+      0.0
+     ],
+     "+/-": [
+      -2.0,
+      -0.9
+     ],
+     "PIM": [
+      63.0,
+      50.8
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-14",
+      "opp": "EDM",
+      "pts": 2.6,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "CBJ",
+      "pts": 0.6,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-12-10",
+      "opp": "ANA",
+      "pts": 5.8,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-08",
+      "opp": "VGK",
+      "pts": 3.8,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-12-06",
+      "opp": "OTT",
+      "pts": 3.2,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "FLA",
+      "pts": 3.5,
+      "proj": 3.9
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "TBL",
+      "pts": 6.7,
+      "proj": 3.8
+     },
+     {
+      "date": "2026-11-30",
+      "opp": "UTA",
+      "pts": 4.7,
+      "proj": 3.7
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "VGK",
+      "pts": 7.1,
+      "proj": 3.6
+     },
+     {
+      "date": "2026-11-25",
+      "opp": "COL",
+      "pts": 7.8,
+      "proj": 3.4
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 0.129,
+    "Assists": 0.292,
+    "PP, SH, GWG": 0.003,
+    "Shots": 0.502,
+    "Hits": 1.862,
+    "Blocks": 0.681,
+    "Faceoffs": 0.0,
+    "+/- and PIM": 0.506
+   },
+   "xfp": 3.975,
+   "stats": {
+    "Goals": 0.032,
+    "Assists": 0.106,
+    "PP points": 0.0,
+    "SH points": 0.001,
+    "GWG": 0.001,
+    "Shots": 1.004,
+    "Hits": 3.103,
+    "Blocks": 0.851,
+    "Faceoff wins": 0.0,
+    "+/-": -0.045,
+    "PIM": 1.763
+   },
+   "toi": 13.7,
+   "pp_toi": 0.02,
+   "pp_share": {
+    "season": 0.003,
+    "recent": 0.0,
+    "recent_games": 5,
+    "trend": 0
+   },
+   "gp": 34,
+   "play": 0.97,
+   "note": "",
+   "durability": 0.723,
+   "kept": 1.0,
+   "replacement": 4.257
+  },
+  "8475168": {
+   "id": 8475168,
+   "name": "Matt Duchene",
+   "team": "DAL",
+   "positions": "C",
+   "owner": "fa",
+   "goalie": false,
+   "season": null,
+   "per_game": {
+    "Goals": 1.055,
+    "Assists": 1.281,
+    "PP, SH, GWG": 0.253,
+    "Shots": 0.785,
+    "Hits": 0.288,
+    "Blocks": 0.3,
+    "Faceoffs": 0.44,
+    "+/- and PIM": 0.095
+   },
+   "xfp": 4.498,
+   "stats": {
+    "Goals": 0.264,
+    "Assists": 0.466,
+    "PP points": 0.218,
+    "SH points": 0.001,
+    "GWG": 0.063,
+    "Shots": 1.569,
+    "Hits": 0.48,
+    "Blocks": 0.375,
+    "Faceoff wins": 4.401,
+    "+/-": 0.057,
+    "PIM": 0.222
+   },
+   "toi": 16.09,
+   "pp_toi": 2.26,
+   "pp_share": null,
+   "gp": 0,
+   "play": 0.0,
+   "note": "IR",
+   "durability": 0.978,
+   "kept": 1.0,
+   "replacement": 5.707
+  },
+  "8479378": {
+   "id": 8479378,
+   "name": "Logan Stanley",
+   "team": "NYI",
+   "positions": "D",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 31,
+    "pts": 123.6,
+    "proj": 127.4,
+    "pts_projected": 123.6,
+    "stats": {
+     "Goals": [
+      1.0,
+      2.2
+     ],
+     "Assists": [
+      8.0,
+      7.7
+     ],
+     "PP points": [
+      0.0,
+      0.1
+     ],
+     "SH points": [
+      2.0,
+      0.2
+     ],
+     "GWG": [
+      0.0,
+      0.3
+     ],
+     "Shots": [
+      28.0,
+      29.4
+     ],
+     "Hits": [
+      43.0,
+      49.2
+     ],
+     "Blocks": [
+      51.0,
+      44.8
+     ],
+     "Faceoff wins": [
+      0.0,
+      0.0
+     ],
+     "+/-": [
+      4.0,
+      3.6
+     ],
+     "PIM": [
+      40.0,
+      49.3
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-16",
+      "opp": "COL",
+      "pts": 1.0,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-15",
+      "opp": "UTA",
+      "pts": 3.0,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-11",
+      "opp": "CAR",
+      "pts": 9.3,
+      "proj": 3.9
+     },
+     {
+      "date": "2026-12-10",
+      "opp": "CGY",
+      "pts": 4.9,
+      "proj": 3.8
+     },
+     {
+      "date": "2026-12-04",
+      "opp": "SJS",
+      "pts": 3.2,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-03",
+      "opp": "PHI",
+      "pts": 3.1,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-12-01",
+      "opp": "FLA",
+      "pts": 0.2,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "PHI",
+      "pts": 6.3,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "WPG",
+      "pts": 6.5,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-11-25",
+      "opp": "STL",
+      "pts": 2.4,
+      "proj": 4.0
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 0.263,
+    "Assists": 0.655,
+    "PP, SH, GWG": 0.033,
+    "Shots": 0.491,
+    "Hits": 0.826,
+    "Blocks": 1.185,
+    "Faceoffs": 0.0,
+    "+/- and PIM": 0.471
+   },
+   "xfp": 3.925,
+   "stats": {
+    "Goals": 0.066,
+    "Assists": 0.238,
+    "PP points": 0.002,
+    "SH points": 0.011,
+    "GWG": 0.008,
+    "Shots": 0.982,
+    "Hits": 1.377,
+    "Blocks": 1.481,
+    "Faceoff wins": 0.0,
+    "+/-": 0.095,
+    "PIM": 1.412
+   },
+   "toi": 20.7,
+   "pp_toi": 0.08,
+   "pp_share": {
+    "season": 0.018,
+    "recent": 0.003,
+    "recent_games": 5,
+    "trend": 0
+   },
+   "gp": 31,
+   "play": 0.97,
+   "note": "",
+   "durability": 1.0,
+   "kept": 1.0,
+   "replacement": 4.257
+  },
+  "8481726": {
+   "id": 8481726,
+   "name": "Adam Edstrom",
+   "team": "NSH",
+   "positions": "C/LW/RW",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 34,
+    "pts": 161.1,
+    "proj": 145.6,
+    "pts_projected": 161.1,
+    "stats": {
+     "Goals": [
+      6.0,
+      5.9
+     ],
+     "Assists": [
+      2.0,
+      3.4
+     ],
+     "PP points": [
+      0.0,
+      0.0
+     ],
+     "SH points": [
+      3.0,
+      0.4
+     ],
+     "GWG": [
+      1.0,
+      1.3
+     ],
+     "Shots": [
+      50.0,
+      44.1
+     ],
+     "Hits": [
+      121.0,
+      101.8
+     ],
+     "Blocks": [
+      26.0,
+      26.3
+     ],
+     "Faceoff wins": [
+      3.0,
+      9.4
+     ],
+     "+/-": [
+      -2.0,
+      -0.3
+     ],
+     "PIM": [
+      23.0,
+      13.9
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-15",
+      "opp": "SEA",
+      "pts": 4.6,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "SEA",
+      "pts": 3.9,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-12-10",
+      "opp": "VAN",
+      "pts": 1.9,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-12-08",
+      "opp": "CGY",
+      "pts": 4.1,
+      "proj": 4.2
+     },
+     {
+      "date": "2026-12-06",
+      "opp": "STL",
+      "pts": 1.2,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "CBJ",
+      "pts": 2.5,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-12-03",
+      "opp": "CHI",
+      "pts": 3.9,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-11-30",
+      "opp": "OTT",
+      "pts": 3.3,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "DET",
+      "pts": 0.8,
+      "proj": 4.4
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "UTA",
+      "pts": 6.0,
+      "proj": 4.4
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 0.612,
+    "Assists": 0.248,
+    "PP, SH, GWG": 0.106,
+    "Shots": 0.649,
+    "Hits": 1.787,
+    "Blocks": 0.564,
+    "Faceoffs": 0.016,
+    "+/- and PIM": 0.131
+   },
+   "xfp": 4.113,
+   "stats": {
+    "Goals": 0.153,
+    "Assists": 0.09,
+    "PP points": 0.001,
+    "SH points": 0.018,
+    "GWG": 0.037,
+    "Shots": 1.298,
+    "Hits": 2.979,
+    "Blocks": 0.705,
+    "Faceoff wins": 0.163,
+    "+/-": -0.036,
+    "PIM": 0.498
+   },
+   "toi": 14.54,
+   "pp_toi": 0.05,
+   "pp_share": {
+    "season": 0.011,
+    "recent": 0.0,
+    "recent_games": 5,
+    "trend": 0
+   },
+   "gp": 34,
+   "play": 0.97,
+   "note": "",
+   "durability": 1.0,
+   "kept": 1.0,
+   "replacement": 5.707
   },
   "8481533": {
    "id": 8481533,
@@ -12729,45 +13303,163 @@
    "kept": 1.0,
    "replacement": 5.707
   },
-  "8475168": {
-   "id": 8475168,
-   "name": "Matt Duchene",
-   "team": "DAL",
-   "positions": "C",
+  "8476455": {
+   "id": 8476455,
+   "name": "Gabriel Landeskog",
+   "team": "COL",
+   "positions": "LW/RW",
    "owner": "fa",
    "goalie": false,
-   "season": null,
+   "season": {
+    "gp": 34,
+    "pts": 153.4,
+    "proj": 150.1,
+    "pts_projected": 153.4,
+    "stats": {
+     "Goals": [
+      10.0,
+      8.2
+     ],
+     "Assists": [
+      11.0,
+      10.0
+     ],
+     "PP points": [
+      5.0,
+      2.8
+     ],
+     "SH points": [
+      0.0,
+      0.1
+     ],
+     "GWG": [
+      2.0,
+      1.1
+     ],
+     "Shots": [
+      52.0,
+      57.8
+     ],
+     "Hits": [
+      38.0,
+      45.5
+     ],
+     "Blocks": [
+      21.0,
+      19.7
+     ],
+     "Faceoff wins": [
+      35.0,
+      45.6
+     ],
+     "+/-": [
+      -2.0,
+      5.9
+     ],
+     "PIM": [
+      26.0,
+      20.7
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-16",
+      "opp": "NYI",
+      "pts": 0.8,
+      "proj": 4.7
+     },
+     {
+      "date": "2026-12-14",
+      "opp": "UTA",
+      "pts": 1.6,
+      "proj": 4.7
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "WSH",
+      "pts": 1.5,
+      "proj": 4.7
+     },
+     {
+      "date": "2026-12-08",
+      "opp": "STL",
+      "pts": 1.1,
+      "proj": 4.8
+     },
+     {
+      "date": "2026-12-07",
+      "opp": "NYI",
+      "pts": 3.9,
+      "proj": 4.7
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "NYR",
+      "pts": 6.3,
+      "proj": 4.6
+     },
+     {
+      "date": "2026-12-03",
+      "opp": "DET",
+      "pts": 2.2,
+      "proj": 4.6
+     },
+     {
+      "date": "2026-12-01",
+      "opp": "BOS",
+      "pts": 11.9,
+      "proj": 4.6
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "SJS",
+      "pts": 5.2,
+      "proj": 4.5
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "MIN",
+      "pts": 2.7,
+      "proj": 4.4
+     }
+    ]
+   },
    "per_game": {
-    "Goals": 1.055,
-    "Assists": 1.281,
-    "PP, SH, GWG": 0.253,
-    "Shots": 0.785,
-    "Hits": 0.288,
-    "Blocks": 0.3,
-    "Faceoffs": 0.44,
-    "+/- and PIM": 0.095
+    "Goals": 1.053,
+    "Assists": 0.913,
+    "PP, SH, GWG": 0.147,
+    "Shots": 0.896,
+    "Hits": 0.755,
+    "Blocks": 0.496,
+    "Faceoffs": 0.129,
+    "+/- and PIM": 0.295
    },
-   "xfp": 4.498,
+   "xfp": 4.686,
    "stats": {
-    "Goals": 0.264,
-    "Assists": 0.466,
-    "PP points": 0.218,
-    "SH points": 0.001,
-    "GWG": 0.063,
-    "Shots": 1.569,
-    "Hits": 0.48,
-    "Blocks": 0.375,
-    "Faceoff wins": 4.401,
-    "+/-": 0.057,
-    "PIM": 0.222
+    "Goals": 0.263,
+    "Assists": 0.332,
+    "PP points": 0.111,
+    "SH points": 0.002,
+    "GWG": 0.037,
+    "Shots": 1.791,
+    "Hits": 1.259,
+    "Blocks": 0.621,
+    "Faceoff wins": 1.285,
+    "+/-": 0.154,
+    "PIM": 0.729
    },
-   "toi": 16.09,
-   "pp_toi": 2.26,
-   "pp_share": null,
-   "gp": 0,
-   "play": 0.0,
-   "note": "IR",
-   "durability": 0.978,
+   "toi": 16.18,
+   "pp_toi": 2.1,
+   "pp_share": {
+    "season": 0.378,
+    "recent": 0.526,
+    "recent_games": 5,
+    "trend": 1
+   },
+   "gp": 34,
+   "play": 0.97,
+   "note": "",
+   "durability": 0.778,
    "kept": 1.0,
    "replacement": 5.707
   },
@@ -13640,165 +14332,165 @@
    "kept": 1.0,
    "replacement": 4.257
   },
-  "8476923": {
-   "id": 8476923,
-   "name": "Damon Severson",
-   "team": "CBJ",
-   "positions": "D",
+  "8481656": {
+   "id": 8481656,
+   "name": "Aliaksei Protas",
+   "team": "WSH",
+   "positions": "LW/RW",
    "owner": "fa",
    "goalie": false,
    "season": {
-    "gp": 30,
-    "pts": 109.7,
-    "proj": 104.1,
-    "pts_projected": 109.7,
+    "gp": 31,
+    "pts": 114.4,
+    "proj": 124.0,
+    "pts_projected": 114.4,
     "stats": {
      "Goals": [
       4.0,
-      3.1
+      7.5
      ],
      "Assists": [
-      10.0,
-      9.3
+      14.0,
+      11.8
      ],
      "PP points": [
       0.0,
-      0.6
+      0.1
      ],
      "SH points": [
-      1.0,
-      0.2
+      0.0,
+      1.2
      ],
      "GWG": [
-      0.0,
-      0.6
+      1.0,
+      1.8
      ],
      "Shots": [
-      29.0,
-      32.5
+      54.0,
+      52.6
      ],
      "Hits": [
-      6.0,
-      13.0
+      20.0,
+      16.7
      ],
      "Blocks": [
-      43.0,
-      40.7
+      15.0,
+      17.4
      ],
      "Faceoff wins": [
-      0.0,
-      0.0
+      11.0,
+      15.2
      ],
      "+/-": [
-      10.0,
-      3.2
+      8.0,
+      4.5
      ],
      "PIM": [
-      24.0,
-      20.7
+      6.0,
+      8.1
      ]
     },
     "last": [
      {
       "date": "2026-12-15",
-      "opp": "CAR",
-      "pts": 6.2,
-      "proj": 3.4
-     },
-     {
-      "date": "2026-12-13",
-      "opp": "NYR",
-      "pts": 0.0,
-      "proj": 3.5
+      "opp": "DAL",
+      "pts": 10.2,
+      "proj": 4.0
      },
      {
       "date": "2026-12-12",
-      "opp": "MTL",
-      "pts": 0.9,
-      "proj": 3.5
+      "opp": "COL",
+      "pts": 2.5,
+      "proj": 4.0
      },
      {
       "date": "2026-12-10",
-      "opp": "MIN",
-      "pts": 4.0,
-      "proj": 3.5
+      "opp": "SEA",
+      "pts": 3.2,
+      "proj": 4.0
      },
      {
       "date": "2026-12-07",
-      "opp": "TBL",
-      "pts": 5.0,
-      "proj": 3.5
+      "opp": "VAN",
+      "pts": 2.8,
+      "proj": 4.1
      },
      {
       "date": "2026-12-05",
-      "opp": "NSH",
-      "pts": 4.8,
-      "proj": 3.5
+      "opp": "CGY",
+      "pts": 5.0,
+      "proj": 4.1
      },
      {
       "date": "2026-12-03",
-      "opp": "CAR",
-      "pts": 3.4,
-      "proj": 3.4
+      "opp": "EDM",
+      "pts": -0.4,
+      "proj": 4.2
      },
      {
-      "date": "2026-11-30",
-      "opp": "PIT",
-      "pts": 6.5,
-      "proj": 3.4
+      "date": "2026-12-01",
+      "opp": "VAN",
+      "pts": 5.5,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "STL",
+      "pts": 1.9,
+      "proj": 4.1
      },
      {
       "date": "2026-11-27",
-      "opp": "DET",
-      "pts": 0.5,
-      "proj": 3.4
+      "opp": "FLA",
+      "pts": 2.3,
+      "proj": 4.1
      },
      {
       "date": "2026-11-25",
-      "opp": "NJD",
-      "pts": 1.3,
-      "proj": 3.4
+      "opp": "PHI",
+      "pts": 3.8,
+      "proj": 4.1
      }
     ]
    },
    "per_game": {
-    "Goals": 0.428,
-    "Assists": 0.856,
-    "PP, SH, GWG": 0.057,
-    "Shots": 0.533,
-    "Hits": 0.206,
-    "Blocks": 1.103,
-    "Faceoffs": 0.0,
-    "+/- and PIM": 0.275
+    "Goals": 0.912,
+    "Assists": 1.122,
+    "PP, SH, GWG": 0.169,
+    "Shots": 0.893,
+    "Hits": 0.356,
+    "Blocks": 0.405,
+    "Faceoffs": 0.039,
+    "+/- and PIM": 0.165
    },
-   "xfp": 3.459,
+   "xfp": 4.061,
    "stats": {
-    "Goals": 0.107,
-    "Assists": 0.311,
-    "PP points": 0.016,
-    "SH points": 0.009,
-    "GWG": 0.017,
-    "Shots": 1.067,
-    "Hits": 0.344,
-    "Blocks": 1.379,
-    "Faceoff wins": 0.0,
-    "+/-": 0.126,
-    "PIM": 0.707
+    "Goals": 0.228,
+    "Assists": 0.408,
+    "PP points": 0.003,
+    "SH points": 0.035,
+    "GWG": 0.055,
+    "Shots": 1.787,
+    "Hits": 0.593,
+    "Blocks": 0.507,
+    "Faceoff wins": 0.393,
+    "+/-": 0.182,
+    "PIM": 0.245
    },
-   "toi": 22.24,
-   "pp_toi": 0.52,
+   "toi": 16.52,
+   "pp_toi": 0.01,
    "pp_share": {
-    "season": 0.121,
-    "recent": 0.024,
+    "season": 0.002,
+    "recent": 0.0,
     "recent_games": 5,
-    "trend": -1
+    "trend": 0
    },
-   "gp": 30,
+   "gp": 31,
    "play": 0.97,
    "note": "",
-   "durability": 0.928,
+   "durability": 0.964,
    "kept": 1.0,
-   "replacement": 4.257
+   "replacement": 5.707
   }
  },
  "games": {
@@ -15394,42 +16086,6 @@
     "value": 0.0239
    },
    {
-    "key": "8477365:8480796",
-    "name": "C. Clifton",
-    "positions": "D",
-    "team": "BOS",
-    "drop": "M. Fehérváry",
-    "cells": [
-     null,
-     "start",
-     "start",
-     null,
-     "start",
-     null,
-     null,
-     null,
-     "start",
-     "start",
-     null,
-     null,
-     "start",
-     null,
-     "start",
-     "start",
-     null
-    ],
-    "slot_games": 8,
-    "slot_starts": null,
-    "gain": [
-     4.156736324331291,
-     4.215824174315543
-    ],
-    "plan": false,
-    "when": null,
-    "recommended": false,
-    "value": 0.0219
-   },
-   {
     "key": "8485406:8476483",
     "name": "P. Martone",
     "positions": "RW",
@@ -15464,6 +16120,42 @@
     "when": null,
     "recommended": false,
     "value": 0.017
+   },
+   {
+    "key": "8480289:8476483",
+    "name": "M. Barron",
+    "positions": "C/LW",
+    "team": "WPG",
+    "drop": "R. Rakell",
+    "cells": [
+     null,
+     "start",
+     "start",
+     null,
+     "start",
+     null,
+     null,
+     null,
+     "start",
+     null,
+     "start",
+     null,
+     null,
+     "start",
+     null,
+     "bench",
+     null
+    ],
+    "slot_games": 6,
+    "slot_starts": null,
+    "gain": [
+     7.101175842707647,
+     0.5674724479888766
+    ],
+    "plan": false,
+    "when": null,
+    "recommended": false,
+    "value": 0.0138
    }
   ],
   "open": [
@@ -16685,6 +17377,81 @@
   "playoffs_from": 24
  },
  "watch": [
+  {
+   "date": "2026-12-18",
+   "id": 8481656,
+   "name": "Aliaksei Protas",
+   "team": "WSH",
+   "positions": "LW/RW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the first line, and it has held for 36 days.",
+   "verdict": "-4 win-pts against the 8.1 an add costs: not yet worth one.",
+   "value": -0.0431,
+   "price": 0.0814,
+   "sent": false
+  },
+  {
+   "date": "2026-12-18",
+   "id": 8479385,
+   "name": "Jordan Kyrou",
+   "team": "WSH",
+   "positions": "RW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the first line, and it has held for 1 days.",
+   "verdict": "-7 win-pts against the 8.1 an add costs: not yet worth one.",
+   "value": -0.0665,
+   "price": 0.0814,
+   "sent": false
+  },
+  {
+   "date": "2026-12-18",
+   "id": 8479369,
+   "name": "Andrew Peeke",
+   "team": "UTA",
+   "positions": "D",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the top D pair, and it has held for 1 days.",
+   "verdict": "-10 win-pts against the 8.1 an add costs: not yet worth one.",
+   "value": -0.1019,
+   "price": 0.0814,
+   "sent": false
+  },
+  {
+   "date": "2026-12-18",
+   "id": 8485388,
+   "name": "Victor Eklund",
+   "team": "NYI",
+   "positions": "RW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the second line, and it has held for 7 days.",
+   "verdict": "+1 win-pts against the 8.1 an add costs: not yet worth one.",
+   "value": 0.0054,
+   "price": 0.0814,
+   "sent": false
+  },
+  {
+   "date": "2026-12-18",
+   "id": 8476455,
+   "name": "Gabriel Landeskog",
+   "team": "COL",
+   "positions": "LW/RW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the second line and the first power play, and it has held for 23 days.",
+   "verdict": "-2 win-pts against the 8.1 an add costs: not yet worth one.",
+   "value": -0.0222,
+   "price": 0.0814,
+   "sent": false
+  },
   {
    "date": "2026-12-17",
    "id": 8482092,
