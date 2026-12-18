@@ -835,6 +835,34 @@ def test_when_ir_players_return_the_player_cheapest_to_lose_is_cut():
     assert back.expected == pytest.approx(no_c.expected) and back.expected > no_weakest.expected
 
 
+def test_the_player_back_from_ir_can_be_the_one_cut():
+    """Nico, 2026-12-18: "not logical that Knies for Rakell turns negative when Rakell is in IR+".
+    With an add in the spot he opened, the cut once he's back may be the player back himself."""
+    ctx, future, schedule, lines, _, opponent = _stash_setup()
+    ctx.xfp[200] = 0.1  # back from IR, the weakest of all (113 is 0.5)
+    roster = _full_roster(("IR",))
+    back = matchup.with_returns(roster, ctx, future, lines, {})
+    without = matchup.project("me", [p for p in roster if p.slot != "IR"], ctx, future, lines, {}, True).expected
+    assert back.expected == pytest.approx(without)
+    # Tried even when he isn't among the lowest by season value (Rakell wasn't): a score that
+    # wants him gone finds him.
+    ctx.xfp[200] = 5.0
+    gone = matchup.with_returns(roster, ctx, future, lines, {}, score=lambda w: -abs(w.expected - without))
+    assert gone.expected == pytest.approx(without)
+
+
+def test_the_cut_once_theyre_back_follows_the_score_given():
+    """ir_returns picks the cut as the move is valued, not by the season's raw points."""
+    ctx, future, schedule, lines, _, opponent = _stash_setup()
+    ctx.xfp[200] = 5.0
+    roster = _full_roster(("IR",))
+    by_points = matchup.with_returns(roster, ctx, future, lines, {})
+    late = sorted(future)[-7:]  # a score that counts only the last week
+    by_late = matchup.with_returns(roster, ctx, future, lines, {}, score=lambda w: sum(w.by_day.get(d, 0) for d in late))
+    assert sum(by_late.by_day.get(d, 0) for d in late) >= sum(by_points.by_day.get(d, 0) for d in late)
+    assert by_points.expected >= by_late.expected
+
+
 def test_a_moves_later_gain_mixes_now_and_once_ir_players_are_back(monkeypatch):
     start = MON + dt.timedelta(days=7)
     future = {start + dt.timedelta(days=i): [] for i in range(42)}
@@ -845,7 +873,7 @@ def test_a_moves_later_gain_mixes_now_and_once_ir_players_are_back(monkeypatch):
     week = lambda by_day: matchup.TeamWeek("me", 0, sum(by_day.values()), 1.0, 0, 0, 0, 1.0, by_day=by_day)
     # Once he's back, Kelly is the one cut: the move then gains nothing.
     monkeypatch.setattr(matchup, "with_returns",
-                        lambda roster, ctx, future, lines, starters, ids=None: week({d: 0.0 for d in future}))
+                        lambda roster, ctx, future, lines, starters, ids=None, score=None: week({d: 0.0 for d in future}))
     gains = {id(move): {d: 2.0 for d in future}}
     refined = matchup.ir_returns([move], gains, [hurt], FakeContext(), future, {}, {}, [], 0.01)[0]
     expected = matchup.tenure_horizon({d: 0.75 * 2.0 for d in future}, future, [], 0.01, move.bin)[2]
@@ -869,7 +897,7 @@ def test_an_open_spot_closes_when_the_player_who_opened_it_is_back_not_when_all_
     week = lambda pts: matchup.TeamWeek("me", 0, pts * len(future), 1.0, 0, 0, 0, 1.0, by_day={d: pts for d in future})
     # Knies counts 2 a day while the spot is open; with Rakell back he is the one cut (nothing gained),
     # whoever else is back.
-    monkeypatch.setattr(matchup, "with_returns", lambda roster, ctx, future, lines, starters, ids=None:
+    monkeypatch.setattr(matchup, "with_returns", lambda roster, ctx, future, lines, starters, ids=None, score=None:
                         week(0.0))
     gains = {id(move): {d: 2.0 for d in future}}
     refined = matchup.ir_returns([move], gains, [rakell, samuelsson], FakeContext(), future, {}, {}, [], 0.01)[0]
@@ -892,7 +920,7 @@ def test_ir_returns_refine_until_the_best_moves_are_all_refined(monkeypatch):
     monkeypatch.setattr(matchup, "IR_RETURN_MOVES", 1)
     monkeypatch.setattr(matchup, "ir_back", lambda hurt, ctx, lines, future: {200: {d: 0.9 for d in future}})
     week = lambda: matchup.TeamWeek("me", 0, 0.0, 1.0, 0, 0, 0, 1.0, by_day={d: 0.0 for d in future})
-    monkeypatch.setattr(matchup, "with_returns", lambda roster, ctx, future, lines, starters, ids=None: week())
+    monkeypatch.setattr(matchup, "with_returns", lambda roster, ctx, future, lines, starters, ids=None, score=None: week())
     a, b, c = (matchup.Move(RosterPlayer(i, f"Add {i}", "TOR", ["RW"]), None, 0.0, lt, 0.0, 1, 0.9, 0.9, 0.01)
                for i, lt in ((1, 30.0), (2, 20.0), (3, 1.0)))
     gains = {id(a): {d: 3.0 for d in future}, id(b): {d: 2.0 for d in future}, id(c): {d: 0.01 for d in future}}

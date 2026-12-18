@@ -61,3 +61,9 @@ def test_yahoos_tag_decides_the_slot_over_dfos_status():
     assert ir.likely_status(LineInfo(groups={"ir"}, injury="out", yahoo_tag="ir")) == "IR"
     assert ir.likely_status(LineInfo(groups={"ir"}, injury="ir", yahoo_tag="out")) == "O"
     assert ir.likely_status(LineInfo(groups={"ir"}, injury="ir", yahoo_tag="dtd")) is None
+
+
+def test_the_player_back_can_be_the_one_dropped():
+    roster = [_p(1, "Healed", "IR+"), _p(3, "Fine", "C")]
+    assert ir.text([], ir.returning(roster, LINES), {1: "Healed"}).endswith(
+        "any other move: the plan drops him, the cheapest to lose.")

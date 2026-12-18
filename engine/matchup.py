@@ -1157,23 +1157,27 @@ def return_scenarios(hurt: list[RosterPlayer], odds: dict[int, dict[dt.date, flo
 
 
 def with_returns(roster: list[RosterPlayer], ctx, future: dict, lines: dict, starters: dict,
-                 back_ids: frozenset | None = None) -> TeamWeek:
+                 back_ids: frozenset | None = None, score=None) -> TeamWeek:
     """The roster once the players in IR slots (those in `back_ids`, default all) are
     back: if that's more than the active spots, the cheapest to lose are cut (of the
-    CUT_OPTIONS lowest by season value, whichever leaves the best lineup; never below
-    MIN_GOALIES), projected over `future`."""
+    CUT_OPTIONS lowest by season value and the players back, whichever leaves the best lineup; never below
+    MIN_GOALIES), projected over `future`. The player back can be the one cut (Nico,
+    2026-12-18: "not logical that Knies for Rakell turns negative when Rakell is in IR+":
+    only the others were tried, so Knies into Rakell's spot had to cut Knies or a keeper).
+    `score`: TeamWeek -> how good a cut leaves it (default its expected points); ir_returns
+    scores a move's cut as the move itself is valued."""
     back = [dataclasses.replace(p, slot=BENCH) for p in roster
             if p.slot in IR_SLOTS and (back_ids is None or p.id in back_ids)]
     team = [p for p in roster if p.slot not in IR_SLOTS] + back
     best = None
     for _ in range(max(len(team) - ACTIVE_SPOTS, 0)):
         goalies = sum(p.is_goalie for p in team)
-        options = sorted((p for p in team if p.id not in {b.id for b in back}
-                          and not (p.is_goalie and goalies <= MIN_GOALIES)),
-                         key=lambda p: season_value(p, ctx, lines))[:CUT_OPTIONS]
+        cuttable = [p for p in team if not (p.is_goalie and goalies <= MIN_GOALIES)]
+        options = sorted(cuttable, key=lambda p: season_value(p, ctx, lines))[:CUT_OPTIONS]
+        options += [p for p in cuttable if any(p.id == b.id for b in back) and p not in options]  # always tried
         weeks_cut = [(project("me", [q for q in team if q.id != p.id], ctx, future, lines, starters, True), p)
                      for p in options]
-        best, cut = max(weeks_cut, key=lambda wc: wc[0].expected)
+        best, cut = max(weeks_cut, key=lambda wc: score(wc[0]) if score else wc[0].expected)
         team = [q for q in team if q.id != cut.id]
     return best or project("me", team, ctx, future, lines, starters, True)
 
@@ -1200,7 +1204,15 @@ def ir_returns(moves: list[Move], gains: dict, roster: list[RosterPlayer], ctx, 
         mixed = {d: none_back[d] * gain.get(d, 0.0) for d in future}
         changed = False
         for ids, odds in scenarios:
-            trial = with_returns(swapped, ctx, future, lines, starters, ids)
+            def as_valued(week: TeamWeek, ids=ids) -> float:
+                """The cut once they're back, chosen as the move is valued (2026-12-18: by the whole
+                season's raw points it kept Rakell and cut Neighbours, while Knies for Rakell, as
+                valued, beat Knies for Neighbours by 9 win-pts)."""
+                gain_back = {d: week.by_day.get(d, 0.0) - base[ids].by_day.get(d, 0.0) for d in future}
+                wins, _, later = tenure_horizon(gain_back, future, ahead, later_weight, m.bin)
+                return sum(wins) + later * later_weight
+
+            trial = with_returns(swapped, ctx, future, lines, starters, ids, as_valued)
             after = {d: trial.by_day.get(d, 0.0) - base[ids].by_day.get(d, 0.0) for d in future}
             for d in future:
                 mixed[d] += odds[d] * after[d]

@@ -1098,7 +1098,8 @@ def activate_returns(roster: list, back: list, costs) -> tuple[list, list]:
         if len(mine) > matchup.ACTIVE_SPOTS:
             cost = costs(roster)
             goalies = sum(q.is_goalie for q in mine)
-            drop = min((q for q in mine if q.id != p.id and not (q.is_goalie and goalies <= matchup.MIN_GOALIES)),
+            # He can be the drop himself (Nico, 2026-12-18): Yahoo drops a player off IR like any other.
+            drop = min((q for q in mine if not (q.is_goalie and goalies <= matchup.MIN_GOALIES)),
                        key=lambda q: cost.get(q.id, math.inf))
             roster = [q for q in roster if q.id != drop.id]
         steps.append((p, drop))

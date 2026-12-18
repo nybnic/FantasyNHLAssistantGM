@@ -112,6 +112,8 @@ def text(ir_moves: list[IrMove], back: list[RosterPlayer], cuts: dict[int, str] 
         lines.append(f"IR: {first}{m.player.name} to {m.slot} (listed {tag}; check Yahoo's tag). "
                      "It frees a roster spot, so an add needs no drop.")
     for p in back:
+        cut = (cuts or {}).get(p.id)
         lines.append(f"IR: {p.name} is back in {p.team}'s lineup. He needs an active spot before Yahoo allows "
-                     "any other move" + (f": the plan drops {cuts[p.id]}." if p.id in (cuts or {}) else "."))
+                     "any other move" + (".  " if not cut else ": the plan drops him, the cheapest to lose."
+                                         if cut == p.name else f": the plan drops {cut}.").rstrip())
     return "\n".join(lines)
