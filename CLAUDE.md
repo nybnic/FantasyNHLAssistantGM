@@ -84,7 +84,7 @@ python main.py --dry-run --force                  # tonight's lineup + this week
 python main.py --dry-run --force --now 2026-10-09T06:50:07+00:00   # as of a moment (repeatable comparisons)
 python main.py --dry-run --report 1               # week 1's result report (so far, if unfinished)
 python main.py --dry-run --trade "Knight for Bouchard"   # what /trade would reply
-python -m scripts.explain_week                    # the Board: every move weighed, its parts, status and why (--add NAME, --ir NAME, --player NAME)
+python -m scripts.explain_week                    # the Board: every move weighed, its parts, status and why (--add NAME, --ir NAME, --player NAME, --rate "NAME=4.4": a what-if rate)
 python -m scripts.scorecard                       # the scoreboard (moves since the draft vs the drafted roster, by week), then each add suggestion
 python -m scripts.check_forecasts                 # every team's week against our forecast: level, spread, streaming, team effects (offline)
 python -m scripts.compare_yahoo paste.txt         # Yahoo projections vs ours, stat by stat

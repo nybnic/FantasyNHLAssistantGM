@@ -8,6 +8,7 @@ add/drop the bot weighed, ranked, with the reason each one passed or failed.
     python -m scripts.explain_week --now 2026-10-05T12:00:00+03:00
     python -m scripts.explain_week --ir "Macklin Celebrini"    # as if he sat on IR+ (moved, bot not told yet)
     python -m scripts.explain_week --player "Esa Lindell"     # his points per game by stat, availability, durability
+    python -m scripts.explain_week --rate "Matthew Knies=4.38"  # what if he's projected at 4.38 a game (every stat scaled)
 
 Read-only: sends and saves nothing. Uses the committed state/ files, so
 `git pull` first to see what the bot sees.
@@ -15,6 +16,7 @@ Read-only: sends and saves nothing. Uses the committed state/ files, so
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import datetime as dt
 
 from bot import board, common, weekly
@@ -34,6 +36,8 @@ def main_() -> None:
     parser.add_argument("--now", help="ISO time with offset (default: now)")
     parser.add_argument("--ir", action="append", default=[], help="treat this player of mine as on IR+ (this run only)")
     parser.add_argument("--player", action="append", default=[], help="this player's numbers (any on the Board)")
+    parser.add_argument("--rate", action="append", default=[],
+                        help='"Name=4.38": project this skater at 4.38 pts a game, every stat scaled (a what-if)')
     args = parser.parse_args()
 
     now = dt.datetime.fromisoformat(args.now) if args.now else dt.datetime.now(dt.timezone.utc)
@@ -59,7 +63,8 @@ def main_() -> None:
             print(f"  ({name} isn't a free agent here: on a roster, /taken, or not on an NHL roster)")
 
     # The plan's own computation and its Board: what the plan message is built from.
-    plan = weekly.plan_moves(state, players, league, date, week, opponent, context.build, extra,
+    rates = {normalize_name(r.split("=")[0]): float(r.split("=")[1]) for r in args.rate}
+    plan = weekly.plan_moves(state, players, league, date, week, opponent, rated(context.build, rates), extra,
                              weekly.skipped(state, date))
     wk = plan.wk
     print(f"Week {week} ({wk.days[0]} - {wk.days[-1]}) vs {opponent}, as of {date}")
@@ -105,6 +110,33 @@ def main_() -> None:
 def _label(b: dict, key: str) -> str:
     r = next(r for r in b["moves"] if r["key"] == key)
     return r["add"]["name"] + (f" for {r['drop']['name']}" if r["drop"] else "")
+
+
+def rated(build, rates: dict[str, float]):
+    """context.build with the named skaters projected at the given points a game (every stat
+    scaled by the same factor): "would the move still pass at his rate so far?"."""
+    if not rates:
+        return build
+
+    def build_rated(*args, **kwargs):
+        ctx = build(*args, **kwargs)
+        skater, told = ctx.skater, set()
+
+        def scaled(player_id, position, before=None):
+            proj = skater(player_id, position, before)
+            want = rates.get(normalize_name(proj.name))
+            if want is None or proj.xfp <= 0:
+                return proj
+            factor = want / proj.xfp
+            if proj.name not in told:
+                told.add(proj.name)
+                print(f"  ({proj.name}: {proj.xfp:.2f} a game projected, {want:.2f} in this run)")
+            return dataclasses.replace(proj, per_game={k: v * factor for k, v in proj.per_game.items()})
+
+        ctx.skater = scaled
+        return ctx
+
+    return build_rated
 
 
 def mark_ir(players: list, names: list[str]) -> list[str]:
