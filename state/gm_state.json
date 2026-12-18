@@ -765,7 +765,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-18T07:56+00:00",
+    "at": "2026-12-18T13:01+00:00",
     "moves": [
       {
         "add": {
@@ -782,7 +782,7 @@
         "key": "8482720:0:ir8476483",
         "message_id": 1711,
         "rec_id": "add-2026-12-18-0756-8482720",
-        "value": 0.0891,
+        "value": 0.0894,
         "when": "2026-12-18",
         "why": "now"
       }
@@ -1357,6 +1357,7 @@
       "8483505:ice time": "2026-11-30",
       "8483505:promoted": "2026-12-14",
       "8483506:ice time": "2026-11-08",
+      "8483506:promoted": "2026-12-18",
       "8483510:promoted": "2026-12-07",
       "8483521:promoted": "2026-10-24",
       "8483524:ice time": "2026-10-31",
@@ -1967,6 +1968,13 @@
         "groups": [
           "f3",
           "pk1"
+        ],
+        "since": {}
+      },
+      "8476882": {
+        "groups": [
+          "f3",
+          "pp2"
         ],
         "since": {}
       },
@@ -3511,7 +3519,7 @@
       },
       "8482176": {
         "groups": [
-          "d3",
+          "d2",
           "pk1"
         ],
         "since": {}
@@ -3726,6 +3734,13 @@
           "d1": "2026-12-08"
         }
       },
+      "8482807": {
+        "groups": [
+          "d3",
+          "pk2"
+        ],
+        "since": {}
+      },
       "8482858": {
         "groups": [
           "d1",
@@ -3933,10 +3948,11 @@
       "8483506": {
         "groups": [
           "d1",
-          "pp2"
+          "pp1"
         ],
         "since": {
-          "d1": null
+          "d1": null,
+          "pp1": "2026-12-18"
         }
       },
       "8483510": {
@@ -4207,7 +4223,6 @@
       "8484783": {
         "groups": [
           "d3",
-          "pk2",
           "pp2"
         ],
         "since": {}
@@ -4338,12 +4353,6 @@
         "groups": [
           "f4",
           "pk1"
-        ],
-        "since": {}
-      },
-      "8485554": {
-        "groups": [
-          "f3"
         ],
         "since": {}
       },
@@ -6963,6 +6972,21 @@
         "value": -0.0431,
         "verdict": "-4 win-pts against the 8.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the first line, and it has held for 36 days."
+      },
+      {
+        "date": "2026-12-18",
+        "id": 8483506,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Sam Rinzel",
+        "positions": "D",
+        "price": 0.0814,
+        "sent": false,
+        "team": "CHI",
+        "value": 0.0306,
+        "verdict": "+3 win-pts against the 8.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first power play."
       }
     ]
   },
