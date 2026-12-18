@@ -1992,3 +1992,30 @@ def test_the_lazy_lew_screenshot_taken_for_bellova_is_put_back():
     assert state["results"]["9"]["yahoo_final"]["score"] == [219.4, 241.6]
     assert "first" not in state["results"]["10"] and not state["move_forecasts"] and not state["pending"]
     assert state["plan"]["moves"] == [] and state["week_requested"]
+
+
+def test_yahoos_ir_tags_read_as_ir_not_out():
+    """2026-12-18: Samuelsson, IR in Yahoo, was read as "out" (Yahoo's O, IR+ only), so the
+    empty IR slot looked closed to him. Yahoo's IR tags now read as DFO's "ir": IR-slot eligible
+    and on the IR return curve; O and SUSP stay "out"."""
+    from clients.dfo_lines import LineInfo
+    from engine import availability, ir
+    from league.parse import Found
+    state = {"injury_tags": {}}
+    found = Found(players=[RosterPlayer(i, n, "BUF", ["D"]) for i, n in enumerate(["A", "B", "C", "D"], 1)],
+                  injury={1: "IR", 2: "IR-LT", 3: "O", 4: "SUSP"})
+    lines = ingest.note_yahoo_tags(state, found, dt.date(2026, 12, 18))
+    assert [state["injury_tags"][str(i)]["status"] for i in range(1, 5)] == ["ir", "ir", "out", "out"]
+    assert lines[0] == "A: on IR, from Yahoo."
+    tagged = LineInfo(injury=state["injury_tags"]["1"]["status"])  # as common.team_lines lays it over the chart
+    assert ir.likely_status(tagged) == "IR" and availability._injured(tagged) == "IR"
+    assert ir.slot_for(ir.likely_status(tagged), ["IR", "IR+"]) == "IR"
+    assert ir.slot_for(ir.likely_status(LineInfo(injury="out")), ["IR"]) is None
+
+
+def test_samuelssons_out_tag_is_repaired_to_ir():
+    state = {"injury_tags": {"8480807": {"name": "Mattias Samuelsson", "team": "BUF", "status": "out",
+                                         "date": "2026-12-18", "source": "yahoo"}}}
+    repairs._samuelsson_ir_tag(state, [], {})
+    assert state["injury_tags"]["8480807"]["status"] == "ir" and state["plan_check"]
+    repairs._samuelsson_ir_tag({"injury_tags": {}}, [], {})  # already lapsed: nothing to do

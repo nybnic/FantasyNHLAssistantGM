@@ -1254,8 +1254,10 @@ def tag_command(status: str, text: str, state: dict, players: list, outbox: Outb
 
 
 # Yahoo's tags, as the injury status they stand for (engine/availability.py). "NA" (not
-# active: the minors) is none of DFO's statuses, so it's left to DFO's chart.
-YAHOO_TAG_STATUS = {"DTD": "dtd", "O": "out", "IR": "out", "IR-LT": "out", "IR-NR": "out", "SUSP": "out"}
+# active: the minors) is none of DFO's statuses, so it's left to DFO's chart. Yahoo's IR
+# tags read as DFO's "ir", not "out" (2026-12-18: Samuelsson, IR in Yahoo, was read as O,
+# so only IR+ looked open to him and the bot called a Rakell IR+ stash impossible).
+YAHOO_TAG_STATUS = {"DTD": "dtd", "O": "out", "IR": "ir", "IR-LT": "ir", "IR-NR": "ir", "SUSP": "out"}
 
 
 def note_yahoo_tags(state: dict, found: parse.Found, date: dt.date) -> list[str]:

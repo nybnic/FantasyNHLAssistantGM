@@ -106,7 +106,7 @@ def _safe(fetch, *args, default=None):
 # A tag Nico sets (/dtd, /out) lapses once his team has played, or after this
 # long whatever (a judgment call: Yahoo's tags are day-to-day news).
 TAG_DAYS = 7
-TAG_STATUS = {"dtd": "day-to-day", "out": "out"}
+TAG_STATUS = {"dtd": "day-to-day", "out": "out", "ir": "on IR"}
 
 
 def tag_lapsed(tag: dict, date: dt.date) -> bool:

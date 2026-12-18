@@ -18,6 +18,7 @@ STOLARZ, NIKISHIN, LINDHOLM = 8476932, 8482100, 8477496
 ERIKSSON_EK = 8478493
 SHERWOOD = 8480748
 NABOKOV, DIPIETRO = 8484996, 8480022
+SAMUELSSON = 8480807
 
 
 def apply(state: dict, players: list[RosterPlayer], league: dict) -> None:
@@ -621,6 +622,15 @@ def _nabokov_to_vanilla_thunder(state: dict, players: list[RosterPlayer], league
         state["plan_check"] = True
 
 
+def _samuelsson_ir_tag(state: dict, players: list[RosterPlayer], league: dict) -> None:
+    # 2026-12-18 (Nico: "Samuelsson is IR"): Yahoo's IR tags were read as "out" (Yahoo's O,
+    # IR+ only; bot/ingest.YAHOO_TAG_STATUS now reads them as "ir"), so his tag says out.
+    tag = state.get("injury_tags", {}).get(str(SAMUELSSON))
+    if tag and tag["status"] == "out":
+        tag["status"] = "ir"
+        state["plan_check"] = True
+
+
 REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropped", _murashov_dropped),
            ("2026-10-03 league adds from the log", _league_adds_from_log),
            ("2026-10-03 week 1 board and standings", _week_1_board),
@@ -649,4 +659,5 @@ REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropp
            ("2026-11-29 toews to lazy lew", _toews_to_lazy_lew),
            ("2026-11-30 lazy lew as bellova", _lazy_lew_as_bellova),
            ("2026-12-07 sherwood in ir", _sherwood_in_ir),
-           ("2026-12-07 nabokov to vanilla thunder", _nabokov_to_vanilla_thunder)]
+           ("2026-12-07 nabokov to vanilla thunder", _nabokov_to_vanilla_thunder),
+           ("2026-12-18 samuelsson ir tag", _samuelsson_ir_tag)]

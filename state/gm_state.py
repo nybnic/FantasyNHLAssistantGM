@@ -46,7 +46,7 @@ plan's numbers are in board.json (bot/board.py). The keys:
   week_pts, ahead_week_pts, later_wins, price}); moves_checked: each move I made
   ("key@first day") checked over its first three weeks against the team just
   before it, and against that forecast (bot/weekly.check_moves)
-- injury_tags: Yahoo's injury tags, by player id ({name, team, status: "dtd" or "out",
+- injury_tags: Yahoo's injury tags, by player id ({name, team, status: "dtd", "out" or "ir" (Yahoo's IR tags),
   date: the NHL date seen, source: "yahoo" when read off a screenshot or pasted page,
   absent when Nico sent /dtd or /out}), laid over DFO's chart until his team has played
   (bot/common.team_lines)
