@@ -218,3 +218,29 @@ def test_a_capped_answer_is_paged(tmp_path, monkeypatch):
     rows = nhl_stats._report_rows("goalie/summary", 20262027, dt.date(2026, 11, 4), today, today)
     assert sorted(r["playerId"] for r in rows) == [0, 1, 2, 3, 4]
     assert all("sort" in p for p in asked[1:])
+
+
+def test_stats_queries_are_written_the_way_the_api_takes_them(tmp_path, monkeypatch):
+    """2026-12-17: the API began refusing anything but nhl.com's own query form
+    (400 "Unsupported request (SORT)", SEASON, GAME_DATE, CANONICAL_ORDER), so every
+    run fell back on an aging cached copy of the week's box scores."""
+    import datetime as dt
+    from clients import nhl_stats
+    monkeypatch.setattr(cache, "CACHE_DIR", tmp_path)
+    asked = []
+
+    class Resp:
+        def json(self):
+            return {"data": [], "total": 0}
+
+    monkeypatch.setattr(nhl_stats, "get", lambda url, params: asked.append(params) or Resp())
+    today = dt.date(2026, 12, 18)
+    nhl_stats._report_rows("skater/summary", 20262027, dt.date(2026, 12, 14), dt.date(2026, 12, 17), today)
+    nhl_stats.skater_birth_dates(20262027)
+    games, bios = asked
+    assert games["cayenneExp"] == 'gameDate<="2026-12-17 23:59:59" and gameDate>="2026-12-14" and gameTypeId=2'
+    assert games["sort"] == '[{"property":"gameId","direction":"ASC"},{"property":"playerId","direction":"ASC"}]'
+    assert bios["cayenneExp"] == "gameTypeId=2 and seasonId<=20262027 and seasonId>=20262027"
+    assert " " not in bios["sort"]
+    for params in asked:
+        assert {"isAggregate", "isGame"} <= params.keys() and params["limit"] <= 100

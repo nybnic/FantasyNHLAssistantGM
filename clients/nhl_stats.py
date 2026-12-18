@@ -14,6 +14,15 @@ fetched in date windows (20 days ~ 5,400 skater rows). Since 2026-11-20 the API
 answers at most 100 rows a request whatever `limit` asks (`limit=-1` had
 returned them all), so every query is paged by `start` and checked against
 the `total` it reports.
+
+Since 2026-12-17 the API answers only queries written the way nhl.com's own
+stats pages write them, else 400 "Unsupported request (REASON)": the sort as
+compact JSON (SORT), a date range as `gameDate<="<end> 23:59:59" and
+gameDate>="<start>" and gameTypeId=2` in that order (GAME_DATE, CANONICAL_ORDER)
+with no seasonId beside it (SEASON), a season as `gameTypeId=2 and
+seasonId<=X and seasonId>=X`, isAggregate and isGame always (PARAM), and
+`limit` at most 100 (PAGINATION). `_date_filter`, `_season_filter` and
+`_sort` write them.
 """
 from __future__ import annotations
 
@@ -46,13 +55,30 @@ class PartialReport(RuntimeError):
 
 
 # The most rows the API returns a request (2026-11-20 on; `limit` above it is
-# ignored). A cached copy of exactly one page is what the silent truncation
+# refused since 2026-12-17). A cached copy of exactly one page is what the silent truncation
 # left behind (2026-11-20/21), so it's fetched again.
 PAGE_ROWS = 100
 PAGE_WORKERS = 6
+
+
+def _sort(*properties: str) -> str:
+    """An ascending sort, as compact JSON: the API refuses one with spaces (2026-12-17)."""
+    return json.dumps([{"property": p, "direction": "ASC"} for p in properties], separators=(",", ":"))
+
+
+def _date_filter(start: dt.date, end: dt.date) -> str:
+    """Regular-season games from `start` to `end`, the one form the API takes
+    (2026-12-17): end first, with its time, then start, then the game type."""
+    return f'gameDate<="{end.isoformat()} 23:59:59" and gameDate>="{start.isoformat()}" and gameTypeId=2'
+
+
+def _season_filter(season_id: int) -> str:
+    return f"gameTypeId=2 and seasonId<={season_id} and seasonId>={season_id}"
+
+
 # A stable order, so pages don't overlap or skip rows.
-GAME_SORT = json.dumps([{"property": "gameId", "direction": "ASC"}, {"property": "playerId", "direction": "ASC"}])
-PLAYER_SORT = json.dumps([{"property": "playerId", "direction": "ASC"}])
+GAME_SORT = _sort("gameId", "playerId")
+PLAYER_SORT = _sort("playerId")
 
 SKATER_REPORTS = ("skater/summary", "skater/realtime", "skater/faceoffwins", "skater/timeonice")
 
@@ -127,10 +153,8 @@ def _report_rows(report: str, season_id: int, start: dt.date, end: dt.date, toda
         params = {
             "isAggregate": "false",
             "isGame": "true",
-            "cayenneExp": (
-                f"seasonId={season_id} and gameTypeId=2 "
-                f'and gameDate>="{start.isoformat()}" and gameDate<="{end.isoformat()}"'
-            ),
+            # The season is implied: a window lies within season_window(season_id).
+            "cayenneExp": _date_filter(start, end),
         }
         rows = _all_rows(report, params, GAME_SORT)
         if len(rows) >= ROW_CAP:
@@ -190,7 +214,7 @@ def skater_birth_dates(season_id: int) -> dict[int, dt.date]:
     """Birth date of every skater who played in a season (skater/bios)."""
 
     def fetch() -> list[dict]:
-        params = {"isAggregate": "false", "isGame": "false", "cayenneExp": f"seasonId={season_id}"}
+        params = {"isAggregate": "false", "isGame": "false", "cayenneExp": _season_filter(season_id)}
         return [{"id": r["playerId"], "born": r["birthDate"]}
                 for r in _all_rows("skater/bios", params, PLAYER_SORT) if r.get("birthDate")]
 
