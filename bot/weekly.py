@@ -1253,7 +1253,7 @@ def send_cards(state: dict, p: PlanMoves, stored: list[dict], date: dt.date, now
         k = sum(m.drop is None and not m.ir_slot for m in [d[0].move for d in due[:i]]) - p.open_spots
         opens = (p.ir_moves[k] if move.drop is None and not move.ir_slot and 0 <= k < len(p.ir_moves)
                  else None)
-        text = messages.card_text(q, date, matchup.move_text(move, opens.player.name if opens else None))
+        text = messages.card_text(q, date, matchup.move_text(move, opens.moving() if opens else None))
         links = [(messages.WHY_BUTTON, f"{telegram.dashboard_link()}#move={q.key}")]
         drawn = data and any(r["key"] == q.key for r in data.get("moves", []))
         png = _safe(snapshot.card_png, data, snapshot.PAGE, "move", q.key) if drawn else None
@@ -1263,5 +1263,7 @@ def send_cards(state: dict, p: PlanMoves, stored: list[dict], date: dt.date, now
         state["pending"][rec_id] = {"type": "add", "date": date.isoformat(), "add": asdict(move.add),
                                     "drop": move.drop.id if move.drop else None,
                                     "drop_name": move.drop.name if move.drop else None, "message_id": message_id,
-                                    "ir": {str(opens.player.id): opens.slot} if opens else {},
+                                    "ir": ({str(opens.player.id): opens.slot}
+                                           | ({str(opens.slide.id): "IR"} if opens.slide else {})) if opens
+                                          else {str(move.ir_slide.id): "IR"} if move.ir_slide else {},
                                     "add_slot": move.ir_slot}

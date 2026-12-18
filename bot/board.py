@@ -83,6 +83,7 @@ def move_row(move: matchup.Move, state: str, why: str, day: dt.date | None = Non
         "add": {"id": move.add.id, "name": move.add.name, "team": move.add.team, "positions": move.add.positions},
         "drop": {"id": move.drop.id, "name": move.drop.name} if move.drop else None,
         "ir_slot": move.ir_slot,
+        "ir_slide": move.ir_slide.name if move.ir_slide else None,  # moved from IR+ to IR first
         "later_drop": move.later_drop.name if move.later_drop else None,
         "until_back": move.until_back or None,
         "plays_from": move.plays_from.isoformat() if move.plays_from else None,
@@ -174,7 +175,8 @@ def build(p, week: int, opponent: str, now: dt.datetime, date: dt.date, odds=Non
                        **({"if_starts": messages.condition_text(q.condition)} if q.condition else {})}
                       for q in p.plan],
             "changed": changed,
-            "ir": [{"id": m.player.id, "name": m.player.name, "slot": m.slot} for m in p.ir_moves],
+            "ir": [{"id": m.player.id, "name": m.player.name, "slot": m.slot,
+                    "slide": m.slide.name if m.slide else None} for m in p.ir_moves],
             "held": p.held,
         },
         "moves": rows,

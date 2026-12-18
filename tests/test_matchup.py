@@ -683,6 +683,20 @@ def test_no_stash_without_a_free_slot_that_takes_his_injury():
     assert [m.ir_slot for m in plus if m.ir_slot] == ["IR+"]
 
 
+def test_an_o_stash_takes_ir_plus_once_its_ir_player_slides_to_ir():
+    """Nico, 2026-12-18: Samuelsson (Yahoo IR) in IR+ with IR empty: IR+ can be freed."""
+    from clients.dfo_lines import LineInfo
+    ctx, future, schedule, lines, star, opponent = _stash_setup(injury="out")  # Yahoo's O: IR+ only
+    lines["BOS"]["hurt"] = LineInfo(groups={"ir"}, injury="out", yahoo_tag="ir")  # DFO says out, Yahoo IR
+    stash = next(m for m in matchup.candidate_moves(_full_roster(("IR+",)), opponent, [star], ctx, schedule, lines,
+                                                    {}, future, 10) if m.ir_slot)
+    assert stash.ir_slot == "IR+" and stash.ir_slide.name == "Hurt 0"
+    assert "into your IR+ slot (move Hurt 0 from IR+ to IR first)" in matchup.move_text(stash)
+    lines["BOS"]["hurt"] = LineInfo(groups={"ir"}, injury="out", yahoo_tag="out")  # Yahoo O too: stays put
+    assert not any(m.ir_slot for m in matchup.candidate_moves(_full_roster(("IR+",)), opponent, [star], ctx,
+                                                              schedule, lines, {}, future, 10))
+
+
 def test_a_stash_fills_its_ir_slot_so_the_next_add_cant_use_it():
     ctx, future, schedule, lines, star, opponent = _stash_setup()
     other = RosterPlayer(12, "Also Hurt", "PIT", ["C"])
@@ -827,16 +841,64 @@ def test_a_moves_later_gain_mixes_now_and_once_ir_players_are_back(monkeypatch):
     hurt = RosterPlayer(200, "Macklin Celebrini", "SJS", ["C"], "IR+")
     kelly = RosterPlayer(9, "Parker Kelly", "COL", ["C"])
     move = matchup.Move(kelly, RosterPlayer(2, "Mattias Samuelsson", "BUF", ["D"]), 0.0, 0.0, 0.0, 1, 0.16, 0.16, 0.01)
-    monkeypatch.setattr(matchup, "ir_back", lambda hurt, ctx, lines, future: {d: 0.25 for d in future})
+    monkeypatch.setattr(matchup, "ir_back", lambda hurt, ctx, lines, future: {200: {d: 0.25 for d in future}})
     week = lambda by_day: matchup.TeamWeek("me", 0, sum(by_day.values()), 1.0, 0, 0, 0, 1.0, by_day=by_day)
     # Once he's back, Kelly is the one cut: the move then gains nothing.
-    monkeypatch.setattr(matchup, "with_returns", lambda roster, ctx, future, lines, starters: week({d: 0.0 for d in future}))
+    monkeypatch.setattr(matchup, "with_returns",
+                        lambda roster, ctx, future, lines, starters, ids=None: week({d: 0.0 for d in future}))
     gains = {id(move): {d: 2.0 for d in future}}
     refined = matchup.ir_returns([move], gains, [hurt], FakeContext(), future, {}, {}, [], 0.01)[0]
     expected = matchup.tenure_horizon({d: 0.75 * 2.0 for d in future}, future, [], 0.01, move.bin)[2]
     assert refined.long_term == pytest.approx(expected) and refined.until_back == "Macklin Celebrini"
     # Nobody in an IR slot: unchanged.
     assert matchup.ir_returns([move], gains, [], FakeContext(), future, {}, {}, [], 0.01) == [move]
+
+
+def test_an_open_spot_closes_when_the_player_who_opened_it_is_back_not_when_all_are(monkeypatch):
+    """2026-12-18: Rakell (day-to-day) to IR+ beside Samuelsson (out for weeks): the spot holds
+    only until Rakell is back. The odds that both were back stood for any return, so an add into
+    it counted the weeks Samuelsson is out (Knies +25 win-pts, Knies for Rakell 7.9)."""
+    start = MON + dt.timedelta(days=7)
+    future = {start + dt.timedelta(days=i): [] for i in range(42)}
+    rakell = RosterPlayer(1, "Rickard Rakell", "PIT", ["RW"], "IR+")
+    samuelsson = RosterPlayer(2, "Mattias Samuelsson", "BUF", ["D"], "IR")
+    knies = RosterPlayer(9, "Matthew Knies", "TOR", ["RW"])
+    move = matchup.Move(knies, None, 0.0, 0.0, 0.0, 1, 0.9, 0.9, 0.01)
+    monkeypatch.setattr(matchup, "ir_back", lambda hurt, ctx, lines, future: {
+        1: {d: 0.9 for d in future}, 2: {d: 0.0 for d in future}})
+    week = lambda pts: matchup.TeamWeek("me", 0, pts * len(future), 1.0, 0, 0, 0, 1.0, by_day={d: pts for d in future})
+    # Knies counts 2 a day while the spot is open; with Rakell back he is the one cut (nothing gained),
+    # whoever else is back.
+    monkeypatch.setattr(matchup, "with_returns", lambda roster, ctx, future, lines, starters, ids=None:
+                        week(0.0))
+    gains = {id(move): {d: 2.0 for d in future}}
+    refined = matchup.ir_returns([move], gains, [rakell, samuelsson], FakeContext(), future, {}, {}, [], 0.01)[0]
+    expected = matchup.tenure_horizon({d: 0.1 * 2.0 for d in future}, future, [], 0.01, move.bin)[2]
+    assert refined.long_term == pytest.approx(expected)
+    # The scenarios' odds: each back or not, independently, adding up to 1.
+    odds = {1: {start: 0.9}, 2: {start: 0.2}}
+    sc = dict(matchup.return_scenarios([rakell, samuelsson], odds, {start: []}))
+    assert {ids: round(o[start], 2) for ids, o in sc.items()} == {
+        frozenset(): 0.08, frozenset({1}): 0.72, frozenset({2}): 0.02, frozenset({1, 2}): 0.18}
+
+
+def test_ir_returns_refine_until_the_best_moves_are_all_refined(monkeypatch):
+    """2026-12-18: the top 30 open-spot adds fell to ~0 once refined, and the 31st, unrefined at
+    +23.9, became the plan. Here one move is refined at a time: the second, below the first
+    before, is refined too once the first falls under it."""
+    start = MON + dt.timedelta(days=7)
+    future = {start + dt.timedelta(days=i): [] for i in range(42)}
+    hurt = RosterPlayer(200, "Rickard Rakell", "PIT", ["RW"], "IR+")
+    monkeypatch.setattr(matchup, "IR_RETURN_MOVES", 1)
+    monkeypatch.setattr(matchup, "ir_back", lambda hurt, ctx, lines, future: {200: {d: 0.9 for d in future}})
+    week = lambda: matchup.TeamWeek("me", 0, 0.0, 1.0, 0, 0, 0, 1.0, by_day={d: 0.0 for d in future})
+    monkeypatch.setattr(matchup, "with_returns", lambda roster, ctx, future, lines, starters, ids=None: week())
+    a, b, c = (matchup.Move(RosterPlayer(i, f"Add {i}", "TOR", ["RW"]), None, 0.0, lt, 0.0, 1, 0.9, 0.9, 0.01)
+               for i, lt in ((1, 30.0), (2, 20.0), (3, 1.0)))
+    gains = {id(a): {d: 3.0 for d in future}, id(b): {d: 2.0 for d in future}, id(c): {d: 0.01 for d in future}}
+    out = {m.add.id: m for m in matchup.ir_returns([a, b, c], gains, [hurt], FakeContext(), future, {}, {}, [], 0.01)}
+    assert out[1].until_back and out[2].until_back  # both refined: each fell to a tenth
+    assert out[3] is c  # never in the best one: left as it was
 
 
 def test_projected_missed_games_cost_only_a_players_edge_over_a_streamer():

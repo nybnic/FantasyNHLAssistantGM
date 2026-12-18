@@ -735,6 +735,7 @@ def test_dtd_tags_a_player_of_mine_until_his_team_plays_and_dfo_news_wins(monkey
     assert availability.skater(lines["MTL"]["kaiden guhle"], True).prob == availability.DOUBTFUL_PLAY
     assert lines["MTL"]["kaiden guhle"].groups == {"d2"} and lines["MTL"]["other"].injury is None
     assert lines["WPG"]["neal pionk"].injury == "dtd"  # DFO's own news wins over the tag
+    assert lines["WPG"]["neal pionk"].yahoo_tag == "out"  # but the tag still decides his IR slot
     assert lines["BOS"] == {}
     assert common.team_lines(["MTL"], state, sat)["MTL"]["kaiden guhle"].injury == "dtd"  # MTL play tonight
     assert common.team_lines(["MTL"], state, sun)["MTL"]["kaiden guhle"].injury is None  # they've played: lapsed

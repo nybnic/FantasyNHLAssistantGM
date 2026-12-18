@@ -38,3 +38,26 @@ def test_yahoos_likely_tag_follows_dfos_status():
     assert ir.likely_status(LineInfo(groups={"ir"}, injury="out")) == "O"
     assert ir.likely_status(LineInfo(groups={"ir"})) == "IR"
     assert ir.likely_status(LineInfo(groups={"f1"}, injury="ir")) == "IR"
+
+
+def test_an_ir_player_in_ir_plus_slides_to_ir_to_free_it_for_an_o():
+    """Nico, 2026-12-18: Samuelsson, IR in Yahoo, sat in IR+ with IR empty."""
+    lines = {"BOS": {**LINES["BOS"], "parked": LineInfo(groups={"ir"}, injury="out", yahoo_tag="ir")}}
+    roster = [_p(1, "Short Out", "C"), _p(5, "Parked", "IR+"), _p(4, "Fine", "C")]
+    (m,) = ir.moves(roster, lines)
+    assert (m.player.id, m.slot, m.slide.id) == (1, "IR+", 5)
+    assert m.moving() == "Parked from IR+ to IR and Short Out to IR+"
+    assert [p.slot for p in ir.after(roster, [m])] == ["IR+", "IR", "C"]
+    assert "move Parked from IR+ to IR, then Short Out to IR+" in ir.text([m], [])
+    # Yahoo tags him O: IR+ is his only slot, nothing moves.
+    lines["BOS"]["parked"] = LineInfo(groups={"ir"}, injury="ir", yahoo_tag="out")
+    assert ir.moves(roster, lines) == []
+    # IR taken: no room to slide.
+    lines["BOS"]["parked"] = LineInfo(groups={"ir"}, yahoo_tag="ir")
+    assert ir.moves(roster + [_p(6, "Long Out", "IR")], lines) == []
+
+
+def test_yahoos_tag_decides_the_slot_over_dfos_status():
+    assert ir.likely_status(LineInfo(groups={"ir"}, injury="out", yahoo_tag="ir")) == "IR"
+    assert ir.likely_status(LineInfo(groups={"ir"}, injury="ir", yahoo_tag="out")) == "O"
+    assert ir.likely_status(LineInfo(groups={"ir"}, injury="ir", yahoo_tag="dtd")) is None

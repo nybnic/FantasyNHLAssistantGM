@@ -146,8 +146,10 @@ def team_lines(team_codes, state: dict | None = None, date: dt.date | None = Non
         key = normalize_name(tag["name"])
         info = chart.get(key)
         if info is not None and (info.injury or "ir" in info.groups):
+            chart[key] = replace(info, yahoo_tag=tag["status"])  # DFO's news for when he's back, Yahoo's slot
             continue
-        chart[key] = replace(info, injury=tag["status"]) if info else dfo_lines.LineInfo(injury=tag["status"])
+        chart[key] = (replace(info, injury=tag["status"], yahoo_tag=tag["status"]) if info
+                      else dfo_lines.LineInfo(injury=tag["status"], yahoo_tag=tag["status"]))
     return lines
 
 

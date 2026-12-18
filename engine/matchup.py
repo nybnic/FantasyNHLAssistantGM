@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import dataclasses
 import datetime as dt
+import itertools
 import math
 from dataclasses import dataclass, field
 
@@ -216,6 +217,7 @@ class Move:
     monday: bool = False  # made next Monday (with Monday's adds) so the drop's games this week count
     ir_slot: str | None = None  # an injured add stashed straight into this empty IR slot (no drop now)
     later_drop: RosterPlayer | None = None  # a stash's drop once he's back: the cheapest to lose
+    ir_slide: RosterPlayer | None = None  # an IR+ stash's room: this IR player in IR+ moves to IR first
     # The weeks after this one (AHEAD_WEEKS), against their real opponents:
     # the change in each one's P(win), and the gain counted (realized size, points).
     ahead_wins: tuple[float, ...] = ()
@@ -1125,24 +1127,43 @@ IR_RETURN_MOVES = 30
 CUT_OPTIONS = 3  # the cheapest players by season value tried as the one cut when they're back
 
 
-def ir_back(hurt: list[RosterPlayer], ctx, lines: dict[str, dict[str, LineInfo]], future: dict) -> dict[dt.date, float]:
-    """By day, the odds every player in an IR slot is back: each one's odds of
+def ir_back(hurt: list[RosterPlayer], ctx, lines: dict[str, dict[str, LineInfo]], future: dict
+            ) -> dict[int, dict[dt.date, float]]:
+    """By player id and day, the odds each player in an IR slot is back: his odds of
     playing follow the return curves for his status and games missed, as a
-    stash's do (independent)."""
+    stash's do (independent of each other)."""
     def back(p: RosterPlayer, day: dt.date) -> float:
         info = lines.get(p.team, {}).get(normalize_name(p.name))
         return availability.skater(info, bool(lines.get(p.team)), (day - ctx.today).days,
                                    ctx.games_missed(p.id, p.team), ctx.today).prob
 
-    return {d: math.prod(back(p, d) for p in hurt) for d in future}
+    return {p.id: {d: back(p, d) for d in future} for p in hurt}
 
 
-def with_returns(roster: list[RosterPlayer], ctx, future: dict, lines: dict, starters: dict) -> TeamWeek:
-    """The roster once the players in IR slots are back: if that's more than
-    the active spots, the cheapest to lose are cut (of the CUT_OPTIONS lowest
-    by season value, whichever leaves the best lineup; never below
+def return_scenarios(hurt: list[RosterPlayer], odds: dict[int, dict[dt.date, float]], future: dict
+                     ) -> list[tuple[frozenset, dict[dt.date, float]]]:
+    """Every set of the players in IR slots that can be back, with its odds by day
+    (each one back or not, independently), the empty set first. 2026-12-18: the odds that
+    all of them were back stood for any return, so with Rakell (day-to-day) and Samuelsson
+    (out for weeks) in the IR slots, the spot Rakell's IR+ move opened stayed open until
+    Samuelsson was back too (Knies into it +25 win-pts, Knies for Rakell 7.9)."""
+    out = []
+    for k in range(len(hurt) + 1):
+        for subset in itertools.combinations(hurt, k):
+            ids = frozenset(p.id for p in subset)
+            out.append((ids, {d: math.prod(odds[p.id][d] if p.id in ids else 1 - odds[p.id][d] for p in hurt)
+                              for d in future}))
+    return out
+
+
+def with_returns(roster: list[RosterPlayer], ctx, future: dict, lines: dict, starters: dict,
+                 back_ids: frozenset | None = None) -> TeamWeek:
+    """The roster once the players in IR slots (those in `back_ids`, default all) are
+    back: if that's more than the active spots, the cheapest to lose are cut (of the
+    CUT_OPTIONS lowest by season value, whichever leaves the best lineup; never below
     MIN_GOALIES), projected over `future`."""
-    back = [dataclasses.replace(p, slot=BENCH) for p in roster if p.slot in IR_SLOTS]
+    back = [dataclasses.replace(p, slot=BENCH) for p in roster
+            if p.slot in IR_SLOTS and (back_ids is None or p.id in back_ids)]
     team = [p for p in roster if p.slot not in IR_SLOTS] + back
     best = None
     for _ in range(max(len(team) - ACTIVE_SPOTS, 0)):
@@ -1169,23 +1190,39 @@ def ir_returns(moves: list[Move], gains: dict, roster: list[RosterPlayer], ctx, 
     hurt = [p for p in roster if p.slot in IR_SLOTS]
     if not hurt or not future:
         return moves
-    odds = ir_back(hurt, ctx, lines, future)
-    base = with_returns(roster, ctx, future, lines, starters)
+    (_, none_back), *scenarios = return_scenarios(hurt, ir_back(hurt, ctx, lines, future), future)
+    base = {ids: with_returns(roster, ctx, future, lines, starters, ids) for ids, _ in scenarios}
     names = " and ".join(p.name for p in hurt)
-    out = []
-    for m in sorted(moves, key=lambda m: m.value, reverse=True)[:IR_RETURN_MOVES]:
+
+    def refine(m: Move) -> Move:
         gain = gains[id(m)]
-        trial = with_returns(_swap(roster, m.add, m.drop), ctx, future, lines, starters)
-        after = {d: trial.by_day.get(d, 0.0) - base.by_day.get(d, 0.0) for d in future}
-        mixed = {d: (1 - odds[d]) * gain.get(d, 0.0) + odds[d] * after[d] for d in future}
+        swapped = _swap(roster, m.add, m.drop)
+        mixed = {d: none_back[d] * gain.get(d, 0.0) for d in future}
+        changed = False
+        for ids, odds in scenarios:
+            trial = with_returns(swapped, ctx, future, lines, starters, ids)
+            after = {d: trial.by_day.get(d, 0.0) - base[ids].by_day.get(d, 0.0) for d in future}
+            for d in future:
+                mixed[d] += odds[d] * after[d]
+            changed |= abs(sum(after.values()) - sum(gain.values())) > 0.5
         ahead_wins, week_pts, long_term = tenure_horizon(mixed, future, ahead, later_weight, m.bin)
-        changed = abs(sum(after.values()) - sum(gain.values())) > 0.5
-        out.append(dataclasses.replace(m, ahead_wins=ahead_wins, ahead_pts=sum(week_pts), ahead_week_pts=week_pts,
-                                       long_term=long_term,
-                                       next_weeks=sum(mixed[d] for d in sorted(future)[:7 * STREAM_WEEKS]),
-                                       until_back=names if changed else ""))
-    done = {id(m) for m in sorted(moves, key=lambda m: m.value, reverse=True)[:IR_RETURN_MOVES]}
-    return out + [m for m in moves if id(m) not in done]
+        return dataclasses.replace(m, ahead_wins=ahead_wins, ahead_pts=sum(week_pts), ahead_week_pts=week_pts,
+                                   long_term=long_term,
+                                   next_weeks=sum(mixed[d] for d in sorted(future)[:7 * STREAM_WEEKS]),
+                                   until_back=names if changed else "")
+
+    # Until the best IR_RETURN_MOVES are all refined: a refined move can fall below ones not yet
+    # refined (2026-12-18: with Rakell to IR+, the top 30 open-spot adds fell from ~+25 to ~0 and
+    # the 31st, unrefined at +23.9, became the plan).
+    refined, pending = [], list(moves)
+    while pending:
+        ranked = sorted(refined + pending, key=lambda m: m.value, reverse=True)[:IR_RETURN_MOVES]
+        todo = [m for m in ranked if any(m is q for q in pending)]
+        if not todo:
+            break
+        refined += [refine(m) for m in todo]
+        pending = [m for m in pending if not any(m is q for q in todo)]
+    return refined + pending
 
 
 def horizon(gain: dict[dt.date, float], future: dict, ahead: list[WeekAhead], weeks_after: int,
@@ -1249,7 +1286,9 @@ def _stash_moves(roster, opponent, stashes, ctx, schedule, lines, starters, futu
                          project("me", rest, ctx, future, lines, starters, True))
     moves = []
     for add in stashes:
-        slot = ir.slot_for(_ir_status(add, lines), free)
+        slot, slide = ir.slot_for(_ir_status(add, lines), free), None
+        if not slot and _ir_status(add, lines) == "O" and (slide := ir.slide_for(roster, lines, free)):
+            slot = "IR+"  # 2026-12-18: an IR player in IR+ slides to the empty IR slot first
         if not slot:
             continue
         info = lines.get(add.team, {}).get(normalize_name(add.name))
@@ -1281,7 +1320,7 @@ def _stash_moves(roster, opponent, stashes, ctx, schedule, lines, starters, futu
             add=add, drop=None, week_gain=week.expected - current.expected,
             long_term=long_term, next_weeks=sum(gain[d] for d in soon),
             games=team_games.get(add.team, 0), win_before=before, win_after=win_after(current, week, opponent),
-            later_weight=later_weight, plays_from=plays_from, ir_slot=slot, later_drop=drop,
+            later_weight=later_weight, plays_from=plays_from, ir_slot=slot, later_drop=drop, ir_slide=slide,
             ahead_wins=ahead_wins, ahead_pts=sum(week_pts), ahead_week_pts=week_pts,
             held=keep < STREAM_BELOW, keep=keep, bin=bin_,
         ))
@@ -1446,7 +1485,8 @@ def _pct(p: float) -> str:
 
 
 def move_text(move: Move, opened_by: str | None = None) -> str:
-    """The add as a message. `opened_by`: whose IR move opens the spot it fills."""
+    """The add as a message. `opened_by`: the IR move that opens the spot it fills, in words
+    (ir.IrMove.moving: "Rickard Rakell to IR+")."""
     p = move.add
     if move.ir_slot:
         return stash_text(move)
@@ -1455,7 +1495,7 @@ def move_text(move: Move, opened_by: str | None = None) -> str:
         head += (f". He's on waivers: claim him, he plays from {move.plays_from:%a %d %b}, "
                  "and a claim puts you last in waiver priority")
     drop = (f"drop {move.drop.name}" if move.drop else
-            f"into the spot moving {opened_by} to IR opens" if opened_by else "into your open roster spot")
+            f"into the spot moving {opened_by} opens" if opened_by else "into your open roster spot")
     detail = [f"{move.week_gain:+.1f} pts this week, win {_pct(move.win_before)} -> {_pct(move.win_after)}",
               f"{move.next_weeks:+.1f} over the next two weeks"]
     # The same long-run view that ranked the move, not just its next two weeks.
@@ -1472,8 +1512,10 @@ def stash_text(move: Move) -> str:
     """An IR stash as a message: into the empty slot now, who goes once he's back."""
     p = move.add
     tag = "IR" if move.ir_slot == "IR" else "IR or O"
-    head = (f"Stash {p.name} ({p.team}, {'/'.join(p.positions)}, injured): add him straight into your empty "
-            f"{move.ir_slot} slot, no drop now (Yahoo must tag him {tag}; check before you add)")
+    room = (f"your {move.ir_slot} slot (move {move.ir_slide.name} from IR+ to IR first)" if move.ir_slide
+            else f"your empty {move.ir_slot} slot")
+    head = (f"Stash {p.name} ({p.team}, {'/'.join(p.positions)}, injured): add him straight into {room}, "
+            f"no drop now (Yahoo must tag him {tag}; check before you add)")
     if move.plays_from:
         head += f". He's on waivers: a claim, and it puts you last in waiver priority"
     later = (f"once he's back, he needs an active spot: drop {move.later_drop.name} then"

@@ -1,10 +1,11 @@
 """The IR and IR+ slots: who can go there, and who is coming back.
 
 Moving an injured player out of the active roster frees his spot, so the
-next add needs no drop. Yahoo decides eligibility by its own injury tag,
-which the bot can't see; DailyFaceoff's status stands in for it (a DFO "ir"
-is likely Yahoo's IR, "out" its O, which only IR+ takes), so the advice
-says to check Yahoo's tag. A player in an IR slot who is back in DFO's
+next add needs no drop. Yahoo decides eligibility by its own injury tag: the
+bot knows it when a screenshot showed it (LineInfo.yahoo_tag), else
+DailyFaceoff's status stands in for it (a DFO "ir" is likely Yahoo's IR, "out"
+its O, which only IR+ takes), so the advice says to check Yahoo's tag. An IR
+player sitting in IR+ slides to an empty IR slot when an O needs IR+. A player in an IR slot who is back in DFO's
 lineup needs an active spot again: Yahoo won't allow any move until he has one.
 """
 from __future__ import annotations
@@ -22,6 +23,12 @@ class IrMove:
     player: RosterPlayer
     slot: str  # "IR" or "IR+"
     status: str  # Yahoo's likely tag: "IR" or "O"
+    slide: RosterPlayer | None = None  # the IR player in IR+ moved to IR first, freeing IR+ (2026-12-18)
+
+    def moving(self) -> str:
+        """The IR move in words, for the card of the add it makes room for."""
+        first = f"{self.slide.name} from IR+ to IR and " if self.slide else ""
+        return f"{first}{self.player.name} to {self.slot}"
 
 
 def _info(p: RosterPlayer, lines: dict[str, dict[str, LineInfo]]) -> LineInfo | None:
@@ -29,10 +36,13 @@ def _info(p: RosterPlayer, lines: dict[str, dict[str, LineInfo]]) -> LineInfo | 
 
 
 def likely_status(info: LineInfo | None) -> str | None:
-    """Yahoo's likely injury tag from DFO's status: "IR", "O", or None (no
-    reason to move him; day-to-day players stay active, they often play next game)."""
+    """Yahoo's likely injury tag: the one a screenshot showed, else from DFO's status:
+    "IR", "O", or None (no reason to move him; day-to-day players stay active, they
+    often play next game)."""
     if info is None:
         return None
+    if info.yahoo_tag:
+        return {"ir": "IR", "out": "O"}.get(info.yahoo_tag)
     if info.injury == "ir" or (info.injury is None and "ir" in info.groups):  # DFO's status first
         return "IR"
     return "O" if info.injury == "out" else None
@@ -49,9 +59,19 @@ def slot_for(status: str | None, free: list[str]) -> str | None:
     return next((s for s in free if status in IR_SLOT_STATUSES[s]), None) if status else None
 
 
+def slide_for(players: list[RosterPlayer], lines: dict[str, dict[str, LineInfo]], free: list[str]
+              ) -> RosterPlayer | None:
+    """The player in IR+ who could move to the empty IR slot (Yahoo tags him IR) and
+    so free IR+, when IR is empty and IR+ isn't (Nico, 2026-12-18: Samuelsson, IR, in IR+)."""
+    if "IR" not in free or "IR+" in free:
+        return None
+    return next((p for p in players if p.slot == "IR+" and likely_status(_info(p, lines)) == "IR"), None)
+
+
 def moves(players: list[RosterPlayer], lines: dict[str, dict[str, LineInfo]]) -> list[IrMove]:
     """Injured active players who fit an empty IR slot, one per slot. IR goes
-    to the IR slot first, so IR+ stays free for an "O"."""
+    to the IR slot first, so IR+ stays free for an "O"; an "O" with IR+ taken by
+    an IR player and IR empty goes there once that player slides to IR."""
     free = free_slots(players)
     injured = [(p, likely_status(_info(p, lines))) for p in active(players)]
     out = []
@@ -60,6 +80,9 @@ def moves(players: list[RosterPlayer], lines: dict[str, dict[str, LineInfo]]) ->
         if slot:
             free.remove(slot)
             out.append(IrMove(p, slot, status))
+        elif slid := slide_for(players, lines, free):
+            free.remove("IR")
+            out.append(IrMove(p, "IR+", status, slide=slid))
     return out
 
 
@@ -75,7 +98,7 @@ def returning(players: list[RosterPlayer], lines: dict[str, dict[str, LineInfo]]
 
 def after(players: list[RosterPlayer], ir_moves: list[IrMove]) -> list[RosterPlayer]:
     """The roster with the IR moves made (copies; the real roster is unchanged)."""
-    slot = {m.player.id: m.slot for m in ir_moves}
+    slot = {m.player.id: m.slot for m in ir_moves} | {m.slide.id: "IR" for m in ir_moves if m.slide}
     return [RosterPlayer(p.id, p.name, p.team, p.positions, slot.get(p.id, p.slot)) for p in players]
 
 
@@ -85,7 +108,8 @@ def text(ir_moves: list[IrMove], back: list[RosterPlayer], cuts: dict[int, str] 
     lines = []
     for m in ir_moves:
         tag = "IR" if m.status == "IR" else "out (Yahoo's O)"
-        lines.append(f"IR: move {m.player.name} to {m.slot} (DailyFaceoff lists him {tag}; check Yahoo's tag). "
+        first = f"move {m.slide.name} from IR+ to IR, then " if m.slide else "move "
+        lines.append(f"IR: {first}{m.player.name} to {m.slot} (listed {tag}; check Yahoo's tag). "
                      "It frees a roster spot, so an add needs no drop.")
     for p in back:
         lines.append(f"IR: {p.name} is back in {p.team}'s lineup. He needs an active spot before Yahoo allows "

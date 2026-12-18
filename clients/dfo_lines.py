@@ -37,6 +37,9 @@ class LineInfo:
     # The first day an injured player could be back by DFO's latest news
     # (clients/injury_news.py; SEASON: out for the season), else None.
     out_until: dt.date | None = None
+    # Yahoo's injury tag as the bot last saw it ("ir", "out", "dtd": bot/common.team_lines),
+    # whatever DFO says: Yahoo alone decides who fits its IR and IR+ slots (engine/ir.py).
+    yahoo_tag: str | None = None
 
 
 def _page_props(path: str) -> dict:
