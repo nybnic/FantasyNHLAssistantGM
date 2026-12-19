@@ -798,7 +798,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-19T18:59+00:00",
+    "at": "2026-12-19T20:31+00:00",
     "moves": [],
     "week": 12
   },
@@ -1470,6 +1470,7 @@
       "8485414:promoted": "2026-12-19",
       "8485469:ice time": "2026-11-24",
       "8485512:promoted": "2026-11-23",
+      "8485594:promoted": "2026-12-19",
       "8485702:promoted": "2026-12-06",
       "8486025:promoted": "2026-12-09",
       "8486067:ice time": "2026-12-14",
@@ -2118,6 +2119,12 @@
         ],
         "since": {}
       },
+      "8477070": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
+      },
       "8477220": {
         "groups": [
           "d3"
@@ -2530,7 +2537,8 @@
       "8478474": {
         "groups": [
           "f3",
-          "pk1"
+          "pk1",
+          "pp2"
         ],
         "since": {}
       },
@@ -2990,6 +2998,12 @@
         ],
         "since": {}
       },
+      "8480834": {
+        "groups": [
+          "d3"
+        ],
+        "since": {}
+      },
       "8480835": {
         "groups": [
           "f4",
@@ -3286,6 +3300,16 @@
           "pp1": "2026-12-13"
         }
       },
+      "8481604": {
+        "groups": [
+          "f2",
+          "ir",
+          "pp2"
+        ],
+        "since": {
+          "f2": null
+        }
+      },
       "8481606": {
         "groups": [
           "d2"
@@ -3510,12 +3534,6 @@
         "groups": [
           "d3",
           "pk2"
-        ],
-        "since": {}
-      },
-      "8482166": {
-        "groups": [
-          "d3"
         ],
         "since": {}
       },
@@ -4378,9 +4396,11 @@
       },
       "8485594": {
         "groups": [
-          "f4"
+          "f1"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-19"
+        }
       },
       "8485702": {
         "groups": [
@@ -7023,6 +7043,21 @@
         "value": -0.0745,
         "verdict": "-7 win-pts against the 9.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the first power play."
+      },
+      {
+        "date": "2026-12-19",
+        "id": 8485594,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Yegor Borikov",
+        "positions": "RW",
+        "price": 0.0907,
+        "sent": false,
+        "team": "UTA",
+        "value": -0.1428,
+        "verdict": "-14 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first line."
       }
     ]
   },
