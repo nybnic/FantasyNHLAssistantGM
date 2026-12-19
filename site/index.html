@@ -152,6 +152,39 @@
              padding: 3px 9px; cursor: pointer; margin: 6px 6px 0 0; }
   .tap { cursor: pointer; }
   .flags { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--text-2); }
+  /* Season: every week left */
+  .sea-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px;
+             align-items: center; padding: 8px 0; border-bottom: 1px solid var(--grid); }
+  .sea-row.now .sea-wk b { color: #7DB8FF; }
+  .sea-wk b { display: block; font-size: 14px; }
+  .sea-wk span { display: block; font-size: 13px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sea-win { position: relative; height: 24px; }
+  .sea-win .ax { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
+  .sea-win i { position: absolute; top: 5px; height: 14px; border-radius: 4px; }
+  .sea-win i.up { background: var(--blue); }
+  .sea-win i.down { background: var(--orange); }
+  .sea-win b { position: absolute; top: 2px; font-size: 13px; font-weight: 700; z-index: 1; }
+  .sea-win b.in { color: var(--on-blue); }
+  .sea-gm { display: grid; gap: 3px; }
+  .sea-gm div { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-2); }
+  .sea-gm i { display: block; height: 8px; border-radius: 0 3px 3px 0; }
+  .sea-gm i.me { background: var(--blue); }
+  .sea-gm i.them { background: var(--orange); }
+  .po-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr) 44px 54px; gap: 8px; align-items: center;
+            padding: 7px 0; border-bottom: 1px solid var(--grid); font-size: 13px; }
+  .po-row.po-h { color: var(--text-2); font-size: 12px; padding-top: 10px; }
+  .po-team { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .po-meet { display: flex; align-items: center; gap: 6px; }
+  .po-meet i { display: block; height: 8px; border-radius: 0 3px 3px 0; background: var(--aqua); flex: none; }
+  .po-row .me { color: #7DB8FF; } .po-row .them { color: #FFA57D; }
+  .po-row > :nth-child(3), .po-row > :nth-child(4) { text-align: right; }
+  .sea-po { font-size: 13px; font-weight: 600; color: var(--aqua); padding: 12px 0 2px; }
+  .legend .me { color: #7DB8FF; } .legend .them { color: #FFA57D; }
+  .legend .me::before, .legend .them::before { content: ""; display: inline-block; width: 10px; height: 10px;
+    border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: var(--blue); }
+  .legend .them::before { background: var(--orange); }
+  .sea-t td, .sea-t th { text-align: right; white-space: nowrap; }
+  .sea-t td:nth-child(2), .sea-t th:nth-child(2) { text-align: left; }
   /* the dashboard (tabs) */
   main.nc { max-width: 760px; margin: 0 auto; padding: 16px 14px 96px; gap: 12px; }
   main.nc .card { margin-top: 0; }
@@ -396,14 +429,15 @@ function key(token, label) {
 }
 
 // ---- the dashboard: five tabs in a bar at the bottom, each a few cards; a sheet per player and per move ----
-const TABS = [["today", "Today"], ["matchup", "Matchup"], ["moves", "Moves"], ["schedule", "Schedule"], ["watch", "Watch"]];
+const TABS = [["today", "Today"], ["matchup", "Matchup"], ["moves", "Moves"], ["schedule", "Schedule"], ["season", "Season"], ["watch", "Watch"]];
 const TAB_ICONS = {
   today: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
   matchup: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   moves: '<path d="M4 8h14m-4-4 4 4-4 4M20 16H6m4-4-4 4 4 4"/>',
   schedule: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  season: '<path d="M3 17l5-5 4 3 8-8M15 7h5v5"/>',
   watch: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>' };
-const hashTab = () => (location.hash.match(/^#(today|matchup|moves|schedule|watch)$/) || [])[1];
+const hashTab = () => (location.hash.match(/^#(today|matchup|moves|schedule|season|watch)$/) || [])[1];
 let tab = hashTab() || recall("tab", "today");
 function pickTab(v) {
   tab = v;
@@ -952,6 +986,121 @@ function playoffCard() {
     }
   });
   card.append(grid);
+  return card;
+}
+
+// ---- Season: every week left, both rosters as they are, no moves (report.rest_of_season_view) ----
+function seasonCard() {
+  const s = data.season;
+  if (!s || !s.rows.length) return el("section", { class: "card" }, "The rest of the season shows after the next plan run.");
+  const card = el("section", { class: "card" });
+  const low = s.rows.filter(r => !r.playoff).reduce((a, r) => (r.win < a.win ? r : a), s.rows[0]);
+  card.append(el("h2", {}, `Favored in ${s.favored} of ${s.regular_weeks} weeks left`
+    + (s.coin_flips ? `, ${s.coin_flips} a coin flip` : "")));
+  card.append(el("div", { class: "note" }, `About ${s.expected_wins.toFixed(1)} wins expected through the regular season, `
+    + `both rosters as they are (no moves). Toughest: week ${low.week} vs ${shortTeam(low.opponent || "?")}, ${pct(low.win)}.`));
+  const legend = el("div", { class: "legend" });
+  legend.append(el("span", { class: "me" }, "Me"), el("span", { class: "them" }, "Opponent"),
+                el("span", {}, "win bar right of the line: I'm favored"));
+  card.append(legend);
+  const gmax = Math.max(...s.rows.map(r => Math.max(...r.games)), 1);
+  const list = el("div", { class: "sea" });
+  let poHead = false;
+  s.rows.forEach(r => {
+    if (r.playoff && !poHead) {
+      poHead = true;
+      list.append(el("div", { class: "sea-po" }, r.weighted
+        ? "Playoffs: against every team I could meet, weighted by the odds of meeting them (below)"
+        : `Playoffs: opponent not known, vs the ${s.contenders} strongest teams (average)`));
+    }
+    const row = el("div", { class: "sea-row" + (r.live ? " now" : "") });
+    const who = el("div", { class: "sea-wk" });
+    who.append(el("b", {}, `Wk ${r.week}` + (r.live ? " · now" : "") + (r.days > 7 ? " · 2 wks" : "")),
+               el("span", {}, r.opponent || (r.opponents && r.opponents.length
+                 ? `likeliest ${shortTeam(r.opponents[0].team)} ${pct(r.opponents[0].p)}` : "a top team")));
+    const win = el("div", { class: "sea-win" }), p = r.win * 100;
+    const bar = el("i", { class: p >= 50 ? "up" : "down" });
+    bar.style.left = `${Math.min(p, 50)}%`;
+    bar.style.width = `${Math.max(Math.abs(p - 50), 0.8)}%`;
+    const v = el("b", { class: "num" }, pct(r.win));
+    if (p > 82) { v.style.right = `${100 - p + 2}%`; v.classList.add("in"); }
+    else if (p >= 50) v.style.left = `calc(${p}% + 5px)`;
+    else v.style.right = `calc(${100 - p}% + 5px)`;
+    win.append(el("span", { class: "ax" }), bar, v);
+    const games = el("div", { class: "sea-gm" });
+    r.games.forEach((g, k) => {
+      const line = el("div", {});
+      const b = el("i", { class: k ? "them" : "me" });
+      b.style.width = `${(g / gmax) * 78}%`;
+      line.append(b, el("span", { class: "num" }, String(Math.round(g))));
+      games.append(line);
+    });
+    row.append(who, win, games);
+    row.title = `Week ${r.week}: points ${pair(r.points)}, lineup games ${r.games[0]}-${Math.round(r.games[1])}`;
+    list.append(row);
+  });
+  card.append(list);
+  card.append(el("div", { class: "note" }, "Games: lineup games, the ones that count (C2 LW2 RW2 D4 G2 each night; "
+    + "a game on a full night counts zero). This week's are the games left. Weeks further out are rougher: the win % is "
+    + "the calibrated margin shrink, checked up to two weeks ahead."));
+  return card;
+}
+// Each playoff week: every team I could meet there, likeliest first (season.playoff_opponents).
+let poWeek = null;
+function playoffOpponentsCard() {
+  const weeks = ((data.season && data.season.rows) || []).filter(r => r.playoff && r.opponents && r.opponents.length);
+  if (!weeks.length) return null;
+  const card = el("section", { class: "card" });
+  card.append(el("h2", {}, "Playoff opponents"));
+  const pick = weeks.find(r => r.week === poWeek) || weeks[0];
+  const tabs = tabsEl(weeks.map(r => [String(r.week), `Wk ${r.week}`]), String(pick.week), v => { poWeek = +v; render(); });
+  tabs.classList.add("tight");
+  card.append(tabs);
+  const round = ["Quarterfinal", "Semifinal", "Final"][weeks.indexOf(pick)] || "";
+  card.append(el("div", { class: "note" }, (pick.weighted
+    ? `${round}: you play it in ${pct(pick.playing)} of simulated seasons. Chance each team is the opponent if you do, `
+      + "then your win % and lineup games against them."
+    : `${round}: no bracket odds yet, so the ${data.season.contenders} strongest teams, evenly.`)));
+  const pmax = Math.max(...pick.opponents.map(o => o.p), 0.01);
+  const list = el("div", { class: "sea" });
+  const head = el("div", { class: "po-row po-h" });
+  head.append(el("span", {}, "Opponent"), el("span", {}, "Meet"), el("span", {}, "Win"), el("span", {}, "Games"));
+  list.append(head);
+  pick.opponents.forEach(o => {
+    const row = el("div", { class: "po-row" });
+    const meet = el("span", { class: "po-meet" }), bar = el("i");
+    bar.style.width = `${(o.p / pmax) * 70}%`;
+    meet.append(bar, el("b", { class: "num" }, o.p < 0.005 ? "<1%" : `${Math.round(o.p * 100)}%`));
+    const win = el("b", { class: "num " + (o.win >= 0.5 ? "me" : "them") }, pct(o.win));
+    const games = el("span", { class: "num" });
+    games.append(el("span", { class: "me" }, String(o.games[0])), "-", el("span", { class: "them" }, String(o.games[1])));
+    row.append(el("span", { class: "po-team" }, o.team), meet, win, games);
+    row.title = `${o.team}: points ${pair(o.points)}`;
+    list.append(row);
+  });
+  card.append(list);
+  card.append(el("div", { class: "note" }, "Who gets there comes from every team's typical week, like the title odds; "
+    + "the win % and games are that week's projection, both rosters as they are."));
+  return card;
+}
+function seasonNumbers() {
+  const s = data.season;
+  if (!s || !s.rows.length) return null;
+  const card = el("section", { class: "card" });
+  card.append(el("h2", {}, "The numbers"));
+  const wrap = el("div", { class: "scroll" }), t = el("table", { class: "kv sea-t" });
+  const head = el("tr"), cols = ["Wk", "Opponent", "Win", "Points", "Games", "G starts"];
+  cols.forEach(h => head.append(el("th", {}, h)));
+  t.append(head);
+  s.rows.forEach(r => {
+    const tr = el("tr"), cells = [String(r.week), r.opponent ? shortTeam(r.opponent) : "playoffs (avg)", pct(r.win),
+      pair(r.points), `${r.games[0]}-${Math.round(r.games[1])}`,
+      `${r.goalie_starts[0].toFixed(1)}-${r.goalie_starts[1].toFixed(1)}`];
+    cells.forEach(c => tr.append(el("td", {}, c)));
+    t.append(tr);
+  });
+  wrap.append(t);
+  card.append(wrap);
   return card;
 }
 
@@ -1906,7 +2055,8 @@ function render() {
     app.classList.add("nc");
     const pages = { today: [todayTop, planSection, raceCard, whyCard, nightsCard, weekTiles],
                     matchup: [playersCard, statsCard], moves: [movesBars, moveTable, budgetTokens],
-                    schedule: [weekPicker, scheduleCard, streamCard, playoffCard], watch: [watchCard] };
+                    schedule: [weekPicker, scheduleCard, streamCard, playoffCard], season: [seasonCard, playoffOpponentsCard, seasonNumbers],
+                    watch: [watchCard] };
     app.replaceChildren(...(pages[tab] || pages.today).map(safe).filter(Boolean));
     document.querySelector(".tabbar")?.remove();
     document.body.append(tabBar());

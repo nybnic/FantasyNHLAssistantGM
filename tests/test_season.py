@@ -60,3 +60,19 @@ def test_this_weeks_known_pairings_are_played_when_they_cover_everyone():
     assert partial == plain  # incomplete: random pairings as before
     known = season.simulate(strengths, MY_TEAM, 2, 0.5, sims=2000, pairs=pairs)
     assert known != plain and 0.4 < known.playoffs < 0.6
+
+
+def test_playoff_opponents_are_a_distribution_over_the_teams_i_could_meet_each_round():
+    from config.league import LEAGUE_TEAMS, PLAYOFF_WEEKS
+    teams = [f"T{i}" for i in range(LEAGUE_TEAMS)]
+    strengths = {t: (200.0 + 5 * i, 30.0) for i, t in enumerate(teams)}
+    schedule = tuple(teams[1 + (w % (LEAGUE_TEAMS - 1))] for w in range(30))
+    paths = season.playoff_opponents(strengths, "T0", 20, 0.5, sims=4000, schedule=schedule)
+    assert list(paths) == list(PLAYOFF_WEEKS)
+    first, final = paths[PLAYOFF_WEEKS[0]], paths[PLAYOFF_WEEKS[-1]]
+    assert 0 < final["playing"] < first["playing"] < 1  # fewer of me reach the final than the playoffs
+    for w in paths.values():
+        assert abs(sum(w["opponents"].values()) - 1) < 1e-9 and "T0" not in w["opponents"]
+    # The same seasons as simulate's: the title odds don't change.
+    odds = season.simulate(strengths, "T0", 20, 0.5, sims=4000, schedule=schedule)
+    assert odds is not None and abs(odds.playoffs - first["playing"]) < 1e-9

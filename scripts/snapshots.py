@@ -1,6 +1,6 @@
 """Every picture the bot shows, at a phone's width, for review after a change to
 site/index.html: the plan's Telegram card, each planned move's card, and the
-dashboard's five tabs (full length), from a plan run's data.
+dashboard's six tabs (full length), from a plan run's data.
 
     python -m scripts.snapshots                       # site/data.json -> data/charts/snapshots/
     python -m scripts.snapshots --data data/charts/data.json --out /tmp/shots
@@ -18,7 +18,7 @@ from pathlib import Path
 
 from notify import snapshot
 
-TABS = ["today", "matchup", "moves", "schedule", "watch"]
+TABS = ["today", "matchup", "moves", "schedule", "season", "watch"]
 
 
 def main() -> None:

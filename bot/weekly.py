@@ -713,7 +713,57 @@ def week_views(state: dict, players: list, league: dict, week: int, wk: WeekInpu
     return {"schedule": report.schedule_view(players, spans, streams, moves, plan_entries, after),
             "streaming": streaming(state, players, plan, week, wk, nxt, after),
             "budget": report.budget_view(state["adds"], week), "watch": watch.watch_view(state, wk.ctx.today),
-            "playoffs": report.playoff_view(wk.future, players)}
+            "playoffs": report.playoff_view(wk.future, players),
+            "season": _safe(rest_of_season, state, players, league, week, wk)}
+
+
+def season_weeks(state: dict, players: list, league: dict, week: int, wk: WeekInputs,
+                 paths: dict | None = None) -> list[dict]:
+    """Every week left, current rosters, no moves (report.rest_of_season_view's input):
+    this week as the plan reads it (live), each later week against its opponent
+    with the margin shrunk as the weeks ahead are (matchup.week_ahead), and each
+    playoff week against every team I could meet there (`paths`, season.playoff_opponents:
+    each with its odds), else the report.SEASON_CONTENDERS strongest other teams."""
+    out = [{"week": week, "opponent": current_opponent(state, week), "win": matchup.win_prob(wk.me, wk.them),
+            "me": wk.me, "them": wk.them, "days": len(wk.days), "live": True}]
+    ranked = sorted((wk.season_strengths or wk.strengths or {}).items(), key=lambda kv: -kv[1][0])
+    contenders = [t for t, _ in ranked if t != MY_TEAM and teams.players(league, t)][:report.SEASON_CONTENDERS]
+    for w in range(week + 1, weeks.LAST_WEEK + 1):
+        sched = {d: g for d, g in wk.future.items() if weeks.week_of(d) == w}
+        if not sched:
+            break
+        mine = matchup.project(MY_TEAM, players, wk.ctx, sched, wk.lines, wk.starters, True)
+        opponent = current_opponent(state, w)
+        single = bool(opponent and teams.players(league, opponent))
+        odds = (paths or {}).get(w, {}).get("opponents") or {}
+        rivals = ([opponent] if single else [t for t in odds if teams.players(league, t)] or contenders)
+        them = [matchup.project(t, teams.players(league, t), wk.ctx, sched, wk.lines, wk.starters, True) for t in rivals]
+        wins = []
+        for t, theirs in zip(rivals, them):
+            a = matchup.week_ahead(w, sched, mine, theirs, t, w - week)
+            wins.append(matchup._phi(a.margin / a.sd))
+        entry = {"week": w, "opponent": opponent if single else None, "win": wins[0] if single else wins,
+                 "me": mine, "them": them[0] if single else them, "days": len(sched)}
+        if not single:
+            entry["rivals"] = rivals
+            if odds and set(rivals) <= set(odds):
+                entry["odds"] = [odds[t] for t in rivals]
+                entry["playing"] = paths[w]["playing"]
+        out.append(entry)
+    return out
+
+
+def playoff_paths(state: dict, wk: WeekInputs, week: int) -> dict | None:
+    """Whom I'd meet each playoff week (season.playoff_opponents), from the same
+    inputs as the season odds (season_odds)."""
+    return season.playoff_opponents(getattr(wk, "season_strengths", None) or wk.strengths, MY_TEAM, week,
+                                    matchup.win_prob(wk.me, wk.them), (state.get("standings") or {}).get("teams"),
+                                    pairs=state.get("league_weeks", {}).get(str(week), {}).get("pairs"))
+
+
+def rest_of_season(state: dict, players: list, league: dict, week: int, wk: WeekInputs) -> dict:
+    paths = _safe(playoff_paths, state, wk, week)
+    return report.rest_of_season_view(season_weeks(state, players, league, week, wk, paths))
 
 
 def streaming(state: dict, players: list, plan: list, week: int, wk: WeekInputs, nxt: NextWeek,

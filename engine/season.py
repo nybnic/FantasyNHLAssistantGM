@@ -67,23 +67,15 @@ def simulate(strengths: dict[str, tuple[float, float]], me: str, week: int, p_wi
     This week's leverage compares the same simulated seasons with the week
     won and lost (paired: they differ only where the result flips a playoff
     spot); a later week's, seasons that won it against seasons that lost it."""
-    weeks_left = list(range(week, REGULAR_SEASON_WEEKS + 1))
-    if (not 1 <= week <= REGULAR_SEASON_WEEKS or len(strengths) < LEAGUE_TEAMS or me not in strengths
-            or any(schedule[w - 1] not in strengths for w in weeks_left)):
+    setup = _setup(strengths, me, week, schedule, pairs)
+    if setup is None:
         return None
-    names = [me] + sorted(t for t in strengths if t != me)
-
-    index = {t: i for i, t in enumerate(names)}
-    others = {index[schedule[week - 1]], 0}
-    fixed = [(index[a], index[b]) for a, b in (pairs or []) if a in index and b in index
-             and not {index[a], index[b]} & others]
-    covered = {i for pair in fixed for i in pair}
-    fixed = fixed if len(covered) == len(names) - 2 and len(fixed) * 2 == len(covered) else None
+    names, weeks_left, fixed = setup
 
     def run(p: float):
         return _season(names, strengths, standings or {}, weeks_left, schedule, p, sims, seed, fixed)
 
-    made, title, my_seed, my_won = run(p_win)
+    made, title, my_seed, my_won, _ = run(p_win)
     by_week = {}
     for k, w in enumerate(weeks_left[1:], 1):
         won = my_won[:, k]
@@ -95,6 +87,24 @@ def simulate(strengths: dict[str, tuple[float, float]], me: str, week: int, p_wi
         typical=float(np.mean(list(by_week.values()))) if by_week else leverage,
         seed=float(my_seed[made].mean()) if made.any() else 0.0, by_week={week: leverage, **by_week},
     )
+
+
+def _setup(strengths, me, week, schedule, pairs):
+    """(team names, me first; the weeks left; this week's other pairings as
+    team indexes, when they cover every other team), or None outside the
+    regular season or without every team's strength."""
+    weeks_left = list(range(week, REGULAR_SEASON_WEEKS + 1))
+    if (not 1 <= week <= REGULAR_SEASON_WEEKS or len(strengths) < LEAGUE_TEAMS or me not in strengths
+            or any(schedule[w - 1] not in strengths for w in weeks_left)):
+        return None
+    names = [me] + sorted(t for t in strengths if t != me)
+    index = {t: i for i, t in enumerate(names)}
+    others = {index[schedule[week - 1]], 0}
+    fixed = [(index[a], index[b]) for a, b in (pairs or []) if a in index and b in index
+             and not {index[a], index[b]} & others]
+    covered = {i for pair in fixed for i in pair}
+    fixed = fixed if len(covered) == len(names) - 2 and len(fixed) * 2 == len(covered) else None
+    return names, weeks_left, fixed
 
 
 def _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed, fixed=None):
@@ -128,21 +138,48 @@ def _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed
         wins[:, opponent] += ~won
     seeds = np.lexsort((-pf, -wins))[:, :PLAYOFF_TEAMS]  # by wins, then points for
     made = (seeds == 0).any(axis=1)
-    return made, _playoffs(seeds, mean, sd, rng), (seeds == 0).argmax(axis=1) + 1, my_won
+    title, faced = _playoffs(seeds, mean, sd, rng)
+    return made, title, (seeds == 0).argmax(axis=1) + 1, my_won, faced
 
 
-def _playoffs(seeds: np.ndarray, mean: np.ndarray, sd: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+def _playoffs(seeds: np.ndarray, mean: np.ndarray, sd: np.ndarray, rng: np.random.Generator
+              ) -> tuple[np.ndarray, np.ndarray]:
     """Whether team 0 (me) wins the title in each simulated bracket (`seeds`:
-    team indexes, best seed first). Reseeded: each round the best remaining
-    seed plays the worst; a tie goes to the higher seed."""
+    team indexes, best seed first), and whom I face each round (sims x rounds,
+    -1 where I'm not playing). Reseeded: each round the best remaining seed
+    plays the worst; a tie goes to the higher seed."""
     alive = seeds.copy()  # stays in seed order: the higher seed is always on the left
-    for _ in PLAYOFF_WEEKS:
+    faced = np.full((len(seeds), len(PLAYOFF_WEEKS)), -1)
+    for r, _ in enumerate(PLAYOFF_WEEKS):
         half = alive.shape[1] // 2
         high, low = alive[:, :half], alive[:, ::-1][:, :half]
+        faced[:, r] = np.maximum(np.where(high == 0, low, -1).max(axis=1), np.where(low == 0, high, -1).max(axis=1))
         high_won = rng.normal(mean[high], sd[high]) >= rng.normal(mean[low], sd[low])
         winners = np.where(high_won, high, low)
         alive = _in_seed_order(seeds, winners)
-    return alive[:, 0] == 0
+    return alive[:, 0] == 0, faced
+
+
+def playoff_opponents(strengths: dict[str, tuple[float, float]], me: str, week: int, p_win: float,
+                      standings: dict[str, dict] | None = None, sims: int = SIMS, seed: int = 7,
+                      schedule: tuple[str, ...] = SCHEDULE, pairs: list | None = None) -> dict | None:
+    """Whom I'd meet in each playoff week, from the same simulated seasons as
+    `simulate`: playoff week -> {"playing": P(I play that round), "opponents":
+    {team: P(he's my opponent | I play that round)}}. Who reaches a round and
+    who wins it is drawn from the teams' typical weeks (`strengths`), like the
+    title odds. None where `simulate` gives none."""
+    setup = _setup(strengths, me, week, schedule, pairs)
+    if setup is None:
+        return None
+    names, weeks_left, fixed = setup
+    *_, faced = _season(names, strengths, standings or {}, weeks_left, schedule, p_win, sims, seed, fixed)
+    out = {}
+    for r, w in enumerate(PLAYOFF_WEEKS):
+        playing = faced[:, r] >= 0
+        counts = np.bincount(faced[playing, r], minlength=len(names)) if playing.any() else np.zeros(len(names))
+        out[w] = {"playing": float(playing.mean()),
+                  "opponents": {names[i]: float(c / playing.sum()) for i, c in enumerate(counts) if c}}
+    return out
 
 
 def _in_seed_order(seeds: np.ndarray, winners: np.ndarray) -> np.ndarray:

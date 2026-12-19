@@ -284,7 +284,7 @@ def test_the_race_is_each_finished_days_points_adding_up_to_the_banked_score(mon
     race = weekly.race_days(None, days, days[3], ("me", {}, 60.75), ("them", {}, 93.5), checkpoints=live)
     assert race["me"] == [9.2, 45.8, 5.8] and race["them"] == [23.2, 56.8, 13.5]
 def test_every_dashboard_tab_draws_on_a_phone():
-    """Each tab (site/index.html#today ... #watch) on the latest plan run's data: no card that
+    """Each tab (site/index.html#today ... #season, #watch) on the latest plan run's data: no card that
     couldn't be drawn, no script error, nothing wider than the phone, and a move's link opens its sheet."""
     import os
     from pathlib import Path
@@ -297,13 +297,24 @@ def test_every_dashboard_tab_draws_on_a_phone():
     nights = [(start + dt.timedelta(days=i)).isoformat() for i in range(7)]
     data["forecast"] = {"at": f"{nights[0]}T05:26+00:00", "so_far": [0.0, 0.0], "expected": [210.0, 196.0],
                         "final": [208.6, 197.4], "by_day": [{d: 30.0 for d in nights}, {d: 28.0 for d in nights}]}
+    # The Season tab (weekly.rest_of_season): a live week, a later one and a playoff week, if the data predates it.
+    data.setdefault("season", {"rows": [
+        {"week": 12, "opponent": "Gwp", "playoff": False, "live": True, "days": 7, "win": 0.97,
+         "points": [257.0, 210.0], "games": [16, 14], "goalie_starts": [2.0, 1.3]},
+        {"week": 20, "opponent": "Viktorios", "playoff": False, "live": False, "days": 7, "win": 0.44,
+         "points": [257.0, 269.0], "games": [48, 57], "goalie_starts": [6.2, 3.3]},
+        {"week": 24, "opponent": None, "playoff": True, "live": False, "days": 7, "win": 0.59,
+         "points": [267.0, 249.0], "games": [50, 49.7], "goalie_starts": [6.2, 3.9], "weighted": True, "playing": 0.85,
+         "opponents": [{"team": "Randy", "p": 0.6, "win": 0.52, "points": [267.0, 262.0], "games": [50, 51]},
+                       {"team": "Löllöt Höntsääjät", "p": 0.4, "win": 0.68, "points": [267.0, 240.0], "games": [50, 47]}]}],
+        "expected_wins": 1.41, "favored": 1, "coin_flips": 0, "regular_weeks": 2, "contenders": 7})
     with sync_api.sync_playwright() as pw:
         try:
             browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
         except Exception as e:
             pytest.skip(f"no browser: {str(e).splitlines()[0]}")
         try:
-            for tab in ["today", "matchup", "moves", "schedule", "watch"] + [f"move={p['key']}" for p in data["plan"][:1] if p["key"]]:
+            for tab in ["today", "matchup", "moves", "schedule", "season", "watch"] + [f"move={p['key']}" for p in data["plan"][:1] if p["key"]]:
                 page = browser.new_page(viewport={"width": 390, "height": 844}, locale="en-GB")
                 errors = []
                 page.on("pageerror", lambda e: errors.append(str(e)))
@@ -319,6 +330,13 @@ def test_every_dashboard_tab_draws_on_a_phone():
                 if tab == "today":
                     assert page.locator("polyline.forecast").count() == 2
                     assert "forecast: 209-197 at the end" in page.locator("main").inner_text()
+                if tab == "season":  # every week left: a row each, the playoffs under their own header
+                    assert page.locator(".sea-row").count() == len(data["season"]["rows"])
+                    assert page.locator(".sea-po").count() == (1 if any(r["playoff"] for r in data["season"]["rows"]) else 0)
+                    po = [r for r in data["season"]["rows"] if r.get("opponents")]
+                    if po:  # every team I could meet in the first playoff week, likeliest first
+                        rows = page.locator(".po-row:not(.po-h) .po-team").all_inner_texts()
+                        assert rows == [o["team"] for o in po[0]["opponents"]]
                 if tab == "schedule":  # league-wide streaming: the next 14 days, under a header per week
                     card = page.locator("section.card", has_text="League-wide streaming")
                     days = [d for d in data["streaming"]["days"] if d["date"] >= data["date"]][:14]

@@ -511,3 +511,49 @@ def player_view(p: RosterPlayer, ctx, lines: dict, starters: dict, schedule: dic
                 "durability": _r(dur, 3), "kept": _r(matchup.durability(ctx, p, proj.xfp), 3),
                 "replacement": _r(repl, 3)})
     return out
+
+
+SEASON_CONTENDERS = 7  # playoff weeks: my odds against the strongest other teams, averaged (a judgment call)
+
+
+def rest_of_season_view(entries: list[dict]) -> dict:
+    """The dashboard's Season tab: every week left, my roster as it is against
+    that week's opponent's (no moves either side). `entries`, one a week:
+    {"week", "opponent", "win" (P(win)), "me": TeamWeek, "them": TeamWeek,
+    "days", "live"}; a playoff week has no opponent: then "them" and "win" are
+    lists over "rivals" (every team I could meet, with "odds" of meeting each
+    given I play that round, and "playing", the odds I do; else the
+    SEASON_CONTENDERS strongest, evenly). Its row is the odds-weighted average,
+    and its "opponents" each rival, likeliest first.
+    Games are lineup games (a 13th player's game on a full night counts zero);
+    the live week's are those left. Plus the regular season's expected wins
+    and the weeks I'm favored in (over 50.5%: a coin flip isn't favored)."""
+    rows = []
+    for e in entries:
+        them = e["them"] if isinstance(e["them"], list) else [e["them"]]
+        wins = e["win"] if isinstance(e["win"], list) else [e["win"]]
+        if not them or len(wins) != len(them):
+            continue
+        odds = e.get("odds") or [1 / len(them)] * len(them)
+        total = sum(odds) or 1.0
+        weight = [o / total for o in odds]
+        avg = lambda xs: sum(w * x for w, x in zip(weight, xs))
+        row = {"week": e["week"], "opponent": e["opponent"], "playoff": e["week"] in PLAYOFF_WEEKS,
+               "live": bool(e.get("live")), "days": e["days"], "win": round(avg(wins), 4),
+               "points": [round(e["me"].expected, 1), round(avg([t.expected for t in them]), 1)],
+               "games": [e["me"].player_games, round(avg([t.player_games for t in them]), 1)],
+               "goalie_starts": [round(e["me"].goalie_starts_left, 1),
+                                 round(avg([t.goalie_starts_left for t in them]), 1)]}
+        if e.get("rivals"):
+            row["weighted"] = bool(e.get("odds"))
+            row["playing"] = round(e["playing"], 4) if e.get("playing") is not None else None
+            row["opponents"] = sorted(({"team": name, "p": round(w, 4), "win": round(p, 4),
+                                        "points": [round(e["me"].expected, 1), round(t.expected, 1)],
+                                        "games": [e["me"].player_games, t.player_games]}
+                                       for name, w, p, t in zip(e["rivals"], weight, wins, them)),
+                                      key=lambda o: (-o["p"], o["team"]))
+        rows.append(row)
+    regular = [r for r in rows if not r["playoff"]]
+    return {"rows": rows, "expected_wins": round(sum(r["win"] for r in regular), 2),
+            "favored": sum(r["win"] > 0.505 for r in regular), "coin_flips": sum(abs(r["win"] - 0.5) <= 0.005 for r in regular),
+            "regular_weeks": len(regular), "contenders": SEASON_CONTENDERS}

@@ -331,3 +331,31 @@ def test_playoff_view_counts_each_teams_games_and_off_nights_by_playoff_week_wit
     assert [t["team"] for t in view["teams"]][1:3] == ["BOS", "WPG"]  # 2 games and 1 off-night each: by name
     assert "TOR" not in {t["team"] for t in view["teams"]}
     assert report.playoff_view({}, mine)["teams"] == []
+
+
+def test_rest_of_season_view_lists_every_week_left_and_averages_the_playoff_contenders():
+    from types import SimpleNamespace as NS
+    team = lambda pts, games, g: NS(expected=pts, player_games=games, goalie_starts_left=g)
+    entries = [{"week": 12, "opponent": "Gwp", "win": 0.9, "me": team(250, 16, 2), "them": team(210, 14, 1.5),
+                "days": 7, "live": True},
+               {"week": 16, "opponent": "Bahelin Boys", "win": 0.4996, "me": team(224, 42, 5), "them": team(224, 43, 4.7),
+                "days": 7},
+               {"week": 24, "opponent": None, "win": [0.7, 0.5], "me": team(260, 50, 6),
+                "them": [team(240, 48, 4), team(250, 51, 3)], "days": 7, "rivals": ["Randy", "Vantaa"]},
+               {"week": 25, "opponent": None, "win": [0.8, 0.4], "me": team(250, 46, 5),
+                "them": [team(220, 44, 4), team(260, 50, 4)], "days": 7, "rivals": ["Pastasauce", "Randy"],
+                "odds": [0.25, 0.75], "playing": 0.4}]
+    view = report.rest_of_season_view(entries)
+    assert [r["week"] for r in view["rows"]] == [12, 16, 24, 25]
+    assert view["rows"][0]["live"] and view["rows"][0]["games"] == [16, 14]
+    po = view["rows"][2]
+    assert po["playoff"] and po["opponent"] is None and po["win"] == 0.6
+    assert po["games"] == [50, 49.5] and po["points"] == [260, 245] and not po["weighted"]
+    # Every team I could meet, likeliest first, the row their odds-weighted average.
+    final = view["rows"][3]
+    assert final["weighted"] and final["playing"] == 0.4
+    assert [o["team"] for o in final["opponents"]] == ["Randy", "Pastasauce"]
+    assert final["opponents"][0] == {"team": "Randy", "p": 0.75, "win": 0.4, "points": [250, 260], "games": [46, 50]}
+    assert final["win"] == 0.5 and final["games"] == [46, 48.5]
+    # The regular season alone: 0.9 + 0.4996; a coin flip isn't a week I'm favored in.
+    assert view["expected_wins"] == 1.4 and view["favored"] == 1 and view["coin_flips"] == 1 and view["regular_weeks"] == 2
