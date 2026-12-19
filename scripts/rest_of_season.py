@@ -33,7 +33,7 @@ def main() -> None:
     view = weekly.rest_of_season(state, players, league, week, wk)
     print(f"{'Wk':>3} {'Opponent':<24} {'Win':>5} {'Pts':>13} {'Games':>11}")
     for r in view["rows"]:
-        opp = r["opponent"] or f"top {view['contenders']} (avg)"
+        opp = r["opponent"] or ("playoffs (weighted)" if r.get("weighted") else f"top {view['contenders']} (avg)")
         print(f"{r['week']:>3} {opp:<24} {r['win']:>5.0%} {r['points'][0]:>6.0f}-{r['points'][1]:<6.0f} "
               f"{r['games'][0]:>5}-{r['games'][1]:<5g}")
     print(f"Expected wins, regular season: {view['expected_wins']:.1f} of {view['regular_weeks']}; "

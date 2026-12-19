@@ -1017,7 +1017,7 @@ function seasonCard() {
     const who = el("div", { class: "sea-wk" });
     who.append(el("b", {}, `Wk ${r.week}` + (r.live ? " · now" : "") + (r.days > 7 ? " · 2 wks" : "")),
                el("span", {}, r.opponent || (r.opponents && r.opponents.length
-                 ? `likeliest ${shortTeam(r.opponents[0].team)} ${pct(r.opponents[0].p)}` : "a top team")));
+                 ? `${shortTeam(r.opponents[0].team)} ${pct(r.opponents[0].p)}, ${r.opponents.length - 1} more` : "a top team")));
     const win = el("div", { class: "sea-win" }), p = r.win * 100;
     const bar = el("i", { class: p >= 50 ? "up" : "down" });
     bar.style.left = `${Math.min(p, 50)}%`;
@@ -1089,7 +1089,7 @@ function seasonNumbers() {
   const card = el("section", { class: "card" });
   card.append(el("h2", {}, "The numbers"));
   const wrap = el("div", { class: "scroll" }), t = el("table", { class: "kv sea-t" });
-  const head = el("tr"), cols = ["Wk", "Opponent", "Win", "Points", "Games", "G starts"];
+  const head = el("tr"), cols = ["Wk", "Opponent", "Win", "Points", "Games", "G st."];
   cols.forEach(h => head.append(el("th", {}, h)));
   t.append(head);
   s.rows.forEach(r => {

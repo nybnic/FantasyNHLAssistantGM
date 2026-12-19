@@ -41,10 +41,12 @@ inputs -> **Board** -> rule -> views. Direction and history: `docs/plan-2026-10-
    every move with its status (plan / passes / fails) and why. `explain_week` prints it.
 6. **Views**: `bot/messages.py` (the plan in 4-6 lines; a card per move on its day,
    once; a screenshot gets the score or the change), `site/data.json` + `site/index.html`
-   (the dashboard, night style, five tabs: Today = the odds, the plan, the race, why the win %, the nights, the weeks
+   (the dashboard, night style, six tabs: Today = the odds, the plan, the race, why the win %, the nights, the weeks
    ahead; Matchup = player by player, points by stat; Moves = the top moves, every move, the budget; Schedule = my
    lineup night by night for this week and the next two, with the plan or as is, then every team's games, then the
-   playoff schedule (weeks 24-26, games and off-nights per team, `report.playoff_view`); Watch =
+   playoff schedule (weeks 24-26, games and off-nights per team, `report.playoff_view`); Season = every week
+   left with current rosters (win %, lineup games both sides), and each playoff week's possible opponents with the
+   odds of meeting them (`season.playoff_opponents`), `weekly.rest_of_season`; Watch =
    the breakout watch; a tap-open sheet per player and per move; the Board's `teams`/`players` from `engine/report.py`),
    its `?card` view screenshotted for Telegram (`notify/snapshot.py`; `?card=move&key=` is each move's card,
    sent with its Done/Taken/Skip and a "Why?" link to its sheet, `#move=KEY`; `?card=result` is Monday's).
@@ -109,6 +111,7 @@ python -m scripts.render_slides --png data/charts/slides   # docs/model-overview
 python docs/video/render.py                     # the explainer video -> data/charts/video.mp4 (~17 min; --stills 12,70 to check a change)
 python -m scripts.snapshots                     # every card and dashboard tab at a phone's width -> data/charts/snapshots/
 python -m scripts.make_icons                    # the dashboard's home-screen icons (site/icon-*.png)
+python -m scripts.rest_of_season                # every week left, current rosters: win %, games, playoff opponents (--json)
 ```
 A dry run writes `data/charts/` (the charts, `board.json`, `data.json` and a copy of the
 dashboard). Preview it: `python -m http.server 8765 --directory data/charts` (the

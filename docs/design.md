@@ -82,7 +82,7 @@ Team colours (`TEAM_COLORS`) are dark enough for white initials.
 - Fallbacks: no browser, or the move not in the data: the matplotlib chart / the text alone.
 
 ## The dashboard
-- Five tabs in a bar at the bottom, remembered and linkable (`#today` ... `#watch`):
+- Six tabs in a bar at the bottom, remembered and linkable (`#today` ... `#watch`):
   **Today** (ring and scores, the plan, the race, why the win %, the nights, the weeks),
   **Matchup** (player by player with faces, a bar and dots; points by stat you-vs-them),
   **Moves** (top 8 as bars by when they pay vs the price; every move; the budget as 36 tokens),
@@ -91,6 +91,9 @@ Team colours (`TEAM_COLORS`) are dark enough for white initials.
   the next 14 days whichever week is picked, a header per week (its opponent), each week's count, then the total;
   then the playoff schedule, weeks 24-26: every team's games and off-night games by week, most first, my
   players named under their team, a team tapped for its nights, all teams or my players' teams),
+  **Season** (every week left with both rosters as they are: a win bar either side of 50% and lineup games
+  me vs them; then the playoff opponents, a week at a time: every team I could meet, the odds of meeting
+  them, my win % and games against each; then the numbers),
   **Watch** (the breakout watch).
 - **"With plan / As is"** switches everything it touches: each player's nights (`plan_cells`), drops
   ending on their day, adds starting on theirs, the sums, and each week's odds (`win_plan`).
