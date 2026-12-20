@@ -304,7 +304,7 @@
     }
   },
   "daily_plan": "2026-12-17",
-  "dfo_archived": "2026-12-19",
+  "dfo_archived": "2026-12-20",
   "goalie_news": {
     "date": "2026-12-18",
     "starters": {
@@ -790,7 +790,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-20T09:31+00:00",
+    "at": "2026-12-20T12:31+00:00",
     "moves": [],
     "week": 12
   },
@@ -1225,6 +1225,7 @@
       "8480873:promoted": "2026-12-11",
       "8480878:promoted": "2026-11-06",
       "8480891:promoted": "2026-12-10",
+      "8480980:ice time": "2026-12-20",
       "8480995:promoted": "2026-11-27",
       "8481013:promoted": "2026-12-15",
       "8481024:promoted": "2026-10-31",
@@ -1367,6 +1368,7 @@
       "8483464:promoted": "2026-11-27",
       "8483468:promoted": "2026-12-14",
       "8483476:promoted": "2026-12-08",
+      "8483485:ice time": "2026-12-20",
       "8483487:promoted": "2026-12-20",
       "8483489:ice time": "2026-12-02",
       "8483489:promoted": "2026-12-17",
@@ -1392,6 +1394,7 @@
       "8483679:promoted": "2026-11-17",
       "8483686:ice time": "2026-11-26",
       "8483690:promoted": "2026-12-08",
+      "8483710:goalie": "2026-12-20",
       "8483731:promoted": "2026-10-22",
       "8483752:promoted": "2026-12-05",
       "8483771:ice time": "2026-12-16",
@@ -2436,12 +2439,6 @@
         ],
         "since": {}
       },
-      "8478173": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
-      },
       "8478233": {
         "groups": [
           "f4",
@@ -2905,11 +2902,9 @@
       },
       "8480188": {
         "groups": [
-          "f2"
+          "f4"
         ],
-        "since": {
-          "f2": "2026-12-08"
-        }
+        "since": {}
       },
       "8480220": {
         "groups": [
@@ -3281,6 +3276,14 @@
         ],
         "since": {
           "d1": "2026-12-03"
+        }
+      },
+      "8481577": {
+        "groups": [
+          "f2"
+        ],
+        "since": {
+          "f2": null
         }
       },
       "8481580": {
@@ -6957,6 +6960,51 @@
         "value": -0.0756,
         "verdict": "-8 win-pts against the 9.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the top D pair, and it has held for 1 days."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8483710,
+        "kinds": [
+          "goalie"
+        ],
+        "name": "Dennis Hildeby",
+        "positions": "G",
+        "price": 0.0907,
+        "sent": true,
+        "team": "TBL",
+        "value": -0.075,
+        "verdict": "-7 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "He has started 3 of his team's last 10. Expected to start 51% of the games ahead, against 30% projected before the season."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8483485,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Denton Mateychuk",
+        "positions": "D",
+        "price": 0.0907,
+        "sent": true,
+        "team": "CBJ",
+        "value": -0.045,
+        "verdict": "-4 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "Ice time 22:49 a game in his last 3, up from 16:04. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8480980,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Connor Dewar",
+        "positions": "C/LW",
+        "price": 0.0907,
+        "sent": true,
+        "team": "PIT",
+        "value": -0.1254,
+        "verdict": "-13 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "Ice time 16:01 a game in his last 3, up from 12:55. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
