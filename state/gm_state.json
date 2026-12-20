@@ -809,7 +809,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-20T18:01+00:00",
+    "at": "2026-12-20T18:22+00:00",
     "moves": [
       {
         "add": {
@@ -824,15 +824,10 @@
           "id": 8481519,
           "name": "Spencer Knight"
         },
-        "if_starts": {
-          "goalie": "Nico Daws",
-          "other": "Stuart Skinner",
-          "team": "WPG"
-        },
         "key": "8482076:8481519",
         "message_id": 1782,
         "rec_id": "add-2026-12-20-1801-8482076",
-        "value": 0.1083,
+        "value": 0.1024,
         "when": "2026-12-20",
         "why": "now"
       }
@@ -1036,7 +1031,7 @@
       "8473512:promoted": "2026-11-05",
       "8473533:promoted": "2026-12-06",
       "8473986:promoted": "2026-12-09",
-      "8473994:promoted": "2026-11-16",
+      "8473994:promoted": "2026-12-20",
       "8474013:ice time": "2026-11-30",
       "8474013:promoted": "2026-11-02",
       "8474141:promoted": "2026-11-18",
@@ -1156,6 +1151,7 @@
       "8477953:promoted": "2026-12-09",
       "8477955:promoted": "2026-12-19",
       "8477964:promoted": "2026-11-04",
+      "8477968:goalie": "2026-12-20",
       "8477971:ice time": "2026-11-03",
       "8477987:promoted": "2026-12-11",
       "8477989:promoted": "2026-12-19",
@@ -1570,10 +1566,13 @@
       },
       "8473994": {
         "groups": [
-          "f3",
-          "pp2"
+          "f1",
+          "pp1"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-20",
+          "pp1": "2026-12-20"
+        }
       },
       "8474013": {
         "groups": [
@@ -1584,7 +1583,7 @@
       },
       "8474102": {
         "groups": [
-          "f4",
+          "f3",
           "pp2"
         ],
         "since": {}
@@ -2435,11 +2434,11 @@
       },
       "8477989": {
         "groups": [
-          "f2",
+          "f1",
           "pk2"
         ],
         "since": {
-          "f2": "2026-12-13"
+          "f1": "2026-12-20"
         }
       },
       "8478013": {
@@ -2468,11 +2467,15 @@
       },
       "8478047": {
         "groups": [
-          "f1"
+          "f4"
         ],
-        "since": {
-          "f1": "2026-12-16"
-        }
+        "since": {}
+      },
+      "8478057": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
       },
       "8478109": {
         "groups": [
@@ -2621,6 +2624,12 @@
         "groups": [
           "f3",
           "pk2"
+        ],
+        "since": {}
+      },
+      "8478569": {
+        "groups": [
+          "f4"
         ],
         "since": {}
       },
@@ -2802,12 +2811,6 @@
         ],
         "since": {}
       },
-      "8479772": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
-      },
       "8479941": {
         "groups": [
           "f4"
@@ -2856,10 +2859,12 @@
       },
       "8479999": {
         "groups": [
-          "f3",
+          "f1",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-20"
+        }
       },
       "8480003": {
         "groups": [
@@ -2959,12 +2964,12 @@
       },
       "8480220": {
         "groups": [
-          "f1",
+          "f2",
           "pk1",
           "pp2"
         ],
         "since": {
-          "f1": "2026-12-10"
+          "f2": "2026-12-20"
         }
       },
       "8480281": {
@@ -3249,11 +3254,11 @@
       },
       "8481533": {
         "groups": [
-          "f2",
+          "f1",
           "pp1"
         ],
         "since": {
-          "f2": "2026-12-13",
+          "f1": "2026-12-20",
           "pp1": null
         }
       },
@@ -3610,12 +3615,10 @@
       },
       "8482177": {
         "groups": [
-          "f1",
+          "f3",
           "pk2"
         ],
-        "since": {
-          "f1": "2026-12-18"
-        }
+        "since": {}
       },
       "8482178": {
         "groups": [
@@ -4032,7 +4035,7 @@
       },
       "8483505": {
         "groups": [
-          "f4",
+          "f3",
           "pp2"
         ],
         "since": {}
@@ -4127,7 +4130,8 @@
       },
       "8483787": {
         "groups": [
-          "f3"
+          "f3",
+          "pp2"
         ],
         "since": {}
       },
@@ -4146,7 +4150,7 @@
       },
       "8483930": {
         "groups": [
-          "f3"
+          "f4"
         ],
         "since": {}
       },
@@ -4275,11 +4279,11 @@
       },
       "8484387": {
         "groups": [
-          "f1",
+          "f2",
           "pp1"
         ],
         "since": {
-          "f1": "2026-12-10",
+          "f2": "2026-12-20",
           "pp1": null
         }
       },
@@ -4363,7 +4367,8 @@
       "8484938": {
         "groups": [
           "f2",
-          "pk1"
+          "pk1",
+          "pp2"
         ],
         "since": {
           "f2": "2026-12-13"
@@ -4430,10 +4435,11 @@
       },
       "8485406": {
         "groups": [
-          "f4",
+          "f2",
           "pp1"
         ],
         "since": {
+          "f2": "2026-12-20",
           "pp1": "2026-12-17"
         }
       },
@@ -7088,6 +7094,36 @@
         "value": -0.1641,
         "verdict": "-16 win-pts against the 9.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8477968,
+        "kinds": [
+          "goalie"
+        ],
+        "name": "Alex Nedeljkovic",
+        "positions": "G",
+        "price": 0.0907,
+        "sent": true,
+        "team": "SJS",
+        "value": -0.0407,
+        "verdict": "-4 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "His starter Yaroslav Askarov out (ir). Expected to start 49% of the games ahead, against 41% projected before the season."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8473994,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Jamie Benn",
+        "positions": "C/LW/RW",
+        "price": 0.0907,
+        "sent": false,
+        "team": "DAL",
+        "value": -0.0126,
+        "verdict": "-1 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first line and the first power play."
       }
     ]
   },
