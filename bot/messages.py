@@ -524,6 +524,12 @@ def trade_market_text(m: dict, date: dt.date) -> str:
             out.append("   " + "; ".join(why) + ".")
         if t.get("my_adds"):
             out.append(f"   Then add {_esc(', '.join(t['my_adds']))}.")
+    if m.get("playoff_swaps"):
+        out.append("🗓️ <b>Playoff schedule</b> (weeks 24-26), about equal value now:")
+        for s in m["playoff_swaps"]:
+            out.append(f"   ➖ {_esc(s['give'])} ({s['give_games']} games) ➕ {_esc(s['get'])} ({s['get_games']}), "
+                       f"{_esc(s['partner'])}: {s['me']:+.1f} a week now, {s['me_playoffs']:+.1f} a week in the playoffs, "
+                       f"{100 * s['pool']:+.1f} pts of the pool.")
     if m["sell_high"]:
         out.append("📈 Sell high: " + "; ".join(_market_player(p) for p in m["sell_high"]) + ".")
     if m["buy_low"]:

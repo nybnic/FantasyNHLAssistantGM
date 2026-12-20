@@ -49,6 +49,8 @@ HELP = (
     "counted so until his team plays (/healthy Name to undo)\n"
     "/trade - trades worth proposing. /trade Knight for Bouchard - what one trade does to you and to them "
     "(several players: Knight, Tuch for Makar)\n"
+    "/market - the trade market now: trades worth proposing, playoff-schedule swaps, sell high and buy low "
+    "(also sent Tuesdays until the deadline)\n"
     "Tap Done on a recommendation once you've made it in Yahoo (on an add: Other drop if you dropped "
     "someone else), or Skip."
 )
@@ -194,6 +196,8 @@ def process_updates(settings: Settings, state: dict, players: list, league: dict
                 opp_command(rest.strip(), body, state, league, outbox)
             elif command == "/trade":
                 state["trade_request"] = (rest + "\n" + body).strip()
+            elif command == "/market":
+                state["market_request"] = True
             elif command == "/taken":
                 taken_command(rest + "\n" + body, league, outbox)
             elif command == "/notmine":

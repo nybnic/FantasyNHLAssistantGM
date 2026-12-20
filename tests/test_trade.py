@@ -287,3 +287,14 @@ def test_the_market_is_plain_data_with_trades_and_both_lists():
     assert m["trades"][0]["get"][0]["pace"] == pytest.approx(2.0) and m["trades"][0]["me"] > 0
     import json
     json.dumps(m)  # kept in the ledger
+
+
+def test_a_playoff_swap_trades_a_light_playoff_schedule_for_a_heavy_one_at_equal_value():
+    mine, theirs = _full("BOS", 100, 3), _full("NYR", 300, 3)
+    regular = {MON: [_game(MON, "BOS", "NYR")], WED: [_game(WED, "BOS", "NYR")]}
+    days = [MON + dt.timedelta(days=i) for i in range(1, 6)]
+    playoffs = {d: [_game(d, "NYR", "PHI")] for d in days} | {MON: [_game(MON, "BOS", "NYR")]}
+    swaps = trade.playoff_swaps(mine, {"Them": theirs}, [], FakeContext(), regular, playoffs, {}, {})
+    assert swaps and swaps[0]["get_team"] == "NYR" and swaps[0]["get_games"] - swaps[0]["give_games"] == 5
+    assert swaps[0]["me"] == pytest.approx(0) and swaps[0]["me_playoffs"] > 0  # even now, more in the playoffs
+    assert trade.playoff_swaps(mine, {"Them": theirs}, [], FakeContext(), regular, regular, {}, {}) == []  # no edge

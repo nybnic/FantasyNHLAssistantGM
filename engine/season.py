@@ -127,11 +127,14 @@ def _setup(strengths, me, week, schedule, pairs):
     return names, weeks_left, fixed
 
 
-def _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed, fixed=None):
+def _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed, fixed=None,
+            boost: tuple[float, tuple[float, ...]] | None = None):
     """(made the playoffs, won the title, my seed (0 out), my result in each week left, whom I
     faced each playoff round, my place: 1-3, 4 out in the semifinal and third-place game,
     0 otherwise) per simulated season. The same seed gives the same seasons whatever
-    `p_win`. `fixed`: this week's other pairings (team indexes), when known."""
+    `p_win`. `fixed`: this week's other pairings (team indexes), when known. `boost`: (points a
+    week added to my mean in the regular weeks after this one, and in each playoff week), for a
+    trade's worth: the draws are the same, so the seasons are paired."""
     rng = np.random.default_rng(seed)
     index = {t: i for i, t in enumerate(names)}
     mean = np.array([strengths[t][0] for t in names])
@@ -140,8 +143,11 @@ def _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed
     pf = np.tile(np.array([float(standings.get(t, {}).get("pf", 0.0)) for t in names]), (sims, 1))
     my_won = np.zeros((sims, len(weeks_left)), dtype=bool)
     rows = np.arange(sims)
+    regular, playoff = boost or (0.0, (0.0,) * len(PLAYOFF_WEEKS))
     for k, w in enumerate(weeks_left):
         score = rng.normal(mean, sd, size=(sims, len(names)))
+        if k:
+            score[:, 0] += regular
         pf += score
         opponent = index[schedule[w - 1]]
         others = np.array([i for i in range(1, len(names)) if i != opponent])
@@ -159,23 +165,26 @@ def _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed
         wins[:, opponent] += ~won
     seeds = np.lexsort((-pf, -wins))[:, :PLAYOFF_TEAMS]  # by wins, then points for
     made = (seeds == 0).any(axis=1)
-    title, faced, place = _playoffs(seeds, mean, sd, rng)
+    title, faced, place = _playoffs(seeds, mean, sd, rng, playoff)
     return made, title, np.where(made, (seeds == 0).argmax(axis=1) + 1, 0), my_won, faced, place
 
 
-def _playoffs(seeds: np.ndarray, mean: np.ndarray, sd: np.ndarray, rng: np.random.Generator
-              ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def _playoffs(seeds: np.ndarray, mean: np.ndarray, sd: np.ndarray, rng: np.random.Generator,
+              boost: tuple[float, ...] = (0.0, 0.0, 0.0)) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Whether team 0 (me) wins the title in each simulated bracket (`seeds`:
     team indexes, best seed first), whom I face each round (sims x rounds,
     -1 where I'm not playing), and my place (1-3; 4 after losing the semifinal and
     the third-place game; 0 out earlier or not in). Reseeded: each round the best
     remaining seed plays the worst; a tie goes to the higher seed. The semifinal's
     losers play for third in the final's week (config.league.PRIZE_SHARES; drawn
-    after the final, so the title odds are as before)."""
+    after the final, so the title odds are as before). `boost`: points added to my mean each round."""
     alive = seeds.copy()  # stays in seed order: the higher seed is always on the left
     faced = np.full((len(seeds), len(PLAYOFF_WEEKS)), -1)
     semi_losers = None
+    base = mean
     for r, _ in enumerate(PLAYOFF_WEEKS):
+        mean = base.copy()
+        mean[0] += boost[r]
         half = alive.shape[1] // 2
         high, low = alive[:, :half], alive[:, ::-1][:, :half]
         faced[:, r] = np.maximum(np.where(high == 0, low, -1).max(axis=1), np.where(low == 0, high, -1).max(axis=1))
@@ -192,6 +201,29 @@ def _playoffs(seeds: np.ndarray, mean: np.ndarray, sd: np.ndarray, rng: np.rando
         in_game = (semi_losers == 0).any(axis=1)
         place = np.where(in_game, np.where(third == 0, 3, 4), place)
     return alive[:, 0] == 0, faced, place
+
+
+def prize_change(strengths: dict[str, tuple[float, float]], me: str, week: int, p_win: float,
+                 regular: float, playoff: tuple[float, ...], standings: dict[str, dict] | None = None,
+                 sims: int = SIMS, seed: int = 7, schedule: tuple[str, ...] = SCHEDULE,
+                 pairs: list | None = None) -> dict | None:
+    """What a change to my team is worth: `regular` points a week more in the regular weeks after
+    this one, `playoff` more in each playoff week (a trade's two sides), as the change in my
+    expected share of the prize pool, P(playoffs) and P(title), on the same simulated seasons."""
+    setup = _setup(strengths, me, week, schedule, pairs)
+    if setup is None:
+        return None
+    names, weeks_left, fixed = setup
+
+    def run(boost):
+        made, title, seed_, _, _, place = _season(names, strengths, standings or {}, weeks_left, schedule, p_win,
+                                                  sims, seed, fixed, boost)
+        return made, title, prize_share((seed_ == 1) & made, place)
+
+    zero = (0.0, (0.0,) * len(PLAYOFF_WEEKS))
+    (m0, t0, p0), (m1, t1, p1) = run(zero), run((regular, tuple(playoff)))
+    return {"prize": float(p1.mean() - p0.mean()), "playoffs": float(m1.mean() - m0.mean()),
+            "title": float(t1.mean() - t0.mean())}
 
 
 def playoff_opponents(strengths: dict[str, tuple[float, float]], me: str, week: int, p_win: float,

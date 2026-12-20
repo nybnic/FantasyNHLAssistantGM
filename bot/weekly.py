@@ -775,7 +775,10 @@ def all_play_view(state: dict, week: int) -> dict | None:
     """The all-play record (season.all_play) over the finished weeks whose every score
     the Standings screenshots give."""
     scores = season.weekly_scores(state.get("league_weeks", {}), state.get("results", {}), MY_TEAM)
-    return season.all_play({w: s for w, s in scores.items() if w < week}, MY_TEAM, state.get("results", {}))
+    view = season.all_play({w: s for w, s in scores.items() if w < week}, MY_TEAM, state.get("results", {}))
+    if view is not None:  # the record over every week, as the standings have it (all-play counts fewer)
+        view["season_wins"] = ((state.get("standings") or {}).get("teams", {}).get(MY_TEAM) or {}).get("w")
+    return view
 
 
 def streaming(state: dict, players: list, plan: list, week: int, wk: WeekInputs, nxt: NextWeek,

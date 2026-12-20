@@ -1134,7 +1134,8 @@ function prizeCard() {
       : a.luck < 0 ? ` ${Math.abs(a.luck).toFixed(1)} wins unlucky: the scores earned more.`
       : ` ${a.luck.toFixed(1)} wins lucky: the scores earned less.`);
     card.append(el("div", { class: "note" }, `Had you played all 15 teams each week (${a.weeks.length} weeks with every score `
-      + `known): ${a.expected_wins.toFixed(1)} wins' worth` + (a.actual_wins != null ? `, against ${a.actual_wins} won.` : ".") + luck));
+      + `known): ${a.expected_wins.toFixed(1)} wins' worth` + (a.actual_wins != null ? `, against the ${a.actual_wins} you won in those weeks`
+      + (a.season_wins != null && a.season_wins !== a.actual_wins ? ` (${a.season_wins} in all)` : "") + "." : ".") + luck));
     const wrap = el("div", { class: "scroll" }), t = el("table", { class: "kv" });
     const head = el("tr");
     ["Team", "All-play", "Share"].forEach(h => head.append(el("th", {}, h)));
@@ -1187,6 +1188,23 @@ function tradesCard() {
     xs.forEach(p => row(t, { ...p, name: p.name + (owner ? ` · ${p.owner}` : "") }, ""));
     card.append(t);
   };
+  if ((m.playoff_swaps || []).length) {
+    card.append(el("h3", {}, "Playoff schedule: about equal value now, more games in weeks 24-26"));
+    const t = el("table", { class: "kv" }), head = el("tr");
+    ["Swap", "Now", "Playoffs", "Pool"].forEach(h => head.append(el("th", {}, h)));
+    t.append(head);
+    m.playoff_swaps.forEach(s => {
+      const tr = el("tr");
+      tr.append(el("td", {}, `➖ ${s.give} (${s.give_games}) ➕ ${s.get} (${s.get_games}) · ${s.partner}`),
+                el("td", { class: "num" }, sign(s.me)), el("td", { class: "num" }, sign(s.me_playoffs)),
+                el("td", { class: "num" }, `${sign(100 * s.pool)}`));
+      t.append(tr);
+    });
+    card.append(t);
+    card.append(el("div", { class: "note" }, "Playoff games in brackets. Points a week now (next weeks) and in the playoff "
+      + "weeks, my best lineup each night; Pool: points of my expected share of the prize pool, both changes played out "
+      + "in the season odds' simulated seasons. Past seasons: a schedule edge seen at the deadline came true in full."));
+  }
   list("Sell high: scoring over what's expected from here", m.sell_high, false);
   list("Buy low: scoring under it, better than my median skater", m.buy_low, true);
   card.append(el("div", { class: "note" }, `Fantasy points a game. Points a week over the next ${m.horizon_weeks} weeks; `

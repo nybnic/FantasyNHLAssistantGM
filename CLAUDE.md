@@ -59,9 +59,9 @@ inputs -> **Board** -> rule -> views. Direction and history: `docs/plan-2026-10-
    whose teammates are hurt, a DFO promotion, an ice-time jump) gets one message with the plan's verdict
    (a promotion alone only at half the add price or more; the rest are listed on the dashboard).
 8. **The trade market** (`bot/daily.trade_market_step`, `engine/trade.market`), Tuesdays from noon until the
-   deadline (3 Mar 2027): the trades worth proposing (/trade's screen: 1+ pts a week for me, not a loss to them by how
+   deadline (3 Mar 2027), and on `/market`: the trades worth proposing (/trade's screen: 1+ pts a week for me, not a loss to them by how
    the players feel), my skaters scoring over their projection (sell high) and others' under it (buy low), each with
-   his playoff games; one message, kept in the ledger (`trade_market`) and on the Season tab.
+   his playoff games, and swaps at about equal value that get more playoff games, valued in the prize pool; one message, kept in the ledger (`trade_market`) and on the Season tab.
 
 ## Map
 | Path | What lives there |
@@ -104,6 +104,8 @@ python -m scripts.check_form                      # do early-season results coun
 python -m scripts.check_promotion --archive ../FantasyNHLAssistantGM-data   # do DFO line / PP1 promotions beat the projection? (--days 7 28)
 python -m scripts.backtest --role-jump           # after a box-score ice-time jump: the role now, a faster role, a fitted shift (--horizon)
 python -m scripts.check_variance                  # is a skater's game spread his own or 2.5 x xFP? (team-week sigma)
+python -m scripts.check_playoff_schedule          # does a playoff-schedule edge seen at the deadline come true? (past seasons)
+python -m scripts.playoff_trades                  # equal value now, more playoff games: every swap, in points and the prize pool
 python -m scripts.replay                          # 2025-26 replayed under rule variants, in wins (--leagues 8 --price 0)
 python -m scripts.sim_add_policy                  # the add price vs the old rule, simulated seasons
 python -m scripts.fit_absence                     # how fast absent players return (availability curves)

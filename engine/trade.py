@@ -587,3 +587,47 @@ def market(mine: list[RosterPlayer], others: dict[str, list[RosterPlayer]], pool
                        for r in results],
             "sell_high": listed(sell_high(mine, ctx, team)), "buy_low": listed(buy_low(others, mine, ctx)),
             "horizon_weeks": HORIZON_DAYS // 7, "playoff_games_max": max(po.values(), default=0)}
+
+
+# Playoff-schedule swaps (Nico, 2026-12-20: "consider the light playoff schedule for heavy if
+# equal value - test it"). Judgment calls for the screen only; every candidate is then valued in full.
+SWAP_VALUE = 0.4  # pts a game apart at most: "about equal value"
+SWAP_GAMES = 2  # team games in weeks 24-26, at least this many more
+SWAP_KEEP = 10  # judged in full (two projections each)
+
+
+def playoff_swaps(mine: list[RosterPlayer], others: dict[str, list[RosterPlayer]], pool: list[RosterPlayer], ctx,
+                  schedule, playoff_schedule: dict[dt.date, list], lines, rounds: dict[str, int],
+                  price: addprice.AddPrice | None = None) -> list[dict]:
+    """1-for-1 skater trades at about equal value (`SWAP_VALUE`) that get me a player whose team
+    plays `SWAP_GAMES`+ more games in the fantasy playoffs, which the other manager wouldn't see
+    as a loss (how the players feel, as `screen`) and which don't leave them short. Each is
+    valued in full twice, as /trade does: points a week over the next weeks (`schedule`) and in
+    the playoff weeks (`playoff_schedule`), both sides, best playoff gain first."""
+    everyone = [*mine, *itertools.chain.from_iterable(others.values()), *pool]
+    value = {p.id: matchup.season_value(p, ctx, lines) * ctx.durability(p.id) for p in everyone if not p.is_goalie}
+    feel = feel_rounds(everyone, rounds, ctx)
+    po = playoff_games(everyone, playoff_schedule)
+    found = []
+    for team, theirs in others.items():
+        for give in active(mine):
+            if give.is_goalie:
+                continue
+            for get in active(theirs):
+                if (get.is_goalie or _group(get) != _group(give) or abs(value[get.id] - value[give.id]) > SWAP_VALUE
+                        or po[get.id] - po[give.id] < SWAP_GAMES
+                        or perceived([give], rounds, feel) < perceived([get], rounds, feel)
+                        or _new_short(theirs, _after(theirs, [get], [give]))):
+                    continue
+                found.append(((po[get.id] - po[give.id]) * value[get.id], team, give, get))
+    found.sort(key=lambda t: -t[0])
+    out = []
+    for _, team, give, get in found[:SWAP_KEEP]:
+        reg = evaluate(mine, others[team], team, [give], [get], pool, ctx, schedule, lines, {}, rounds, price)
+        off = evaluate(mine, others[team], team, [give], [get], pool, ctx, playoff_schedule, lines, {}, rounds, price)
+        out.append({"partner": team, "give": give.name, "get": get.name, "give_team": give.team, "get_team": get.team,
+                    "give_value": round(value[give.id], 2), "get_value": round(value[get.id], 2),
+                    "give_games": po[give.id], "get_games": po[get.id],
+                    "me": round(reg.me.per_week, 1), "them": round(reg.them.per_week, 1),
+                    "me_playoffs": round(off.me.per_week, 1), "them_playoffs": round(off.them.per_week, 1)})
+    return sorted(out, key=lambda t: -t["me_playoffs"])

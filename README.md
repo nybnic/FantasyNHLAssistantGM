@@ -74,6 +74,9 @@ Every decision is scored in one currency: **expected fantasy points (xFP)**.
   with open spots filled from free agents and at least two goalies kept, plus
   both rosters' F/D/G balance. `/trade` alone suggests 3-4 trades the other
   manager could plausibly accept (takes about half a minute).
+- `/market` sends the trade market now (it also goes out Tuesdays from noon until
+  the deadline): trades worth proposing, swaps at about equal value that get more
+  fantasy-playoff games (valued in the prize pool), sell high and buy low (~2 min).
 - `/roster` in the chat shows the roster it thinks you have. If it's wrong,
   send screenshots of the Yahoo app's Team tab (scroll so every player is in
   one of them; overlap is fine), or `/myteam` and paste the page's text. It

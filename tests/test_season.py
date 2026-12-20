@@ -132,3 +132,12 @@ def test_a_win_this_week_raises_my_expected_share_of_the_pool():
     odds = season.simulate(_even(), MY_TEAM, 21, 0.5, bubble, sims=4000)
     assert odds.prize_leverage > 0.02
     assert odds.regular_season <= odds.playoffs
+
+
+def test_playoff_points_are_worth_part_of_the_pool_and_nothing_to_the_playoff_odds():
+    plain = season.prize_change(_even(), MY_TEAM, 10, 0.5, 0.0, (0.0, 0.0, 0.0), sims=4000)
+    assert plain == {"prize": 0.0, "playoffs": 0.0, "title": 0.0}
+    po = season.prize_change(_even(), MY_TEAM, 10, 0.5, 0.0, (10.0, 10.0, 10.0), sims=4000)
+    assert po["playoffs"] == 0.0 and po["title"] > 0.02 and po["prize"] > 0.01
+    reg = season.prize_change(_even(), MY_TEAM, 10, 0.5, 10.0, (0.0, 0.0, 0.0), sims=4000)
+    assert reg["playoffs"] > 0.05 and reg["prize"] > 0

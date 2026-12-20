@@ -9,7 +9,7 @@ import logging
 
 from clients import dfo_lines, goalie_client, health, nhl_client
 from config.league import (MY_TEAM, PLAYOFF_WEEKS, TRADE_DEADLINE)
-from engine import addprice, briefing, ir, trade
+from engine import addprice, briefing, ir, season, trade
 from league import draft, positions, teams, weeks
 from league import roster as roster_mod
 from model import context
@@ -174,17 +174,25 @@ def trade_market_step(state: dict, players: list, league: dict, now: dt.datetime
                       build_context=context.build, force: bool = False) -> None:
     """The week's trade market (engine/trade.market): the trades worth proposing, who to sell
     high and buy low, each with his playoff games. Sent once a week (`market_due`), kept in
-    the ledger (state["trade_market"]: the latest for the dashboard, every suggestion in `log`)."""
-    if not (force or market_due(state, now)):
-        return
+    the ledger (state["trade_market"]: the latest for the dashboard, every suggestion in `log`).
+    /market (`state["market_request"]`) sends it now; Tuesday's then waits for next week."""
+    requested, state["market_request"] = state.get("market_request", False), False
     date = now.astimezone(NHL_TIME).date()
+    if requested and date > TRADE_DEADLINE:
+        outbox.send(f"The trade deadline was {TRADE_DEADLINE:%d %b}.")
+        return
+    if not (force or requested or market_due(state, now)):
+        return
     week = weeks.week_of(date)
     others = {t: teams.players(league, t) for t in league["teams"] if t != MY_TEAM}
     schedule = {d: nhl_client.games_on(d) for d in trade.horizon(date) if weeks.week_of(d)}
     playoffs = {d: nhl_client.games_on(d) for w in PLAYOFF_WEEKS for d in weeks.days(w)}
     lines = common.team_lines(nhl_client.current_teams(), state, date)
     pool, ctx = free_agents(players, league), build_context(date)
-    m = trade.market(players, others, pool, ctx, schedule, lines, draft.rounds(), add_price(), playoffs, MY_TEAM)
+    rounds, price = draft.rounds(), add_price()
+    m = trade.market(players, others, pool, ctx, schedule, lines, rounds, price, playoffs, MY_TEAM)
+    m["playoff_swaps"] = _safe(playoff_swaps, state, players, others, pool, ctx, schedule, playoffs, lines,
+                               rounds, price, week) or []
     m |= {"week": week, "at": now.isoformat(timespec="minutes"), "deadline": TRADE_DEADLINE.isoformat(),
           "rosters_through": (through := teams.moves_through(league)) and through.isoformat()}
     entry = state.setdefault("trade_market", {})
@@ -193,6 +201,33 @@ def trade_market_step(state: dict, players: list, league: dict, now: dt.datetime
                                         "give": [p["name"] for p in t["give"]], "get": [p["name"] for p in t["get"]],
                                         "me": t["me"], "them": t["them"]} for t in m["trades"])
     outbox.send(messages.trade_market_text(m, date), html=True)
+
+
+# A playoff swap is listed when it adds this much to my expected share of the prize pool (a judgment
+# call: 0.5 pts of the pool, a sixth of what winning this week adds on 20 Dec).
+SWAP_MIN_POOL = 0.005
+SWAP_LIST = 3
+
+
+def playoff_swaps(state: dict, players: list, others: dict, pool: list, ctx, schedule, playoffs, lines, rounds,
+                  price, week: int) -> list[dict]:
+    """Equal value now, more games in the fantasy playoffs (`trade.playoff_swaps`), each read in the
+    prize pool (`season.prize_change`: the next weeks' change every regular week left, the playoff
+    change each playoff week) with the latest plan run's strengths (the Board) and the standings.
+    Tested: a schedule edge seen at the deadline comes true in full (`scripts/check_playoff_schedule.py`)."""
+    strengths = (((board.load() or {}).get("header") or {}).get("season") or {}).get("strengths")
+    if not strengths:
+        return []
+    strengths = {t: tuple(v) for t, v in strengths.items()}
+    standings = (state.get("standings") or {}).get("teams")
+    out = []
+    for s in trade.playoff_swaps(players, others, pool, ctx, schedule, playoffs, lines, rounds, price):
+        worth = season.prize_change(strengths, MY_TEAM, week, 0.5, s["me"], (s["me_playoffs"],) * len(PLAYOFF_WEEKS),
+                                    standings)
+        if worth and worth["prize"] >= SWAP_MIN_POOL:
+            out.append(s | {"pool": round(worth["prize"], 4), "title": round(worth["title"], 4),
+                            "playoffs": round(worth["playoffs"], 4)})
+    return sorted(out, key=lambda s: -s["pool"])[:SWAP_LIST]
 
 
 def alert_health(state: dict, outbox: Outbox, now: dt.datetime) -> None:
