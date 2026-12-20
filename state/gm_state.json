@@ -473,6 +473,24 @@
       "message_id": 1719,
       "type": "add"
     },
+    "add-2026-12-20-1801-8482076": {
+      "add": {
+        "id": 8482076,
+        "name": "Nico Daws",
+        "positions": [
+          "G"
+        ],
+        "slot": null,
+        "team": "WPG"
+      },
+      "add_slot": null,
+      "date": "2026-12-20",
+      "drop": 8481519,
+      "drop_name": "Spencer Knight",
+      "ir": {},
+      "message_id": 1782,
+      "type": "add"
+    },
     "lineup-2026-12-06-1731": {
       "assignment": {
         "8474564": "RW",
@@ -791,8 +809,34 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-20T16:01+00:00",
-    "moves": [],
+    "at": "2026-12-20T18:01+00:00",
+    "moves": [
+      {
+        "add": {
+          "id": 8482076,
+          "name": "Nico Daws",
+          "positions": [
+            "G"
+          ],
+          "team": "WPG"
+        },
+        "drop": {
+          "id": 8481519,
+          "name": "Spencer Knight"
+        },
+        "if_starts": {
+          "goalie": "Nico Daws",
+          "other": "Stuart Skinner",
+          "team": "WPG"
+        },
+        "key": "8482076:8481519",
+        "message_id": 1782,
+        "rec_id": "add-2026-12-20-1801-8482076",
+        "value": 0.1083,
+        "when": "2026-12-20",
+        "why": "now"
+      }
+    ],
     "week": 12
   },
   "plan_check": false,
@@ -979,7 +1023,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785175,
+  "telegram_offset": 929785176,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -7064,7 +7108,7 @@
       "sent": "2026-12-07T09:06+00:00"
     },
     "12": {
-      "midweek": "2026-12-20T14:27+00:00",
+      "midweek": "2026-12-20T18:01+00:00",
       "sent": "2026-12-14T09:00+00:00"
     },
     "2": {
