@@ -791,7 +791,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-20T14:27+00:00",
+    "at": "2026-12-20T16:01+00:00",
     "moves": [],
     "week": 12
   },
@@ -1354,6 +1354,7 @@
       "8482858:promoted": "2026-12-12",
       "8482874:ice time": "2026-12-19",
       "8482877:promoted": "2026-12-04",
+      "8482896:promoted": "2026-12-20",
       "8482929:ice time": "2026-11-28",
       "8482964:ice time": "2026-12-01",
       "8482993:promoted": "2026-11-23",
@@ -1694,16 +1695,6 @@
         ],
         "since": {
           "f2": "2026-11-12"
-        }
-      },
-      "8475722": {
-        "groups": [
-          "f2",
-          "ir",
-          "pp2"
-        ],
-        "since": {
-          "f2": "2026-12-07"
         }
       },
       "8475726": {
@@ -2762,6 +2753,12 @@
         ],
         "since": {}
       },
+      "8479941": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
+      },
       "8479977": {
         "groups": [
           "f4",
@@ -3163,7 +3160,8 @@
       },
       "8481522": {
         "groups": [
-          "f3"
+          "f3",
+          "pp2"
         ],
         "since": {}
       },
@@ -3789,10 +3787,12 @@
       },
       "8482896": {
         "groups": [
-          "f4",
+          "f2",
           "pk1"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-20"
+        }
       },
       "8482964": {
         "groups": [
@@ -7010,6 +7010,21 @@
         "value": -0.1458,
         "verdict": "-15 win-pts against the 9.1 an add costs: not yet worth one.",
         "why": "Ice time 14:06 a game in his last 3, up from 10:56. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8482896,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Tyson Kozak",
+        "positions": "C",
+        "price": 0.0907,
+        "sent": false,
+        "team": "BUF",
+        "value": -0.1641,
+        "verdict": "-16 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
       }
     ]
   },
