@@ -59,7 +59,7 @@ inputs -> **Board** -> rule -> views. Direction and history: `docs/plan-2026-10-
    whose teammates are hurt, a DFO promotion, an ice-time jump) gets one message with the plan's verdict
    (a promotion alone only at half the add price or more; the rest are listed on the dashboard).
 8. **The trade market** (`bot/daily.trade_market_step`, `engine/trade.market`), Tuesdays from noon until the
-   deadline (3 Mar 2027): the trades worth proposing (/trade's screen: 1+ pts a week for me, not a loss to them by how
+   deadline (3 Mar 2027), and on `/market`: the trades worth proposing (/trade's screen: 1+ pts a week for me, not a loss to them by how
    the players feel), my skaters scoring over their projection (sell high) and others' under it (buy low), each with
    his playoff games, and swaps at about equal value that get more playoff games, valued in the prize pool; one message, kept in the ledger (`trade_market`) and on the Season tab.
 

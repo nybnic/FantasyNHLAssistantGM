@@ -280,6 +280,13 @@ def test_the_daily_plan_goes_out_in_the_half_hour_before_yahoos_day_turns(monkey
     assert "midweek" in state["weeks"]["5"]  # noon's mid-week plan has gone out with it
 
 
+def test_market_command_asks_for_the_trade_market_on_this_run(monkeypatch, tmp_path):
+    message = {"update_id": 9, "message": {"chat": {"id": 42}, "text": "/market"}}
+    settings, state, players, sent, _ = _setup(monkeypatch, tmp_path, [message])
+    ingest.process_updates(settings, state, players, {"teams": {}, "taken": []}, common.Outbox(settings))
+    assert state["market_request"] is True and sent == []
+
+
 def test_trade_command_is_judged_later_in_the_run(monkeypatch, tmp_path):
     message = {"update_id": 9, "message": {"chat": {"id": 42}, "text": "/trade B for Nobody"}}
     settings, state, players, sent, _ = _setup(monkeypatch, tmp_path, [message])
@@ -2062,9 +2069,19 @@ def test_the_trade_market_step_keeps_plain_json_and_sends_once(monkeypatch):
     for minutes in (0, 30):
         daily.trade_market_step(state, [], league, tue + dt.timedelta(minutes=minutes), _Outbox(), lambda d: None)
     assert len(sent) == 1 and "A</b>  ➕ <b>B" in sent[0]
+    sun = dt.datetime(2026, 12, 27, 18, tzinfo=utc)
+    daily.trade_market_step(state, [], league, sun, _Outbox(), lambda d: None)
+    assert len(sent) == 1  # not due on a Sunday
+    state["market_request"] = True  # /market
+    daily.trade_market_step(state, [], league, sun, _Outbox(), lambda d: None)
+    daily.trade_market_step(state, [], league, sun, _Outbox(), lambda d: None)
+    assert len(sent) == 2 and state["market_request"] is False  # answered once
+    state["market_request"] = True
+    daily.trade_market_step(state, [], league, dt.datetime(2027, 3, 5, 12, tzinfo=utc), _Outbox(), lambda d: None)
+    assert sent[-1] == "The trade deadline was 03 Mar."
     assert "➖ C (9 games) ➕ D (11), Them: +0.5 a week now, +3.6 a week in the playoffs, +1.2 pts of the pool." in sent[0]
     assert state["trade_market"]["latest"]["rosters_through"] == "2026-12-20"
-    assert [e["get"] for e in state["trade_market"]["log"]] == [["B"]]
+    assert [e["get"] for e in state["trade_market"]["log"]] == [["B"], ["B"]]  # each market sent
     json.dumps(state)  # saved with the state
 
 

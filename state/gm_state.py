@@ -83,6 +83,7 @@ plan's numbers are in board.json (bot/board.py). The keys:
 - plan: the plan Nico has seen (engine/plan.py: it changes only when it must):
   {week, at, moves: [{key, add, drop, when, why, value, rec_id, message_id}]}
 - trade_request: the text after /trade, judged on this run
+- market_request: /market was sent: the trade market goes out on this run
 - trade_market: the weekly trade market (bot/daily.trade_market_step): {sent_week, latest:
   engine/trade.market's data, log: every trade suggested, [{week, date, partner, give, get, me, them}]}
 - standings: the latest League > Standings ({week: the last week they include,
@@ -215,6 +216,7 @@ def load(path: Path = STATE_FILE) -> dict:
     state.setdefault("watch_score", [])
     state.setdefault("plan", None)
     state.setdefault("trade_request", None)
+    state.setdefault("market_request", False)
     state.setdefault("trade_market", {})
     state.setdefault("standings", None)
     state.setdefault("standings_rows", [])

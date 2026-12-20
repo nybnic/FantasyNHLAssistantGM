@@ -174,10 +174,15 @@ def trade_market_step(state: dict, players: list, league: dict, now: dt.datetime
                       build_context=context.build, force: bool = False) -> None:
     """The week's trade market (engine/trade.market): the trades worth proposing, who to sell
     high and buy low, each with his playoff games. Sent once a week (`market_due`), kept in
-    the ledger (state["trade_market"]: the latest for the dashboard, every suggestion in `log`)."""
-    if not (force or market_due(state, now)):
-        return
+    the ledger (state["trade_market"]: the latest for the dashboard, every suggestion in `log`).
+    /market (`state["market_request"]`) sends it now; Tuesday's then waits for next week."""
+    requested, state["market_request"] = state.get("market_request", False), False
     date = now.astimezone(NHL_TIME).date()
+    if requested and date > TRADE_DEADLINE:
+        outbox.send(f"The trade deadline was {TRADE_DEADLINE:%d %b}.")
+        return
+    if not (force or requested or market_due(state, now)):
+        return
     week = weeks.week_of(date)
     others = {t: teams.players(league, t) for t in league["teams"] if t != MY_TEAM}
     schedule = {d: nhl_client.games_on(d) for d in trade.horizon(date) if weeks.week_of(d)}
