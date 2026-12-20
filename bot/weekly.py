@@ -89,7 +89,8 @@ class WeekInputs:
 
 
 def week_inputs(date: dt.date, week: int, players: list, league: dict, state: dict,
-                build_context, opponent: str) -> WeekInputs:
+                build_context, opponent: str, now: dt.datetime | None = None) -> WeekInputs:
+    """`now`: the moment of the run, for Yahoo's lock (`locked`); None locks nobody."""
     ctx = build_context(date)
     days = weeks.days(week)
     schedule = {d: nhl_client.games_on(d) for d in days}
@@ -138,6 +139,7 @@ def week_inputs(date: dt.date, week: int, players: list, league: dict, state: di
     ctx.replacement_xfp = _safe(replacement_xfp, pool, ctx, default={})
     max_moves = matchup.max_moves(season_used, week_used)
     available_from = waiver_days(pool, league, date)
+    ctx.locked = locked(schedule.get(date, []), now, date, roster_mod.active(players) + pool)
     if not max_moves:
         available_from = after_this_week(available_from, pool, days)
     strengths = team_strengths(players, league, ctx, future, lines, starters)
@@ -264,6 +266,17 @@ def replacement_xfp(pool: list, ctx) -> dict[str, float]:
         if xs:
             out[group] = sum(xs) / len(xs)
     return out
+
+
+def locked(games: list, now: dt.datetime | None, date: dt.date, players: list) -> dict[int, dt.date]:
+    """Player id -> tomorrow, for each player whose team's game today (`games`) has
+    started: Yahoo locks him until the day ends, so he can't be dropped and an add of
+    him scores nothing today (matchup.first_day; Nico 2026-12-20, Knight)."""
+    if now is None:
+        return {}
+    started = {t for g in games if now >= g.start for t in (g.home, g.away)}
+    tomorrow = date + dt.timedelta(days=1)
+    return {p.id: tomorrow for p in players if p.team in started}
 
 
 def after_this_week(available_from: dict, pool: list, days: list[dt.date]) -> dict[int, dt.date]:
@@ -1103,11 +1116,11 @@ class PlanMoves:
 
 
 def plan_moves(state: dict, players: list, league: dict, date: dt.date, week: int, opponent: str,
-               build_context, extra_ids: set | frozenset = frozenset(), exclude: set | frozenset = frozenset()
-               ) -> PlanMoves:
+               build_context, extra_ids: set | frozenset = frozenset(), exclude: set | frozenset = frozenset(),
+               now: dt.datetime | None = None) -> PlanMoves:
     """`extra_ids`: free agents to judge besides the shortlist (the plan's adds,
-    explain_week --add); `exclude`: move keys not to plan (skipped)."""
-    wk = week_inputs(date, week, players, league, state, build_context, opponent)
+    explain_week --add); `exclude`: move keys not to plan (skipped); `now`: for Yahoo's lock."""
+    wk = week_inputs(date, week, players, league, state, build_context, opponent, now)
     ir_moves = ir.moves(players, wk.lines)
     planned = ir.after(players, ir_moves)  # the adds assume the IR moves are made: a free spot each
     nxt = next_week(week, players, wk)
@@ -1219,11 +1232,12 @@ def run_plan(state: dict, players: list, league: dict, now: dt.datetime, outbox:
     # The plan's adds are always scored again, and so are the free agents the
     # breakout watch is asking about (bot/watch.py).
     p = plan_moves(state, players, league, date, week, opponent, build_context,
-                   {o["add"]["id"] for o in old_open} | set(state.get("watch_score") or []), skips)
+                   {o["add"]["id"] for o in old_open} | set(state.get("watch_score") or []), skips, now=now)
     wk = p.wk
     current = {plan_mod.key(m): m for m in p.ranked}
     pool = {x.id for x in wk.pool}
     problems = {}
+    locks = getattr(getattr(wk, "ctx", None), "locked", None) or {}  # Yahoo's lock (week_inputs)
     for o in old_open:
         if o["key"] in skips:
             problems[o["key"]] = "you skipped it"
@@ -1234,6 +1248,9 @@ def run_plan(state: dict, players: list, league: dict, now: dt.datetime, outbox:
         elif o.get("drop") and (made_room := next((b for b, d in p.activations if d and d.id == o["drop"]["id"]),
                                                   None)):
             problems[o["key"]] = f"{o['drop']['name']} makes room for {made_room.name}, back from IR"
+        elif o["when"] <= date.isoformat() and (who := next(
+                (x["name"] for x in (o.get("drop"), o["add"]) if x and x["id"] in locks), None)):
+            problems[o["key"]] = f"{who}'s game today has started, so it can't be made today (locked in Yahoo)"
         elif (c := o.get("if_starts")) and o["when"] == date.isoformat() and (
                 s := wk.starters.get(c["team"]) or {}).get("confirmed") and \
                 normalize_name(s["goalie_name"]) != normalize_name(c["goalie"]):
@@ -1243,7 +1260,8 @@ def run_plan(state: dict, players: list, league: dict, now: dt.datetime, outbox:
     if verdict.keep and old_open:
         dated = {q.key: q for q in p.plan}
         p.plan = sorted((dated.get(o["key"]) or plan_mod.Planned(current[o["key"]],
-                                                                  max(date, dt.date.fromisoformat(o["when"])),
+                                                                  max(date, dt.date.fromisoformat(o["when"]),
+                                                                      current[o["key"]].plays_from or date),
                                                                   o.get("why", "now"))
                          for o in old_open), key=lambda q: q.when)
     by_key = {o["key"]: o for o in old_open}
