@@ -11454,7 +11454,351 @@
     },
     "week": 11
   },
-  "trade_market": {},
+  "trade_market": {
+    "latest": {
+      "at": "2026-12-20T13:10+00:00",
+      "buy_low": [
+        {
+          "games": 36,
+          "id": 8471675,
+          "name": "Sidney Crosby",
+          "owner": "Bellova",
+          "pace": 5.34,
+          "playoff_games": 10,
+          "proj": 6.08,
+          "team": "PIT"
+        },
+        {
+          "games": 33,
+          "id": 8476880,
+          "name": "Tom Wilson",
+          "owner": "Randy",
+          "pace": 4.78,
+          "playoff_games": 12,
+          "proj": 5.48,
+          "team": "WSH"
+        }
+      ],
+      "deadline": "2027-03-03",
+      "horizon_weeks": 6,
+      "playoff_games_max": 12,
+      "playoff_swaps": [
+        {
+          "get": "Sam Reinhart",
+          "get_games": 11,
+          "get_team": "FLA",
+          "get_value": 6.42,
+          "give": "Mark Scheifele",
+          "give_games": 9,
+          "give_team": "WPG",
+          "give_value": 6.62,
+          "me": 0.5,
+          "me_playoffs": 3.6,
+          "partner": "Gwp",
+          "playoffs": 0.0077,
+          "pool": 0.0108,
+          "them": -1.8,
+          "them_playoffs": -10.4,
+          "title": 0.0184
+        },
+        {
+          "get": "Brock Nelson",
+          "get_games": 11,
+          "get_team": "COL",
+          "get_value": 6.23,
+          "give": "Mark Scheifele",
+          "give_games": 9,
+          "give_team": "WPG",
+          "give_value": 6.62,
+          "me": -0.9,
+          "me_playoffs": 4.5,
+          "partner": "Randy",
+          "playoffs": -0.0132,
+          "pool": 0.0095,
+          "them": 0.1,
+          "them_playoffs": -2.9,
+          "title": 0.0209
+        }
+      ],
+      "rosters_through": "2026-12-20",
+      "sell_high": [
+        {
+          "games": 35,
+          "id": 8474564,
+          "name": "Steven Stamkos",
+          "owner": "Nico's Groovy Team",
+          "pace": 6.41,
+          "playoff_games": 9,
+          "proj": 5.47,
+          "team": "NSH"
+        },
+        {
+          "games": 37,
+          "id": 8484801,
+          "name": "Macklin Celebrini",
+          "owner": "Nico's Groovy Team",
+          "pace": 8.72,
+          "playoff_games": 11,
+          "proj": 8.18,
+          "team": "SJS"
+        }
+      ],
+      "trades": [
+        {
+          "balance": [
+            "7F 5D 3G (1 hurt)",
+            "7F 5D 4G (2 hurt)"
+          ],
+          "get": [
+            {
+              "id": 8478402,
+              "name": "Connor McDavid",
+              "pace": 10.67,
+              "playoff_games": 10,
+              "proj": 9.4,
+              "team": "EDM"
+            }
+          ],
+          "get_rounds": [
+            1
+          ],
+          "give": [
+            {
+              "id": 8476460,
+              "name": "Mark Scheifele",
+              "pace": 6.75,
+              "playoff_games": 9,
+              "proj": 6.62,
+              "team": "WPG"
+            },
+            {
+              "id": 8481519,
+              "name": "Spencer Knight",
+              "pace": null,
+              "playoff_games": 10,
+              "proj": null,
+              "team": "CHI"
+            }
+          ],
+          "give_rounds": [
+            3,
+            4
+          ],
+          "me": 11.2,
+          "my_adds": [
+            "Colten Ellis"
+          ],
+          "partner": "Randy",
+          "them": -9.2,
+          "win_even": 0.574
+        },
+        {
+          "balance": [
+            "9F 4D 2G (1 hurt)",
+            "9F 4D 3G (2 hurt)"
+          ],
+          "get": [
+            {
+              "id": 8477934,
+              "name": "Leon Draisaitl",
+              "pace": 10.3,
+              "playoff_games": 10,
+              "proj": 9.16,
+              "team": "EDM"
+            }
+          ],
+          "get_rounds": [
+            1
+          ],
+          "give": [
+            {
+              "id": 8476460,
+              "name": "Mark Scheifele",
+              "pace": 6.75,
+              "playoff_games": 9,
+              "proj": 6.62,
+              "team": "WPG"
+            },
+            {
+              "id": 8481519,
+              "name": "Spencer Knight",
+              "pace": null,
+              "playoff_games": 10,
+              "proj": null,
+              "team": "CHI"
+            }
+          ],
+          "give_rounds": [
+            3,
+            4
+          ],
+          "me": 10.0,
+          "my_adds": [
+            "Colten Ellis"
+          ],
+          "partner": "Viktorios",
+          "them": -5.6,
+          "win_even": 0.566
+        },
+        {
+          "balance": [
+            "8F 4D 2G",
+            "8F 4D 3G (1 hurt)"
+          ],
+          "get": [
+            {
+              "id": 8480839,
+              "name": "Rasmus Dahlin",
+              "pace": 6.16,
+              "playoff_games": 10,
+              "proj": 6.25,
+              "team": "BUF"
+            }
+          ],
+          "get_rounds": [
+            3
+          ],
+          "give": [
+            {
+              "id": 8480796,
+              "name": "Martin Feh\u00e9rv\u00e1ry",
+              "pace": 3.67,
+              "playoff_games": 12,
+              "proj": 4.04,
+              "team": "WSH"
+            },
+            {
+              "id": 8481519,
+              "name": "Spencer Knight",
+              "pace": null,
+              "playoff_games": 10,
+              "proj": null,
+              "team": "CHI"
+            }
+          ],
+          "give_rounds": [
+            13,
+            4
+          ],
+          "me": 8.9,
+          "my_adds": [
+            "Colten Ellis"
+          ],
+          "partner": "Pastasauce",
+          "them": -3.6,
+          "win_even": 0.559
+        },
+        {
+          "balance": [
+            "7F 4D 4G (1 hurt)",
+            "7F 4D 5G (2 hurt)"
+          ],
+          "get": [
+            {
+              "id": 8480069,
+              "name": "Cale Makar",
+              "pace": 6.67,
+              "playoff_games": 11,
+              "proj": 6.78,
+              "team": "COL"
+            }
+          ],
+          "get_rounds": [
+            1
+          ],
+          "give": [
+            {
+              "id": 8480145,
+              "name": "Neal Pionk",
+              "pace": 4.99,
+              "playoff_games": 9,
+              "proj": 4.73,
+              "team": "WPG"
+            },
+            {
+              "id": 8481519,
+              "name": "Spencer Knight",
+              "pace": null,
+              "playoff_games": 10,
+              "proj": null,
+              "team": "CHI"
+            }
+          ],
+          "give_rounds": [
+            12,
+            4
+          ],
+          "me": 7.8,
+          "my_adds": [
+            "Colten Ellis"
+          ],
+          "partner": "L\u00f6ll\u00f6t H\u00f6nts\u00e4\u00e4j\u00e4t",
+          "them": -6.2,
+          "win_even": 0.552
+        }
+      ],
+      "week": 12
+    },
+    "log": [
+      {
+        "date": "2026-12-20",
+        "get": [
+          "Connor McDavid"
+        ],
+        "give": [
+          "Mark Scheifele",
+          "Spencer Knight"
+        ],
+        "me": 11.2,
+        "partner": "Randy",
+        "them": -9.2,
+        "week": 12
+      },
+      {
+        "date": "2026-12-20",
+        "get": [
+          "Leon Draisaitl"
+        ],
+        "give": [
+          "Mark Scheifele",
+          "Spencer Knight"
+        ],
+        "me": 10.0,
+        "partner": "Viktorios",
+        "them": -5.6,
+        "week": 12
+      },
+      {
+        "date": "2026-12-20",
+        "get": [
+          "Rasmus Dahlin"
+        ],
+        "give": [
+          "Martin Feh\u00e9rv\u00e1ry",
+          "Spencer Knight"
+        ],
+        "me": 8.9,
+        "partner": "Pastasauce",
+        "them": -3.6,
+        "week": 12
+      },
+      {
+        "date": "2026-12-20",
+        "get": [
+          "Cale Makar"
+        ],
+        "give": [
+          "Neal Pionk",
+          "Spencer Knight"
+        ],
+        "me": 7.8,
+        "partner": "L\u00f6ll\u00f6t H\u00f6nts\u00e4\u00e4j\u00e4t",
+        "them": -6.2,
+        "week": 12
+      }
+    ],
+    "sent_week": 12
+  },
   "transactions_seen": {
     "2026-09-30T10:49|add|viktorios|ecowan": "2026-09-30T10:49",
     "2026-09-30T10:58|add|gwp|astolarz": "2026-09-30T10:58",
