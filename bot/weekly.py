@@ -768,7 +768,20 @@ def rest_of_season(state: dict, players: list, league: dict, week: int, wk: Week
     view = report.rest_of_season_view(entries)
     view["playoff_roster"] = _safe(report.playoff_roster_view, entries, players, TRADE_DEADLINE, wk.ctx.today)
     view["all_play"] = _safe(all_play_view, state, week)
+    view["standings"] = _safe(standings_view, state, wk, week)
     return view
+
+
+def standings_view(state: dict, wk: WeekInputs, week: int) -> dict | None:
+    """The projected final standings (season.standings_table), from the same simulated
+    seasons as the season odds (season_odds), and the week the standings they start from run through."""
+    rows = season.standings_table(getattr(wk, "season_strengths", None) or wk.strengths, MY_TEAM, week,
+                                  matchup.win_prob(wk.me, wk.them), (state.get("standings") or {}).get("teams"),
+                                  pairs=state.get("league_weeks", {}).get(str(week), {}).get("pairs"))
+    if rows is None:
+        return None
+    return {"through": (state.get("standings") or {}).get("week"), "week": week,
+            "rows": [{k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()} for r in rows]}
 
 
 def all_play_view(state: dict, week: int) -> dict | None:

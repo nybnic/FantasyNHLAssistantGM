@@ -141,3 +141,19 @@ def test_playoff_points_are_worth_part_of_the_pool_and_nothing_to_the_playoff_od
     assert po["playoffs"] == 0.0 and po["title"] > 0.02 and po["prize"] > 0.01
     reg = season.prize_change(_even(), MY_TEAM, 10, 0.5, 10.0, (0.0, 0.0, 0.0), sims=4000)
     assert reg["playoffs"] > 0.05 and reg["prize"] > 0
+
+
+def test_the_projected_standings_add_up_and_agree_with_my_odds():
+    strengths = {t: (200.0 + 4 * i, 40.0) for i, t in enumerate(TEAMS)}
+    standings = {t: {"w": i % 5, "l": 4 - i % 5, "t": 0, "pf": 900.0 + i} for i, t in enumerate(TEAMS)}
+    odds = season.simulate(strengths, MY_TEAM, 6, 0.5, standings, sims=4000)
+    rows = season.standings_table(strengths, MY_TEAM, 6, 0.5, standings, sims=4000)
+    assert len(rows) == len(TEAMS)
+    assert sum(r["playoffs"] for r in rows) == pytest.approx(season.PLAYOFF_TEAMS)
+    assert sum(r["title"] for r in rows) == pytest.approx(1.0)
+    assert sum(r["first"] for r in rows) == pytest.approx(1.0)
+    mine = next(r for r in rows if r["team"] == MY_TEAM)
+    assert mine["playoffs"] == pytest.approx(odds.playoffs)  # the same seasons
+    assert [r["place"] for r in rows] == sorted(r["place"] for r in rows)
+    assert all(r["wins_lo"] <= r["wins"] <= r["wins_hi"] and r["wins"] >= r["w"] for r in rows)
+    assert season.standings_table(strengths, MY_TEAM, 30, 0.5, standings) is None

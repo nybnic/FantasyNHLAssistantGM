@@ -184,6 +184,9 @@
     border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: var(--blue); }
   .legend .them::before { background: var(--orange); }
   .sea-t td, .sea-t th { text-align: right; white-space: nowrap; }
+  .std-t td, .std-t th { padding: 4px 4px; }
+  .std-t td:nth-child(2), .std-t th:nth-child(2) { text-align: left; }
+  .std-t tr.cut td { border-bottom: 2px solid var(--text-2); }
   .sea-t td:nth-child(2), .sea-t th:nth-child(2) { text-align: left; }
   /* the dashboard (tabs) */
   main.nc { max-width: 760px; margin: 0 auto; padding: 16px 14px 96px; gap: 12px; }
@@ -1149,6 +1152,36 @@ function prizeCard() {
     wrap.append(t);
     card.append(wrap);
   }
+  return card;
+}
+// The projected final standings (season.standings_table): the same simulated seasons as the odds.
+function standingsCard() {
+  const v = data.season && data.season.standings;
+  if (!v || !v.rows || !v.rows.length) return null;
+  const card = el("section", { class: "card" });
+  card.append(el("h2", {}, "Final standings, projected"));
+  const odds = x => x < 0.005 ? "-" : x > 0.995 ? ">99%" : `${Math.round(x * 100)}%`;
+  const rec = (w, l, t) => `${w}-${l}` + (t ? `-${t}` : "");
+  const wrap = el("div", { class: "scroll" }), t = el("table", { class: "kv std-t" }), head = el("tr");
+  ["#", "Team", "Now", "Wins", "PF", "PO", "1st", "Title"].forEach(h => head.append(el("th", {}, h)));
+  t.append(head);
+  v.rows.forEach((r, i) => {
+    const mine = r.team === data.header.me.name;
+    const cls = [mine ? "sum" : "", i === 7 ? "cut" : ""].filter(Boolean).join(" ");
+    const tr = el("tr", cls ? { class: cls } : {});
+    tr.append(el("td", {}, String(i + 1)), el("td", {}, mine ? "You" : shortTeam(r.team)), el("td", {}, rec(r.w, r.l, r.t)),
+              el("td", { title: `10-90%: ${f0(r.wins_lo)}-${f0(r.wins_hi)} wins` }, f1(r.wins)),
+              el("td", {}, f0(r.final_pf)), el("td", {}, odds(r.playoffs)), el("td", {}, odds(r.first)),
+              el("td", {}, odds(r.title)));
+    t.append(tr);
+  });
+  wrap.append(t);
+  card.append(wrap);
+  card.append(el("div", { class: "note" }, `Ordered by average final place over the simulated seasons, from the standings `
+    + (v.through != null ? `through week ${v.through}` : "at an even start") + ": each team's typical week from its roster "
+    + "as it is, my opponents as scheduled, the others paired at random; ties by points for. Wins: expected after "
+    + "week 23 (of 23); PF: expected points for; PO: makes the playoffs; 1st: after the regular season; Title: wins the "
+    + "playoffs. The line is the playoff cut (top 8)."));
   return card;
 }
 // The week's trade market (engine/trade.market, sent Tuesdays): trades worth proposing, sell high, buy low.
@@ -2197,7 +2230,7 @@ function render() {
     app.classList.add("nc");
     const pages = { today: [todayTop, planSection, raceCard, whyCard, nightsCard, weekTiles],
                     matchup: [playersCard, statsCard], moves: [movesBars, moveTable, budgetTokens],
-                    schedule: [weekPicker, scheduleCard, streamCard, playoffCard], season: [prizeCard, seasonCard, tradesCard, playoffRosterCard, playoffOpponentsCard, seasonNumbers],
+                    schedule: [weekPicker, scheduleCard, streamCard, playoffCard], season: [prizeCard, standingsCard, seasonCard, tradesCard, playoffRosterCard, playoffOpponentsCard, seasonNumbers],
                     watch: [watchCard] };
     app.replaceChildren(...(pages[tab] || pages.today).map(safe).filter(Boolean));
     document.querySelector(".tabbar")?.remove();

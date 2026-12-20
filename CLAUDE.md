@@ -45,7 +45,7 @@ inputs -> **Board** -> rule -> views. Direction and history: `docs/plan-2026-10-
    ahead; Matchup = player by player, points by stat; Moves = the top moves, every move, the budget; Schedule = my
    lineup night by night for this week and the next two, with the plan or as is, then every team's games, then the
    playoff schedule (weeks 24-26, games and off-nights per team, `report.playoff_view`); Season = the expected share of the prize pool (1st after the regular season, champion, runner-up, third:
-   `season.simulate`) and the all-play record with its luck (`season.all_play`), the week's trade market, my roster
+   `season.simulate`) and the all-play record with its luck (`season.all_play`), the projected final standings of all 16 teams (`season.standings_table`), the week's trade market, my roster
    in the playoff weeks against its typical week (light schedules, for the trade deadline, `report.playoff_roster_view`),
    every week left with current rosters (win %, lineup games both sides), and each playoff week's possible opponents with the
    odds of meeting them (`season.playoff_opponents`), `weekly.rest_of_season`; Watch =

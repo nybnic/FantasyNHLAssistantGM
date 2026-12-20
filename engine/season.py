@@ -128,13 +128,15 @@ def _setup(strengths, me, week, schedule, pairs):
 
 
 def _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed, fixed=None,
-            boost: tuple[float, tuple[float, ...]] | None = None):
+            boost: tuple[float, tuple[float, ...]] | None = None, out: dict | None = None):
     """(made the playoffs, won the title, my seed (0 out), my result in each week left, whom I
     faced each playoff round, my place: 1-3, 4 out in the semifinal and third-place game,
     0 otherwise) per simulated season. The same seed gives the same seasons whatever
     `p_win`. `fixed`: this week's other pairings (team indexes), when known. `boost`: (points a
     week added to my mean in the regular weeks after this one, and in each playoff week), for a
-    trade's worth: the draws are the same, so the seasons are paired."""
+    trade's worth: the draws are the same, so the seasons are paired. `out`, when given, gets every
+    team's final wins and points for, the final order (team indexes, 1st first) and the champion
+    (`standings_table`): extra outputs that leave the draws as they are."""
     rng = np.random.default_rng(seed)
     index = {t: i for i, t in enumerate(names)}
     mean = np.array([strengths[t][0] for t in names])
@@ -165,12 +167,15 @@ def _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed
         wins[:, opponent] += ~won
     seeds = np.lexsort((-pf, -wins))[:, :PLAYOFF_TEAMS]  # by wins, then points for
     made = (seeds == 0).any(axis=1)
-    title, faced, place = _playoffs(seeds, mean, sd, rng, playoff)
+    title, faced, place = _playoffs(seeds, mean, sd, rng, playoff, out)
+    if out is not None:
+        out.update(wins=wins, pf=pf, order=np.lexsort((-pf, -wins)))
     return made, title, np.where(made, (seeds == 0).argmax(axis=1) + 1, 0), my_won, faced, place
 
 
 def _playoffs(seeds: np.ndarray, mean: np.ndarray, sd: np.ndarray, rng: np.random.Generator,
-              boost: tuple[float, ...] = (0.0, 0.0, 0.0)) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+              boost: tuple[float, ...] = (0.0, 0.0, 0.0), out: dict | None = None
+              ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Whether team 0 (me) wins the title in each simulated bracket (`seeds`:
     team indexes, best seed first), whom I face each round (sims x rounds,
     -1 where I'm not playing), and my place (1-3; 4 after losing the semifinal and
@@ -200,7 +205,42 @@ def _playoffs(seeds: np.ndarray, mean: np.ndarray, sd: np.ndarray, rng: np.rando
         third = np.where(rng.normal(mean[high], sd[high]) >= rng.normal(mean[low], sd[low]), high, low)
         in_game = (semi_losers == 0).any(axis=1)
         place = np.where(in_game, np.where(third == 0, 3, 4), place)
+    if out is not None:
+        out["champion"] = alive[:, 0]
     return alive[:, 0] == 0, faced, place
+
+
+def standings_table(strengths: dict[str, tuple[float, float]], me: str, week: int, p_win: float,
+                    standings: dict[str, dict] | None = None, sims: int = SIMS, seed: int = 7,
+                    schedule: tuple[str, ...] = SCHEDULE, pairs: list | None = None) -> list[dict] | None:
+    """The final regular-season standings as the simulated seasons see them, from the same
+    seasons as `simulate` (same inputs and seed, so my row's playoff odds are the headline's):
+    each team's record now, its expected final wins (and the 10th-90th percentile), expected
+    points for, average final place, P(playoffs), P(1st after the regular season) and
+    P(title), best expected place first. Ties so far stay ties: the weeks left have none.
+    None where `simulate` gives none."""
+    setup = _setup(strengths, me, week, schedule, pairs)
+    if setup is None:
+        return None
+    names, weeks_left, fixed = setup
+    standings = standings or {}
+    out: dict = {}
+    _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed, fixed, out=out)
+    wins, pf, order, champion = out["wins"], out["pf"], out["order"], out["champion"]
+    place = np.empty_like(order)
+    np.put_along_axis(place, order, np.arange(1, len(names) + 1)[None, :].repeat(len(order), 0), axis=1)
+    rows = []
+    for i, team in enumerate(names):
+        now = standings.get(team, {})
+        lo, hi = np.percentile(wins[:, i], [10, 90])
+        ties = int(now.get("t", 0) or 0)
+        rows.append({"team": team, "w": int(now.get("w", 0) or 0), "l": int(now.get("l", 0) or 0), "t": ties,
+                     "pf": float(now.get("pf", 0.0) or 0.0), "mean": float(strengths[team][0]),
+                     "wins": float(wins[:, i].mean()), "losses": float(REGULAR_SEASON_WEEKS - ties - wins[:, i].mean()),
+                     "wins_lo": float(lo), "wins_hi": float(hi), "final_pf": float(pf[:, i].mean()),
+                     "place": float(place[:, i].mean()), "playoffs": float((place[:, i] <= PLAYOFF_TEAMS).mean()),
+                     "first": float((place[:, i] == 1).mean()), "title": float((champion == i).mean())})
+    return sorted(rows, key=lambda r: r["place"])
 
 
 def prize_change(strengths: dict[str, tuple[float, float]], me: str, week: int, p_win: float,
