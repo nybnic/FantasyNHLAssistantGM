@@ -622,6 +622,18 @@ def _nabokov_to_vanilla_thunder(state: dict, players: list[RosterPlayer], league
         state["plan_check"] = True
 
 
+def _nabokov_to_bellova(state: dict, players: list[RosterPlayer], league: dict) -> None:
+    # 2026-12-20 (Nico: "Bot couldn't place ilya nabokov"): Transactions read Bellova's 11:15
+    # add/drop as "l.Nabokov" (no space after the dot) for Mike Matheson. The drop was applied,
+    # the add was no player by that name (league/parse.INITIAL_RUN_ON now splits it), so
+    # Nabokov stayed a free agent the plan could suggest.
+    misread = "2026-12-20T11:15|add/drop|bellova|lnabokov,mmatheson" in state.get("transactions_seen", {})
+    if misread and NABOKOV not in teams.rostered_ids(league) | {p.id for p in players}:
+        teams.add_player(league, "Bellova", RosterPlayer(NABOKOV, "Ilya Nabokov", "COL", ["G"], None))
+        state["league_adds"].setdefault("Bellova", []).append("2026-12-20")
+        state["plan_check"] = True
+
+
 def _samuelsson_ir_tag(state: dict, players: list[RosterPlayer], league: dict) -> None:
     # 2026-12-18 (Nico: "Samuelsson is IR"): Yahoo's IR tags were read as "out" (Yahoo's O,
     # IR+ only; bot/ingest.YAHOO_TAG_STATUS now reads them as "ir"), so his tag says out.
@@ -660,4 +672,5 @@ REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropp
            ("2026-11-30 lazy lew as bellova", _lazy_lew_as_bellova),
            ("2026-12-07 sherwood in ir", _sherwood_in_ir),
            ("2026-12-07 nabokov to vanilla thunder", _nabokov_to_vanilla_thunder),
-           ("2026-12-18 samuelsson ir tag", _samuelsson_ir_tag)]
+           ("2026-12-18 samuelsson ir tag", _samuelsson_ir_tag),
+           ("2026-12-20 nabokov to bellova", _nabokov_to_bellova)]

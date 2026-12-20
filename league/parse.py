@@ -147,6 +147,10 @@ CUT_NAME_SHOWN = 4
 # when the one read names no one.
 OCR_INITIALS = {"l": "i", "i": "l"}
 
+# OCR can drop the space after the initial's dot: "l.Nabokov" for Ilya Nabokov
+# (Transactions, 2026-12-20), which then read as one word and named no one.
+INITIAL_RUN_ON = re.compile(r"^(\s*[^\W\d_])\.(?=[^\W\d_])")
+
 
 def _starts_cut_off(words: list[str], shown: str) -> bool:
     """Whether `shown` is the start of the name's last name (its last words, run
@@ -164,6 +168,8 @@ def match_shown_names(rows: list[dict], players: list[dict], prefer: set[int] = 
     found = Found()
     for row in rows:
         shown = normalize_name(row["name"]).split()
+        if len(shown) == 1 and INITIAL_RUN_ON.match(row["name"]):  # not "J.T. Miller"
+            shown = normalize_name(INITIAL_RUN_ON.sub(r"\1. ", row["name"])).split()
         if not shown:
             continue
         initial = shown[0] if len(shown) > 1 and len(shown[0]) == 1 else None

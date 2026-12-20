@@ -226,6 +226,16 @@ def test_an_initial_i_read_as_l_still_matches():
     assert [p.id for p in parse.match_shown_names([_row("I. Hughes")], registry).players] == [3]
 
 
+def test_an_initial_without_a_space_after_its_dot_still_matches():
+    # 2026-12-20: Transactions read "l.Nabokov" for Ilya Nabokov, so Bellova's add was left out.
+    registry = [{"id": 1, "name": "Ilya Nabokov", "team": "COL", "position": "G"},
+                {"id": 2, "name": "Mike Matheson", "team": "MTL", "position": "D"},
+                {"id": 3, "name": "J.T. Miller", "team": "NYR", "position": "C"}]
+    found = parse.match_shown_names([_row("l.Nabokov"), _row("I.NABOKOV"), _row("M.Matheson"),
+                                     _row("J.T. Miller")], registry)
+    assert [p.id for p in found.players] == [1, 2, 3] and not found.problems
+
+
 def test_a_shown_injury_tag_goes_with_the_player_matched():
     registry = [{"id": 1, "name": "Mattias Samuelsson", "team": "BUF", "position": "D"},
                 {"id": 2, "name": "Kaiden Guhle", "team": "MTL", "position": "D"}]
