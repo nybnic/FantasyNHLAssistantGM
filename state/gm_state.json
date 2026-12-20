@@ -330,16 +330,30 @@
     "NHL stats": "2026-12-20"
   },
   "injury_tags": {
+    "8476483": {
+      "date": "2026-12-20",
+      "name": "Rickard Rakell",
+      "source": "yahoo",
+      "status": "ir",
+      "team": "PIT"
+    },
     "8480807": {
       "date": "2026-12-19",
       "name": "Mattias Samuelsson",
       "source": "yahoo",
       "status": "ir",
       "team": "BUF"
+    },
+    "8481519": {
+      "date": "2026-12-20",
+      "name": "Spencer Knight",
+      "source": "yahoo",
+      "status": "dtd",
+      "team": "CHI"
     }
   },
   "ir_noted": [],
-  "last_error": "2026-12-19",
+  "last_error": "2026-12-20",
   "matchup_shots": null,
   "news_checked": "2026-12-18",
   "pending": {
@@ -735,7 +749,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-19T20:31+00:00",
+    "at": "2026-12-20T06:03+00:00",
     "moves": [],
     "week": 12
   },
@@ -922,7 +936,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785165,
+  "telegram_offset": 929785167,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -968,7 +982,7 @@
       "8475768:promoted": "2026-11-15",
       "8475790:ice time": "2026-12-13",
       "8475791:ice time": "2026-12-06",
-      "8475791:promoted": "2026-12-06",
+      "8475791:promoted": "2026-12-20",
       "8475794:promoted": "2026-11-15",
       "8475799:promoted": "2026-11-16",
       "8475809:goalie": "2026-12-06",
@@ -1010,7 +1024,7 @@
       "8476892:ice time": "2026-11-28",
       "8476892:promoted": "2026-11-05",
       "8476902:ice time": "2026-11-06",
-      "8476902:promoted": "2026-12-04",
+      "8476902:promoted": "2026-12-20",
       "8476905:promoted": "2026-12-13",
       "8476917:promoted": "2026-12-05",
       "8476923:ice time": "2026-11-24",
@@ -1096,6 +1110,7 @@
       "8478542:promoted": "2026-10-14",
       "8478569:promoted": "2026-10-20",
       "8478851:ice time": "2026-10-18",
+      "8478851:promoted": "2026-12-20",
       "8478854:ice time": "2026-10-25",
       "8478854:promoted": "2026-10-25",
       "8478856:promoted": "2026-12-10",
@@ -1259,7 +1274,7 @@
       "8482176:promoted": "2026-12-01",
       "8482177:promoted": "2026-12-15",
       "8482178:promoted": "2026-12-14",
-      "8482201:promoted": "2026-12-06",
+      "8482201:promoted": "2026-12-20",
       "8482245:promoted": "2026-12-10",
       "8482259:promoted": "2026-12-10",
       "8482408:promoted": "2026-11-16",
@@ -1271,6 +1286,7 @@
       "8482518:promoted": "2026-12-13",
       "8482641:ice time": "2026-11-22",
       "8482655:ice time": "2026-12-03",
+      "8482655:promoted": "2026-12-20",
       "8482659:promoted": "2026-12-08",
       "8482660:promoted": "2026-12-04",
       "8482665:promoted": "2026-12-06",
@@ -1309,7 +1325,7 @@
       "8483464:promoted": "2026-11-27",
       "8483468:promoted": "2026-12-14",
       "8483476:promoted": "2026-12-08",
-      "8483487:promoted": "2026-12-06",
+      "8483487:promoted": "2026-12-20",
       "8483489:ice time": "2026-12-02",
       "8483489:promoted": "2026-12-17",
       "8483490:ice time": "2026-11-12",
@@ -1408,7 +1424,7 @@
       "8485469:ice time": "2026-11-24",
       "8485512:promoted": "2026-11-23",
       "8485594:promoted": "2026-12-19",
-      "8485702:promoted": "2026-12-06",
+      "8485702:promoted": "2026-12-20",
       "8486025:promoted": "2026-12-09",
       "8486067:ice time": "2026-12-14",
       "8486067:promoted": "2026-10-28",
@@ -4386,217 +4402,6 @@
     },
     "log": [
       {
-        "date": "2026-12-06",
-        "id": 8475809,
-        "kinds": [
-          "goalie"
-        ],
-        "name": "Scott Wedgewood",
-        "positions": "G",
-        "price": 0.1,
-        "sent": true,
-        "team": "COL",
-        "value": 0.1711,
-        "verdict": "+17 win-pts against the 10.0 an add costs: in the plan now.",
-        "why": "His starter Mackenzie Blackwood out until about Sat 12 Dec. Expected to start 73% of the games ahead, against 51% projected before the season."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8479361,
-        "kinds": [
-          "goalie"
-        ],
-        "name": "Joseph Woll",
-        "positions": "G",
-        "price": 0.1,
-        "sent": true,
-        "team": "PHI",
-        "value": 0.1391,
-        "verdict": "+14 win-pts against the 10.0 an add costs: worth an add, but the plan's moves beat it.",
-        "why": "Dan Vladar out (ir). Expected to start 70% of the games ahead, against 49% projected before the season."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8484996,
-        "kinds": [
-          "goalie"
-        ],
-        "name": "Ilya Nabokov",
-        "positions": "G",
-        "price": 0.1,
-        "sent": true,
-        "team": "COL",
-        "value": -0.1444,
-        "verdict": "-14 win-pts against the 10.0 an add costs: not yet worth one.",
-        "why": "His starter Mackenzie Blackwood out until about Sat 12 Dec. Expected to start 14% of the games ahead, against 35% projected before the season."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8484471,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Emmitt Finnie",
-        "positions": "C/LW",
-        "price": 0.1,
-        "sent": false,
-        "team": "DET",
-        "value": -0.0189,
-        "verdict": "-2 win-pts against the 10.0 an add costs: not yet worth one.",
-        "why": "DFO moved up to the first line, and it has held for 1 days."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8475279,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Ben Chiarot",
-        "positions": "D",
-        "price": 0.1,
-        "sent": false,
-        "team": "DET",
-        "value": -0.0556,
-        "verdict": "-6 win-pts against the 10.0 an add costs: not yet worth one.",
-        "why": "DFO moved up to the top D pair, and it has held for 14 days."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8485702,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Maxim Shabanov",
-        "positions": "RW",
-        "price": 0.1,
-        "sent": false,
-        "team": "MIN",
-        "value": -0.1207,
-        "verdict": "-12 win-pts against the 10.0 an add costs: not yet worth one.",
-        "why": "DFO moved up to the second line and the first power play, and it has held for 5 days."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8482665,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Matty Beniers",
-        "positions": "C",
-        "price": 0.1,
-        "sent": false,
-        "team": "SEA",
-        "value": -0.0631,
-        "verdict": "-6 win-pts against the 10.0 an add costs: not yet worth one.",
-        "why": "DFO moved up to the first line and the first power play, and it has held for 6 days."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8482201,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Gage Goncalves",
-        "positions": "C/LW",
-        "price": 0.1,
-        "sent": false,
-        "team": "TBL",
-        "value": -0.0983,
-        "verdict": "-10 win-pts against the 10.0 an add costs: not yet worth one.",
-        "why": "DFO moved up to the first line and the first power play, and it has held for 1 days."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8481032,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Paul Cotter",
-        "positions": "C/LW",
-        "price": 0.1,
-        "sent": false,
-        "team": "VAN",
-        "value": -0.0949,
-        "verdict": "-9 win-pts against the 10.0 an add costs: not yet worth one.",
-        "why": "DFO moved up to the first power play."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8475791,
-        "kinds": [
-          "promoted",
-          "ice time"
-        ],
-        "name": "Taylor Hall",
-        "positions": "LW",
-        "price": 0.1,
-        "sent": true,
-        "team": "CAR",
-        "value": -0.0671,
-        "verdict": "-7 win-pts against the 10.0 an add costs: not yet worth one.",
-        "why": "DFO moved up to the second line and the first power play, and it has held for 2 days. Ice time 16:25 a game in his last 3, up from 12:34. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8481719,
-        "kinds": [
-          "ice time"
-        ],
-        "name": "Max Crozier",
-        "positions": "D",
-        "price": 0.1,
-        "sent": true,
-        "team": "TBL",
-        "value": -0.198,
-        "verdict": "-20 win-pts against the 10.0 an add costs: not yet worth one.",
-        "why": "Ice time 21:38 a game in his last 3, up from 17:05. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8477810,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Joel Hanley",
-        "positions": "D",
-        "price": 0.1,
-        "sent": false,
-        "team": "CGY",
-        "value": -0.1311,
-        "verdict": "-13 win-pts against the 10.0 an add costs: not yet worth one.",
-        "why": "DFO moved up to the top D pair."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8473533,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Jordan Staal",
-        "positions": "C",
-        "price": 0.1,
-        "sent": false,
-        "team": "CAR",
-        "value": -0.0769,
-        "verdict": "-8 win-pts against the 10.0 an add costs: not yet worth one.",
-        "why": "DFO moved up to the first power play."
-      },
-      {
-        "date": "2026-12-06",
-        "id": 8483487,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Rutger McGroarty",
-        "positions": "RW",
-        "price": 0.1,
-        "sent": false,
-        "team": "PIT",
-        "value": -0.1105,
-        "verdict": "-11 win-pts against the 10.0 an add costs: not yet worth one.",
-        "why": "DFO moved up to the second line."
-      },
-      {
         "date": "2026-12-07",
         "id": 8474150,
         "kinds": [
@@ -6996,6 +6801,111 @@
         "value": -0.1428,
         "verdict": "-14 win-pts against the 9.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the first line."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8475791,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Taylor Hall",
+        "positions": "LW",
+        "price": 0.0907,
+        "sent": false,
+        "team": "CAR",
+        "value": -0.0938,
+        "verdict": "-9 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line, and it has held for 28 days."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8476902,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Esa Lindell",
+        "positions": "D",
+        "price": 0.0907,
+        "sent": false,
+        "team": "DAL",
+        "value": -0.0203,
+        "verdict": "-2 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the top D pair, and it has held for 1 days."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8485702,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Maxim Shabanov",
+        "positions": "RW",
+        "price": 0.0907,
+        "sent": false,
+        "team": "MIN",
+        "value": -0.1672,
+        "verdict": "-17 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line and the first power play, and it has held for 19 days."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8478851,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Alexandre Carrier",
+        "positions": "D",
+        "price": 0.0907,
+        "sent": false,
+        "team": "MTL",
+        "value": -0.0575,
+        "verdict": "-6 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the top D pair, and it has held for 1 days."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8483487,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Rutger McGroarty",
+        "positions": "RW",
+        "price": 0.0907,
+        "sent": false,
+        "team": "PIT",
+        "value": -0.1531,
+        "verdict": "-15 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line, and it has held for 2 days."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8482201,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Gage Goncalves",
+        "positions": "C/LW",
+        "price": 0.0907,
+        "sent": false,
+        "team": "TBL",
+        "value": -0.1468,
+        "verdict": "-15 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line, and it has held for 1 days."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8482655,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "J.J. Moser",
+        "positions": "D",
+        "price": 0.0907,
+        "sent": false,
+        "team": "TBL",
+        "value": -0.0756,
+        "verdict": "-8 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the top D pair, and it has held for 1 days."
       }
     ]
   },
