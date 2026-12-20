@@ -214,6 +214,9 @@ class Move:
     win_after: float
     later_weight: float = 0.0  # win probability per later point (addprice.later_weight)
     plays_from: dt.date | None = None  # on waivers: the first day a claim of him plays
+    # plays_from is set by Yahoo's lock, not waivers: the drop (or the add) has a game
+    # today that has started, so the move can't be made before tomorrow.
+    locked: str = ""  # whose game it was (the drop's first)
     monday: bool = False  # made next Monday (with Monday's adds) so the drop's games this week count
     ir_slot: str | None = None  # an injured add stashed straight into this empty IR slot (no drop now)
     later_drop: RosterPlayer | None = None  # a stash's drop once he's back: the cheapest to lose
@@ -1070,20 +1073,21 @@ def candidate_moves(
     for add in candidates:
         if only is not None and add.id not in only:
             continue
-        plays_from = (available_from or {}).get(add.id)
+        waiver_day = (available_from or {}).get(add.id)
         tried = []
         for drop in drops:
             if drop and drop.is_goalie and not add.is_goalie and sum(p.is_goalie for p in mine) <= MIN_GOALIES:
                 continue
             trial = _swap(roster, add, drop)
+            plays_from, locked = first_day(ctx, add, drop, waiver_day)
             during, joins, leaves = _deferred(roster, add, drop, plays_from)
             week = project("me", during, ctx, schedule, lines, starters, joins=joins, so_far=so_far, leaves=leaves)
             gain, trial_future = {}, None
             if current_future:
                 trial_future = project("me", trial, ctx, future, lines, starters, True)
                 gain = {d: trial_future.by_day.get(d, 0.0) - current_future.by_day.get(d, 0.0) for d in future}
-            tried.append((drop, week, gain, trial_future))
-        for drop, week, gain, trial_future in tried:
+            tried.append((drop, week, gain, trial_future, plays_from, locked))
+        for drop, week, gain, trial_future, plays_from, locked in tried:
             monday = False
             if week.expected - current.expected < -MAX_WEEK_COST and drop and plays_from is None:
                 week, monday = _after_drop_games(roster, add, drop, ctx, schedule, lines, starters, so_far, current)
@@ -1102,7 +1106,7 @@ def candidate_moves(
                 games=team_games.get(add.team, 0),
                 win_before=before, win_after=win_after(current, week, opponent),
                 later_weight=later_weight,
-                plays_from=plays_from, monday=monday,
+                plays_from=plays_from, locked=locked, monday=monday,
                 ahead_wins=ahead_wins, ahead_pts=sum(week_pts), ahead_week_pts=week_pts,
                 held=keep < STREAM_BELOW, keep=keep, bin=bin_,
                 nights=_nights(add.id, week, trial_future, ahead_days),
@@ -1402,6 +1406,24 @@ def _after_drop_games(roster: list[RosterPlayer], add: RosterPlayer, drop: Roste
     return current, True
 
 
+def first_day(ctx, add: RosterPlayer, drop: RosterPlayer | None,
+              waiver_day: dt.date | None) -> tuple[dt.date | None, str]:
+    """The first day a move can count: (that day, or None for today; the
+    player whose lock sets it, or ""). Yahoo locks a player once his game has started, until the
+    day ends: he can't be dropped, and an add whose game has started scores
+    nothing today (bug fix, Nico 2026-12-20: the plan said drop Knight today,
+    after his game). `ctx.locked`: player id -> his first unlocked day (set
+    by the weekly plan from the game times; absent, nobody is locked)."""
+    locked = getattr(ctx, "locked", None) or {}
+    held = [(locked[p.id], p.name) for p in (drop, add) if p and p.id in locked]
+    if not held:
+        return waiver_day, ""
+    lock, name = max(held, key=lambda x: x[0])
+    if waiver_day and waiver_day >= lock:
+        return waiver_day, ""
+    return lock, name
+
+
 def _deferred(roster: list[RosterPlayer], add: RosterPlayer, drop: RosterPlayer | None,
               plays_from: dt.date | None) -> tuple[list[RosterPlayer], dict | None, dict | None]:
     """The trial roster with its (joins, leaves) for project: an add who can't
@@ -1522,7 +1544,9 @@ def move_text(move: Move, opened_by: str | None = None) -> str:
     if move.ir_slot:
         return stash_text(move)
     head = f"Add {p.name} ({p.team}, {'/'.join(p.positions)}, {_games(move.games)} left this week)"
-    if move.plays_from:
+    if move.plays_from and move.locked:
+        head += f". {move.locked}'s game today has started (locked in Yahoo): make it {move.plays_from:%a %d %b}"
+    elif move.plays_from:
         head += (f". He's on waivers: claim him, he plays from {move.plays_from:%a %d %b}, "
                  "and a claim puts you last in waiver priority")
     drop = (f"drop {move.drop.name}" if move.drop else
@@ -1550,7 +1574,7 @@ def stash_text(move: Move) -> str:
             else f"your empty {move.ir_slot} slot")
     head = (f"Stash {p.name} ({p.team}, {'/'.join(p.positions)}, injured): add him straight into {room}, "
             f"no drop now (Yahoo must tag him {tag}; check before you add)")
-    if move.plays_from:
+    if move.plays_from and not move.locked:
         head += f". He's on waivers: a claim, and it puts you last in waiver priority"
     later = (f"once he's back, he needs an active spot: drop {move.later_drop.name} then"
              if move.later_drop else "once he's back, he needs an active spot")

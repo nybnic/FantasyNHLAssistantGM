@@ -76,10 +76,11 @@ def _flow(monkeypatch, tmp_path):
     them = matchup.TeamWeek("them", 163.0, 250.0, 325.0, 17, 2, 2.0, 1.0)
     searches = []
 
-    def plan_moves(state, players, league, date, week, opponent, build_context, extra_ids=(), exclude=()):
-        ranked, composed, pool = searches.pop(0)
+    def plan_moves(state, players, league, date, week, opponent, build_context, extra_ids=(), exclude=(), now=None):
+        ranked, composed, pool, *locks = searches.pop(0)
         wk = SimpleNamespace(me=me, them=them, pool=pool, price=PRICE, max_moves=1, season_used=3, ahead=[],
-                             yahoo_projected=None, live_check=None, days=[dt.date(2026, 10, 5), dt.date(2026, 10, 11)])
+                             yahoo_projected=None, live_check=None, days=[dt.date(2026, 10, 5), dt.date(2026, 10, 11)],
+                             ctx=SimpleNamespace(locked=locks[0] if locks else {}))
         return weekly.PlanMoves(wk, None, ranked, composed, [], players, 0)
 
     monkeypatch.setattr(weekly, "plan_moves", plan_moves)
@@ -115,6 +116,23 @@ def test_a_card_goes_out_once_the_plan_holds_through_near_ties_and_a_change_says
     assert marked == [(2, "Replaced: Roman Kantserov for Mattias Samuelsson")]
     assert [m["add"]["name"] for m in state["plan"]["moves"]] == ["Roman Kantserov"]
     assert state["plan"]["moves"][0]["rec_id"] in state["pending"] and len(state["pending"]) == 2  # both scored later
+
+
+def test_a_plan_whose_drop_already_played_today_changes(monkeypatch, tmp_path):
+    """Yahoo locks a player once his game starts: a move dropping him can't be
+    made today (Nico, 2026-12-20: drop Knight, after his game)."""
+    state, players, sent, marked, searches = _flow(monkeypatch, tmp_path)
+    outbox = common.Outbox(load_settings())
+    kelly, other = _move(1, "Parker Kelly", 0.20), _move(2, "Other", 0.15, drop=LINDELL)
+    friday = dt.datetime(2026, 10, 9, 6, tzinfo=dt.timezone.utc)
+    searches.append(([kelly, other], [plan.Planned(kelly, FRIDAY, "now")], [kelly.add, other.add]))
+    weekly.run_plan(state, players, {}, friday, outbox, None, "quiet")
+    searches.append(([kelly, other], [plan.Planned(other, FRIDAY, "now")], [kelly.add, other.add],
+                     {SAMUELSSON.id: FRIDAY + dt.timedelta(days=1)}))
+    weekly.run_plan(state, players, {}, friday, outbox, None, "quiet")
+    assert any(m.startswith("🔄 <b>Plan changed</b> (Parker Kelly for Mattias Samuelsson: Mattias Samuelsson's "
+                            "game today has started") for m in sent)
+    assert [m["add"]["name"] for m in state["plan"]["moves"]] == ["Other"]
 
 
 def test_a_move_made_leaves_the_plan_without_a_change_message(monkeypatch, tmp_path):

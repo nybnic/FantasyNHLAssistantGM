@@ -173,6 +173,32 @@ def test_a_waiver_claim_only_counts_from_the_day_it_clears():
     assert "on waivers: claim him, he plays from Tue 10 Nov" in matchup.move_text(moves[0])
 
 
+def test_a_drop_whose_game_has_started_waits_for_tomorrow():
+    """Yahoo locks a player once his game starts: he can't be dropped that day
+    (Nico, 2026-12-20: the plan said drop Knight today, after his game)."""
+    roster = [RosterPlayer(1, "Star", "BOS", ["C"], "C")] + [
+        RosterPlayer(20 + i, f"G{i}", "SEA", ["G"], "BN") for i in range(3)]
+    roster += [RosterPlayer(30 + i, f"F{i}", "BOS", ["C"], "BN") for i in range(10)]
+    schedule = {MON: [_game(MON, "BOS", "PHI"), _game(MON, "NYR", "TOR")], TUE: [_game(TUE, "NYR", "SEA")]}
+    pool = [RosterPlayer(9, "Streamer", "NYR", ["C"])]
+    opponent = matchup.TeamWeek("them", 0, 1.0, 10.0, 2, 3, 0, 1.0)
+    ctx = FakeContext()
+    free = matchup.candidate_moves(roster, opponent, pool, ctx, schedule, {}, {}, {}, 0)[0]
+    assert free.plays_from is None and not free.locked
+    ctx.locked = {p.id: TUE for p in roster if p.team == "BOS"}  # BOS's game tonight has started
+    moves = matchup.candidate_moves(roster, opponent, pool, ctx, schedule, {}, {}, {}, 0)
+    locked = next(m for m in moves if m.drop.team == "BOS")
+    assert locked.plays_from == TUE and locked.locked == locked.drop.name
+    assert locked.week_gain < free.week_gain  # the streamer's Monday game is lost
+    planned = plan.search(roster, opponent, pool, ctx, schedule, {}, {}, {}, 0, _price(0.001), 1, MON,
+                          MON + dt.timedelta(days=7), WED)
+    assert planned and all(q.when >= TUE for q in planned if q.move.drop.team == "BOS")
+    assert "game today has started (locked in Yahoo): make it Tue 10 Nov" in matchup.move_text(locked)
+    # A waiver day later than the lock is still a claim.
+    assert matchup.first_day(ctx, pool[0], roster[1], WED) == (WED, "")
+    assert matchup.first_day(ctx, pool[0], roster[0], None) == (TUE, "Star")
+
+
 def test_a_move_is_worth_an_add_when_its_win_probability_now_and_later_beats_the_price():
     fa = RosterPlayer(9, "FA", "NYR", ["C"])
     close = matchup.Move(fa, None, 5.0, 0.0, 0.0, 3, 0.50, 0.56)  # +6 win-pts this week

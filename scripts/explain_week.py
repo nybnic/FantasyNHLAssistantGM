@@ -65,7 +65,7 @@ def main_() -> None:
     # The plan's own computation and its Board: what the plan message is built from.
     rates = {normalize_name(r.split("=")[0]): float(r.split("=")[1]) for r in args.rate}
     plan = weekly.plan_moves(state, players, league, date, week, opponent, rated(context.build, rates), extra,
-                             weekly.skipped(state, date))
+                             weekly.skipped(state, date), now)
     wk = plan.wk
     print(f"Week {week} ({wk.days[0]} - {wk.days[-1]}) vs {opponent}, as of {date}")
     for t in (wk.me, wk.them):

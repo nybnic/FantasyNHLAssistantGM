@@ -94,6 +94,14 @@ def test_a_move_names_its_exact_day_and_why_it_waits():
         "Make it Fri 9 Oct (today), before that evening's games.")
 
 
+def test_a_move_after_yahoos_lock_says_why_it_waits_not_a_claim():
+    kelly = dataclasses.replace(_move("Parker Kelly", SAMUELSSON, 0.16, long_term=34.2),
+                                plays_from=dt.date(2026, 10, 10), locked=SAMUELSSON.name)
+    line = messages.plan_lines([plan.Planned(kelly, dt.date(2026, 10, 10), "now")], FRIDAY, 1)[1]
+    assert "Mattias Samuelsson's game today has started (locked in Yahoo), so Sat 10 Oct" in line
+    assert "claim" not in line
+
+
 def test_a_player_back_from_ir_is_the_plans_first_step():
     back, drop = RosterPlayer(99, "Macklin Celebrini", "SJS", ["C"], "IR+"), RosterPlayer(5, "Esa Lindell", "DAL", ["D"])
     text = messages.plan_text(2, "Retrot Chicken Wings", ME, THEM, [], FRIDAY, 1, 3, activations=[(back, drop)])

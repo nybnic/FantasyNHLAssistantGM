@@ -50,11 +50,17 @@ def _detail(p: Planned) -> str:
     when = WHEN_TEXT.get(p.why)
     if p.why == "monday" and m.monday and m.drop:
         when = f"made Monday, with next week's add, so {m.drop.name} plays his games left this week"
-    claim = f"; a claim, plays from {date_text(m.plays_from)}" if m.plays_from else ""
+    claim = (f"; {locked_text(m)}" if m.locked else
+             f"; a claim, plays from {date_text(m.plays_from)}" if m.plays_from else "")
     claim += (f"; holds the spot until {m.until_back} {'are' if ' and ' in m.until_back else 'is'} back"
               if m.until_back else "")
     cond = f"; {condition_text(p.condition)}" if p.condition else ""
     return head + (f"; {when}" if when else "") + (f"; {p.note}" if p.note else "") + claim + cond
+
+
+def locked_text(m) -> str:
+    """Why a move waits for tomorrow: Yahoo locked a player when his game started."""
+    return f"{m.locked}'s game today has started (locked in Yahoo), so {date_text(m.plays_from)}"
 
 
 def instead_text(c) -> str:
