@@ -2042,6 +2042,9 @@ def test_the_trade_market_step_keeps_plain_json_and_sends_once(monkeypatch):
     monkeypatch.setattr(daily, "free_agents", lambda players, league: [])
     monkeypatch.setattr(daily, "add_price", lambda: None)
     monkeypatch.setattr(daily.draft, "rounds", lambda: {})
+    monkeypatch.setattr(daily, "playoff_swaps", lambda *a: [{"give": "C", "get": "D", "give_games": 9, "get_games": 11,
+                                                             "partner": "Them", "me": 0.5, "me_playoffs": 3.6,
+                                                             "pool": 0.012}])
     monkeypatch.setattr(daily.trade, "market", lambda *a: {
         "trades": [{"partner": "Them", "give": [{"name": "A", "pace": None, "proj": None, "playoff_games": 9}],
                     "get": [{"name": "B", "pace": None, "proj": None, "playoff_games": 11}],
@@ -2059,6 +2062,29 @@ def test_the_trade_market_step_keeps_plain_json_and_sends_once(monkeypatch):
     for minutes in (0, 30):
         daily.trade_market_step(state, [], league, tue + dt.timedelta(minutes=minutes), _Outbox(), lambda d: None)
     assert len(sent) == 1 and "A</b>  ➕ <b>B" in sent[0]
+    assert "➖ C (9 games) ➕ D (11), Them: +0.5 a week now, +3.6 a week in the playoffs, +1.2 pts of the pool." in sent[0]
     assert state["trade_market"]["latest"]["rosters_through"] == "2026-12-20"
     assert [e["get"] for e in state["trade_market"]["log"]] == [["B"]]
     json.dumps(state)  # saved with the state
+
+
+def test_all_play_counts_its_own_weeks_and_names_the_seasons_wins(monkeypatch):
+    monkeypatch.setattr(weekly, "MY_TEAM", "me")
+    state = {"league_weeks": {"1": {"points_for": {"me": 200.0, "x": 100.0}}},  # week 2: no standings
+             "results": {"1": {"final": {"score": [200.0, 100.0]}}, "2": {"final": {"score": [150.0, 120.0]}}},
+             "standings": {"teams": {"me": {"w": 2}}}}
+    view = weekly.all_play_view(state, 3)
+    assert view["weeks"] == [1] and view["actual_wins"] == 1 and view["season_wins"] == 2
+
+
+def test_playoff_swaps_are_listed_by_what_they_add_to_the_pool(monkeypatch):
+    swaps = [{"get": "small", "me": 0.0, "me_playoffs": 0.5}, {"get": "big", "me": 0.0, "me_playoffs": 4.0},
+             {"get": "costly", "me": -6.0, "me_playoffs": 3.0}]
+    monkeypatch.setattr(daily.trade, "playoff_swaps", lambda *a: swaps)
+    monkeypatch.setattr(daily.board, "load", lambda: {"header": {"season": {"strengths": {"x": [200, 30]}}}})
+    monkeypatch.setattr(daily.season, "prize_change", lambda st, me, w, p, reg, po, standings: {
+        "prize": 0.004 * po[0] + 0.003 * reg, "title": 0.0, "playoffs": 0.0})
+    out = daily.playoff_swaps({}, [], {}, [], None, {}, {}, {}, {}, None, 12)
+    assert [s["get"] for s in out] == ["big"] and out[0]["pool"] == 0.016  # 0.002 and -0.006 under the bar
+    monkeypatch.setattr(daily.board, "load", lambda: None)
+    assert daily.playoff_swaps({}, [], {}, [], None, {}, {}, {}, {}, None, 12) == []  # no strengths yet
