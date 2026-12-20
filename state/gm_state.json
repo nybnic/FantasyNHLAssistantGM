@@ -790,7 +790,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-20T12:31+00:00",
+    "at": "2026-12-20T12:45+00:00",
     "moves": [],
     "week": 12
   },
@@ -1144,6 +1144,7 @@
       "8478472:ice time": "2026-12-05",
       "8478472:promoted": "2026-11-21",
       "8478474:promoted": "2026-12-08",
+      "8478476:ice time": "2026-12-20",
       "8478498:promoted": "2026-11-21",
       "8478499:goalie": "2026-10-27",
       "8478500:ice time": "2026-11-28",
@@ -7005,6 +7006,21 @@
         "value": -0.1254,
         "verdict": "-13 win-pts against the 9.1 an add costs: not yet worth one.",
         "why": "Ice time 16:01 a game in his last 3, up from 12:55. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-20",
+        "id": 8478476,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Kyle Capobianco",
+        "positions": "D",
+        "price": 0.0907,
+        "sent": true,
+        "team": "DAL",
+        "value": -0.1458,
+        "verdict": "-15 win-pts against the 9.1 an add costs: not yet worth one.",
+        "why": "Ice time 14:06 a game in his last 3, up from 10:56. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
