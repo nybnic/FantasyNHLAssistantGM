@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 from clients import dfo_lines, goalie_client, nhl_client
 from clients.names import normalize_name
 from config.league import (PLAYOFF_WEEKS, MAX_ADDS_PER_SEASON, MAX_ADDS_PER_WEEK, MIN_GOALIE_GAMES_PER_WEEK, MY_TEAM, POST_DRAFT_WAIVERS_CLEAR,
-                           SEASON_END)
+                           SEASON_END, TRADE_DEADLINE)
 from engine import addprice, availability, briefing, ir, matchup, report, scorecard, season
 from engine import plan as plan_mod
 from league import teams, weeks
@@ -714,7 +714,8 @@ def week_views(state: dict, players: list, league: dict, week: int, wk: WeekInpu
             "streaming": streaming(state, players, plan, week, wk, nxt, after),
             "budget": report.budget_view(state["adds"], week), "watch": watch.watch_view(state, wk.ctx.today),
             "playoffs": report.playoff_view(wk.future, players),
-            "season": _safe(rest_of_season, state, players, league, week, wk)}
+            "season": _safe(rest_of_season, state, players, league, week, wk),
+            "trades": (state.get("trade_market") or {}).get("latest")}
 
 
 def season_weeks(state: dict, players: list, league: dict, week: int, wk: WeekInputs,
@@ -763,7 +764,18 @@ def playoff_paths(state: dict, wk: WeekInputs, week: int) -> dict | None:
 
 def rest_of_season(state: dict, players: list, league: dict, week: int, wk: WeekInputs) -> dict:
     paths = _safe(playoff_paths, state, wk, week)
-    return report.rest_of_season_view(season_weeks(state, players, league, week, wk, paths))
+    entries = season_weeks(state, players, league, week, wk, paths)
+    view = report.rest_of_season_view(entries)
+    view["playoff_roster"] = _safe(report.playoff_roster_view, entries, players, TRADE_DEADLINE, wk.ctx.today)
+    view["all_play"] = _safe(all_play_view, state, week)
+    return view
+
+
+def all_play_view(state: dict, week: int) -> dict | None:
+    """The all-play record (season.all_play) over the finished weeks whose every score
+    the Standings screenshots give."""
+    scores = season.weekly_scores(state.get("league_weeks", {}), state.get("results", {}), MY_TEAM)
+    return season.all_play({w: s for w, s in scores.items() if w < week}, MY_TEAM, state.get("results", {}))
 
 
 def streaming(state: dict, players: list, plan: list, week: int, wk: WeekInputs, nxt: NextWeek,

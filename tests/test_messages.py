@@ -124,3 +124,30 @@ def test_the_html_plan_groups_moves_by_day_with_markers_and_escapes_names():
     later = messages.plan_text(2, "R", ME, THEM, [plan.Planned(kelly, MONDAY, "monday")], FRIDAY, 1, 3, html=True)
     assert later.split("\n\n")[1] == "⏳ Nothing to add today."
     assert "💤 No add is worth one of yours now." in messages.plan_text(2, "R", ME, THEM, [], FRIDAY, 1, 3, html=True)
+
+
+def test_the_odds_line_names_the_prize_pool():
+    from engine.season import SeasonOdds
+    plain = SeasonOdds(0.83, 0.13, 0.18, 0.16, 4.6)
+    assert messages.odds_line(plain) == "Playoffs 83%, title 13%."
+    odds = SeasonOdds(0.83, 0.13, 0.18, 0.16, 4.6, prize=0.094, prize_leverage=0.021)
+    assert messages.odds_line(odds) == "Playoffs 83%, title 13%, 9% of the pool expected (a win this week +2 pts of it)."
+
+
+def test_the_trade_market_leads_with_the_trade_and_says_why_it_could_be_accepted():
+    m = {"week": 13, "deadline": "2027-03-03", "horizon_weeks": 6, "playoff_games_max": 11,
+         "trades": [{"partner": "Bulju", "me": 2.4, "them": -0.3, "win_even": 0.56, "my_adds": [],
+                     "give": [{"name": "Hot Hand", "pace": 5.6, "proj": 4.6, "playoff_games": 9}],
+                     "get": [{"name": "Cold Star", "pace": 4.0, "proj": 5.2, "playoff_games": 11}]}],
+         "sell_high": [{"name": "Hot Hand", "pace": 5.6, "proj": 4.6}],
+         "buy_low": [{"name": "Cold Star", "owner": "Bulju", "pace": 4.0, "proj": 5.2}]}
+    text = messages.trade_market_text(m, dt.date(2026, 12, 22))
+    lines = text.split("\n")
+    assert "week 13" in lines[0] and "Wed 3 Mar (71 days)" in lines[0]
+    assert "➖ <b>Hot Hand</b>  ➕ <b>Cold Star</b> (Bulju): +2.4 / -0.3 pts a week" in lines[1]
+    assert "win +6%" in lines[1] and "playoff games 11 for 9." in lines[1]
+    assert "selling Hot Hand (5.6 a game so far, 4.6 from here) high" in lines[2]
+    assert "buying Cold Star (4.0 a game so far, 5.2 from here) low" in lines[2]
+    assert "📉 Buy low: Cold Star (4.0 a game so far, 5.2 from here), Bulju." in text
+    assert text.endswith("/trade Hot Hand for Cold Star")
+    assert "No trade" in messages.trade_market_text({**m, "trades": []}, dt.date(2026, 12, 22))

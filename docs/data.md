@@ -43,7 +43,7 @@ Duplicates and extras are safe; each kind is checked before it changes anything:
   from the Matchup Totals view (`view` = totals), and only those are Yahoo's week projections.
 
 ## 2. What the bot fetches itself
-- **NHL API**: schedule, rosters, box scores and game logs (the results, re-fetchable any time), standings, past seasons' stats.
+- **NHL API**: schedule, rosters, box scores and game logs (the results, re-fetchable any time), standings, past seasons' stats. Game rows come from the stats API (api.nhle.com/stats/rest); when it fails (since 2026-12-18) the missing games are rebuilt from the game center's box score, play-by-play and shift charts (`clients/nhl_gamecenter.py`, cached per game).
 - **DailyFaceoff**: line charts and injuries (with each injured player's latest news, whose timeline
   "rest of the season", "four more weeks" sets his return: `clients/injury_news.py`), confirmed
   starting goalies (read fresh every run 19-22 Helsinki, `bot/goalie_news.py`; GamedayTweets is
@@ -60,6 +60,7 @@ Kept in `data/cache/gm` between runs (GitHub's cache, not committed; current dat
 |---|---|---|
 | `roster.json`, `league.json`, `positions.json` | All 16 rosters, waivers, how current league moves are, Yahoo eligibility | Every lineup, add and trade decision |
 | `ledger.json` `adds`, `decisions` | Every add made, every tap | The add budget; how suggested adds turned out (`scripts/scorecard.py`) |
+| `ledger.json` `trade_market` | Each Tuesday's trade market: the trades suggested, sell-high and buy-low lists, playoff games | The dashboard's Season tab; later, which suggestions were made and how they turned out |
 | `results[week]` | Our plan's forecast of my matchup (first and latest), the final, live checks (Yahoo's score and projection vs box scores), `yahoo_first`, `yahoo_final` | Checking P(win) and its spread (`scripts/check_sigma.py`) |
 | `league_weeks[week]` | Pairings; each team's Yahoo score and projection (latest, and `first`), and from the website `orig_proj` / `live_proj`; `ours`: our forecast of all 16 teams at the week's first plan | Season odds; scoring our forecasts against Yahoo's, 16 team-weeks a week (roadmap item 7) |
 | `standings` | W-L-T and points for | Playoff and title odds (`engine/season.py`) |

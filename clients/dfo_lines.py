@@ -47,19 +47,37 @@ def _page_props(path: str) -> dict:
     return json.loads(_NEXT_DATA_RE.search(text).group(1))["props"]["pageProps"]
 
 
+# DFO's team slugs -> NHL codes: since Dec 2026 its team list (`nhlTeams`) has only slugs and names.
+SLUG_TO_NHL = {
+    "anaheim-ducks": "ANA", "boston-bruins": "BOS", "buffalo-sabres": "BUF", "calgary-flames": "CGY",
+    "carolina-hurricanes": "CAR", "chicago-blackhawks": "CHI", "colorado-avalanche": "COL",
+    "columbus-blue-jackets": "CBJ", "dallas-stars": "DAL", "detroit-red-wings": "DET", "edmonton-oilers": "EDM",
+    "florida-panthers": "FLA", "los-angeles-kings": "LAK", "minnesota-wild": "MIN", "montreal-canadiens": "MTL",
+    "nashville-predators": "NSH", "new-jersey-devils": "NJD", "new-york-islanders": "NYI",
+    "new-york-rangers": "NYR", "ottawa-senators": "OTT", "philadelphia-flyers": "PHI",
+    "pittsburgh-penguins": "PIT", "san-jose-sharks": "SJS", "seattle-kraken": "SEA", "st-louis-blues": "STL",
+    "tampa-bay-lightning": "TBL", "toronto-maple-leafs": "TOR", "utah-mammoth": "UTA", "vancouver-canucks": "VAN",
+    "vegas-golden-knights": "VGK", "washington-capitals": "WSH", "winnipeg-jets": "WPG",
+}
+
+
+def _team_list(props: dict) -> list[dict]:
+    """The page's team list as {code, name, slug}: the old `sortedTeams` (with DFO's short
+    names) or, since Dec 2026, `nhlTeams` (slugs and names only)."""
+    if "sortedTeams" in props:
+        return [{"code": DFO_TO_NHL.get(t["shortName"], t["shortName"]), "name": t["name"], "slug": t["slug"]}
+                for t in props["sortedTeams"]]
+    found = [{"code": SLUG_TO_NHL.get(t["slug"]), "name": t["name"], "slug": t["slug"]} for t in props["nhlTeams"]]
+    if missing := [t["slug"] for t in found if not t["code"]]:
+        raise ValueError(f"DFO teams without an NHL code: {missing}")
+    return found
+
+
 def teams() -> list[dict]:
-    """DFO's 32 teams: code (NHL), name ("Utah Mammoth"), mascot, slug."""
+    """DFO's 32 teams: code (NHL), name ("Utah Mammoth"), slug."""
 
     def fetch() -> list[dict]:
-        return [
-            {
-                "code": DFO_TO_NHL.get(t["shortName"], t["shortName"]),
-                "name": t["name"],
-                "mascot": t["mascot"],
-                "slug": t["slug"],
-            }
-            for t in _page_props("/teams/colorado-avalanche/line-combinations")["sortedTeams"]
-        ]
+        return _team_list(_page_props("/teams/colorado-avalanche/line-combinations"))
 
     return cached_json("dfo_teams", 30 * DAY, fetch)
 

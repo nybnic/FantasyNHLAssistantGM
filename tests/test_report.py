@@ -359,3 +359,25 @@ def test_rest_of_season_view_lists_every_week_left_and_averages_the_playoff_cont
     assert final["win"] == 0.5 and final["games"] == [46, 48.5]
     # The regular season alone: 0.9 + 0.4996; a coin flip isn't a week I'm favored in.
     assert view["expected_wins"] == 1.4 and view["favored"] == 1 and view["coin_flips"] == 1 and view["regular_weeks"] == 2
+
+
+def test_the_playoff_roster_view_marks_players_with_a_light_playoff_schedule():
+    from types import SimpleNamespace
+    roster = [RosterPlayer(1, "Light Guy", "BOS", ["C"], "C"), RosterPlayer(2, "Heavy Guy", "NYR", ["C"], "C"),
+              RosterPlayer(3, "Hurt Guy", "BUF", ["D"], "IR+")]
+
+    def entry(week, by_player, days=7, live=False):
+        me = SimpleNamespace(by_player=by_player, goalie_starts_left=5.0, goalie_min_prob=0.9,
+                             expected=sum(v[0] for v in by_player.values()))
+        return {"week": week, "days": days, "live": live, "me": me}
+
+    entries = [entry(13, {1: (99.0, 9.0, 0.0)}, live=True),  # this week: not typical
+               entry(14, {1: (10.0, 4.0, 0.0), 2: (10.0, 4.0, 0.0)}),
+               *[entry(w, {1: (6.0, 2.0, 0.0), 2: (14.0, 5.0, 0.0)}) for w in (24, 25, 26)]]
+    view = report.playoff_roster_view(entries, roster, dt.date(2027, 3, 3), dt.date(2026, 12, 22))
+    assert view["weeks"] == [24, 25, 26] and view["days_to_deadline"] == 71
+    assert [(r["name"], r["typical"], r["ratio"], r["tag"]) for r in view["rows"]] == [
+        ("Light Guy", 10.0, 0.6, "light"), ("Heavy Guy", 10.0, 1.4, "")]  # no IR; against the median (1.4)
+    assert view["rows"][0]["weeks"][0] == {"pts": 6.0, "games": 2.0} and view["points"] == [20.0] * 3
+    assert view["goalies"][0] == {"week": 24, "starts": 5.0, "min_prob": 0.9}
+    assert report.playoff_roster_view(entries[:2], roster, dt.date(2027, 3, 3), dt.date(2026, 12, 22)) is None

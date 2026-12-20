@@ -91,8 +91,10 @@ Team colours (`TEAM_COLORS`) are dark enough for white initials.
   the next 14 days whichever week is picked, a header per week (its opponent), each week's count, then the total;
   then the playoff schedule, weeks 24-26: every team's games and off-night games by week, most first, my
   players named under their team, a team tapped for its nights, all teams or my players' teams),
-  **Season** (every week left with both rosters as they are: a win bar either side of 50% and lineup games
-  me vs them; then the playoff opponents, a week at a time: every team I could meet, the odds of meeting
+  **Season** (first the expected share of the prize pool, place by place, and the all-play table with my row
+  bold and the luck in a line; every week left with both rosters as they are: a win bar either side of 50% and lineup games
+  me vs them; the week's trade market, each trade as a small table, ➖ out and ➕ in, so far / from here / playoff
+  games; my roster in the playoff weeks, points (lineup games) per week against his typical week; then the playoff opponents, a week at a time: every team I could meet, the odds of meeting
   them, my win % and games against each; then the numbers),
   **Watch** (the breakout watch).
 - **"With plan / As is"** switches everything it touches: each player's nights (`plan_cells`), drops

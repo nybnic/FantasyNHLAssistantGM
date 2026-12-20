@@ -35,7 +35,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from config.league import LEAGUE_TEAMS, PLAYOFF_TEAMS, PLAYOFF_WEEKS, REGULAR_SEASON_WEEKS, SCHEDULE
+from config.league import LEAGUE_TEAMS, PLAYOFF_TEAMS, PLAYOFF_WEEKS, PRIZE_SHARES, REGULAR_SEASON_WEEKS, SCHEDULE
 
 SIMS = 10000
 
@@ -48,6 +48,13 @@ class SeasonOdds:
     typical: float  # the average leverage of the regular-season weeks left after this one
     seed: float  # expected seed when making the playoffs
     by_week: dict[int, float] = field(default_factory=dict)  # regular-season week -> leverage
+    # The prize pool (config.league.PRIZE_SHARES): P(1st after the regular season), P(runner-up),
+    # P(third: the semifinal losers' game in the last week), and the expected share of the pool.
+    regular_season: float = 0.0
+    runner_up: float = 0.0
+    third: float = 0.0
+    prize: float = 0.0
+    prize_leverage: float = 0.0  # this week: the pool's expected share if won - if lost
 
     @property
     def weight(self) -> float:
@@ -75,18 +82,31 @@ def simulate(strengths: dict[str, tuple[float, float]], me: str, week: int, p_wi
     def run(p: float):
         return _season(names, strengths, standings or {}, weeks_left, schedule, p, sims, seed, fixed)
 
-    made, title, my_seed, my_won, _ = run(p_win)
+    made, title, my_seed, my_won, _, place = run(p_win)
     by_week = {}
     for k, w in enumerate(weeks_left[1:], 1):
         won = my_won[:, k]
         if won.any() and (~won).any():
             by_week[w] = float(made[won].mean() - made[~won].mean())
-    leverage = float(run(1.0)[0].mean() - run(0.0)[0].mean())
+    if_won, if_lost = run(1.0), run(0.0)
+    leverage = float(if_won[0].mean() - if_lost[0].mean())
+    first = my_seed == 1
     return SeasonOdds(
         playoffs=float(made.mean()), title=float(title.mean()), leverage=leverage,
         typical=float(np.mean(list(by_week.values()))) if by_week else leverage,
         seed=float(my_seed[made].mean()) if made.any() else 0.0, by_week={week: leverage, **by_week},
+        regular_season=float((first & made).mean()), runner_up=float((place == 2).mean()),
+        third=float((place == 3).mean()), prize=float(prize_share(first & made, place).mean()),
+        prize_leverage=float(prize_share((if_won[2] == 1) & if_won[0], if_won[5]).mean()
+                             - prize_share((if_lost[2] == 1) & if_lost[0], if_lost[5]).mean()),
     )
+
+
+def prize_share(first: np.ndarray, place: np.ndarray) -> np.ndarray:
+    """My share of the pool in each simulated season: 1st after the regular season, and
+    the playoffs' top three (config.league.PRIZE_SHARES)."""
+    return (PRIZE_SHARES["regular_season"] * first + PRIZE_SHARES["champion"] * (place == 1)
+            + PRIZE_SHARES["runner_up"] * (place == 2) + PRIZE_SHARES["third"] * (place == 3))
 
 
 def _setup(strengths, me, week, schedule, pairs):
@@ -108,9 +128,10 @@ def _setup(strengths, me, week, schedule, pairs):
 
 
 def _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed, fixed=None):
-    """(made the playoffs, won the title, my seed, my result in each week left)
-    per simulated season. The same seed gives the same seasons whatever `p_win`.
-    `fixed`: this week's other pairings (team indexes), when known."""
+    """(made the playoffs, won the title, my seed (0 out), my result in each week left, whom I
+    faced each playoff round, my place: 1-3, 4 out in the semifinal and third-place game,
+    0 otherwise) per simulated season. The same seed gives the same seasons whatever
+    `p_win`. `fixed`: this week's other pairings (team indexes), when known."""
     rng = np.random.default_rng(seed)
     index = {t: i for i, t in enumerate(names)}
     mean = np.array([strengths[t][0] for t in names])
@@ -138,26 +159,39 @@ def _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed
         wins[:, opponent] += ~won
     seeds = np.lexsort((-pf, -wins))[:, :PLAYOFF_TEAMS]  # by wins, then points for
     made = (seeds == 0).any(axis=1)
-    title, faced = _playoffs(seeds, mean, sd, rng)
-    return made, title, (seeds == 0).argmax(axis=1) + 1, my_won, faced
+    title, faced, place = _playoffs(seeds, mean, sd, rng)
+    return made, title, np.where(made, (seeds == 0).argmax(axis=1) + 1, 0), my_won, faced, place
 
 
 def _playoffs(seeds: np.ndarray, mean: np.ndarray, sd: np.ndarray, rng: np.random.Generator
-              ) -> tuple[np.ndarray, np.ndarray]:
+              ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Whether team 0 (me) wins the title in each simulated bracket (`seeds`:
-    team indexes, best seed first), and whom I face each round (sims x rounds,
-    -1 where I'm not playing). Reseeded: each round the best remaining seed
-    plays the worst; a tie goes to the higher seed."""
+    team indexes, best seed first), whom I face each round (sims x rounds,
+    -1 where I'm not playing), and my place (1-3; 4 after losing the semifinal and
+    the third-place game; 0 out earlier or not in). Reseeded: each round the best
+    remaining seed plays the worst; a tie goes to the higher seed. The semifinal's
+    losers play for third in the final's week (config.league.PRIZE_SHARES; drawn
+    after the final, so the title odds are as before)."""
     alive = seeds.copy()  # stays in seed order: the higher seed is always on the left
     faced = np.full((len(seeds), len(PLAYOFF_WEEKS)), -1)
+    semi_losers = None
     for r, _ in enumerate(PLAYOFF_WEEKS):
         half = alive.shape[1] // 2
         high, low = alive[:, :half], alive[:, ::-1][:, :half]
         faced[:, r] = np.maximum(np.where(high == 0, low, -1).max(axis=1), np.where(low == 0, high, -1).max(axis=1))
         high_won = rng.normal(mean[high], sd[high]) >= rng.normal(mean[low], sd[low])
         winners = np.where(high_won, high, low)
+        losers = np.where(high_won, low, high)
+        if r == len(PLAYOFF_WEEKS) - 2:
+            semi_losers = _in_seed_order(seeds, losers)
         alive = _in_seed_order(seeds, winners)
-    return alive[:, 0] == 0, faced
+    place = np.where(alive[:, 0] == 0, 1, np.where((losers == 0).any(axis=1), 2, 0))
+    if semi_losers is not None and semi_losers.shape[1] == 2:
+        high, low = semi_losers[:, 0], semi_losers[:, 1]
+        third = np.where(rng.normal(mean[high], sd[high]) >= rng.normal(mean[low], sd[low]), high, low)
+        in_game = (semi_losers == 0).any(axis=1)
+        place = np.where(in_game, np.where(third == 0, 3, 4), place)
+    return alive[:, 0] == 0, faced, place
 
 
 def playoff_opponents(strengths: dict[str, tuple[float, float]], me: str, week: int, p_win: float,
@@ -172,7 +206,7 @@ def playoff_opponents(strengths: dict[str, tuple[float, float]], me: str, week: 
     if setup is None:
         return None
     names, weeks_left, fixed = setup
-    *_, faced = _season(names, strengths, standings or {}, weeks_left, schedule, p_win, sims, seed, fixed)
+    *_, faced, _ = _season(names, strengths, standings or {}, weeks_left, schedule, p_win, sims, seed, fixed)
     out = {}
     for r, w in enumerate(PLAYOFF_WEEKS):
         playing = faced[:, r] >= 0
@@ -203,3 +237,54 @@ def text(odds: SeasonOdds) -> str:
     how = ("about like a typical week left" if 0.8 <= weight <= 1.25
            else f"{weight:.1f}x a typical week left")
     return head + f" A win this week: playoffs +{100 * odds.leverage:.0f} pts, {how}."
+
+
+def weekly_scores(league_weeks: dict, results: dict, me: str) -> dict[int, dict[str, float]]:
+    """Week -> team -> its score, for the finished weeks whose every score is known: the
+    difference of two Standings screenshots' points for (`league_weeks[w]["points_for"]`,
+    cumulative through week w), and week 1's own. Weeks a screenshot skipped (only their
+    sum is known) are left out. My score is Yahoo's final where the results have it."""
+    cum = {int(w): v["points_for"] for w, v in league_weeks.items() if v.get("points_for")}
+    out = {}
+    for w in sorted(cum):
+        before = cum.get(w - 1) if w > 1 else {}
+        if before is None or (w > 1 and set(before) != set(cum[w])):
+            continue
+        week = {t: round(cum[w][t] - before.get(t, 0.0), 2) for t in cum[w]}
+        final = (results.get(str(w)) or {}).get("final") or {}
+        if final.get("score") and me in week:
+            week[me] = float(final["score"][0])
+        out[w] = week
+    return out
+
+
+def all_play(scores: dict[int, dict[str, float]], me: str, results: dict) -> dict | None:
+    """Every team's record had it played all 15 others each week (`scores`, weekly_scores),
+    and mine in those weeks as it went (`results[w]["final"]["score"]`: mine, theirs): the
+    all-play share is a team's strength with the schedule's luck taken out. My expected wins
+    = the all-play share x those weeks; luck = actual - expected. None without a week."""
+    if not scores:
+        return None
+    teams = sorted({t for week in scores.values() for t in week})
+    rec = {t: [0.0, 0] for t in teams}
+    for week in scores.values():
+        for t, s in week.items():
+            others = [o for o in week.values()]
+            rec[t][0] += sum(1.0 if s > o else 0.5 if s == o else 0.0 for o in others) - 0.5  # himself: a tie
+            rec[t][1] += len(others) - 1
+    table = sorted(({"team": t, "wins": round(w, 1), "games": n, "share": round(w / n, 3) if n else None}
+                    for t, (w, n) in rec.items()), key=lambda r: -(r["share"] or 0))
+    actual = []
+    for w in scores:
+        final = (results.get(str(w)) or {}).get("final") or {}
+        if final.get("score"):
+            mine, theirs = final["score"]
+            actual.append(1.0 if mine > theirs else 0.5 if mine == theirs else 0.0)
+    mine_row = next((r for r in table if r["team"] == me), None)
+    if mine_row is None:
+        return {"weeks": sorted(scores), "table": table}
+    expected = (mine_row["share"] or 0) * len(scores)
+    return {"weeks": sorted(scores), "table": table, "rank": table.index(mine_row) + 1,
+            "share": mine_row["share"], "expected_wins": round(expected, 2),
+            "actual_wins": sum(actual) if len(actual) == len(scores) else None,
+            "luck": round(sum(actual) - expected, 2) if len(actual) == len(scores) else None}

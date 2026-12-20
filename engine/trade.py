@@ -492,3 +492,98 @@ def text(r: Result) -> str:
     lines.append(f"Per week over the {HORIZON_DAYS // 7} weeks after the 2-day review; open spots filled from "
                  "free agents either way" + ("; an add the trade needs is charged the add price." if charged else "."))
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- the weekly trade market
+
+# A skater "feels" hot or cold to a manager by his points a game so far against what he's worth
+# now (the model: `scripts/check_form.py` found the projection already credits a hot start in
+# full, so the gap is how far the market's view is off). Judgment calls (wording and the lists).
+MARKET_MIN_GAMES = 15
+MARKET_GAP = 0.5  # pts a game between his pace and his projection
+MARKET_LIST = 5
+
+
+@dataclass
+class Perception:
+    player: RosterPlayer
+    team: str
+    pace: float  # fantasy points a game this season
+    proj: float  # the model's points a game now
+    games: int
+
+    @property
+    def gap(self) -> float:
+        return self.pace - self.proj
+
+
+def perception(p: RosterPlayer, team: str, ctx) -> Perception | None:
+    """A skater's season pace against his projection, from MARKET_MIN_GAMES games."""
+    if p.is_goalie:
+        return None
+    pts, games = season_points(p, ctx)
+    if games < MARKET_MIN_GAMES:
+        return None
+    return Perception(p, team, pts / games, ctx.skater(p.id, matchup._position(p)).xfp, games)
+
+
+def sell_high(mine: list[RosterPlayer], ctx, team: str) -> list[Perception]:
+    """My skaters scoring MARKET_GAP+ a game over what the model expects from here: worth
+    more to a manager who goes by the season so far than to me."""
+    found = [x for p in active(mine) if (x := perception(p, team, ctx)) and x.gap >= MARKET_GAP]
+    return sorted(found, key=lambda x: -x.gap)[:MARKET_LIST]
+
+
+def buy_low(others: dict[str, list[RosterPlayer]], mine: list[RosterPlayer], ctx) -> list[Perception]:
+    """Other teams' skaters scoring MARKET_GAP+ a game under what the model expects, who'd
+    beat my median active skater's projection: cheaper to a manager than they're worth."""
+    my_proj = sorted(ctx.skater(p.id, matchup._position(p)).xfp for p in active(mine) if not p.is_goalie)
+    bar = my_proj[len(my_proj) // 2] if my_proj else 0.0
+    found = [x for team, roster in others.items() for p in active(roster)
+             if (x := perception(p, team, ctx)) and -x.gap >= MARKET_GAP and x.proj >= bar]
+    return sorted(found, key=lambda x: x.gap)[:MARKET_LIST]
+
+
+def playoff_games(players: list[RosterPlayer], playoff_schedule: dict[dt.date, list]) -> dict[int, int]:
+    """Player id -> his team's games in the fantasy playoff weeks (`playoff_schedule`: date ->
+    the NHL games that day, each with `home` and `away`)."""
+    per_team: dict[str, int] = {}
+    for games in playoff_schedule.values():
+        for g in games:
+            for t in (g.home, g.away):
+                per_team[t] = per_team.get(t, 0) + 1
+    return {p.id: per_team.get(p.team, 0) for p in players}
+
+
+def market(mine: list[RosterPlayer], others: dict[str, list[RosterPlayer]], pool: list[RosterPlayer], ctx,
+           schedule, lines, rounds: dict[str, int], price: addprice.AddPrice | None,
+           playoff_schedule: dict[dt.date, list], team: str) -> dict:
+    """The week's trade market, as plain data: the trades worth proposing (`suggest`: they
+    gain me 1+ pts a week over the horizon and shouldn't feel like a loss to them), each
+    player's pace against his projection and his playoff games; and the sell-high and buy-low
+    lists. Kept in the ledger (state["trade_market"]) for the dashboard and to learn from."""
+    results = suggest(mine, others, pool, ctx, schedule, lines, {}, rounds, price)
+    everyone = [*mine, *itertools.chain.from_iterable(others.values())]
+    po = playoff_games(everyone, playoff_schedule)
+
+    def side(players: list[RosterPlayer], owner: str) -> list[dict]:
+        out = []
+        for p in players:
+            x = perception(p, owner, ctx)
+            out.append({"id": p.id, "name": p.name, "team": p.team, "playoff_games": po.get(p.id),
+                        "pace": round(x.pace, 2) if x else None, "proj": round(x.proj, 2) if x else None})
+        return out
+
+    def listed(xs: list[Perception]) -> list[dict]:
+        return [{"id": x.player.id, "name": x.player.name, "owner": x.team, "team": x.player.team,
+                 "pace": round(x.pace, 2), "proj": round(x.proj, 2), "games": x.games,
+                 "playoff_games": po.get(x.player.id)} for x in xs]
+
+    return {"trades": [{"partner": r.partner, "give": side(r.give, team), "get": side(r.get, r.partner),
+                        "me": round(r.me.per_week, 1), "them": round(r.them.per_week, 1),
+                        "win_even": round(r.win_even, 3), "give_rounds": r.give_rounds, "get_rounds": r.get_rounds,
+                        "balance": list(r.them.balance), "my_adds": [p.name for p in r.me.adds
+                                                                     if p not in r.me.adds_before]}
+                       for r in results],
+            "sell_high": listed(sell_high(mine, ctx, team)), "buy_low": listed(buy_low(others, mine, ctx)),
+            "horizon_weeks": HORIZON_DAYS // 7, "playoff_games_max": max(po.values(), default=0)}

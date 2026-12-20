@@ -34,7 +34,7 @@ import logging
 from typing import Callable
 
 from bot.common import Outbox, _safe, nhl_today, remember_mine
-from bot.daily import alert_health, briefing_step, sync_positions, sync_teams, trade_step
+from bot.daily import alert_health, briefing_step, sync_positions, sync_teams, trade_market_step, trade_step
 from bot.ingest import process_updates, report_relay, sync_webhook
 from bot.weekly import plan_check_step, report_step, snapshot_rosters, weekly_step
 from bot import dfo_archive, goalie_news, watch, xfp_log
@@ -83,6 +83,7 @@ def main() -> None:
     parser.add_argument("--report", type=int, help="report this week's result now, as Monday's report does")
     parser.add_argument("--trade", nargs="?", const="",
                         help='as /trade does: "Knight for Bouchard", or nothing for suggestions')
+    parser.add_argument("--trade-market", action="store_true", help="the weekly trade market, now")
     args = parser.parse_args()
 
     settings = load_settings()
@@ -113,6 +114,8 @@ def main() -> None:
         ("who's mine", lambda: remember_mine(state, players, nhl_today())),
         ("day rosters", lambda: snapshot_rosters(state, players, league, now)),
         ("trade", lambda: trade_step(state, players, league, now, outbox, build_context)),
+        ("trade market", lambda: trade_market_step(state, players, league, now, outbox, build_context,
+                                                   args.trade_market)),
         ("week report", lambda: report_step(state, players, league, now, outbox, build_context, args.report)),
         ("weekly plan", lambda: weekly_step(state, players, league, now, args.force, outbox, build_context)),
         ("goalie news", lambda: goalie_news.news_step(state, players, now)),

@@ -238,3 +238,52 @@ def test_a_goalie_the_trade_forces_me_to_add_is_charged_and_so_is_their_add():
                             price=PRICE)
     assert result.them.adds == [free]
     assert result.them.add_cost == pytest.approx(12 / trade.counted_weeks(result.them.tenure_bin, MON))
+
+
+def _hot_cold_ctx():
+    from dataclasses import dataclass as _dc
+
+    @_dc
+    class _Log:
+        date: object
+        stats: dict
+
+    ctx = FakeContext()
+    ctx.today = WED
+    ctx.xfp = {1: 3.0, 2: 2.0, 11: 4.0, 12: 1.0}
+    # 1 scores 4 a game (projected 3): sell high. 11 scores 2 a game (projected 4): buy low.
+    # 12 scores 0.5 a game (projected 1): cold, but below my median: not worth buying.
+    ctx.skater_games = {1: [_Log(MON, {"g": 1})] * 20, 2: [_Log(MON, {"sog": 4})] * 20,
+                        11: [_Log(MON, {"sog": 4})] * 20, 12: [_Log(MON, {"sog": 1})] * 20}
+    return ctx
+
+
+def test_the_market_lists_my_hot_skaters_and_their_cold_ones():
+    ctx = _hot_cold_ctx()
+    mine = [RosterPlayer(1, "Hot Mine", "BOS", ["C"], "C"), RosterPlayer(2, "Steady Mine", "BOS", ["C"], "C")]
+    others = {"Them": [RosterPlayer(11, "Cold Star", "NYR", ["C"], "C"), RosterPlayer(12, "Cold Depth", "NYR", ["C"], "C")]}
+    assert [x.player.id for x in trade.sell_high(mine, ctx, ME)] == [1]
+    assert [(x.player.id, x.team) for x in trade.buy_low(others, mine, ctx)] == [(11, "Them")]
+    ctx.skater_games = {1: ctx.skater_games[1][:10]}  # 10 games: too few to read a pace from
+    assert trade.sell_high(mine, ctx, ME) == []
+
+
+def test_playoff_games_count_each_players_team_in_the_playoff_weeks():
+    schedule = {MON: [_game(MON, "BOS", "NYR")], WED: [_game(WED, "PHI", "BOS")]}
+    players = [RosterPlayer(1, "A", "BOS", ["C"]), RosterPlayer(2, "B", "NYR", ["C"]), RosterPlayer(3, "C", "SEA", ["C"])]
+    assert trade.playoff_games(players, schedule) == {1: 2, 2: 1, 3: 0}
+
+
+def test_the_market_is_plain_data_with_trades_and_both_lists():
+    ctx = _hot_cold_ctx()
+    mine, theirs = _full("BOS", 100, 3), _full("NYR", 300, 3)
+    theirs[0] = RosterPlayer(11, "Cold Star", "NYR", ["C"])
+    schedule = {MON: [_game(MON, "BOS", "NYR")], WED: [_game(WED, "BOS", "NYR")]}
+    rounds = {"s": 1}  # every S... (digits dropped) a first-rounder: Cold Star feels like less
+    m = trade.market(mine, {"Them": theirs}, [], ctx, schedule, {}, rounds, None, schedule, ME)
+    assert m["buy_low"][0]["name"] == "Cold Star" and m["buy_low"][0]["playoff_games"] == 2
+    assert m["horizon_weeks"] == trade.HORIZON_DAYS // 7 and m["playoff_games_max"] == 2
+    assert m["trades"] and m["trades"][0]["get"][0]["name"] == "Cold Star"
+    assert m["trades"][0]["get"][0]["pace"] == pytest.approx(2.0) and m["trades"][0]["me"] > 0
+    import json
+    json.dumps(m)  # kept in the ledger

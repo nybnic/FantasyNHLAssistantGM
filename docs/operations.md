@@ -27,6 +27,8 @@
   (DailyFaceoff lines, starting goalies, projections; NHL schedule, rosters, stats)
   gets one Telegram line a day, with what it means for the advice
   (`clients/health.py`, `bot/daily.alert_health`). The run itself stays green.
+| 2026-12-18 | From ~12:00 UTC the NHL stats REST API (api.nhle.com/stats/rest) answers every game query with 400 "Unsupported request" (SEASON, GAME_DATE, PARAM...), from GitHub and from here. Each run fell back to its last copy, through 2026-12-17, so box scores after that were missing (projections a day stale, the nights since the last matchup screenshot unbanked) | `clients/nhl_gamecenter.py`: the missing games' rows rebuilt in the stats API's shape from the game center (api-web: box score, play-by-play) and the shift charts (PP ice time), appended to the fullest copy, each game cached for good after 2 days; checked on Dec 18's games, 73 skaters, 0 mismatches against the NHL's own game logs. Health says "stats API down: games through ... from the last copy, the rest from box scores". Whole past seasons rebuilt this way take ~4 min each (2026-12-20) |
+| 2026-12-20 | DailyFaceoff's team pages dropped `sortedTeams` (now `nhlTeams`, slugs and names only): the team list fetch failed (`KeyError`), hidden by the 30-day cache | `dfo_lines._team_list` reads either, the NHL codes from a slug table (`SLUG_TO_NHL`) |
 
 ## Checking a change against live data
 `.github/workflows/check.yml` ("Check", run by hand: Actions > Check > Run

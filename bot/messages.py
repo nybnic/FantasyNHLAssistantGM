@@ -141,6 +141,17 @@ def plan_lines(plan: list[Planned], today: dt.date, adds_left_week: int) -> list
     return lines
 
 
+def odds_line(odds) -> str:
+    """The season in a line: playoffs, title, and the prize pool's expected share
+    (engine/season.py) with what this week's result does to it, when known."""
+    line = f"Playoffs {odds.playoffs:.0%}, title {odds.title:.0%}"
+    if getattr(odds, "prize", 0):
+        line += f", {100 * odds.prize:.0f}% of the pool expected"
+        if odds.prize_leverage >= 0.005:
+            line += f" (a win this week +{100 * odds.prize_leverage:.0f} pts of it)"
+    return line + "."
+
+
 def plan_text(week: int, opponent: str, me: matchup.TeamWeek, them: matchup.TeamWeek, plan: list[Planned],
               today: dt.date, adds_left_week: int, season_used: int, ahead: list[matchup.WeekAhead] = (),
               this_week_best: matchup.Move | None = None, price=None, odds=None,
@@ -162,7 +173,7 @@ def plan_text(week: int, opponent: str, me: matchup.TeamWeek, them: matchup.Team
         budget += f" An add needs {100 * price.lam:.0f} win-pts ({pace_text(price.pace, week)})."
     tail.append(("🎟️", budget))
     if odds:
-        tail.append(("🏆", f"Playoffs {odds.playoffs:.0%}, title {odds.title:.0%}."))
+        tail.append(("🏆", odds_line(odds)))
     if me.goalie_min_prob < GOALIE_WARN_BELOW:
         games = me.goalie_games_so_far + me.goalie_starts_left
         tail.append(("⚠️", f"Goalie minimum at risk: ~{games:.1f} games of {MIN_GOALIE_GAMES_PER_WEEK}, "
@@ -479,3 +490,46 @@ def why_text(b: dict | None, query: str) -> str:
     else:
         lines.append("A free agent, but no move with him reached the plan's shortlist.")
     return "\n".join(lines + [foot])
+
+
+def _market_player(p: dict) -> str:
+    """'Brock Boeser (5.6 a game so far, 4.6 from here)', where both are known."""
+    if p.get("pace") is None or p.get("proj") is None:
+        return _esc(p["name"])
+    return f"{_esc(p['name'])} ({p['pace']:.1f} a game so far, {p['proj']:.1f} from here)"
+
+
+def trade_market_text(m: dict, date: dt.date) -> str:
+    """The week's trade market (engine/trade.market), for a phone: the trades worth proposing
+    first, then the sell-high and buy-low lists, each with playoff games (weeks 24-26)."""
+    deadline = dt.date.fromisoformat(m["deadline"])
+    days = (deadline - date).days
+    out = [f"🤝 <b>Trade market, week {m['week']}</b> · deadline {deadline:%a} {deadline.day} {deadline:%b} ({days} days)"]
+    if not m["trades"]:
+        out.append("No trade I'd expect them to accept gains you 1+ pts a week.")
+    for i, t in enumerate(m["trades"], 1):
+        give = ", ".join(p["name"] for p in t["give"])
+        get = ", ".join(p["name"] for p in t["get"])
+        po = [[p.get("playoff_games") for p in t[k]] for k in ("get", "give")]
+        po = (" for ".join(" + ".join(str(g) for g in side) for side in po)
+              if all(g is not None for side in po for g in side) else "")
+        out.append(f"{i}. ➖ <b>{_esc(give)}</b>  ➕ <b>{_esc(get)}</b> ({_esc(t['partner'])}): "
+                   f"{t['me']:+.1f} / {t['them']:+.1f} pts a week (you / them), "
+                   f"a typical week's win {100 * (t['win_even'] - 0.5):+.0f}%"
+                   + (f", playoff games {po}" if po else "") + ".")
+        hot = [p for p in t["give"] if p.get("pace") is not None and p["pace"] - p["proj"] >= 0.3]
+        cold = [p for p in t["get"] if p.get("pace") is not None and p["proj"] - p["pace"] >= 0.3]
+        why = ([f"selling {_market_player(p)} high" for p in hot] + [f"buying {_market_player(p)} low" for p in cold])
+        if why:
+            out.append("   " + "; ".join(why) + ".")
+        if t.get("my_adds"):
+            out.append(f"   Then add {_esc(', '.join(t['my_adds']))}.")
+    if m["sell_high"]:
+        out.append("📈 Sell high: " + "; ".join(_market_player(p) for p in m["sell_high"]) + ".")
+    if m["buy_low"]:
+        out.append("📉 Buy low: " + "; ".join(f"{_market_player(p)}, {_esc(p['owner'])}" for p in m["buy_low"]) + ".")
+    out.append(f"Points a week over the next {m['horizon_weeks']} weeks. A hot start is already in the projection "
+               "(backtested): the gap is what a manager who goes by the season so far pays for. "
+               + (f"Details: /trade {_esc(', '.join(p['name'] for p in m['trades'][0]['give']))} for "
+                  f"{_esc(', '.join(p['name'] for p in m['trades'][0]['get']))}" if m["trades"] else ""))
+    return "\n".join(out)

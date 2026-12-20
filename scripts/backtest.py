@@ -907,6 +907,113 @@ def backtest_shooting(target: int = TARGET, horizon_weeks: int = 1, fit_shots: f
                   f"{bias:>+8.3f}{g_mae:>9.4f}{dg:>+9.5f}{seg:>8.5f}{g_mse:>9.5f}{dsq:>+10.6f}{sesq:>9.6f}{g_bias:>+8.4f}")
 
 
+# A power-play promotion: the last 3 games' PP time this far above the 10 before (seconds).
+JUMP_PP = 60
+# The seasons the bot's cache holds with both seasons of history (the stats API refuses
+# every query since 2026-12-18; the Check workflow's cache has them).
+ROLE_JUMP_SEASONS = (20252026, 20262027)
+
+
+def pp_jump(past: list) -> bool:
+    """His last 3 games' power-play time is JUMP_PP above the 10 before."""
+    if len(past) < 13:
+        return False
+    return mean(g.pp_toi for g in past[-3:]) - mean(g.pp_toi for g in past[-13:-3]) >= JUMP_PP
+
+
+def _now_role(prior: SkaterPrior, past: list, toi_games: int = 3) -> float:
+    """The projection with this season's rates but ice time (and PP time) from his last
+    `toi_games` games alone: the role as it is now."""
+    base = project_skater(prior, past)
+    recent = past[-toi_games:]
+    toi = mean(g.toi for g in recent)
+    pp_toi = mean(g.pp_toi for g in recent)
+    out = 0.0
+    for s in SKATER_STATS:
+        role, now = (base.pp_toi, pp_toi) if s in PP_STATS else (base.toi, toi)
+        per_game = base.per_game[s] * (now / role if role else 1.0)
+        out += per_game * SKATER_WEIGHTS[s]
+    return out
+
+
+def role_jump_records(target: int, horizon_weeks: int = 1) -> list[dict]:
+    """Every skater, every Monday from week 3: the model, and the role-jump variants
+    (the last 3 games' role, a 2-game ice-time half-life) where his ice time or PP time
+    just jumped. The rows are `paired_mae`'s shape (`win[window] = (games, actual)`)."""
+    seasons = history_of(target)
+    history = [nhl_stats.skater_games(s) for s in seasons]
+    priors, fallback = skater_priors(history)
+    games = nhl_stats.skater_games(target)
+    born = {}
+    for season_id in (target, *seasons):
+        born.update(nhl_stats.skater_birth_dates(season_id))
+    start = dt.date(target // 10_000, 10, 1)
+    ages = {pid: (start - day).days / 365.25 for pid, day in born.items()}
+    by_player: dict[int, list] = defaultdict(list)
+    for g in games:
+        by_player[g.player_id].append(g)
+    fast = Params(toi_halflife_games=2.0, toi_prior_games=0.5)
+    rows = []
+    for monday in mondays(games[0].date, games[-1].date, horizon_weeks):
+        week_end = monday + dt.timedelta(days=7 * horizon_weeks)
+        for pid, player_games in by_player.items():
+            upcoming = [g for g in player_games if monday <= g.date < week_end]
+            if not upcoming:
+                continue
+            past = [g for g in player_games if g.date < monday]
+            prior = priors.get(pid) or fallback["D" if player_games[0].position == "D" else "F"]
+            prior = aged(prior, ages.get(pid))
+            model = project_skater(prior, past).xfp
+            toi_jump, pp = role_jump(past), pp_jump(past)
+            row = {"pid": pid, "monday": monday, "group": "D" if player_games[0].position == "D" else "F",
+                   "win": {"w": (len(upcoming), mean(skater_fp(g) for g in upcoming))},
+                   "toi_jump": toi_jump, "pp_jump": pp, "xfp": {"model": model}}
+            jumped = toi_jump or pp
+            row["xfp"]["now role"] = _now_role(prior, past) if jumped else model
+            row["xfp"]["fast role"] = project_skater(prior, past, fast).xfp if jumped else model
+            rows.append(row)
+    return rows
+
+
+def _fit_shift(rows: list[dict], flag) -> float:
+    """The games-weighted mean miss (actual - model) of the flagged rows: the additive term."""
+    picked = [r for r in rows if flag(r)]
+    w = sum(r["win"]["w"][0] for r in picked)
+    return sum(r["win"]["w"][0] * (r["win"]["w"][1] - r["xfp"]["model"]) for r in picked) / w if w else 0.0
+
+
+def backtest_role_jump(horizon_weeks: int = 1) -> None:
+    """Does a role jump deserve more than the 6-game ice-time blend gives it? Every
+    skater, both seasons; an additive term fit on one season is checked on the other."""
+    flags = {"ice-time jump": lambda r: r["toi_jump"], "PP jump": lambda r: r["pp_jump"],
+             "either": lambda r: r["toi_jump"] or r["pp_jump"]}
+    data = {s: role_jump_records(s, horizon_weeks) for s in ROLE_JUMP_SEASONS}
+    for season, rows in data.items():
+        other = data[[s for s in ROLE_JUMP_SEASONS if s != season][0]]
+        for name, flag in flags.items():
+            c = _fit_shift(other, flag)
+            for r in rows:
+                r["xfp"][f"+{name} shift"] = r["xfp"]["model"] + (c if flag(r) else 0.0)
+        print(f"\nROLE JUMPS {season}, next {horizon_weeks} week(s), every skater: {len(rows)} player-weeks")
+        for name, flag in flags.items():
+            sub = [r for r in rows if flag(r)]
+            c = _fit_shift(other, flag)
+            print(f"  {name}: {len(sub)} player-weeks, miss here {_fit_shift(rows, flag):+.3f} a game, "
+                  f"shift fit on the other season {c:+.3f}")
+            for model in ("now role", "fast role", f"+{name} shift"):
+                if model.startswith("+") and not model.startswith(f"+{name}"):
+                    continue
+                base, d, se = paired_mae(sub, "w", model, "model")
+                b, bse = mean_bias(sub, "w", model)
+                bm, _ = mean_bias(sub, "w", "model")
+                pw = paired_pairwise(rows, "w", [model], "model")[model]
+                print(f"    {model:<26} MAE {base:.3f} {d:+.4f} ({se:.4f})  bias {bm:+.3f} -> {b:+.3f} ({bse:.3f})"
+                      f"  pairwise, all skaters {100 * pw[1]:+.2f}pp ({100 * pw[2]:.2f})")
+        for model in ("now role", "fast role", "+either shift"):
+            base, d, se = paired_mae(rows, "w", model, "model")
+            print(f"  all skaters, {model:<16} MAE {base:.4f} {d:+.5f} ({se:.5f})")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--season", type=int, default=TARGET)
@@ -918,7 +1025,12 @@ if __name__ == "__main__":
     parser.add_argument("--shooting", action="store_true",
                         help="goals from projected shots x a regressed shooting %%, every pool, skaters only")
     parser.add_argument("--sh-shots", type=float, default=SH_FIT, help="pseudo shots of the all-goal-stats variant")
+    parser.add_argument("--role-jump", action="store_true",
+                        help="ice-time and PP jumps: the last 3 games' role, a fast blend, a shift (both seasons)")
     args = parser.parse_args()
+    if args.role_jump:
+        backtest_role_jump(args.horizon)
+        raise SystemExit
     if args.environment:
         backtest_environment()
         raise SystemExit

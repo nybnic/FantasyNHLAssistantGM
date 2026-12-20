@@ -118,3 +118,11 @@ def test_projection_fetch_failure_still_copies_what_is_there(tmp_path, monkeypat
         raise ConnectionError("5v5hockey.com down")
     monkeypatch.setattr(dfo_archive.dfo_projections, "fetch", down)
     assert [p.name for p in dfo_archive.archive_projections(tmp_path / "a", source)] == ["dfo_Jan_5_2027.json"]
+
+
+def test_dfo_team_lists_old_and_new_read_the_same():
+    from clients import dfo_lines
+    old = {"sortedTeams": [{"shortName": "LA", "name": "Los Angeles Kings", "mascot": "Kings", "slug": "los-angeles-kings"}]}
+    new = {"nhlTeams": [{"slug": "los-angeles-kings", "name": "Los Angeles Kings"}]}
+    assert dfo_lines._team_list(old) == dfo_lines._team_list(new) == [
+        {"code": "LAK", "name": "Los Angeles Kings", "slug": "los-angeles-kings"}]

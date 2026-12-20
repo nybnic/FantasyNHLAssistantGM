@@ -2020,3 +2020,45 @@ def test_samuelssons_out_tag_is_repaired_to_ir():
     repairs._samuelsson_ir_tag(state, [], {})
     assert state["injury_tags"]["8480807"]["status"] == "ir" and state["plan_check"]
     repairs._samuelsson_ir_tag({"injury_tags": {}}, [], {})  # already lapsed: nothing to do
+
+
+def test_the_trade_market_goes_out_once_a_week_on_tuesday_afternoons_until_the_deadline():
+    utc = dt.timezone.utc
+    state = {"trade_market": {}}
+    tue = dt.datetime(2026, 12, 22, 10, 30, tzinfo=utc)  # Tue 12:30 Helsinki
+    assert daily.market_due(state, tue)
+    assert not daily.market_due(state, tue - dt.timedelta(hours=1))  # before noon
+    assert not daily.market_due(state, tue + dt.timedelta(days=1))  # Wednesday
+    state["trade_market"]["sent_week"] = weeks.week_of(dt.date(2026, 12, 22))
+    assert not daily.market_due(state, tue + dt.timedelta(hours=2))  # sent this week
+    assert not daily.market_due({}, dt.datetime(2027, 3, 9, 10, 30, tzinfo=utc))  # past the deadline
+
+
+def test_the_trade_market_step_keeps_plain_json_and_sends_once(monkeypatch):
+    utc = dt.timezone.utc
+    monkeypatch.setattr(daily.nhl_client, "games_on", lambda d: [])
+    monkeypatch.setattr(daily.nhl_client, "current_teams", lambda: [])
+    monkeypatch.setattr(daily.common, "team_lines", lambda *a: {})
+    monkeypatch.setattr(daily, "free_agents", lambda players, league: [])
+    monkeypatch.setattr(daily, "add_price", lambda: None)
+    monkeypatch.setattr(daily.draft, "rounds", lambda: {})
+    monkeypatch.setattr(daily.trade, "market", lambda *a: {
+        "trades": [{"partner": "Them", "give": [{"name": "A", "pace": None, "proj": None, "playoff_games": 9}],
+                    "get": [{"name": "B", "pace": None, "proj": None, "playoff_games": 11}],
+                    "me": 2.0, "them": -0.5, "win_even": 0.55, "my_adds": []}],
+        "sell_high": [], "buy_low": [], "horizon_weeks": 6, "playoff_games_max": 11})
+    sent = []
+
+    class _Outbox:
+        def send(self, text, **kw):
+            sent.append(text)
+
+    state = {"trade_market": {}}
+    league = {"teams": {}, "moves_through": "2026-12-20T11:15"}
+    tue = dt.datetime(2026, 12, 22, 10, 30, tzinfo=utc)
+    for minutes in (0, 30):
+        daily.trade_market_step(state, [], league, tue + dt.timedelta(minutes=minutes), _Outbox(), lambda d: None)
+    assert len(sent) == 1 and "A</b>  ➕ <b>B" in sent[0]
+    assert state["trade_market"]["latest"]["rosters_through"] == "2026-12-20"
+    assert [e["get"] for e in state["trade_market"]["log"]] == [["B"]]
+    json.dumps(state)  # saved with the state

@@ -273,8 +273,8 @@ def standings_weight(strengths: dict[int, tuple[float, float]], me: int, record:
     rec = {named[u]: v for u, v in record.items()}
     sched = tuple(named[o] for o in my_opponents)
     run = lambda p: season_odds._season([named[u] for u in names], st, rec, weeks_left, sched, p, sims, seed)
-    made1, _, _, won1, _ = run(1.0)
-    made0, _, _, won0, _ = run(0.0)
+    made1, _, _, won1, *_ = run(1.0)
+    made0, _, _, won0, *_ = run(0.0)
     leverage = float(made1.mean() - made0.mean())
     later = []
     for made, won in ((made1, won1), (made0, won0)):

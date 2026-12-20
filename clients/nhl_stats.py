@@ -25,8 +25,8 @@ from dataclasses import dataclass, field
 
 import requests
 
-from clients import cache, health
-from clients.cache import HOUR, cached_json, get
+from clients import cache, health, nhl_client, nhl_gamecenter
+from clients.cache import DAY, HOUR, cached_json, get
 
 STATS_URL = "https://api.nhle.com/stats/rest/en"
 ROW_CAP = 10_000
@@ -145,23 +145,42 @@ def _report_rows(report: str, season_id: int, start: dt.date, end: dt.date, toda
     prefix = f"{report.replace('/', '_')}_{season_id}_{start.isoformat()}"
     name = f"nhl_stats/{prefix}_{end.isoformat()}"
     earlier = _earlier_copies(prefix, end)
+    failure = None
     try:
         rows = cached_json(name, None if settled else FRESH_RECENT if recent else FRESH_SETTLING, fetch,
                            valid=_not_one_page)
-    except (PartialReport, requests.RequestException):
-        if not earlier:
-            raise
-        rows = None
+    except (PartialReport, requests.RequestException) as exc:
+        failure, rows = exc, None
     # The API answered with games missing (from the night of Nov 19-20: 100 rows of each
     # query, so no skater games after Nov 3 and some goalies' missing, 0 goalie games this
     # week and a false "goalie minimum at risk"): a window's games only ever grow, so the
     # fullest copy wins. Checked after the cache too: a short answer saved before this
     # check (or kept by cached_json's fallback) mustn't stand or become the bar.
     if rows is None or any(_games_through(rows, copy_end) < len(copy) for copy_end, copy in earlier):
-        copy_end, rows = max(earlier, key=lambda c: len(c[1]))
-        logger.warning("NHL stats %s came back short; using the copy through %s", name, copy_end)
-        health.report(name, f"games missing from a fetch, using the copy through {copy_end:%d %b}")
+        copy_end, rows = max(earlier, key=lambda c: len(c[1])) if earlier else (None, [])
+        rows = rows + _from_gamecenter(report, start, min(end, today), copy_end, rows)
+        if not rows and failure is not None:
+            raise failure
+        if copy_end:
+            logger.warning("NHL stats %s came back short; using the copy through %s, box scores after", name, copy_end)
+        else:
+            logger.warning("NHL stats %s came back short and no copy is kept; games from box scores", name)
+        health.report(name, f"stats API down: games through {copy_end:%d %b} from the last copy, the rest "
+                            "from box scores" if copy_end else "stats API down: games from box scores")
     return rows
+
+
+def _from_gamecenter(report: str, start: dt.date, end: dt.date, copy_end: dt.date | None,
+                     copy: list[dict]) -> list[dict]:
+    """The window's games the copy lacks, rebuilt from the game center (`clients/nhl_gamecenter`):
+    from the day before the copy's end (its last night may have been in progress), every final
+    game it doesn't hold. Nothing if the game center fails too."""
+    first = max(start, copy_end - dt.timedelta(days=1)) if copy_end else start
+    try:
+        return nhl_gamecenter.report_rows(report, first, end, skip={r["gameId"] for r in copy})
+    except (requests.RequestException, KeyError, ValueError):
+        logger.warning("Game center rows for %s %s..%s failed", report, first, end, exc_info=True)
+        return []
 
 
 def _not_one_page(rows: list) -> bool:
@@ -194,8 +213,33 @@ def skater_birth_dates(season_id: int) -> dict[int, dt.date]:
         return [{"id": r["playerId"], "born": r["birthDate"]}
                 for r in _all_rows("skater/bios", params, PLAYER_SORT) if r.get("birthDate")]
 
-    return {r["id"]: dt.date.fromisoformat(r["born"])
-            for r in cached_json(f"nhl_stats/skater_bios_{season_id}", None, fetch, valid=_not_one_page)}
+    try:
+        rows = cached_json(f"nhl_stats/skater_bios_{season_id}", None, fetch, valid=_not_one_page)
+    except requests.RequestException:
+        logger.warning("NHL stats skater/bios %s failed; birth dates from the teams' rosters", season_id)
+        rows = _roster_birth_dates(season_id)
+    return {r["id"]: dt.date.fromisoformat(r["born"]) for r in rows}
+
+
+def _roster_birth_dates(season_id: int) -> list[dict]:
+    """Birth dates from api-web's season rosters (every team, Arizona before Utah), for when the
+    stats API's bios fail (2026-12-18 on). Kept a day for a season in progress, for good after."""
+
+    def fetch() -> list[dict]:
+        out = {}
+        for team in sorted({*nhl_client.current_teams(), "ARI"}):
+            try:
+                roster = get(f"{nhl_client.BASE_URL}/roster/{team}/{season_id}").json()
+            except requests.RequestException:
+                continue  # no such team that season
+            for group in ("forwards", "defensemen"):
+                for p in roster.get(group, []):
+                    if p.get("birthDate"):
+                        out[p["id"]] = {"id": p["id"], "born": p["birthDate"]}
+        return list(out.values())
+
+    settled = season_window(season_id)[1] < dt.date.today()
+    return cached_json(f"nhl_rosters/births_{season_id}", None if settled else DAY, fetch)
 
 
 def _span(season_id: int, start: dt.date | None, end: dt.date | None, today: dt.date):

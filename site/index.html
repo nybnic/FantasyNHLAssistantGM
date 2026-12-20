@@ -482,7 +482,8 @@ function todayTop() {
   const facts = [];
   if (h.yahoo_projected) facts.push(`Yahoo ${pair(h.yahoo_projected)}`);
   facts.push(`adds ${h.adds_left.week} this week, ${h.adds_left.season} season`);
-  if (h.season) facts.push(`playoffs ${pct(h.season.playoffs)}, title ${pct(h.season.title)}`);
+  if (h.season) facts.push(`playoffs ${pct(h.season.playoffs)}, title ${pct(h.season.title)}`
+    + (h.season.prize ? `, ${Math.round(h.season.prize * 100)}% of the pool` : ""));
   box.append(row, hero, el("div", { class: "nc-dim wrap" }, facts.join(" · ")));
   return box;
 }
@@ -1101,6 +1102,129 @@ function seasonNumbers() {
   });
   wrap.append(t);
   card.append(wrap);
+  return card;
+}
+
+// The prize pool (engine/season.py): where the season's money is, and the schedule's luck (season.all_play).
+function prizeCard() {
+  const o = data.header && data.header.season;
+  const a = data.season && data.season.all_play;
+  if (!o && !a) return null;
+  const card = el("section", { class: "card" });
+  if (o && o.prize) {
+    card.append(el("h2", {}, `${Math.round(o.prize * 100)}% of the pool expected`));
+    const t = el("table", { class: "kv" }), head = el("tr");
+    head.append(el("th", {}, "Place (share of the pool)"), el("th", {}, "Odds"));
+    t.append(head);
+    [["1st after the regular season (25%)", o.regular_season], ["Champion (45%)", o.title],
+     ["Runner-up (20%)", o.runner_up], ["Third (10%)", o.third], ["Playoffs", o.playoffs]].forEach(([k, v]) => {
+      const tr = el("tr");
+      tr.append(el("td", {}, k), el("td", { class: "num" }, v < 0.005 ? "<1%" : `${Math.round(v * 100)}%`));
+      t.append(tr);
+    });
+    card.append(t);
+    card.append(el("div", { class: "note" }, (o.prize_leverage >= 0.005
+      ? `A win this week adds ${Math.round(o.prize_leverage * 100)} pts of the pool to your expected share. `
+      : "") + "From the same simulated seasons as the playoff odds: every team's typical week, the standings, "
+      + "reseeded rounds; third assumes the semifinal losers play for it in week 26."));
+  }
+  if (a && a.share != null) {
+    card.append(el("h3", {}, `All-play: ${Math.round(a.share * 100)}%, ${a.rank}${["st", "nd", "rd"][a.rank - 1] || "th"} of ${a.table.length}`));
+    const luck = a.luck == null ? "" : (Math.abs(a.luck) < 0.5 ? " About what the scores earned."
+      : a.luck < 0 ? ` ${Math.abs(a.luck).toFixed(1)} wins unlucky: the scores earned more.`
+      : ` ${a.luck.toFixed(1)} wins lucky: the scores earned less.`);
+    card.append(el("div", { class: "note" }, `Had you played all 15 teams each week (${a.weeks.length} weeks with every score `
+      + `known): ${a.expected_wins.toFixed(1)} wins' worth` + (a.actual_wins != null ? `, against ${a.actual_wins} won.` : ".") + luck));
+    const wrap = el("div", { class: "scroll" }), t = el("table", { class: "kv" });
+    const head = el("tr");
+    ["Team", "All-play", "Share"].forEach(h => head.append(el("th", {}, h)));
+    t.append(head);
+    a.table.forEach(r => {
+      const tr = el("tr", r.team === data.header.me.name ? { class: "sum" } : {});
+      tr.append(el("td", {}, r.team), el("td", { class: "num" }, `${f0(r.wins)}-${f0(r.games - r.wins)}`),
+                el("td", { class: "num" }, `${Math.round(r.share * 100)}%`));
+      t.append(tr);
+    });
+    wrap.append(t);
+    card.append(wrap);
+  }
+  return card;
+}
+// The week's trade market (engine/trade.market, sent Tuesdays): trades worth proposing, sell high, buy low.
+function tradesCard() {
+  const m = data.trades;
+  if (!m) return null;
+  const card = el("section", { class: "card" });
+  card.append(el("h2", {}, `Trade market, week ${m.week}`));
+  const row = (t, p, label) => {
+    const tr = el("tr");
+    tr.append(el("td", {}, label + p.name), el("td", { class: "num" }, p.pace == null ? "-" : f1(p.pace)),
+              el("td", { class: "num" }, p.proj == null ? "-" : f1(p.proj)),
+              el("td", { class: "num" }, p.playoff_games == null ? "" : `${p.playoff_games}`));
+    t.append(tr);
+  };
+  const table = () => {
+    const t = el("table", { class: "kv" }), head = el("tr");
+    ["Player", "So far", "From here", "Playoff G"].forEach(h => head.append(el("th", {}, h)));
+    t.append(head);
+    return t;
+  };
+  const sign = v => (v >= 0 ? "+" : "") + f1(v);
+  if (!m.trades.length) card.append(el("div", { class: "note" }, "No trade they'd likely accept gains you 1+ pts a week."));
+  m.trades.forEach(t => {
+    card.append(el("h3", {}, `With ${t.partner}: ${sign(t.me)} pts a week for you, ${sign(t.them)} for them`));
+    const tab = table();
+    t.give.forEach(p => row(tab, p, "➖ "));
+    t.get.forEach(p => row(tab, p, "➕ "));
+    card.append(tab);
+    card.append(el("div", { class: "note" }, `A typical week's win ${t.win_even >= 0.5 ? "+" : ""}${Math.round((t.win_even - 0.5) * 100)}%.`
+      + (t.my_adds && t.my_adds.length ? ` Then add ${t.my_adds.join(", ")}.` : "")));
+  });
+  const list = (title, xs, owner) => {
+    if (!xs.length) return;
+    card.append(el("h3", {}, title));
+    const t = table();
+    xs.forEach(p => row(t, { ...p, name: p.name + (owner ? ` · ${p.owner}` : "") }, ""));
+    card.append(t);
+  };
+  list("Sell high: scoring over what's expected from here", m.sell_high, false);
+  list("Buy low: scoring under it, better than my median skater", m.buy_low, true);
+  card.append(el("div", { class: "note" }, `Fantasy points a game. Points a week over the next ${m.horizon_weeks} weeks; `
+    + "a hot start is already in the projection (backtested), so the gap is what a manager who goes by the season so far pays for. "
+    + `Trade deadline ${m.deadline}. Details: /trade A for B.`));
+  return card;
+}
+// My roster in the fantasy playoffs, for the trade deadline (report.playoff_roster_view).
+function playoffRosterCard() {
+  const r = data.season && data.season.playoff_roster;
+  if (!r || !r.rows.length) return null;
+  const card = el("section", { class: "card" });
+  const light = r.rows.filter(x => x.tag === "light" && !x.goalie);
+  card.append(el("h2", {}, "My roster in the playoffs"));
+  card.append(el("div", { class: "note" }, (r.days_to_deadline > 0
+    ? `Trade deadline in ${r.days_to_deadline} days (${r.deadline}). ` : "The trade deadline has passed. ")
+    + (light.length ? `Light playoff schedules: ${light.map(x => x.name.split(" ").at(-1)).join(", ")}. ` : "")
+    + "Points in my best lineup each playoff week (24-26) against his typical week left (Typ.), and their ratio (x); both rosters as they are."));
+  const wrap = el("div", { class: "scroll" }), t = el("table", { class: "kv" });
+  const head = el("tr");
+  ["Player", ...r.weeks.map(w => `${w}`), "Typ.", "x"].forEach(h => head.append(el("th", {}, h)));
+  t.append(head);
+  r.rows.forEach(x => {
+    const tr = el("tr");
+    tr.append(el("td", {}, x.name.split(" ").at(-1) + (x.goalie ? " (G)" : "")));
+    x.weeks.forEach(w => tr.append(el("td", { class: "num" }, `${f0(w.pts)} (${x.goalie ? f1(w.games) : f0(w.games)})`)));
+    tr.append(el("td", { class: "num" }, x.typical == null ? "-" : f1(x.typical)));
+    tr.append(el("td", { class: "num " + (x.tag === "light" ? "them" : x.tag === "heavy" ? "me" : "") },
+                 x.ratio == null ? "-" : f2(x.ratio)));
+    t.append(tr);
+  });
+  const sum = el("tr", { class: "sum" });
+  sum.append(el("td", {}, "Team"), ...r.points.map(p => el("td", { class: "num" }, f0(p))), el("td"), el("td"));
+  t.append(sum);
+  wrap.append(t);
+  card.append(wrap);
+  card.append(el("div", { class: "note" }, "Goalies: " + r.goalies.map(g => `wk ${g.week} ${f1(g.starts)} starts, `
+    + `minimum ${pct(g.min_prob)}`).join("; ") + ". In brackets: lineup games (goalies: starts)."));
   return card;
 }
 
@@ -2055,7 +2179,7 @@ function render() {
     app.classList.add("nc");
     const pages = { today: [todayTop, planSection, raceCard, whyCard, nightsCard, weekTiles],
                     matchup: [playersCard, statsCard], moves: [movesBars, moveTable, budgetTokens],
-                    schedule: [weekPicker, scheduleCard, streamCard, playoffCard], season: [seasonCard, playoffOpponentsCard, seasonNumbers],
+                    schedule: [weekPicker, scheduleCard, streamCard, playoffCard], season: [prizeCard, seasonCard, tradesCard, playoffRosterCard, playoffOpponentsCard, seasonNumbers],
                     watch: [watchCard] };
     app.replaceChildren(...(pages[tab] || pages.today).map(safe).filter(Boolean));
     document.querySelector(".tabbar")?.remove();

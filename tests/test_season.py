@@ -76,3 +76,59 @@ def test_playoff_opponents_are_a_distribution_over_the_teams_i_could_meet_each_r
     # The same seasons as simulate's: the title odds don't change.
     odds = season.simulate(strengths, "T0", 20, 0.5, sims=4000, schedule=schedule)
     assert odds is not None and abs(odds.playoffs - first["playing"]) < 1e-9
+
+
+def test_even_teams_share_the_prize_pool_evenly():
+    """Every place is a 1-in-16 for even teams, so the expected share is 1/16 of the pool."""
+    odds = season.simulate(_even(), MY_TEAM, 2, 0.5, sims=8000)
+    for p in (odds.regular_season, odds.runner_up, odds.third):
+        assert p == pytest.approx(1 / 16, abs=0.015)
+    assert odds.prize == pytest.approx(1 / 16, abs=0.012)
+    assert odds.title + odds.runner_up + odds.third <= odds.playoffs
+
+
+def test_the_prize_adds_up_from_its_places():
+    strengths = _even()
+    strengths[MY_TEAM] = (220.0, 30.0)
+    odds = season.simulate(strengths, MY_TEAM, 10, 0.6, sims=4000)
+    shares = season.PRIZE_SHARES
+    assert odds.prize == pytest.approx(shares["regular_season"] * odds.regular_season + shares["champion"] * odds.title
+                                       + shares["runner_up"] * odds.runner_up + shares["third"] * odds.third, abs=1e-9)
+    assert odds.prize > 1 / 16 and odds.prize_leverage > 0
+
+
+def test_a_locked_first_seed_banks_the_regular_season_prize():
+    standings = {t: {"w": 8, "pf": 4000.0} for t in TEAMS}
+    standings[MY_TEAM] = {"w": 21, "pf": 4600.0}
+    odds = season.simulate(_even(), MY_TEAM, 22, 0.5, standings, sims=2000)
+    assert odds.regular_season == 1.0 and odds.prize >= season.PRIZE_SHARES["regular_season"]
+    assert odds.prize_leverage == pytest.approx(0.0, abs=0.01)  # nothing left to win in the standings
+
+
+def test_weekly_scores_come_from_the_standings_differences():
+    lw = {"1": {"points_for": {"A": 100.0, "B": 90.0}}, "2": {"points_for": {"A": 210.0, "B": 170.0}},
+          "4": {"points_for": {"A": 420.0, "B": 400.0}},  # week 3 skipped: weeks 3-4 only as a sum
+          "5": {"points_for": {"A": 500.0, "B": 520.0}}}
+    results = {"2": {"final": {"score": [111.0, 80.0]}}}
+    assert season.weekly_scores(lw, results, "A") == {1: {"A": 100.0, "B": 90.0}, 2: {"A": 111.0, "B": 80.0},
+                                                      5: {"A": 80.0, "B": 120.0}}
+
+
+def test_all_play_takes_the_schedule_out():
+    scores = {1: {"me": 200.0, "x": 100.0, "y": 150.0, "z": 250.0},
+              2: {"me": 180.0, "x": 190.0, "y": 120.0, "z": 100.0}}
+    results = {"1": {"final": {"score": [200.0, 250.0]}}, "2": {"final": {"score": [180.0, 190.0]}}}  # 0-2
+    out = season.all_play(scores, "me", results)
+    assert out["share"] == pytest.approx(4 / 6, abs=0.001) and out["expected_wins"] == pytest.approx(4 / 3, abs=0.01)
+    assert out["actual_wins"] == 0 and out["luck"] == pytest.approx(-1.33, abs=0.01)
+    assert out["table"][0]["team"] == "me" and out["rank"] == 1
+    assert season.all_play({}, "me", results) is None
+
+
+def test_a_win_this_week_raises_my_expected_share_of_the_pool():
+    # On the bubble late in the season, a win must be worth part of the pool, never less than a loss
+    # (seasons out of the playoffs once read as seed 1, so a loss "won" the regular-season prize).
+    bubble = {t: {"w": 10, "pf": 4000.0} for t in TEAMS}
+    odds = season.simulate(_even(), MY_TEAM, 21, 0.5, bubble, sims=4000)
+    assert odds.prize_leverage > 0.02
+    assert odds.regular_season <= odds.playoffs

@@ -557,3 +557,48 @@ def rest_of_season_view(entries: list[dict]) -> dict:
     return {"rows": rows, "expected_wins": round(sum(r["win"] for r in regular), 2),
             "favored": sum(r["win"] > 0.505 for r in regular), "coin_flips": sum(abs(r["win"] - 0.5) <= 0.005 for r in regular),
             "regular_weeks": len(regular), "contenders": SEASON_CONTENDERS}
+
+
+# A player's playoff weeks against his typical week left (both as my lineup plays them):
+# below this he's "light" in the playoffs, above `PLAYOFF_HEAVY` "heavy" (wording only;
+# a trade on it still goes through /trade).
+PLAYOFF_LIGHT, PLAYOFF_HEAVY = 0.85, 1.15
+
+
+def playoff_roster_view(entries: list[dict], players: list[RosterPlayer], deadline: dt.date,
+                        today: dt.date) -> dict | None:
+    """My roster in the fantasy playoffs, for the trade deadline (`deadline`): each active
+    player's points and lineup games in each playoff week as my best lineup plays them
+    (season_weeks' entries: the roster as it is, no moves), against his typical regular-season
+    week left (the full weeks after this one, per 7 days), and their ratio, tagged light or heavy
+    against my skaters' median ratio (`PLAYOFF_LIGHT`, `PLAYOFF_HEAVY`, judgment calls); the goalies'
+    expected starts and P(the 3-game minimum) each playoff week. None without playoff weeks."""
+    po = [e for e in entries if e["week"] in PLAYOFF_WEEKS]
+    regular = [e for e in entries if e["week"] not in PLAYOFF_WEEKS and not e.get("live")]
+    if not po:
+        return None
+    reg_days = sum(e["days"] for e in regular) or 0
+    rows = []
+    for p in active(players):
+        by_week = [e["me"].by_player.get(p.id, (0.0, 0.0, 0.0)) for e in po]
+        typical = (sum(e["me"].by_player.get(p.id, (0.0,))[0] for e in regular) * 7 / reg_days) if reg_days else None
+        pts = [w[0] for w in by_week]
+        per_week = sum(pts) / len(po)
+        ratio = per_week / typical if typical else None
+        rows.append({"id": p.id, "name": p.name, "team": p.team, "goalie": p.is_goalie,
+                     "weeks": [{"pts": _r(w[0], 1), "games": _r(w[1], 1)} for w in by_week],
+                     "pts": _r(sum(pts), 1), "typical": _r(typical, 1), "ratio": _r(ratio)})
+    # Light or heavy against my other skaters: playoff weeks run long for everyone (4-game weeks),
+    # so what a trade can change is a schedule lighter than the rest of the roster's.
+    skater_ratios = sorted(r["ratio"] for r in rows if r["ratio"] is not None and not r["goalie"])
+    median = skater_ratios[len(skater_ratios) // 2] if skater_ratios else None
+    for r in rows:
+        rel = r["ratio"] / median if r["ratio"] is not None and median else None
+        r["tag"] = ("light" if rel is not None and rel < PLAYOFF_LIGHT
+                    else "heavy" if rel is not None and rel > PLAYOFF_HEAVY else "")
+    rows.sort(key=lambda r: (r["goalie"], r["ratio"] if r["ratio"] is not None else 9))
+    return {"weeks": [e["week"] for e in po], "rows": rows,
+            "goalies": [{"week": e["week"], "starts": _r(e["me"].goalie_starts_left, 1),
+                         "min_prob": _r(e["me"].goalie_min_prob, 3)} for e in po],
+            "points": [_r(e["me"].expected, 1) for e in po],
+            "deadline": deadline.isoformat(), "days_to_deadline": (deadline - today).days}

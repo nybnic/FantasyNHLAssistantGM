@@ -8,12 +8,12 @@ import logging
 
 
 from clients import dfo_lines, goalie_client, health, nhl_client
-from config.league import (MY_TEAM, TRADE_DEADLINE)
+from config.league import (MY_TEAM, PLAYOFF_WEEKS, TRADE_DEADLINE)
 from engine import addprice, briefing, ir, trade
 from league import draft, positions, teams, weeks
 from league import roster as roster_mod
 from model import context
-from bot import board, common
+from bot import board, common, messages
 from bot.common import NHL_TIME, Outbox, _safe, free_agents
 
 logger = logging.getLogger(__name__)
@@ -154,6 +154,45 @@ def trade_step(state: dict, players: list, league: dict, now: dt.datetime, outbo
         note = (f"\n{partner}'s roster is from {dt.date.fromisoformat(updated):%d %b}: "
                 "send League > Transactions screenshots (or /opp with their page) if it has changed.")
     outbox.send(trade.text(result) + note)
+
+
+# The trade market goes out once a week, on Tuesday from noon local (after Monday's
+# plan and result, before the week's trade talk), until the trade deadline.
+MARKET_DAY, MARKET_TIME = 1, dt.time(12, 0)
+
+
+def market_due(state: dict, now: dt.datetime) -> bool:
+    local = now.astimezone(briefing.LOCAL)
+    date = now.astimezone(NHL_TIME).date()
+    week = weeks.week_of(date)
+    return (week is not None and date <= TRADE_DEADLINE and local.weekday() == MARKET_DAY
+            and local.time() >= MARKET_TIME and not briefing.quiet(now)
+            and (state.get("trade_market") or {}).get("sent_week") != week)
+
+
+def trade_market_step(state: dict, players: list, league: dict, now: dt.datetime, outbox: Outbox,
+                      build_context=context.build, force: bool = False) -> None:
+    """The week's trade market (engine/trade.market): the trades worth proposing, who to sell
+    high and buy low, each with his playoff games. Sent once a week (`market_due`), kept in
+    the ledger (state["trade_market"]: the latest for the dashboard, every suggestion in `log`)."""
+    if not (force or market_due(state, now)):
+        return
+    date = now.astimezone(NHL_TIME).date()
+    week = weeks.week_of(date)
+    others = {t: teams.players(league, t) for t in league["teams"] if t != MY_TEAM}
+    schedule = {d: nhl_client.games_on(d) for d in trade.horizon(date) if weeks.week_of(d)}
+    playoffs = {d: nhl_client.games_on(d) for w in PLAYOFF_WEEKS for d in weeks.days(w)}
+    lines = common.team_lines(nhl_client.current_teams(), state, date)
+    pool, ctx = free_agents(players, league), build_context(date)
+    m = trade.market(players, others, pool, ctx, schedule, lines, draft.rounds(), add_price(), playoffs, MY_TEAM)
+    m |= {"week": week, "at": now.isoformat(timespec="minutes"), "deadline": TRADE_DEADLINE.isoformat(),
+          "rosters_through": (through := teams.moves_through(league)) and through.isoformat()}
+    entry = state.setdefault("trade_market", {})
+    entry["latest"], entry["sent_week"] = m, week
+    entry.setdefault("log", []).extend({"week": week, "date": date.isoformat(), "partner": t["partner"],
+                                        "give": [p["name"] for p in t["give"]], "get": [p["name"] for p in t["get"]],
+                                        "me": t["me"], "them": t["them"]} for t in m["trades"])
+    outbox.send(messages.trade_market_text(m, date), html=True)
 
 
 def alert_health(state: dict, outbox: Outbox, now: dt.datetime) -> None:

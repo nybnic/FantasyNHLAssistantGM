@@ -44,8 +44,10 @@ inputs -> **Board** -> rule -> views. Direction and history: `docs/plan-2026-10-
    (the dashboard, night style, six tabs: Today = the odds, the plan, the race, why the win %, the nights, the weeks
    ahead; Matchup = player by player, points by stat; Moves = the top moves, every move, the budget; Schedule = my
    lineup night by night for this week and the next two, with the plan or as is, then every team's games, then the
-   playoff schedule (weeks 24-26, games and off-nights per team, `report.playoff_view`); Season = every week
-   left with current rosters (win %, lineup games both sides), and each playoff week's possible opponents with the
+   playoff schedule (weeks 24-26, games and off-nights per team, `report.playoff_view`); Season = the expected share of the prize pool (1st after the regular season, champion, runner-up, third:
+   `season.simulate`) and the all-play record with its luck (`season.all_play`), the week's trade market, my roster
+   in the playoff weeks against its typical week (light schedules, for the trade deadline, `report.playoff_roster_view`),
+   every week left with current rosters (win %, lineup games both sides), and each playoff week's possible opponents with the
    odds of meeting them (`season.playoff_opponents`), `weekly.rest_of_season`; Watch =
    the breakout watch; a tap-open sheet per player and per move; the Board's `teams`/`players` from `engine/report.py`),
    its `?card` view screenshotted for Telegram (`notify/snapshot.py`; `?card=move&key=` is each move's card,
@@ -56,17 +58,21 @@ inputs -> **Board** -> rule -> views. Direction and history: `docs/plan-2026-10-
 7. **The breakout watch** (`bot/watch.py`), every run: a free agent whose role just changed (a goalie
    whose teammates are hurt, a DFO promotion, an ice-time jump) gets one message with the plan's verdict
    (a promotion alone only at half the add price or more; the rest are listed on the dashboard).
+8. **The trade market** (`bot/daily.trade_market_step`, `engine/trade.market`), Tuesdays from noon until the
+   deadline (3 Mar 2027): the trades worth proposing (/trade's screen: 1+ pts a week for me, not a loss to them by how
+   the players feel), my skaters scoring over their projection (sell high) and others' under it (buy low), each with
+   his playoff games; one message, kept in the ledger (`trade_market`) and on the Season tab.
 
 ## Map
 | Path | What lives there |
 |---|---|
 | `main.py` | Entry point: the run, step by step (each isolated), and the failure alert |
-| `bot/` | The steps: `ingest.py` (Telegram taps, commands incl. `/why`, screenshots, Transactions), `weekly.py` (the plan run: inputs, search, keeping it, the plan check; results, Monday's report, dashboard data), `board.py` (the Board), `messages.py` (the plan's words), `daily.py` (briefing, /trade, data check), `watch.py` (the breakout watch: free agents whose role just changed), `goalie_news.py` (tonight's starters, 19-22 local), `common.py` (outbox, dates, free agents) |
+| `bot/` | The steps: `ingest.py` (Telegram taps, commands incl. `/why`, screenshots, Transactions), `weekly.py` (the plan run: inputs, search, keeping it, the plan check; results, Monday's report, dashboard data), `board.py` (the Board), `messages.py` (the plan's words), `daily.py` (briefing, /trade, the Tuesday trade market, data check), `watch.py` (the breakout watch: free agents whose role just changed), `goalie_news.py` (tonight's starters, 19-22 local), `common.py` (outbox, dates, free agents) |
 | `config/league.py` | **Single source of league rules**: scoring, slots, add limits, schedule (every regular-season opponent), calendar |
 | `model/` | Projections: skater xFP, goalie per-start model, team ratings. See `model/CLAUDE.md` (evidence table) |
 | `engine/` | Decisions: `matchup.py` (the week, every move's value), `plan.py` (the plan), `addprice.py`, `lineup.py`, `availability.py`, `ir.py`, `season.py`, `trade.py`. See `engine/CLAUDE.md` (how the plan works, **the decision log**, judgment calls) |
 | `league/` | Rosters: mine (`roster.py`), other teams (`teams.py`), Yahoo text parser, fantasy weeks |
-| `clients/` | Data: NHL APIs, DailyFaceoff (lines, goalies, projections), disk cache, screenshot OCR |
+| `clients/` | Data: NHL APIs (the stats API's game rows rebuilt from box scores when it fails, `nhl_gamecenter.py`), DailyFaceoff (lines, goalies, projections), disk cache, screenshot OCR |
 | `notify/` | `telegram.py` (Bot API calls), `snapshot.py` (the dashboard card as the plan's image, headless Chromium), `charts.py` (matplotlib: the result chart, and the fallback image) |
 | `state/` | Bot-owned JSON, committed by every run: roster, league, `ledger.json` (the season's record: adds, taps, league moves, results, forecasts), `gm_state.json` (run bookkeeping, incl. `plan`: the plan Nico has seen), `board.json` (the latest plan). One dict in memory (`state/gm_state.py`) |
 | `scripts/` | Tools: explain_week, backtests and calibration checks, seeding, render_slides |
@@ -86,6 +92,7 @@ python main.py --dry-run --force                  # tonight's lineup + this week
 python main.py --dry-run --force --now 2026-10-09T06:50:07+00:00   # as of a moment (repeatable comparisons)
 python main.py --dry-run --report 1               # week 1's result report (so far, if unfinished)
 python main.py --dry-run --trade "Knight for Bouchard"   # what /trade would reply
+python main.py --dry-run --trade-market          # the week's trade market (sent Tuesdays from noon until the deadline)
 python -m scripts.explain_week                    # the Board: every move weighed, its parts, status and why (--add NAME, --ir NAME, --player NAME, --rate "NAME=4.4": a what-if rate)
 python -m scripts.scorecard                       # the scoreboard (moves since the draft vs the drafted roster, by week), then each add suggestion
 python -m scripts.check_forecasts                 # every team's week against our forecast: level, spread, streaming, team effects (offline)
@@ -94,6 +101,9 @@ python -m scripts.backtest                        # model accuracy (--season, --
 python -m scripts.check_sigma                     # do projected margins come true? (--ahead 1|2, --season 20242025)
 python -m scripts.check_gaps                      # do fringe players' projected gaps come true? by horizon
 python -m scripts.check_form                      # do early-season results count enough? (SKATER_K)
+python -m scripts.check_promotion --archive ../FantasyNHLAssistantGM-data   # do DFO line / PP1 promotions beat the projection? (--days 7 28)
+python -m scripts.backtest --role-jump           # after a box-score ice-time jump: the role now, a faster role, a fitted shift (--horizon)
+python -m scripts.check_variance                  # is a skater's game spread his own or 2.5 x xFP? (team-week sigma)
 python -m scripts.replay                          # 2025-26 replayed under rule variants, in wins (--leagues 8 --price 0)
 python -m scripts.sim_add_policy                  # the add price vs the old rule, simulated seasons
 python -m scripts.fit_absence                     # how fast absent players return (availability curves)
