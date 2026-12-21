@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T17:31+00:00",
+ "generated": "2026-12-21T18:01+00:00",
  "date": "2026-12-21",
  "week": 13,
  "opponent": "Randy",
@@ -315,6 +315,64 @@
    }
   },
   {
+   "key": "8482447:8481519",
+   "add": {
+    "id": 8482447,
+    "name": "Leevi Meriläinen",
+    "team": "VAN",
+    "positions": [
+     "G"
+    ]
+   },
+   "drop": {
+    "id": 8481519,
+    "name": "Spencer Knight"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 6.18,
+   "next_two_pts": 7.71,
+   "later_pts": -0.69,
+   "win": [
+    0.8696,
+    0.9052
+   ],
+   "now_wins": 0.0355,
+   "ahead_wins": [
+    0.0275,
+    -0.0064
+   ],
+   "ahead_pts": 5.8,
+   "ahead_week_pts": [
+    6.67,
+    -0.87
+   ],
+   "held": true,
+   "keep": 0.185,
+   "bin": "goalie, the weakest of 3+",
+   "stays": [
+    0.362,
+    0.185,
+    0.111
+   ],
+   "later_wins": -0.005,
+   "value": 0.0516,
+   "status": "fails",
+   "why": "dropping Spencer Knight costs about 1 pts later, more than this week's +4 win-pts make up for",
+   "nights": {
+    "from": "2026-12-21",
+    "cells": "b....7.6.6..64.6.b.b"
+   }
+  },
+  {
    "key": "8480873:8480865",
    "add": {
     "id": 8480873,
@@ -428,64 +486,6 @@
    "nights": {
     "from": "2026-12-22",
     "cells": "8...7.6b.6.6.6..b.b"
-   }
-  },
-  {
-   "key": "8482447:8481519",
-   "add": {
-    "id": 8482447,
-    "name": "Leevi Meriläinen",
-    "team": "VAN",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8481519,
-    "name": "Spencer Knight"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 5.21,
-   "next_two_pts": 7.71,
-   "later_pts": -0.69,
-   "win": [
-    0.8696,
-    0.8995
-   ],
-   "now_wins": 0.0299,
-   "ahead_wins": [
-    0.0275,
-    -0.0064
-   ],
-   "ahead_pts": 5.8,
-   "ahead_week_pts": [
-    6.67,
-    -0.87
-   ],
-   "held": true,
-   "keep": 0.185,
-   "bin": "goalie, the weakest of 3+",
-   "stays": [
-    0.362,
-    0.185,
-    0.111
-   ],
-   "later_wins": -0.005,
-   "value": 0.0459,
-   "status": "fails",
-   "why": "dropping Spencer Knight costs about 1 pts later, more than this week's +3 win-pts make up for",
-   "nights": {
-    "from": "2026-12-21",
-    "cells": "b....7.6.6..64.6.b.b"
    }
   },
   {
@@ -8990,6 +8990,138 @@
    },
    "gp": 13
   },
+  "8482447": {
+   "id": 8482447,
+   "name": "Leevi Meriläinen",
+   "team": "VAN",
+   "positions": "G",
+   "owner": "fa",
+   "goalie": true,
+   "season": {
+    "gp": 26,
+    "pts": 171.8,
+    "proj": 199.1,
+    "pts_projected": 165.4,
+    "stats": {
+     "Wins": [
+      4.0,
+      9.0
+     ],
+     "Saves": [
+      604.0,
+      591.8
+     ],
+     "Goals against": [
+      86.0,
+      72.3
+     ],
+     "Shutouts": [
+      0.0,
+      0.9
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-19",
+      "opp": "SJS",
+      "pts": 5.6,
+      "proj": 8.2
+     },
+     {
+      "date": "2026-12-16",
+      "opp": "@ANA",
+      "pts": 7.1,
+      "proj": 8.2
+     },
+     {
+      "date": "2026-12-10",
+      "opp": "NSH",
+      "pts": 0.1,
+      "proj": 8.1
+     },
+     {
+      "date": "2026-12-07",
+      "opp": "WSH",
+      "pts": 4.3,
+      "proj": 8.2
+     },
+     {
+      "date": "2026-12-04",
+      "opp": "BUF",
+      "pts": 0.5,
+      "proj": 8.2
+     },
+     {
+      "date": "2026-11-29",
+      "opp": "@BOS",
+      "pts": 9.2,
+      "proj": 8.1
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "@PHI",
+      "pts": 5.4,
+      "proj": 7.9
+     },
+     {
+      "date": "2026-11-25",
+      "opp": "@DET",
+      "pts": 3.3,
+      "proj": 8.3
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "MIN",
+      "pts": 9.7,
+      "proj": 8.2
+     },
+     {
+      "date": "2026-11-19",
+      "opp": "@SEA",
+      "pts": 10.6,
+      "proj": 8.2
+     }
+    ],
+    "starts": 24,
+    "relief": 2
+   },
+   "per_game": {
+    "Start": 1.0,
+    "Win": 1.43,
+    "Saves": 8.76,
+    "Goals against": -3.2,
+    "Shutout": 0.15
+   },
+   "stats": {
+    "Wins": 0.36,
+    "Saves": 25.04,
+    "Goals against": 3.2,
+    "Shutouts": 0.03
+   },
+   "xfp": 8.15,
+   "share": 0.614,
+   "starts": [
+    {
+     "date": "2026-12-21",
+     "opp": "UTA",
+     "prob": 0.8,
+     "xfp": 8.15,
+     "why": "likely starter"
+    },
+    {
+     "date": "2026-12-26",
+     "opp": "@CGY",
+     "prob": 0.675,
+     "xfp": 8.21,
+     "why": null
+    }
+   ],
+   "next": {
+    "date": "2026-12-21",
+    "opp": "UTA"
+   },
+   "gp": 26
+  },
   "8480873": {
    "id": 8480873,
    "name": "Rasmus Sandin",
@@ -9233,138 +9365,6 @@
     "opp": "TOR"
    },
    "gp": 6
-  },
-  "8482447": {
-   "id": 8482447,
-   "name": "Leevi Meriläinen",
-   "team": "VAN",
-   "positions": "G",
-   "owner": "fa",
-   "goalie": true,
-   "season": {
-    "gp": 26,
-    "pts": 171.8,
-    "proj": 199.1,
-    "pts_projected": 165.4,
-    "stats": {
-     "Wins": [
-      4.0,
-      9.0
-     ],
-     "Saves": [
-      604.0,
-      591.8
-     ],
-     "Goals against": [
-      86.0,
-      72.3
-     ],
-     "Shutouts": [
-      0.0,
-      0.9
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-19",
-      "opp": "SJS",
-      "pts": 5.6,
-      "proj": 8.2
-     },
-     {
-      "date": "2026-12-16",
-      "opp": "@ANA",
-      "pts": 7.1,
-      "proj": 8.2
-     },
-     {
-      "date": "2026-12-10",
-      "opp": "NSH",
-      "pts": 0.1,
-      "proj": 8.1
-     },
-     {
-      "date": "2026-12-07",
-      "opp": "WSH",
-      "pts": 4.3,
-      "proj": 8.2
-     },
-     {
-      "date": "2026-12-04",
-      "opp": "BUF",
-      "pts": 0.5,
-      "proj": 8.2
-     },
-     {
-      "date": "2026-11-29",
-      "opp": "@BOS",
-      "pts": 9.2,
-      "proj": 8.1
-     },
-     {
-      "date": "2026-11-27",
-      "opp": "@PHI",
-      "pts": 5.4,
-      "proj": 7.9
-     },
-     {
-      "date": "2026-11-25",
-      "opp": "@DET",
-      "pts": 3.3,
-      "proj": 8.3
-     },
-     {
-      "date": "2026-11-21",
-      "opp": "MIN",
-      "pts": 9.7,
-      "proj": 8.2
-     },
-     {
-      "date": "2026-11-19",
-      "opp": "@SEA",
-      "pts": 10.6,
-      "proj": 8.2
-     }
-    ],
-    "starts": 24,
-    "relief": 2
-   },
-   "per_game": {
-    "Start": 1.0,
-    "Win": 1.43,
-    "Saves": 8.76,
-    "Goals against": -3.2,
-    "Shutout": 0.15
-   },
-   "stats": {
-    "Wins": 0.36,
-    "Saves": 25.04,
-    "Goals against": 3.2,
-    "Shutouts": 0.03
-   },
-   "xfp": 8.15,
-   "share": 0.614,
-   "starts": [
-    {
-     "date": "2026-12-21",
-     "opp": "UTA",
-     "prob": 0.484,
-     "xfp": 8.15,
-     "why": null
-    },
-    {
-     "date": "2026-12-26",
-     "opp": "@CGY",
-     "prob": 0.675,
-     "xfp": 8.21,
-     "why": null
-    }
-   ],
-   "next": {
-    "date": "2026-12-21",
-    "opp": "UTA"
-   },
-   "gp": 26
   },
   "8484996": {
    "id": 8484996,
@@ -14831,6 +14831,46 @@
     "value": 0.061
    },
    {
+    "key": "8482447:8481519",
+    "name": "L. Meriläinen",
+    "positions": "G",
+    "team": "VAN",
+    "drop": "S. Knight",
+    "cells": [
+     "bench",
+     null,
+     null,
+     null,
+     null,
+     "start",
+     null,
+     "start",
+     null,
+     "start",
+     null,
+     null,
+     "start",
+     "start",
+     null,
+     "start",
+     null,
+     "bench",
+     null,
+     "bench",
+     null
+    ],
+    "slot_games": 6,
+    "slot_starts": 3.46,
+    "gain": [
+     6.179952621481334,
+     9.57512068391776
+    ],
+    "plan": false,
+    "when": null,
+    "recommended": false,
+    "value": 0.0516
+   },
+   {
     "key": "8480873:8480865",
     "name": "R. Sandin",
     "positions": "D",
@@ -14909,46 +14949,6 @@
     "when": null,
     "recommended": false,
     "value": 0.0461
-   },
-   {
-    "key": "8482447:8481519",
-    "name": "L. Meriläinen",
-    "positions": "G",
-    "team": "VAN",
-    "drop": "S. Knight",
-    "cells": [
-     "bench",
-     null,
-     null,
-     null,
-     null,
-     "start",
-     null,
-     "start",
-     null,
-     "start",
-     null,
-     null,
-     "start",
-     "start",
-     null,
-     "start",
-     null,
-     "bench",
-     null,
-     "bench",
-     null
-    ],
-    "slot_games": 6,
-    "slot_starts": 3.46,
-    "gain": [
-     5.213274450422233,
-     9.57512068391776
-    ],
-    "plan": false,
-    "when": null,
-    "recommended": false,
-    "value": 0.0459
    },
    {
     "key": "8484996:8481519",
