@@ -744,6 +744,15 @@ def test_dtd_tags_a_player_of_mine_until_his_team_plays_and_dfo_news_wins(monkey
     assert lines["WPG"]["neal pionk"].injury == "dtd"  # DFO's own news wins over the tag
     assert lines["WPG"]["neal pionk"].yahoo_tag == "out"  # but the tag still decides his IR slot
     assert lines["BOS"] == {}
+    # 2026-12-21: Yahoo O (illness), DFO a game-time decision: DFO's news wins, the tag keeps the slot
+    state["injury_tags"]["46"] = {"name": "Spencer Knight", "team": "CHI", "status": "out", "date": "2026-11-27"}
+    charts["CHI"] = {"spencer knight": LineInfo(groups={"g"}, goalie_depth=2, game_time_decision=True)}
+    monkeypatch.setattr(dfo_lines, "team_lines", lambda t: dict(charts.get(t, {})))
+    knight = common.team_lines(["CHI"], state, fri)["CHI"]["spencer knight"]
+    assert knight.injury is None and knight.game_time_decision and knight.yahoo_tag == "out"
+    monkeypatch.setattr(dfo_lines, "team_lines", lambda t: {k: LineInfo(v.groups, injury=v.injury)
+                                                           for k, v in charts.get(t, {}).items()})
+    del state["injury_tags"]["46"]
     assert common.team_lines(["MTL"], state, sat)["MTL"]["kaiden guhle"].injury == "dtd"  # MTL play tonight
     assert common.team_lines(["MTL"], state, sun)["MTL"]["kaiden guhle"].injury is None  # they've played: lapsed
     assert "87" not in state["injury_tags"]

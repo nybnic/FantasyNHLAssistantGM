@@ -145,7 +145,9 @@ def team_lines(team_codes, state: dict | None = None, date: dt.date | None = Non
             continue
         key = normalize_name(tag["name"])
         info = chart.get(key)
-        if info is not None and (info.injury or "ir" in info.groups):
+        # DFO's news: an injury status, its injured section, or a game-time decision (2026-12-21:
+        # Yahoo's O for Knight's illness beat DFO's game-time decision, read as a 3-game absence).
+        if info is not None and (info.injury or "ir" in info.groups or info.game_time_decision):
             chart[key] = replace(info, yahoo_tag=tag["status"])  # DFO's news for when he's back, Yahoo's slot
             continue
         chart[key] = (replace(info, injury=tag["status"], yahoo_tag=tag["status"]) if info
