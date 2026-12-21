@@ -98,6 +98,11 @@ A rule changes only with replay, backtest or calibration evidence (CLAUDE.md, Ru
 one recommendation land here and are tested in batches:
 - `plan.CHANGE_MARGIN` 0.02; keepers held for Wednesday; more weight on later points; the add price
   (item 5).
+- An "out" tag with no injury news (2026-12-21, Knight: Yahoo O for an illness): the regulars' 3-5 game
+  return curve, which levels off at 0.59 for the whole season, so a starting goalie out sick for a week counts
+  59% of his starts to the playoffs (and his partner takes his share). Do short absences (illness, 2-3 games)
+  level off that low, and do goalies return like skaters? `fit_absence` by cause (illness / upper-body / ...)
+  from the DFO archive's news, and `--goalies`.
 - A week's mean shift after an ice-time jump (2026-12-20, `model/CLAUDE.md`): the model under-projects the next week by
   ~0.25 a game, the same size fit on either season, but the shift loses on MAE (a median metric; the week is
   right-skewed) with pairwise flat. P(win) adds expected points, so test in the replay, in wins: +0.25 a game for
@@ -505,3 +510,4 @@ before the first game, the new week at 0.00: Yahoo's forecast for all 16 teams).
 | 2026-12-20 | `/market` in Telegram (Nico: "Make the trade market also callable in telegram"): sends the trade market on that run (`state["market_request"]`, answered once; after the deadline it says so), and Tuesday's then waits for next week | (this commit) |
 | 2026-12-20 | Season tab: the projected final standings, all 16 teams (`season.standings_table`, from the same simulated seasons as the odds: record now, expected final record with a 10-90% range, points for, P(playoffs / 1st / title), the playoff cut drawn). A view: untested like the odds it shares | (this commit) |
 | 2026-12-20 | Yahoo's lock (Nico: "Bot recommends dropping Knight but I can't do it as his game is already played today"): the plan said Daws for Knight today after CHI's game had been played. A player whose team's game today has started is locked until tomorrow (`weekly.locked`, from the game times and the run's time); a move dropping or adding him counts from tomorrow (`matchup.first_day`: `plays_from`, `locked`), the plan line says why ("Spencer Knight's game today has started (locked in Yahoo), so Mon 21 Dec"), and a seen plan with such a move today changes. Bug fix (decision log) | (this commit) |
+| 2026-12-21 | Commesso for Knight (Nico: "makes absolutely no sense as Knight has only an illness"): Yahoo's O tag (this morning's screenshot) overrode DFO's game-time decision, so Knight read as out on the 3-5 game curve: 29% to play Sunday (CHI's one game this week), 59% for every day to the playoffs, and his starts went to Commesso. `common.team_lines` lets DFO's news beat a tag, but a game-time decision didn't count as news. Now it does; the tag keeps only his IR slot (bug fix). Check `explain-week` on the branch: Commesso for Knight 15.4 -> 6.0 win-pts, under the 7.6 price; the plan no add. The O curve itself for a short illness to "Questions for the replay" | (this commit) |
