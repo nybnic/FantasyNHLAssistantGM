@@ -634,6 +634,18 @@ def _nabokov_to_bellova(state: dict, players: list[RosterPlayer], league: dict) 
         state["plan_check"] = True
 
 
+def _nabokov_off_bellova(state: dict, players: list[RosterPlayer], league: dict) -> None:
+    # 2026-12-21 (Nico: "Bot did not again recognize ilya nabokov"): the website's Transactions
+    # read Bellova's 10:00 add/drop as Semyon Varlamov for "llya Nabokov" (a capital I read as l
+    # in the full first name). The add was applied, the drop was no player by that name
+    # (league/parse now tries "I" there too), so Nabokov stayed on Bellova.
+    misread = "2026-12-21T10:00|add/drop|bellova|svarlamov,lnabokov" in state.get("transactions_seen", {})
+    if misread and NABOKOV in {p.id for p in teams.players(league, "Bellova")}:
+        teams.remove_player(league, "Bellova", NABOKOV)
+        teams.put_on_waivers(league, NABOKOV, dt.date(2026, 12, 21))
+        state["plan_check"] = True
+
+
 def _samuelsson_ir_tag(state: dict, players: list[RosterPlayer], league: dict) -> None:
     # 2026-12-18 (Nico: "Samuelsson is IR"): Yahoo's IR tags were read as "out" (Yahoo's O,
     # IR+ only; bot/ingest.YAHOO_TAG_STATUS now reads them as "ir"), so his tag says out.
@@ -673,4 +685,5 @@ REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropp
            ("2026-12-07 sherwood in ir", _sherwood_in_ir),
            ("2026-12-07 nabokov to vanilla thunder", _nabokov_to_vanilla_thunder),
            ("2026-12-18 samuelsson ir tag", _samuelsson_ir_tag),
-           ("2026-12-20 nabokov to bellova", _nabokov_to_bellova)]
+           ("2026-12-20 nabokov to bellova", _nabokov_to_bellova),
+           ("2026-12-21 nabokov off bellova", _nabokov_off_bellova)]

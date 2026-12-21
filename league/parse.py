@@ -143,8 +143,9 @@ CUT_NAME_SHOWN = 4
 
 
 # OCR reads a capital I as a lowercase l (and back): "l. NABOKOV" for Ilya Nabokov
-# (Transactions, 2026-12-07), whose add was then left out. The other letter is tried
-# when the one read names no one.
+# (Transactions, 2026-12-07), whose add was then left out; "llya Nabokov" in full
+# (the website, 2026-12-21), whose drop was. The other letter is tried when the one
+# read names no one.
 OCR_INITIALS = {"l": "i", "i": "l"}
 
 # OCR can drop the space after the initial's dot: "l.Nabokov" for Ilya Nabokov
@@ -180,6 +181,10 @@ def match_shown_names(rows: list[dict], players: list[dict], prefer: set[int] = 
             initial = OCR_INITIALS[initial]  # "l. Nabokov" for "I. Nabokov"
         candidates = [p for p in unique if (" " + normalize_name(p["name"])).endswith(" " + last)
                       and (initial is None or normalize_name(p["name"]).startswith(initial))]
+        if not candidates and initial is None and len(shown) > 1 and shown[0][0] in OCR_INITIALS:
+            # The same misread in a full first name: "llya Nabokov" for Ilya (Transactions, 2026-12-21).
+            other = " ".join([OCR_INITIALS[shown[0][0]] + shown[0][1:], *shown[1:]])
+            candidates = [p for p in unique if (" " + normalize_name(p["name"])).endswith(" " + other)]
         if not candidates:  # a name OCR ran together: "jjpeterka", "j erikssonek" (Joel Eriksson Ek)
             squashed = last.replace(" ", "")
             candidates = [p for p in unique if _ends_run_together(normalize_name(p["name"]).split(), squashed)

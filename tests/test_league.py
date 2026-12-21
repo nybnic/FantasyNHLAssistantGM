@@ -226,6 +226,16 @@ def test_an_initial_i_read_as_l_still_matches():
     assert [p.id for p in parse.match_shown_names([_row("I. Hughes")], registry).players] == [3]
 
 
+def test_a_first_name_with_its_i_read_as_l_still_matches():
+    # 2026-12-21: the website's Transactions read "llya Nabokov", so Bellova's drop was left out.
+    registry = [{"id": 1, "name": "Ilya Nabokov", "team": "COL", "position": "G"},
+                {"id": 2, "name": "Luke Hughes", "team": "NJD", "position": "D"}]
+    found = parse.match_shown_names([_row("llya Nabokov"), _row("ILYA NABOKOV"), _row("Iuke Hughes")], registry)
+    assert [p.id for p in found.players] == [1, 2] and not found.problems
+    # Only when the name read names no one, and not for a different last name.
+    assert parse.match_shown_names([_row("llya Hughes")], registry).players == []
+
+
 def test_an_initial_without_a_space_after_its_dot_still_matches():
     # 2026-12-20: Transactions read "l.Nabokov" for Ilya Nabokov, so Bellova's add was left out.
     registry = [{"id": 1, "name": "Ilya Nabokov", "team": "COL", "position": "G"},
