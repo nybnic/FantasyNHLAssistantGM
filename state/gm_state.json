@@ -2,26 +2,6 @@
   "awaiting": null,
   "awaiting_drop": null,
   "briefings": {
-    "2026-12-06": {
-      "recommended": {
-        "8474564": "RW",
-        "8476460": "C",
-        "8476483": "LW",
-        "8476887": "LW",
-        "8477949": "BN",
-        "8478872": "G",
-        "8478911": "D",
-        "8480145": "D",
-        "8480796": "D",
-        "8480865": "D",
-        "8481519": "G",
-        "8482089": "RW",
-        "8482447": "BN",
-        "8484801": "C"
-      },
-      "sent": true,
-      "updates": 0
-    },
     "2026-12-07": {
       "recommended": {
         "8474564": "RW",
@@ -347,28 +327,21 @@
     "DailyFaceoff line charts": "2026-12-14",
     "DailyFaceoff starting goalies": "2026-12-19",
     "Data archive": "2026-11-04",
-    "NHL stats": "2026-12-20"
+    "NHL stats": "2026-12-21"
   },
   "injury_tags": {
     "8476483": {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "name": "Rickard Rakell",
       "source": "yahoo",
-      "status": "ir",
+      "status": "out",
       "team": "PIT"
     },
-    "8480807": {
-      "date": "2026-12-19",
-      "name": "Mattias Samuelsson",
-      "source": "yahoo",
-      "status": "ir",
-      "team": "BUF"
-    },
     "8481519": {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "name": "Spencer Knight",
       "source": "yahoo",
-      "status": "dtd",
+      "status": "out",
       "team": "CHI"
     }
   },
@@ -378,24 +351,6 @@
   "matchup_shots": null,
   "news_checked": "2026-12-18",
   "pending": {
-    "add-2026-12-06-0637-8475809": {
-      "add": {
-        "id": 8475809,
-        "name": "Scott Wedgewood",
-        "positions": [
-          "G"
-        ],
-        "slot": null,
-        "team": "COL"
-      },
-      "add_slot": null,
-      "date": "2026-12-06",
-      "drop": 8482447,
-      "drop_name": "Leevi Meril\u00e4inen",
-      "ir": {},
-      "message_id": 1485,
-      "type": "add"
-    },
     "add-2026-12-07-1301-8479361": {
       "add": {
         "id": 8479361,
@@ -491,26 +446,23 @@
       "message_id": 1782,
       "type": "add"
     },
-    "lineup-2026-12-06-1731": {
-      "assignment": {
-        "8474564": "RW",
-        "8476460": "C",
-        "8476483": "LW",
-        "8476887": "LW",
-        "8477949": "BN",
-        "8478872": "G",
-        "8478911": "D",
-        "8480145": "D",
-        "8480796": "D",
-        "8480865": "D",
-        "8481519": "G",
-        "8482089": "RW",
-        "8482447": "BN",
-        "8484801": "C"
+    "add-2026-12-21-0400-8482123": {
+      "add": {
+        "id": 8482123,
+        "name": "Drew Commesso",
+        "positions": [
+          "G"
+        ],
+        "slot": null,
+        "team": "CHI"
       },
-      "date": "2026-12-06",
-      "message_id": 1494,
-      "type": "lineup"
+      "add_slot": null,
+      "date": "2026-12-21",
+      "drop": 8481519,
+      "drop_name": "Spencer Knight",
+      "ir": {},
+      "message_id": 1794,
+      "type": "add"
     },
     "lineup-2026-12-07-1701": {
       "assignment": {
@@ -809,9 +761,30 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-20T18:41+00:00",
-    "moves": [],
-    "week": 12
+    "at": "2026-12-21T04:00+00:00",
+    "moves": [
+      {
+        "add": {
+          "id": 8482123,
+          "name": "Drew Commesso",
+          "positions": [
+            "G"
+          ],
+          "team": "CHI"
+        },
+        "drop": {
+          "id": 8481519,
+          "name": "Spencer Knight"
+        },
+        "key": "8482123:8481519",
+        "message_id": 1794,
+        "rec_id": "add-2026-12-21-0400-8482123",
+        "value": 0.1535,
+        "when": "2026-12-21",
+        "why": "now"
+      }
+    ],
+    "week": 13
   },
   "plan_check": false,
   "relay_alert": "2026-09-29",
@@ -997,7 +970,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785178,
+  "telegram_offset": 929785180,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -1627,10 +1600,11 @@
       "8475170": {
         "groups": [
           "f2",
-          "pp2"
+          "pp1"
         ],
         "since": {
-          "f2": "2026-12-11"
+          "f2": "2026-12-11",
+          "pp1": "2026-12-20"
         }
       },
       "8475171": {
@@ -1814,9 +1788,11 @@
       },
       "8476292": {
         "groups": [
-          "f3"
+          "f1"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-20"
+        }
       },
       "8476392": {
         "groups": [
@@ -1834,7 +1810,8 @@
       "8476419": {
         "groups": [
           "f3",
-          "pk1"
+          "pk1",
+          "pp2"
         ],
         "since": {}
       },
@@ -2449,6 +2426,13 @@
         ],
         "since": {}
       },
+      "8478115": {
+        "groups": [
+          "f4",
+          "pk2"
+        ],
+        "since": {}
+      },
       "8478133": {
         "groups": [
           "f3",
@@ -2460,6 +2444,12 @@
         "groups": [
           "f4",
           "pp2"
+        ],
+        "since": {}
+      },
+      "8478366": {
+        "groups": [
+          "f4"
         ],
         "since": {}
       },
@@ -3191,10 +3181,12 @@
       },
       "8481522": {
         "groups": [
-          "f3",
+          "f2",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-20"
+        }
       },
       "8481523": {
         "groups": [
@@ -3349,7 +3341,6 @@
       "8481604": {
         "groups": [
           "f2",
-          "ir",
           "pp2"
         ],
         "since": {
@@ -3404,7 +3395,7 @@
       },
       "8481711": {
         "groups": [
-          "f4",
+          "f3",
           "pp1"
         ],
         "since": {
@@ -3473,9 +3464,7 @@
       },
       "8482070": {
         "groups": [
-          "f4",
-          "ir",
-          "pk2"
+          "ir"
         ],
         "since": {}
       },
@@ -3551,12 +3540,6 @@
           "f3",
           "pk1",
           "pp2"
-        ],
-        "since": {}
-      },
-      "8482118": {
-        "groups": [
-          "f4"
         ],
         "since": {}
       },
@@ -3854,12 +3837,10 @@
       },
       "8482896": {
         "groups": [
-          "f2",
+          "f3",
           "pk1"
         ],
-        "since": {
-          "f2": "2026-12-20"
-        }
+        "since": {}
       },
       "8482964": {
         "groups": [
