@@ -1068,6 +1068,20 @@ def test_the_toews_repair_puts_him_back_on_lazy_lew_unless_rostered():
     assert moved["teams"]["Lazy Lew"]["players"] == []
 
 
+def test_tarasov_and_middleton_leave_the_teams_that_dropped_them():
+    state = {"transactions_seen": {"2026-12-22T03:30|drop|hcbulju|dtarasov": "",
+                                   "2026-11-18T21:53|add/drop|randy|wborgen,jmiddleton": ""}}
+    def on(player_id):
+        return {"players": [{"id": player_id, "name": "X", "team": "DET", "positions": ["G"], "slot": None}]}
+    league = {"teams": {"HC Bulju": on(repairs.TARASOV), "Randy": on(repairs.MIDDLETON)}, "taken": [],
+              "moves_through": "2026-12-20T19:58"}
+    repairs._tarasov_off_hc_bulju(state, [], league)
+    repairs._middleton_off_randy(state, [], league)
+    assert not league["teams"]["HC Bulju"]["players"] and not league["teams"]["Randy"]["players"]
+    assert league["waivers"] == {str(repairs.TARASOV): "2026-12-23"} and state["plan_check"]
+    assert league["moves_through"] == "2026-12-22T06:45"
+
+
 def test_last_weeks_result_goes_out_monday_noon_once(monkeypatch, tmp_path):
     settings, state, players, sent, _ = _setup(monkeypatch, tmp_path, [])
     view = {"week": 1, "opponent": "Bahelin Boys", "finished": True, "final": [170.0, 160.0],

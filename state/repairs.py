@@ -19,6 +19,7 @@ ERIKSSON_EK = 8478493
 SHERWOOD = 8480748
 NABOKOV, DIPIETRO = 8484996, 8480022
 SAMUELSSON = 8480807
+TARASOV, MIDDLETON = 8480193, 8478136
 
 
 def apply(state: dict, players: list[RosterPlayer], league: dict) -> None:
@@ -646,6 +647,29 @@ def _nabokov_off_bellova(state: dict, players: list[RosterPlayer], league: dict)
         state["plan_check"] = True
 
 
+def _tarasov_off_hc_bulju(state: dict, players: list[RosterPlayer], league: dict) -> None:
+    # 2026-12-22 (Nico: "The bot did not recognise Daniil Tarasov"): the league chat's "HC Bulju
+    # dropped Daniil Tarasov" (03:30) was read as "Danil Tarasov", no player by that name
+    # (league/parse now takes a first name one letter off), so he stayed on HC Bulju. He was the
+    # only move of that 06:45 screenshot not placed, so rosters are current as of it.
+    misread = "2026-12-22T03:30|drop|hcbulju|dtarasov" in state.get("transactions_seen", {})
+    if misread and TARASOV in {p.id for p in teams.players(league, "HC Bulju")}:
+        teams.remove_player(league, "HC Bulju", TARASOV)
+        teams.put_on_waivers(league, TARASOV, dt.date(2026, 12, 21))  # 03:30 in Helsinki: the 21st's NHL date
+        league["moves_through"] = max(league.get("moves_through") or "", "2026-12-22T06:45")
+        state["plan_check"] = True
+
+
+def _middleton_off_randy(state: dict, players: list[RosterPlayer], league: dict) -> None:
+    # Found with Tarasov, 2026-12-22: Randy's 18 Nov add/drop, William Borgen for "Jacob Middleton"
+    # (the NHL's Jake; clients/names.NAME_ALIASES now has him), left Middleton on Randy. No team has
+    # added him since; his waivers are long over.
+    misread = "2026-11-18T21:53|add/drop|randy|wborgen,jmiddleton" in state.get("transactions_seen", {})
+    if misread and MIDDLETON in {p.id for p in teams.players(league, "Randy")}:
+        teams.remove_player(league, "Randy", MIDDLETON)
+        state["plan_check"] = True
+
+
 def _samuelsson_ir_tag(state: dict, players: list[RosterPlayer], league: dict) -> None:
     # 2026-12-18 (Nico: "Samuelsson is IR"): Yahoo's IR tags were read as "out" (Yahoo's O,
     # IR+ only; bot/ingest.YAHOO_TAG_STATUS now reads them as "ir"), so his tag says out.
@@ -686,4 +710,6 @@ REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropp
            ("2026-12-07 nabokov to vanilla thunder", _nabokov_to_vanilla_thunder),
            ("2026-12-18 samuelsson ir tag", _samuelsson_ir_tag),
            ("2026-12-20 nabokov to bellova", _nabokov_to_bellova),
-           ("2026-12-21 nabokov off bellova", _nabokov_off_bellova)]
+           ("2026-12-21 nabokov off bellova", _nabokov_off_bellova),
+           ("2026-12-22 tarasov off hc bulju", _tarasov_off_hc_bulju),
+           ("2026-12-22 middleton off randy", _middleton_off_randy)]

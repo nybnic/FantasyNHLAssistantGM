@@ -236,6 +236,24 @@ def test_a_first_name_with_its_i_read_as_l_still_matches():
     assert parse.match_shown_names([_row("llya Hughes")], registry).players == []
 
 
+def test_a_first_name_one_letter_off_still_matches():
+    # 2026-12-22: the league chat read "Danil Tarasov" for Daniil, so HC Bulju's drop was left out.
+    registry = [{"id": 1, "name": "Daniil Tarasov", "team": "DET", "position": "G"},
+                {"id": 2, "name": "Jake Middleton", "team": "CGY", "position": "D"},
+                {"id": 3, "name": "Marshall Warren", "team": "NYI", "position": "D"},
+                {"id": 4, "name": "Erik Karlsson", "team": "PIT", "position": "D"},
+                {"id": 5, "name": "Eric Karlsson", "team": "XXX", "position": "D"}]
+    for shown in ("Danil Tarasov", "Daniiil Tarasov", "Daniel Tarasov"):
+        assert [p.id for p in parse.match_shown_names([_row(shown, positions=["G"])], registry).players] == [1]
+    # Yahoo's own spelling is an alias, not a misread.
+    assert [p.id for p in parse.match_shown_names([_row("Jacob Middleton")], registry).players] == [2]
+    # The name read wins when it names someone; two who fit, another position or a different name: not guessed.
+    assert [p.id for p in parse.match_shown_names([_row("Erik Karlsson")], registry).players] == [4]
+    found = parse.match_shown_names([_row("Erix Karlsson"), _row("Danil Tarasov", positions=["LW"]),
+                                     _row("Noah Warren", positions=["D"])], registry)
+    assert found.players == [] and len(found.problems) == 3
+
+
 def test_an_initial_without_a_space_after_its_dot_still_matches():
     # 2026-12-20: Transactions read "l.Nabokov" for Ilya Nabokov, so Bellova's add was left out.
     registry = [{"id": 1, "name": "Ilya Nabokov", "team": "COL", "position": "G"},
