@@ -14,6 +14,8 @@ import datetime as dt
 import json
 from collections import Counter
 
+import requests
+
 from bot.common import nhl_date
 from clients import nhl_stats
 from clients.cache import CACHE_DIR, get
@@ -37,11 +39,14 @@ def main() -> None:
         print(f"cached {path.name}: {len(rows)} rows, {age:.1f} h old | {per_date(rows)}")
     w_start, w_end = nhl_stats._span(season, None, None, today)[-1]
     for report in ("skater/summary", "goalie/summary"):
-        params = {"isAggregate": "false", "isGame": "true", "start": 0, "limit": -1,
-                  "cayenneExp": f"seasonId={season} and gameTypeId=2 "
-                                f'and gameDate>="{w_start}" and gameDate<="{w_end}"'}
-        body = get(f"{nhl_stats.STATS_URL}/{report}", params).json()
-        print(f"one request, {report} {w_start}..{w_end}, limit -1: {len(body['data'])} rows of {body.get('total')}")
+        params = {"isAggregate": "false", "isGame": "true", "sort": nhl_stats.GAME_SORT, "start": 0,
+                  "limit": nhl_stats.PAGE_ROWS, "cayenneExp": nhl_stats.games_filter(w_start, w_end)}
+        try:
+            body = get(f"{nhl_stats.STATS_URL}/{report}", params).json()
+        except requests.RequestException as exc:
+            print(f"one request, {report} {w_start}..{w_end}: REFUSED, {nhl_stats._why(exc)}")
+            continue
+        print(f"one request, {report} {w_start}..{w_end}: {len(body['data'])} rows of {body.get('total')}")
     days = weeks.days(weeks.week_of(today))
     state = gm_state.load()
     ids = {int(i) for d in days for i in state.get("my_days", {}).get(d.isoformat(), [])}

@@ -43,7 +43,7 @@ Duplicates and extras are safe; each kind is checked before it changes anything:
   from the Matchup Totals view (`view` = totals), and only those are Yahoo's week projections.
 
 ## 2. What the bot fetches itself
-- **NHL API**: schedule, rosters, box scores and game logs (the results, re-fetchable any time), standings, past seasons' stats. Game rows come from the stats API (api.nhle.com/stats/rest); when it fails (since 2026-12-18) the missing games are rebuilt from the game center's box score, play-by-play and shift charts (`clients/nhl_gamecenter.py`, cached per game).
+- **NHL API**: schedule, rosters, box scores and game logs (the results, re-fetchable any time), standings, past seasons' stats. Game rows come from the stats API (api.nhle.com/stats/rest); its queries must be written as nhl.com's are (since 2026-12-18; `clients/nhl_stats.py`), and when it fails the missing games are rebuilt from the game center's box score, play-by-play and shift charts (`clients/nhl_gamecenter.py`, cached per game). Settled 20-day windows are also kept in the private data repo (`nhl_stats/`), restored if the cache is lost.
 - **DailyFaceoff**: line charts and injuries (with each injured player's latest news, whose timeline
   "rest of the season", "four more weeks" sets his return: `clients/injury_news.py`), confirmed
   starting goalies (read fresh every run 19-22 Helsinki, `bot/goalie_news.py`; GamedayTweets is

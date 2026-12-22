@@ -31,11 +31,12 @@ logger = logging.getLogger(__name__)
 
 
 def cached_json(name: str, max_age: float | None, fetch: Callable[[], Any],
-                valid: Callable[[Any], bool] | None = None) -> Any:
+                valid: Callable[[Any], bool] | None = None, stale_ok: bool = True) -> Any:
     """Cached JSON for `name`, refetched when older than `max_age` seconds.
     `max_age=None` never expires (completed seasons don't change). If the
     refetch fails, a copy younger than STALE_LIMIT is used instead. A copy
-    `valid` rejects is fetched again however fresh (a known-bad answer)."""
+    `valid` rejects is fetched again however fresh (a known-bad answer). `stale_ok=False`: the
+    refetch's failure is raised, for a caller with a better fallback."""
     path = CACHE_DIR / f"{name}.json"
     age = time.time() - path.stat().st_mtime if path.exists() else None
     if age is not None and (max_age is None or age < max_age):
@@ -46,7 +47,7 @@ def cached_json(name: str, max_age: float | None, fetch: Callable[[], Any],
     try:
         data = fetch()
     except Exception:
-        if age is None or age >= STALE_LIMIT:
+        if age is None or age >= STALE_LIMIT or not stale_ok:
             raise
         logger.warning("Refetching %s failed; using the cached copy from %.1f h ago", name, age / HOUR,
                        exc_info=True)

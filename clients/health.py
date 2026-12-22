@@ -12,7 +12,7 @@ SOURCES = {
     "DailyFaceoff projections": "preseason projections missing or old",
     "NHL schedule": "game days may be out of date",
     "NHL rosters": "free agents and players' teams may be out of date",
-    "NHL stats": "this season's games may be missing from the projections",
+    "NHL stats": "those games' power-play time is approximate, and a game that couldn't be read isn't counted",
     "Data archive": "DFO line charts and Yahoo matchup rows aren't being saved",
 }
 # Disk-cache names (clients/cache.py) and fetch functions (main._safe) -> source.

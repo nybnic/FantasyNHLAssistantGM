@@ -15,7 +15,7 @@ import logging
 import os
 from pathlib import Path
 
-from clients import dfo_lines, dfo_projections, health, nhl_client
+from clients import dfo_lines, dfo_projections, health, nhl_client, nhl_stats
 from clients.names import normalize_name
 from bot.common import NHL_TIME, _safe
 
@@ -44,6 +44,8 @@ Written by the bot's GitHub Actions run; don't edit by hand.
 - `dfo_projections/dfo_UPDATED.json`: DFO's season projections (5v5hockey.com), each version
   as published (bot/dfo_archive.archive_projections); `dfo_Sept_23_2026.json` is the 2026-27
   preseason set the bot's priors blend in (model/projections.PROJECTION_WEIGHT)
+- `nhl_stats/REPORT_SEASON_START_END.json.gz`: the NHL's game rows, 20 days a file, once settled:
+  the bot restores them from here if its cache is lost (clients/nhl_stats.archive_settled)
 """
 
 
@@ -118,6 +120,7 @@ def archive_step(state: dict, now: dt.datetime, dry_run: bool, root: Path = ARCH
         readme.write_text(README, encoding="utf-8")
     if not dry_run:
         archive_projections(root)
+        _safe(nhl_stats.archive_settled, root / nhl_stats.ARCHIVE_DIR.name, now.date(), default=[])
     date = now.astimezone(NHL_TIME).date()
     if not due(now, nhl_client.games_on(date), state["dfo_archived"]):
         return

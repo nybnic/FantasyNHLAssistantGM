@@ -19,6 +19,13 @@
   seasons never expire; current data expires in hours). When a refetch fails,
   a copy up to 2 days old is used instead (`clients/cache.STALE_LIMIT`), with a
   warning in the log.
+- **NHL game rows, in order**: (1) the stats API, its queries written as it accepts them
+  (the rules: the top of `clients/nhl_stats.py`); (2) refused or incomplete: the fullest cached copy plus
+  box scores for the games since (`clients/nhl_gamecenter.py`); (3) cache lost: settled
+  20-day windows come back from `nhl_stats/` in the private data repo (written once each by
+  the bot, ~5 MB for four seasons), as refetching them takes 10+ min, over the 12-min limit.
+  The data check gives the API's own reason ("400 Unsupported request (SORT)"); then run
+  Check `probe-box`, and fix `games_filter`, `season_filter` or `_sort`.
 - **Failures**: each step (Telegram updates, NHL teams, /trade, weekly plan,
   briefing) runs even if an earlier one failed; the run then goes red and
   Telegram gets one alert a day naming the step. A weekly plan counts as sent
@@ -159,6 +166,7 @@ roster names one of them.
 | 2026-12-20 | Transactions screenshot: Bellova's 11:15 add/drop read as "l.Nabokov" (no space after the dot) for Mike Matheson. The drop was applied, the add read as one word and matched no player, so Ilya Nabokov stayed a free agent again | A one-word name starting with an initial and a dot is split there (`league/parse.INITIAL_RUN_ON`); repair `2026-12-20 nabokov to bellova` |
 | 2026-12-21 | Transactions screenshot (the website, full names): Bellova's 10:00 add/drop read as Semyon Varlamov for "llya Nabokov" (a capital I read as l in the full first name). The add was applied, the drop matched no player, so Nabokov stayed on Bellova | A full first name starting with l or i is tried with the other letter when the one read names no one (`league/parse.py`, `OCR_INITIALS`); repair `2026-12-21 nabokov off bellova` |
 | 2026-12-22 | League chat screenshot: "HC Bulju dropped Daniil Tarasov" (03:30) read as "Danil Tarasov" (also on Nov 5), no player by that name, so he stayed on HC Bulju. Every archived screenshot's names (458) run through the matcher found one more roster left wrong: Randy's Nov 18 drop of "Jacob Middleton" (the NHL's Jake) | A full first name one letter off matches when the last name and position agree and only one player fits (`league/parse._one_letter_off`); aliases for Jacob Middleton and Thomas Novak (`clients/names.py`). The archive re-run changes those three names only. Repairs `2026-12-22 tarasov off hc bulju`, `2026-12-22 middleton off randy` |
+| 2026-12-18 to 12-22 | The root cause of the Dec 18 stats API failure: not an outage. The API now refuses any query not written the way nhl.com writes its own, with the rule broken in brackets: ranges closed at both ends, conditions in alphabetical order, the last date with 23:59:59, a sort in JSON without spaces. Other projects report the same since ~Dec 16-18; with the 100-row pages of Nov 20 it's the second tightening in a month, unannounced. Found on the way: sorted by `playerId` alone, pages gave the right count with 6-10 of 1,944 rows twice and as many missing; the NHL's shift charts are empty for some games (all sampled of Nov 15 and Dec 10), which the box-score fallback saved for good as 0 power-play time (none of the games it had rebuilt); a window's copy saved before its last night would have stood all season had the API been down as it settled; one unreadable game dropped every rebuilt game, unsaid; the Actions cache was the only copy of past seasons, and a cold rebuild (10+ min) nears the run's 12-min limit | Queries in the accepted form, `playerId, gameId` as the sort and every row checked distinct; unknown power-play time is the player's usual share, not 0; a settled copy must date from after its last night; games fail one by one and the data check counts the missing; settled windows archived in the private data repo and restored from it. Checked: the fallback against the API's own rows for Dec 18-20 (936 skater games, 56 goalie games), every scored stat equal; cache emptied and API refused, both seasons (68,397 skater and 4,015 goalie games) came back in 17 s with no stat different |
 
 ## Calendar assumptions to verify
 - Week 19 = Feb 1-14 2027 (the double week): confirmed in Yahoo 2026-10-01. Still to check

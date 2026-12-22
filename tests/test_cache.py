@@ -136,7 +136,7 @@ def _stats_window(tmp_path, monkeypatch, end: str, dates: list[str]):
     monkeypatch.setattr(cache, "CACHE_DIR", tmp_path)
     folder = tmp_path / "nhl_stats"
     folder.mkdir(exist_ok=True)
-    rows = [{"gameDate": d, "playerId": i} for i, d in enumerate(dates)]
+    rows = [{"gameDate": d, "playerId": i, "gameId": i} for i, d in enumerate(dates)]
     (folder / f"goalie_summary_20262027_2026-11-04_{end}.json").write_text(json.dumps(rows), encoding="utf-8")
     return rows
 
@@ -146,7 +146,7 @@ def _answer(monkeypatch, dates: list[str]):
 
     class Resp:
         def json(self):
-            return {"data": [{"gameDate": d, "playerId": i} for i, d in enumerate(dates)]}
+            return {"data": [{"gameDate": d, "playerId": i, "gameId": i} for i, d in enumerate(dates)]}
     monkeypatch.setattr(nhl_stats, "get", lambda *a, **k: Resp())
 
 
@@ -218,3 +218,74 @@ def test_a_capped_answer_is_paged(tmp_path, monkeypatch):
     rows = nhl_stats._report_rows("goalie/summary", 20262027, dt.date(2026, 11, 4), today, today)
     assert sorted(r["playerId"] for r in rows) == [0, 1, 2, 3, 4]
     assert all("sort" in p for p in asked[1:])
+
+
+def test_queries_are_written_as_the_api_accepts_them():
+    """2026-12-18: anything else is a 400 "Unsupported request (REASON)". Each rule checked live 2026-12-22."""
+    import datetime as dt
+    from clients import nhl_stats
+    assert nhl_stats.games_filter(dt.date(2026, 12, 14), dt.date(2026, 12, 20)) == \
+        'gameDate<="2026-12-20 23:59:59" and gameDate>="2026-12-14" and gameTypeId=2'
+    assert nhl_stats.season_filter(20262027) == "gameTypeId=2 and seasonId<=20262027 and seasonId>=20262027"
+    assert nhl_stats.GAME_SORT == \
+        '[{"property":"playerId","direction":"ASC"},{"property":"gameId","direction":"ASC"}]'  # no spaces
+
+
+def test_rows_sent_twice_are_a_partial_answer(monkeypatch):
+    """The right count with a row twice hides a missing one (a sort with ties, 2026-12-22)."""
+    from clients import nhl_stats
+
+    class Resp:
+        def json(self):
+            return {"data": [{"playerId": 1, "gameId": 1}, {"playerId": 1, "gameId": 1}], "total": 2}
+    monkeypatch.setattr(nhl_stats, "get", lambda *a, **k: Resp())
+    with pytest.raises(nhl_stats.PartialReport):
+        nhl_stats._all_rows("skater/summary", {}, nhl_stats.GAME_SORT)
+
+
+def _saved_on(path, day):
+    import datetime as dt
+    then = dt.datetime.combine(day, dt.time(12), dt.timezone.utc).timestamp()
+    os.utime(path, (then, then))
+
+
+def test_a_copy_from_before_a_windows_last_night_does_not_settle(tmp_path, monkeypatch):
+    """The API down as a window ends: its copy from that noon mustn't stand all season."""
+    import datetime as dt
+    from clients import nhl_stats
+    start, end = dt.date(2026, 11, 4), dt.date(2026, 11, 23)
+    _stats_window(tmp_path, monkeypatch, "2026-11-23", ["2026-11-05"])
+    path = tmp_path / "nhl_stats" / "goalie_summary_20262027_2026-11-04_2026-11-23.json"
+    _saved_on(path, end)
+    _answer(monkeypatch, ["2026-11-05", "2026-11-23"])
+    assert len(nhl_stats._report_rows("goalie/summary", 20262027, start, end, dt.date(2026, 12, 5))) == 2
+    _answer(monkeypatch, [])
+    assert len(nhl_stats._report_rows("goalie/summary", 20262027, start, end, dt.date(2026, 12, 5))) == 2  # kept now
+
+
+def test_settled_windows_survive_a_lost_cache(tmp_path, monkeypatch):
+    import datetime as dt
+    import json
+    import requests
+    from clients import nhl_stats
+    start, end = nhl_stats._windows(*nhl_stats.season_window(20262027))[0]
+    monkeypatch.setattr(cache, "CACHE_DIR", tmp_path / "cache")
+    archive = tmp_path / "archive"
+    monkeypatch.setattr(nhl_stats, "ARCHIVE_DIR", archive)
+    folder = tmp_path / "cache" / "nhl_stats"
+    folder.mkdir(parents=True)
+    row = {c: 1 for c in nhl_stats.ARCHIVE_COLUMNS["goalie/summary"]} | {"gameDate": "2026-10-01"}
+    path = folder / f"goalie_summary_20262027_{start}_{end}.json"
+    path.write_text(json.dumps([{**row, "unused": 5}]), encoding="utf-8")
+    (folder / f"goalie_summary_20262027_{start}_2026-10-02.json").write_text("[]", encoding="utf-8")  # a moving window
+    _saved_on(path, end)
+    assert nhl_stats.archive_settled(archive, dt.date(2026, 12, 22)) == []  # saved before its last night was in
+    _saved_on(path, end + dt.timedelta(days=3))
+    assert [p.name for p in nhl_stats.archive_settled(archive, dt.date(2026, 12, 22))] == [f"{path.name}.gz"]
+    assert nhl_stats.archive_settled(archive, dt.date(2026, 12, 22)) == []  # once
+    path.unlink()
+
+    def refused(*a, **k):
+        raise requests.HTTPError("400")
+    monkeypatch.setattr(nhl_stats, "get", refused)
+    assert nhl_stats._report_rows("goalie/summary", 20262027, start, end, dt.date(2026, 12, 22)) == [row]

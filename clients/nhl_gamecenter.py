@@ -13,6 +13,11 @@ Each final regular-season game, from three documents:
                    team had more skaters (from play-by-play's situation codes, each
                    stretch taking the code of the event that ends it). An approximation:
                    a penalty that expires in play is placed to the next event.
+                   The charts are empty for some games (Nov 15 and Dec 10 2026, all of
+                   them): then it's None, unknown, not zero.
+
+Against the stats API's own rows for Dec 18-20 2026 (936 skater games, 56 goalie games):
+every stat the league scores equal; power-play time 24 s off on average in half the games.
 """
 from __future__ import annotations
 
@@ -20,7 +25,9 @@ import datetime as dt
 import logging
 from concurrent.futures import ThreadPoolExecutor
 
-from clients.cache import HOUR, cached_json, get
+import requests
+
+from clients.cache import DAY, HOUR, cached_json, get
 
 WEB_URL = "https://api-web.nhle.com/v1"
 SHIFTS_URL = "https://api.nhle.com/stats/rest/en/shiftcharts"
@@ -28,9 +35,13 @@ REGULAR_SEASON = 2
 FINAL_STATES = ("OFF", "FINAL")
 # A game's rows are kept for good once it's this many days old (stat corrections settle).
 SETTLE_DAYS = 2
+# A game without its shift chart is asked for again daily until this old, in case it comes.
+CHART_DAYS = 14
 PERIOD = 1200  # seconds
 WORKERS = 6  # games fetched at once (a cold window is ~150 games x 3 documents)
 REPORTS = ("skater/summary", "skater/realtime", "skater/faceoffwins", "skater/timeonice", "goalie/summary")
+# A document that didn't come, or not in the shape read here.
+FAILURES = (requests.RequestException, LookupError, TypeError, ValueError, AttributeError)
 logger = logging.getLogger(__name__)
 
 
@@ -115,6 +126,7 @@ def game_rows(box: dict, pbp: dict, shifts: list[dict]) -> dict[str, list[dict]]
 
     stretches = pp_stretches(plays)
     pp_toi: dict[int, int] = {}
+    charted: set[int] = set()  # players with at least one shift
     for r in shifts:
         if r.get("typeCode") != 517 or not r.get("duration"):
             continue
@@ -122,6 +134,7 @@ def game_rows(box: dict, pbp: dict, shifts: list[dict]) -> dict[str, list[dict]]
         if side is None:
             continue
         start, end = _elapsed(r["period"], r["startTime"]), _elapsed(r["period"], r["endTime"])
+        charted.add(r["playerId"])
         pp_toi[r["playerId"]] = pp_toi.get(r["playerId"], 0) + _overlap(start, end, stretches[side])
 
     out: dict[str, list[dict]] = {r: [] for r in REPORTS}
@@ -147,7 +160,8 @@ def game_rows(box: dict, pbp: dict, shifts: list[dict]) -> dict[str, list[dict]]
             out["skater/realtime"].append({**base, "hits": player.get("hits", 0),
                                            "blockedShots": player.get("blockedShots", 0)})
             out["skater/faceoffwins"].append({**base, "totalFaceoffWins": fow.get(pid, 0)})
-            out["skater/timeonice"].append({**base, "timeOnIce": toi, "ppTimeOnIce": pp_toi.get(pid, 0)})
+            out["skater/timeonice"].append({**base, "timeOnIce": toi, 
+                                            "ppTimeOnIce": pp_toi[pid] if pid in charted else None})
         goalies = [g for g in team.get("goalies", []) if _seconds(g.get("toi"))]
         for g in goalies:
             pid = g["playerId"]
@@ -179,17 +193,35 @@ def rows_for_game(game_id: int, date: dt.date) -> dict[str, list[dict]]:
         pbp = get(f"{WEB_URL}/gamecenter/{game_id}/play-by-play").json()
         shifts = get(SHIFTS_URL, {"cayenneExp": f"gameId={game_id}"}).json().get("data", [])
         return game_rows(box, pbp, shifts)
-    settled = date + dt.timedelta(days=SETTLE_DAYS) < dt.date.today()
-    return cached_json(f"nhl_gamecenter/game_{game_id}", None if settled else 6 * HOUR, fetch)
+    name, age = f"nhl_gamecenter/game_{game_id}", dt.date.today() - date
+    rows = cached_json(name, None if age.days > SETTLE_DAYS else 6 * HOUR, fetch)
+    if SETTLE_DAYS < age.days <= CHART_DAYS and any(r["ppTimeOnIce"] is None for r in rows["skater/timeonice"]):
+        rows = cached_json(name, DAY, fetch)
+    return rows
 
 
-def report_rows(report: str, start: dt.date, end: dt.date, skip: set[int] = frozenset()) -> list[dict]:
-    """`report`'s rows for the final games from `start` to `end`, less the games in `skip`."""
-    games = []
+def report_rows(report: str, start: dt.date, end: dt.date, skip: set[int] = frozenset()) -> tuple[list[dict], str]:
+    """`report`'s rows for the final games from `start` to `end`, less the games in `skip`, and
+    what couldn't be read, in words ("" if nothing): one bad game doesn't cost the others."""
+    def rows_of(game: tuple[int, dt.date]) -> list[dict] | None:
+        try:
+            return rows_for_game(*game)[report]
+        except FAILURES:
+            logger.warning("Game center: game %d (%s) failed", *game, exc_info=True)
+            return None
+
+    games, bad_days = [], []
     day = start
     while day <= end:
-        games += [(game_id, day) for game_id in final_games(day) if game_id not in skip]
+        try:
+            games += [(game_id, day) for game_id in final_games(day) if game_id not in skip]
+        except FAILURES:
+            logger.warning("Game center: the games of %s failed", day, exc_info=True)
+            bad_days.append(day)
         day += dt.timedelta(days=1)
     with ThreadPoolExecutor(WORKERS) as pool:
-        per_game = list(pool.map(lambda g: rows_for_game(*g)[report], games))
-    return [row for rows in per_game for row in rows]
+        per_game = list(pool.map(rows_of, games))
+    missing = [f"every game of {d:%d %b}" for d in bad_days]
+    if failed := sum(rows is None for rows in per_game):
+        missing.append(f"{failed} game{'s' if failed > 1 else ''}")
+    return [row for rows in per_game for row in rows or []], ", ".join(missing)

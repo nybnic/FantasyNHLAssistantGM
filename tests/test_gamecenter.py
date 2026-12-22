@@ -165,3 +165,55 @@ def test_birth_dates_come_from_the_rosters_when_the_bios_fail(tmp_path, monkeypa
                       "goalies": [{"id": 3, "birthDate": "1990-01-01"}]})
     monkeypatch.setattr(nhl_stats, "get", get)
     assert nhl_stats.skater_birth_dates(20252026) == {1: dt.date(2000, 1, 2)}  # skaters with a date
+
+
+def test_an_empty_shift_chart_is_unknown_power_play_time_not_zero():
+    """Every game of Nov 15 and Dec 10 2026: the NHL's shift chart has no rows."""
+    box, pbp, _ = _game()
+    assert {r["ppTimeOnIce"] for r in nhl_gamecenter.game_rows(box, pbp, [])["skater/timeonice"]} == {None}
+
+
+def test_unknown_power_play_time_is_his_usual_share(monkeypatch):
+    def rows(report, *a):
+        out = []
+        for game, toi, pp in ((1, 1000, 200), (2, 1200, None)):
+            out.append({"playerId": 7, "gameId": game, "gameDate": f"2026-10-0{game}", "skaterFullName": "A", "positionCode": "C",
+                        "teamAbbrev": "BOS", "opponentTeamAbbrev": "TOR", "timeOnIce": toi, "ppTimeOnIce": pp,
+                        **{k: 0 for k in ("goals", "assists", "plusMinus", "penaltyMinutes", "ppGoals", "ppPoints",
+                                          "shGoals", "shPoints", "gameWinningGoals", "shots", "hits", "blockedShots",
+                                          "totalFaceoffWins")}})
+        return out
+    monkeypatch.setattr(nhl_stats, "_report_rows", rows)
+    games = nhl_stats.skater_games(20262027, end=dt.date(2026, 10, 5), today=dt.date(2026, 10, 5))
+    assert [g.pp_toi for g in games] == [200, 240]
+
+
+def test_one_bad_game_does_not_cost_the_others(monkeypatch):
+    def rows_for_game(g, d):
+        if g == 2:
+            raise KeyError("playerByGameStats")
+        return {"goalie/summary": [{"gameId": g}]}
+    monkeypatch.setattr(nhl_gamecenter, "final_games", lambda d: [1, 2, 3])
+    monkeypatch.setattr(nhl_gamecenter, "rows_for_game", rows_for_game)
+    day = dt.date(2026, 12, 18)
+    assert nhl_gamecenter.report_rows("goalie/summary", day, day) == ([{"gameId": 1}, {"gameId": 3}], "1 game")
+
+
+def test_the_data_check_gives_the_apis_reason_but_not_a_blip(tmp_path, monkeypatch):
+    import json
+    import requests
+    monkeypatch.setattr(cache, "CACHE_DIR", tmp_path)
+    (tmp_path / "nhl_stats").mkdir()
+    (tmp_path / "nhl_stats" / "goalie_summary_20262027_2026-12-14_2026-12-19.json").write_text(
+        json.dumps([{"gameDate": "2026-12-15", "gameId": 1, "playerId": 7}]), encoding="utf-8")
+    resp = requests.Response()
+    resp.status_code, resp._content = 400, b'{"message":"Unsupported request (SORT)"}'
+    today = dt.date(2026, 12, 20)
+    for exc, said in ((requests.ConnectionError("reset"), False), (requests.HTTPError("400", response=resp), True)):
+        def fail(*a, exc=exc, **k):
+            raise exc
+        monkeypatch.setattr(nhl_stats, "get", fail)
+        health.clear()
+        assert len(nhl_stats._report_rows("goalie/summary", 20262027, dt.date(2026, 12, 14), today, today)) == 1
+        assert ("400 Unsupported request (SORT)" in str(health.problems())) is said
+    health.clear()
