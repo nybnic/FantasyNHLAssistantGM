@@ -102,8 +102,7 @@ def find_players(text: str, players: list[dict]) -> Found:
                 team = YAHOO_TO_NHL_TEAM.get(tag.group(1), tag.group(1))
                 positions = tag.group(2).split(",")
                 if len(candidates) > 1:
-                    candidates = [c for c in candidates if NHL_TO_YAHOO_POS[c["position"]] in positions
-                                  or (c["position"] in "CLR" and set(positions) & {"C", "LW", "RW"})] or candidates
+                    candidates = [c for c in candidates if _plays(c, positions)] or candidates
                 if len(candidates) > 1:
                     candidates = [c for c in candidates if c["team"] == team] or candidates
             if len(candidates) > 1:
@@ -153,6 +152,26 @@ OCR_INITIALS = {"l": "i", "i": "l"}
 INITIAL_RUN_ON = re.compile(r"^(\s*[^\W\d_])\.(?=[^\W\d_])")
 
 
+# OCR can drop, add or misread a letter of a full first name: "Danil Tarasov" for Daniil
+# (the league chat, 2026-11-05 and 2026-12-22), whose drop was left out. A first name
+# this long, one letter off, matches when the last name and position agree and only he fits.
+FIRST_NAME_SHOWN = 4
+
+
+def _one_letter_off(a: str, b: str) -> bool:
+    """Whether one letter dropped, added or changed turns `a` into `b`."""
+    if len(a) > len(b):
+        a, b = b, a
+    same = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), len(a))
+    return a != b and (a[same:] == b[same + 1:] or a[same + 1:] == b[same + 1:])
+
+
+def _plays(player: dict, positions: list[str]) -> bool:
+    """Whether Yahoo's positions fit the player's NHL one (any forward's, for a forward)."""
+    return (NHL_TO_YAHOO_POS[player["position"]] in positions
+            or (player["position"] in "CLR" and bool(set(positions) & {"C", "LW", "RW"})))
+
+
 def _starts_cut_off(words: list[str], shown: str) -> bool:
     """Whether `shown` is the start of the name's last name (its last words, run
     together): "samuelss" of ["mattias", "samuelsson"], "erikss" of ["joel", "eriksson", "ek"]."""
@@ -199,9 +218,11 @@ def match_shown_names(rows: list[dict], players: list[dict], prefer: set[int] = 
             candidates = [p for p in unique if _ends_run_together(normalize_name(p["name"]).split(), squashed[:-1])
                           and normalize_name(p["name"]).startswith(initial)
                           and ((team and p["team"] == team) or p["id"] in prefer)]
+        if not candidates and initial is None and len(shown) > 1 and len(shown[0]) >= FIRST_NAME_SHOWN:
+            candidates = [p for p in unique if (names := normalize_name(p["name"]).split())[1:] == shown[1:]
+                          and _one_letter_off(shown[0], names[0]) and (not positions or _plays(p, positions))]
         if len(candidates) > 1 and positions:
-            candidates = [c for c in candidates if NHL_TO_YAHOO_POS[c["position"]] in positions
-                          or (c["position"] in "CLR" and set(positions) & {"C", "LW", "RW"})] or candidates
+            candidates = [c for c in candidates if _plays(c, positions)] or candidates
         if len(candidates) > 1 and team:
             candidates = [c for c in candidates if c["team"] == team] or candidates
         if len(candidates) > 1:

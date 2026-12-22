@@ -10,6 +10,8 @@ import unicodedata
 # normalized names, so one entry here makes both spellings the same player.
 NAME_ALIASES = {
     "william borgen": "will borgen",  # Yahoo "William Borgen", NHL "Will Borgen" (Nico, 2026-12-11)
+    "jacob middleton": "jake middleton",  # Yahoo's website and chat (Transactions, 2026-11-19)
+    "thomas novak": "tommy novak",  # the same (Transactions, 2026-10-07)
 }
 _ALIAS_IN_TEXT = re.compile(r"(?<![a-z])(" + "|".join(map(re.escape, NAME_ALIASES)) + r")(?![a-z])")
 
