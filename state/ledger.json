@@ -4619,7 +4619,7 @@
           "positions": [
             "C"
           ],
-          "slot": "C",
+          "slot": null,
           "team": "SJS"
         },
         {
@@ -4628,7 +4628,7 @@
           "positions": [
             "C"
           ],
-          "slot": "C",
+          "slot": null,
           "team": "WPG"
         },
         {
@@ -4638,92 +4638,8 @@
             "LW",
             "RW"
           ],
-          "slot": "LW",
+          "slot": null,
           "team": "STL"
-        },
-        {
-          "id": 8476887,
-          "name": "Filip Forsberg",
-          "positions": [
-            "LW"
-          ],
-          "slot": "LW",
-          "team": "NSH"
-        },
-        {
-          "id": 8482720,
-          "name": "Matthew Knies",
-          "positions": [
-            "LW",
-            "RW"
-          ],
-          "slot": "RW",
-          "team": "CBJ"
-        },
-        {
-          "id": 8474564,
-          "name": "Steven Stamkos",
-          "positions": [
-            "C",
-            "LW",
-            "RW"
-          ],
-          "slot": "RW",
-          "team": "NSH"
-        },
-        {
-          "id": 8480865,
-          "name": "Noah Dobson",
-          "positions": [
-            "D"
-          ],
-          "slot": "D",
-          "team": "MTL"
-        },
-        {
-          "id": 8480145,
-          "name": "Neal Pionk",
-          "positions": [
-            "D"
-          ],
-          "slot": "D",
-          "team": "WPG"
-        },
-        {
-          "id": 8478911,
-          "name": "Matt Roy",
-          "positions": [
-            "D"
-          ],
-          "slot": "D",
-          "team": "WSH"
-        },
-        {
-          "id": 8480796,
-          "name": "Martin Feh\u00e9rv\u00e1ry",
-          "positions": [
-            "D"
-          ],
-          "slot": "D",
-          "team": "WSH"
-        },
-        {
-          "id": 8481519,
-          "name": "Spencer Knight",
-          "positions": [
-            "G"
-          ],
-          "slot": "G",
-          "team": "CHI"
-        },
-        {
-          "id": 8479361,
-          "name": "Joseph Woll",
-          "positions": [
-            "G"
-          ],
-          "slot": "G",
-          "team": "PHI"
         },
         {
           "id": 8477949,
@@ -4732,8 +4648,73 @@
             "LW",
             "RW"
           ],
-          "slot": "BN",
+          "slot": null,
           "team": "WSH"
+        },
+        {
+          "id": 8482720,
+          "name": "Matthew Knies",
+          "positions": [
+            "LW",
+            "RW"
+          ],
+          "slot": null,
+          "team": "CBJ"
+        },
+        {
+          "id": 8474564,
+          "name": "Steven Stamkos",
+          "positions": [
+            "C",
+            "LW"
+          ],
+          "slot": null,
+          "team": "NSH"
+        },
+        {
+          "id": 8480865,
+          "name": "Noah Dobson",
+          "positions": [
+            "D"
+          ],
+          "slot": null,
+          "team": "MTL"
+        },
+        {
+          "id": 8480145,
+          "name": "Neal Pionk",
+          "positions": [
+            "D"
+          ],
+          "slot": null,
+          "team": "WPG"
+        },
+        {
+          "id": 8478911,
+          "name": "Matt Roy",
+          "positions": [
+            "D"
+          ],
+          "slot": null,
+          "team": "WSH"
+        },
+        {
+          "id": 8480796,
+          "name": "Martin Feh\u00e9rv\u00e1ry",
+          "positions": [
+            "D"
+          ],
+          "slot": null,
+          "team": "WSH"
+        },
+        {
+          "id": 8479361,
+          "name": "Joseph Woll",
+          "positions": [
+            "G"
+          ],
+          "slot": null,
+          "team": "PHI"
         },
         {
           "id": 8478872,
@@ -4741,21 +4722,30 @@
           "positions": [
             "G"
           ],
-          "slot": "BN",
+          "slot": null,
           "team": "UTA"
+        },
+        {
+          "id": 8476887,
+          "name": "Filip Forsberg",
+          "positions": [
+            "LW"
+          ],
+          "slot": null,
+          "team": "NSH"
+        },
+        {
+          "id": 8481519,
+          "name": "Spencer Knight",
+          "positions": [
+            "G"
+          ],
+          "slot": null,
+          "team": "CHI"
         }
       ],
       "them": {
         "players": [
-          {
-            "id": 8478402,
-            "name": "Connor McDavid",
-            "positions": [
-              "C"
-            ],
-            "slot": null,
-            "team": "EDM"
-          },
           {
             "id": 8475754,
             "name": "Brock Nelson",
@@ -4764,6 +4754,15 @@
             ],
             "slot": null,
             "team": "COL"
+          },
+          {
+            "id": 8478402,
+            "name": "Connor McDavid",
+            "positions": [
+              "C"
+            ],
+            "slot": null,
+            "team": "EDM"
           },
           {
             "id": 8482116,
@@ -4776,15 +4775,34 @@
             "team": "OTT"
           },
           {
-            "id": 8482155,
-            "name": "Alex Laferriere",
+            "id": 8475170,
+            "name": "Brayden Schenn",
+            "positions": [
+              "C",
+              "LW"
+            ],
+            "slot": null,
+            "team": "NYI"
+          },
+          {
+            "id": 8476468,
+            "name": "J.T. Miller",
             "positions": [
               "C",
               "LW",
               "RW"
             ],
             "slot": null,
-            "team": "LAK"
+            "team": "NYR"
+          },
+          {
+            "id": 8476880,
+            "name": "Tom Wilson",
+            "positions": [
+              "RW"
+            ],
+            "slot": null,
+            "team": "WSH"
           },
           {
             "id": 8476885,
@@ -4805,62 +4823,6 @@
             "team": "SEA"
           },
           {
-            "id": 8478136,
-            "name": "Jake Middleton",
-            "positions": [
-              "D"
-            ],
-            "slot": null,
-            "team": "CGY"
-          },
-          {
-            "id": 8476880,
-            "name": "Tom Wilson",
-            "positions": [
-              "RW"
-            ],
-            "slot": null,
-            "team": "WSH"
-          },
-          {
-            "id": 8476468,
-            "name": "J.T. Miller",
-            "positions": [
-              "C",
-              "LW",
-              "RW"
-            ],
-            "slot": null,
-            "team": "NYR"
-          },
-          {
-            "id": 8476883,
-            "name": "Andrei Vasilevskiy",
-            "positions": [
-              "G"
-            ],
-            "slot": null,
-            "team": "TBL"
-          },
-          {
-            "id": 8482137,
-            "name": "Yaroslav Askarov",
-            "positions": [
-              "G"
-            ],
-            "slot": null,
-            "team": "SJS"
-          },
-          {
-            "id": 8476914,
-            "name": "Joonas Korpisalo",
-            "positions": [
-              "G"
-            ],
-            "slot": null,
-            "team": "NYR"
-          },
-          {
             "id": 8482762,
             "name": "Simon Edvinsson",
             "positions": [
@@ -4879,14 +4841,51 @@
             "team": "TBL"
           },
           {
-            "id": 8475170,
-            "name": "Brayden Schenn",
+            "id": 8476883,
+            "name": "Andrei Vasilevskiy",
             "positions": [
-              "C",
-              "LW"
+              "G"
             ],
             "slot": null,
-            "team": "NYI"
+            "team": "TBL"
+          },
+          {
+            "id": 8476914,
+            "name": "Joonas Korpisalo",
+            "positions": [
+              "G"
+            ],
+            "slot": null,
+            "team": "NYR"
+          },
+          {
+            "id": 8482155,
+            "name": "Alex Laferriere",
+            "positions": [
+              "C",
+              "LW",
+              "RW"
+            ],
+            "slot": null,
+            "team": "LAK"
+          },
+          {
+            "id": 8482137,
+            "name": "Yaroslav Askarov",
+            "positions": [
+              "G"
+            ],
+            "slot": null,
+            "team": "SJS"
+          },
+          {
+            "id": 8478136,
+            "name": "Jake Middleton",
+            "positions": [
+              "D"
+            ],
+            "slot": null,
+            "team": "CGY"
           }
         ],
         "team": "Randy"
@@ -7319,22 +7318,22 @@
     }
   },
   "live_score": {
-    "at": "2026-12-21T04:00:12+00:00",
+    "at": "2026-12-22T05:06:35+00:00",
     "goalies": [
-      0.0,
-      12.1
+      6.95,
+      0.0
     ],
-    "opponent": "Gwp",
+    "opponent": "Randy",
     "projected": [
-      228.8,
-      219.65
+      178.24,
+      127.27
     ],
     "score": [
-      228.55,
-      219.4
+      33.35,
+      2.3
     ],
-    "through": "2026-12-21",
-    "week": 12
+    "through": "2026-12-22",
+    "week": 13
   },
   "move_forecasts": {
     "8475809:8482447": {
@@ -9197,17 +9196,17 @@
       8484801,
       8476460,
       8482089,
-      8476887,
+      8477949,
       8482720,
       8474564,
       8480865,
       8480145,
       8478911,
       8480796,
-      8481519,
       8479361,
-      8477949,
-      8478872
+      8478872,
+      8476887,
+      8481519
     ]
   },
   "my_players": {
@@ -9215,8 +9214,7 @@
       "name": "Steven Stamkos",
       "positions": [
         "C",
-        "LW",
-        "RW"
+        "LW"
       ],
       "team": "NSH"
     },
@@ -10176,7 +10174,36 @@
         ],
         "win": 0.8697
       },
-      "opponent": "Randy"
+      "live": [
+        {
+          "box": [
+            32.349999999999994,
+            2.3
+          ],
+          "through": "2026-12-22",
+          "yahoo": [
+            33.35,
+            2.3
+          ],
+          "yahoo_projected": [
+            178.24,
+            127.27
+          ]
+        }
+      ],
+      "opponent": "Randy",
+      "yahoo_first": {
+        "at": "2026-12-22T05:06:35+00:00",
+        "projected": [
+          178.24,
+          127.27
+        ],
+        "score": [
+          33.35,
+          2.3
+        ],
+        "through": "2026-12-22"
+      }
     },
     "2": {
       "final": {
@@ -11622,24 +11649,24 @@
     }
   },
   "seen_mine": {
-    "8474564": "2026-12-21",
+    "8474564": "2026-12-22",
     "8476455": "2026-11-03",
     "8476457": "2026-10-25",
-    "8476460": "2026-12-21",
-    "8476483": "2026-12-21",
-    "8476887": "2026-12-21",
-    "8477949": "2026-12-21",
-    "8478872": "2026-12-21",
-    "8478911": "2026-12-21",
-    "8479361": "2026-12-21",
-    "8480145": "2026-12-21",
-    "8480796": "2026-12-21",
-    "8480807": "2026-12-21",
-    "8480865": "2026-12-21",
-    "8481519": "2026-12-21",
-    "8482089": "2026-12-21",
-    "8482720": "2026-12-21",
-    "8484801": "2026-12-21",
+    "8476460": "2026-12-22",
+    "8476483": "2026-12-22",
+    "8476887": "2026-12-22",
+    "8477949": "2026-12-22",
+    "8478872": "2026-12-22",
+    "8478911": "2026-12-22",
+    "8479361": "2026-12-22",
+    "8480145": "2026-12-22",
+    "8480796": "2026-12-22",
+    "8480807": "2026-12-22",
+    "8480865": "2026-12-22",
+    "8481519": "2026-12-22",
+    "8482089": "2026-12-22",
+    "8482720": "2026-12-22",
+    "8484801": "2026-12-22",
     "8485406": "2026-10-16"
   },
   "standings": {
