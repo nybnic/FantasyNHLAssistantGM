@@ -826,7 +826,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-23T09:01+00:00",
+    "at": "2026-12-23T09:31+00:00",
     "moves": [
       {
         "add": {
@@ -1250,6 +1250,7 @@
       "8479671:ice time": "2026-10-21",
       "8479675:promoted": "2026-10-29",
       "8479705:ice time": "2026-12-11",
+      "8479941:ice time": "2026-12-23",
       "8479977:ice time": "2026-11-13",
       "8479977:promoted": "2026-11-13",
       "8479980:promoted": "2026-10-14",
@@ -1282,6 +1283,7 @@
       "8480796:promoted": "2026-12-01",
       "8480797:promoted": "2026-10-22",
       "8480802:promoted": "2026-12-08",
+      "8480806:ice time": "2026-12-23",
       "8480829:ice time": "2026-10-25",
       "8480842:promoted": "2026-11-21",
       "8480848:ice time": "2026-11-26",
@@ -7159,6 +7161,36 @@
         "value": -0.1729,
         "verdict": "-17 win-pts against the 7.6 an add costs: not yet worth one.",
         "why": "DFO moved up to the first line, and it has held for 1 days."
+      },
+      {
+        "date": "2026-12-23",
+        "id": 8479941,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Justin Danforth",
+        "positions": "RW",
+        "price": 0.0762,
+        "sent": true,
+        "team": "BUF",
+        "value": -0.1087,
+        "verdict": "-11 win-pts against the 7.6 an add costs: not yet worth one.",
+        "why": "Ice time 12:13 a game in his last 3, up from 9:10. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-23",
+        "id": 8480806,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Isac Lundestr\u00f6m",
+        "positions": "C",
+        "price": 0.0762,
+        "sent": true,
+        "team": "CBJ",
+        "value": -0.1383,
+        "verdict": "-14 win-pts against the 7.6 an add costs: not yet worth one.",
+        "why": "Ice time 12:12 a game in his last 3, up from 8:53. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
