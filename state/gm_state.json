@@ -371,28 +371,21 @@
   },
   "injury_tags": {
     "8476483": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "name": "Rickard Rakell",
       "source": "yahoo",
-      "status": "ir",
+      "status": "out",
       "team": "PIT"
     },
-    "8476883": {
-      "date": "2026-12-22",
-      "name": "Andrei Vasilevskiy",
-      "source": "yahoo",
-      "status": "dtd",
-      "team": "TBL"
-    },
     "8481519": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "name": "Spencer Knight",
       "source": "yahoo",
       "status": "out",
       "team": "CHI"
     },
     "8482137": {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "name": "Yaroslav Askarov",
       "source": "yahoo",
       "status": "ir",
@@ -516,6 +509,24 @@
       "drop_name": "Spencer Knight",
       "ir": {},
       "message_id": 1844,
+      "type": "add"
+    },
+    "add-2026-12-23-0532-8482123": {
+      "add": {
+        "id": 8482123,
+        "name": "Drew Commesso",
+        "positions": [
+          "G"
+        ],
+        "slot": null,
+        "team": "CHI"
+      },
+      "add_slot": null,
+      "date": "2026-12-23",
+      "drop": 8481519,
+      "drop_name": "Spencer Knight",
+      "ir": {},
+      "message_id": 1852,
       "type": "add"
     },
     "lineup-2026-12-09-1731": {
@@ -815,31 +826,26 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-22T19:31+00:00",
+    "at": "2026-12-23T05:32+00:00",
     "moves": [
       {
         "add": {
-          "id": 8481551,
-          "name": "Colten Ellis",
+          "id": 8482123,
+          "name": "Drew Commesso",
           "positions": [
             "G"
           ],
-          "team": "BUF"
+          "team": "CHI"
         },
         "drop": {
           "id": 8481519,
           "name": "Spencer Knight"
         },
-        "if_starts": {
-          "goalie": "Colten Ellis",
-          "other": "Ukko-Pekka Luukkonen",
-          "team": "BUF"
-        },
-        "key": "8481551:8481519",
-        "message_id": 1844,
-        "rec_id": "add-2026-12-22-1831-8481551",
-        "value": 0.0852,
-        "when": "2026-12-22",
+        "key": "8482123:8481519",
+        "message_id": 1852,
+        "rec_id": "add-2026-12-23-0532-8482123",
+        "value": 0.1079,
+        "when": "2026-12-23",
         "why": "now"
       }
     ],
@@ -1032,7 +1038,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785198,
+  "telegram_offset": 929785200,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -3883,6 +3889,7 @@
       "8482858": {
         "groups": [
           "d1",
+          "ir",
           "pk2"
         ],
         "since": {
@@ -4509,6 +4516,7 @@
       "8485402": {
         "groups": [
           "f3",
+          "ir",
           "pp1"
         ],
         "since": {
