@@ -726,7 +726,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-24T09:01+00:00",
+    "at": "2026-12-25T06:22+00:00",
     "moves": [
       {
         "add": {
@@ -744,8 +744,8 @@
         "key": "8482123:8481519",
         "message_id": 1852,
         "rec_id": "add-2026-12-23-0532-8482123",
-        "value": 0.1113,
-        "when": "2026-12-24",
+        "value": 0.1118,
+        "when": "2026-12-25",
         "why": "now"
       }
     ],
@@ -938,7 +938,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785203,
+  "telegram_offset": 929785204,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -1077,7 +1077,7 @@
       "8477964:promoted": "2026-11-04",
       "8477968:goalie": "2026-12-20",
       "8477971:ice time": "2026-11-03",
-      "8477987:promoted": "2026-12-11",
+      "8477987:promoted": "2026-12-25",
       "8477989:promoted": "2026-12-19",
       "8477992:goalie": "2026-10-23",
       "8477998:promoted": "2026-10-19",
@@ -1191,7 +1191,7 @@
       "8480848:ice time": "2026-11-26",
       "8480849:promoted": "2026-12-02",
       "8480855:promoted": "2026-11-24",
-      "8480873:promoted": "2026-12-11",
+      "8480873:promoted": "2026-12-25",
       "8480878:promoted": "2026-11-06",
       "8480891:promoted": "2026-12-24",
       "8480980:ice time": "2026-12-20",
@@ -1251,7 +1251,7 @@
       "8481732:promoted": "2026-11-20",
       "8481754:promoted": "2026-12-22",
       "8481789:ice time": "2026-11-06",
-      "8481789:promoted": "2026-12-11",
+      "8481789:promoted": "2026-12-25",
       "8482055:ice time": "2026-11-28",
       "8482055:promoted": "2026-12-19",
       "8482062:ice time": "2026-12-01",
@@ -4504,141 +4504,6 @@
     },
     "log": [
       {
-        "date": "2026-12-11",
-        "id": 8481789,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Tye Kartye",
-        "positions": "LW",
-        "price": 0.0956,
-        "sent": true,
-        "team": "NYR",
-        "value": 0.0861,
-        "verdict": "+9 win-pts against the 9.6 an add costs: not yet worth one.",
-        "why": "DFO moved up to the first line, and it has held for 3 days."
-      },
-      {
-        "date": "2026-12-11",
-        "id": 8477365,
-        "kinds": [
-          "ice time"
-        ],
-        "name": "Connor Clifton",
-        "positions": "D",
-        "price": 0.0956,
-        "sent": true,
-        "team": "BOS",
-        "value": 0.0599,
-        "verdict": "+6 win-pts against the 9.6 an add costs: not yet worth one.",
-        "why": "Ice time 20:23 a game in his last 3, up from 17:15. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-12-11",
-        "id": 8479705,
-        "kinds": [
-          "ice time"
-        ],
-        "name": "Jeffrey Viel",
-        "positions": "LW",
-        "price": 0.0956,
-        "sent": true,
-        "team": "TBL",
-        "value": -0.0407,
-        "verdict": "-4 win-pts against the 9.6 an add costs: not yet worth one.",
-        "why": "Ice time 13:36 a game in his last 3, up from 10:13. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-12-11",
-        "id": 8475722,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Jason Zucker",
-        "positions": "LW",
-        "price": 0.0956,
-        "sent": false,
-        "team": "BUF",
-        "value": -0.0698,
-        "verdict": "-7 win-pts against the 9.6 an add costs: not yet worth one.",
-        "why": "DFO moved up to the second line, and it has held for 4 days."
-      },
-      {
-        "date": "2026-12-11",
-        "id": 8477987,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Ryan Donato",
-        "positions": "C/LW/RW",
-        "price": 0.0956,
-        "sent": false,
-        "team": "CHI",
-        "value": -0.1345,
-        "verdict": "-13 win-pts against the 9.6 an add costs: not yet worth one.",
-        "why": "DFO moved up to the second line, and it has held for 12 days."
-      },
-      {
-        "date": "2026-12-11",
-        "id": 8482110,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Dawson Mercer",
-        "positions": "C/RW",
-        "price": 0.0956,
-        "sent": false,
-        "team": "WPG",
-        "value": -0.1053,
-        "verdict": "-11 win-pts against the 9.6 an add costs: not yet worth one.",
-        "why": "DFO moved up to the second line, and it has held for 38 days."
-      },
-      {
-        "date": "2026-12-11",
-        "id": 8480873,
-        "kinds": [
-          "promoted"
-        ],
-        "name": "Rasmus Sandin",
-        "positions": "D",
-        "price": 0.0956,
-        "sent": false,
-        "team": "WSH",
-        "value": -0.0351,
-        "verdict": "-4 win-pts against the 9.6 an add costs: not yet worth one.",
-        "why": "DFO moved up to the top D pair."
-      },
-      {
-        "date": "2026-12-11",
-        "id": 8476374,
-        "kinds": [
-          "ice time"
-        ],
-        "name": "Sean Kuraly",
-        "positions": "C/RW",
-        "price": 0.0956,
-        "sent": true,
-        "team": "BOS",
-        "value": -0.0579,
-        "verdict": "-6 win-pts against the 9.6 an add costs: not yet worth one.",
-        "why": "Ice time 14:51 a game in his last 3, up from 11:38. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
-        "date": "2026-12-11",
-        "id": 8480043,
-        "kinds": [
-          "ice time"
-        ],
-        "name": "Timothy Liljegren",
-        "positions": "D",
-        "price": 0.0956,
-        "sent": true,
-        "team": "WSH",
-        "value": -0.0839,
-        "verdict": "-8 win-pts against the 9.6 an add costs: not yet worth one.",
-        "why": "Ice time 19:15 a game in his last 3, up from 16:01. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
-      },
-      {
         "date": "2026-12-12",
         "id": 8482700,
         "kinds": [
@@ -7040,6 +6905,51 @@
         "value": -0.0678,
         "verdict": "-7 win-pts against the 7.6 an add costs: not yet worth one.",
         "why": "DFO moved up to the top D pair, and it has held for 28 days."
+      },
+      {
+        "date": "2026-12-25",
+        "id": 8480873,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Rasmus Sandin",
+        "positions": "D",
+        "price": 0.0762,
+        "sent": true,
+        "team": "WSH",
+        "value": 0.0635,
+        "verdict": "+6 win-pts against the 7.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the top D pair, and it has held for 14 days."
+      },
+      {
+        "date": "2026-12-25",
+        "id": 8477987,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Ryan Donato",
+        "positions": "C/LW/RW",
+        "price": 0.0762,
+        "sent": false,
+        "team": "CHI",
+        "value": -0.0888,
+        "verdict": "-9 win-pts against the 7.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line, and it has held for 9 days."
+      },
+      {
+        "date": "2026-12-25",
+        "id": 8481789,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Tye Kartye",
+        "positions": "LW",
+        "price": 0.0762,
+        "sent": false,
+        "team": "NYR",
+        "value": -0.0009,
+        "verdict": "-0 win-pts against the 7.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line, and it has held for 11 days."
       }
     ]
   },
