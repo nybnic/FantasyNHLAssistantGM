@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T18:01+00:00",
+ "generated": "2026-12-26T18:31+00:00",
  "date": "2026-12-26",
  "week": 13,
  "opponent": "Randy",
@@ -81,16 +81,16 @@
    ]
   },
   "season": {
-   "playoffs": 0.8333,
-   "title": 0.1388,
-   "leverage": 0.1292,
-   "typical": 0.1606,
-   "seed": 4.508,
-   "regular_season": 0.0553,
-   "runner_up": 0.1209,
-   "third": 0.1258,
-   "prize": 0.113,
-   "prize_leverage": 0.0347,
+   "playoffs": 0.8349,
+   "title": 0.1393,
+   "leverage": 0.1287,
+   "typical": 0.1597,
+   "seed": 4.5003,
+   "regular_season": 0.0556,
+   "runner_up": 0.123,
+   "third": 0.1256,
+   "prize": 0.1137,
+   "prize_leverage": 0.0349,
    "note": "",
    "strengths": {
     "Bellova": [
@@ -141,13 +141,13 @@
      199.15,
      31.81
     ],
-    "Retrot Chicken Wings": [
-     198.08,
-     32.04
-    ],
     "Viktorios": [
      198.06,
      32.3
+    ],
+    "Retrot Chicken Wings": [
+     197.13,
+     31.9
     ],
     "Jättiläisentie Giants": [
      194.12,
@@ -255,6 +255,64 @@
    }
   },
   {
+   "key": "8482447:8481519",
+   "add": {
+    "id": 8482447,
+    "name": "Leevi Meriläinen",
+    "team": "VAN",
+    "positions": [
+     "G"
+    ]
+   },
+   "drop": {
+    "id": 8481519,
+    "name": "Spencer Knight"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": 5.2,
+   "next_two_pts": 13.26,
+   "later_pts": 0.93,
+   "win": [
+    0.4223,
+    0.4961
+   ],
+   "now_wins": 0.0738,
+   "ahead_wins": [
+    0.0346,
+    0.0015
+   ],
+   "ahead_pts": 9.14,
+   "ahead_week_pts": [
+    8.93,
+    0.2
+   ],
+   "held": true,
+   "keep": 0.185,
+   "bin": "goalie, the weakest of 3+",
+   "stays": [
+    0.362,
+    0.185,
+    0.111
+   ],
+   "later_wins": 0.0068,
+   "value": 0.1167,
+   "status": "passes",
+   "why": "worth an add, but the plan's Drew Commesso uses the same drop",
+   "nights": {
+    "from": "2026-12-26",
+    "cells": "8.7.7..74.7.b.b"
+   }
+  },
+  {
    "key": "8482123:8481519",
    "add": {
     "id": 8482123,
@@ -310,64 +368,6 @@
    "nights": {
     "from": "2026-12-27",
     "cells": "8.8..74.7..b.b4"
-   }
-  },
-  {
-   "key": "8482447:8481519",
-   "add": {
-    "id": 8482447,
-    "name": "Leevi Meriläinen",
-    "team": "VAN",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8481519,
-    "name": "Spencer Knight"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": 3.81,
-   "next_two_pts": 13.26,
-   "later_pts": 0.93,
-   "win": [
-    0.4223,
-    0.4763
-   ],
-   "now_wins": 0.0539,
-   "ahead_wins": [
-    0.0346,
-    0.0015
-   ],
-   "ahead_pts": 9.14,
-   "ahead_week_pts": [
-    8.93,
-    0.2
-   ],
-   "held": true,
-   "keep": 0.185,
-   "bin": "goalie, the weakest of 3+",
-   "stays": [
-    0.362,
-    0.185,
-    0.111
-   ],
-   "later_wins": 0.0068,
-   "value": 0.0968,
-   "status": "passes",
-   "why": "worth an add, but the plan's Drew Commesso uses the same drop",
-   "nights": {
-    "from": "2026-12-26",
-    "cells": "7.7.7..74.7.b.b"
    }
   },
   {
@@ -661,6 +661,64 @@
    }
   },
   {
+   "key": "8482447:8480796",
+   "add": {
+    "id": 8482447,
+    "name": "Leevi Meriläinen",
+    "team": "VAN",
+    "positions": [
+     "G"
+    ]
+   },
+   "drop": {
+    "id": 8480796,
+    "name": "Martin Fehérváry"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": 4.28,
+   "next_two_pts": -3.06,
+   "later_pts": -2.09,
+   "win": [
+    0.4223,
+    0.483
+   ],
+   "now_wins": 0.0607,
+   "ahead_wins": [
+    0.0127,
+    -0.0287
+   ],
+   "ahead_pts": -0.85,
+   "ahead_week_pts": [
+    3.06,
+    -3.91
+   ],
+   "held": false,
+   "keep": 0.27,
+   "bin": "goalie",
+   "stays": [
+    0.506,
+    0.27,
+    0.163
+   ],
+   "later_wins": -0.0153,
+   "value": 0.0295,
+   "status": "fails",
+   "why": "dropping Martin Fehérváry costs about 2 pts later, more than this week's +6 win-pts make up for",
+   "nights": {
+    "from": "2026-12-26",
+    "cells": "8.7.7..74.7.b.b"
+   }
+  },
+  {
    "key": "8481551:8480796",
    "add": {
     "id": 8481551,
@@ -832,64 +890,6 @@
    "nights": {
     "from": "2026-12-26",
     "cells": "ss..s.ss..ss..s"
-   }
-  },
-  {
-   "key": "8482447:8480796",
-   "add": {
-    "id": 8482447,
-    "name": "Leevi Meriläinen",
-    "team": "VAN",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8480796,
-    "name": "Martin Fehérváry"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": 2.99,
-   "next_two_pts": -3.06,
-   "later_pts": -2.09,
-   "win": [
-    0.4223,
-    0.4647
-   ],
-   "now_wins": 0.0424,
-   "ahead_wins": [
-    0.0127,
-    -0.0287
-   ],
-   "ahead_pts": -0.85,
-   "ahead_week_pts": [
-    3.06,
-    -3.91
-   ],
-   "held": false,
-   "keep": 0.27,
-   "bin": "goalie",
-   "stays": [
-    0.506,
-    0.27,
-    0.163
-   ],
-   "later_wins": -0.0153,
-   "value": 0.0112,
-   "status": "fails",
-   "why": "dropping Martin Fehérváry costs about 2 pts later, more than this week's +4 win-pts make up for",
-   "nights": {
-    "from": "2026-12-26",
-    "cells": "7.7.7..74.7.b.b"
    }
   },
   {
@@ -2881,64 +2881,6 @@
    }
   },
   {
-   "key": "8482447:8480865",
-   "add": {
-    "id": 8482447,
-    "name": "Leevi Meriläinen",
-    "team": "VAN",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8480865,
-    "name": "Noah Dobson"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": true,
-   "when": null,
-   "games": 1,
-   "week_pts": 0.0,
-   "next_two_pts": 2.6,
-   "later_pts": -3.42,
-   "win": [
-    0.4223,
-    0.4223
-   ],
-   "now_wins": 0.0,
-   "ahead_wins": [
-    0.0221,
-    -0.0164
-   ],
-   "ahead_pts": 3.2,
-   "ahead_week_pts": [
-    5.45,
-    -2.25
-   ],
-   "held": false,
-   "keep": 0.27,
-   "bin": "goalie",
-   "stays": [
-    0.506,
-    0.27,
-    0.163
-   ],
-   "later_wins": -0.025,
-   "value": -0.0193,
-   "status": "fails",
-   "why": "dropping Noah Dobson costs about 3 pts later, more than this week's +0 win-pts make up for",
-   "nights": {
-    "from": "2026-12-28",
-    "cells": "7.7..74.7.b.b"
-   }
-  },
-  {
    "key": "8484390:8480796",
    "add": {
     "id": 8484390,
@@ -3522,6 +3464,64 @@
    "nights": {
     "from": "2026-12-27",
     "cells": "ss.s..ss.s.s.s"
+   }
+  },
+  {
+   "key": "8482447:8480865",
+   "add": {
+    "id": 8482447,
+    "name": "Leevi Meriläinen",
+    "team": "VAN",
+    "positions": [
+     "G"
+    ]
+   },
+   "drop": {
+    "id": 8480865,
+    "name": "Noah Dobson"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": -0.32,
+   "next_two_pts": 2.6,
+   "later_pts": -3.42,
+   "win": [
+    0.4223,
+    0.4172
+   ],
+   "now_wins": -0.0051,
+   "ahead_wins": [
+    0.0221,
+    -0.0164
+   ],
+   "ahead_pts": 3.2,
+   "ahead_week_pts": [
+    5.45,
+    -2.25
+   ],
+   "held": false,
+   "keep": 0.27,
+   "bin": "goalie",
+   "stays": [
+    0.506,
+    0.27,
+    0.163
+   ],
+   "later_wins": -0.025,
+   "value": -0.0244,
+   "status": "fails",
+   "why": "dropping Noah Dobson costs about 3 pts later, more than this week's -1 win-pts make up for",
+   "nights": {
+    "from": "2026-12-26",
+    "cells": "8.7.7..74.7.b.b"
    }
   },
   {
@@ -8673,119 +8673,6 @@
    },
    "gp": 14
   },
-  "8482123": {
-   "id": 8482123,
-   "name": "Drew Commesso",
-   "team": "CHI",
-   "positions": "G",
-   "owner": "fa",
-   "goalie": true,
-   "season": {
-    "gp": 8,
-    "pts": 61.9,
-    "proj": 50.8,
-    "pts_projected": 54.5,
-    "stats": {
-     "Wins": [
-      3.0,
-      2.4
-     ],
-     "Saves": [
-      150.0,
-      142.1
-     ],
-     "Goals against": [
-      16.0,
-      16.3
-     ],
-     "Shutouts": [
-      0.0,
-      0.3
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-20",
-      "opp": "OTT",
-      "pts": 5.0,
-      "proj": 8.4
-     },
-     {
-      "date": "2026-12-18",
-      "opp": "@OTT",
-      "pts": 11.7,
-      "proj": 8.3
-     },
-     {
-      "date": "2026-12-10",
-      "opp": "@WPG",
-      "pts": 6.8,
-      "proj": 8.6
-     },
-     {
-      "date": "2026-12-08",
-      "opp": "@PIT",
-      "pts": 2.8,
-      "proj": null
-     },
-     {
-      "date": "2026-12-04",
-      "opp": "@STL",
-      "pts": 9.8,
-      "proj": 8.5
-     },
-     {
-      "date": "2026-12-03",
-      "opp": "@NSH",
-      "pts": 4.6,
-      "proj": null
-     },
-     {
-      "date": "2026-11-30",
-      "opp": "@WPG",
-      "pts": 11.4,
-      "proj": 8.5
-     },
-     {
-      "date": "2026-11-22",
-      "opp": "@VAN",
-      "pts": 9.7,
-      "proj": 8.6
-     }
-    ],
-    "starts": 6,
-    "relief": 2
-   },
-   "per_game": {
-    "Start": 1.0,
-    "Win": 1.72,
-    "Saves": 8.03,
-    "Goals against": -2.62,
-    "Shutout": 0.28
-   },
-   "stats": {
-    "Wins": 0.43,
-    "Saves": 22.94,
-    "Goals against": 2.62,
-    "Shutouts": 0.06
-   },
-   "xfp": 8.41,
-   "share": 0.543,
-   "starts": [
-    {
-     "date": "2026-12-27",
-     "opp": "PHI",
-     "prob": 0.759,
-     "xfp": 8.41,
-     "why": null
-    }
-   ],
-   "next": {
-    "date": "2026-12-27",
-    "opp": "PHI"
-   },
-   "gp": 8
-  },
   "8482447": {
    "id": 8482447,
    "name": "Leevi Meriläinen",
@@ -8900,9 +8787,9 @@
     {
      "date": "2026-12-26",
      "opp": "@CGY",
-     "prob": 0.68,
+     "prob": 0.8,
      "xfp": 8.32,
-     "why": null
+     "why": "likely starter"
     }
    ],
    "next": {
@@ -8910,6 +8797,119 @@
     "opp": "@CGY"
    },
    "gp": 27
+  },
+  "8482123": {
+   "id": 8482123,
+   "name": "Drew Commesso",
+   "team": "CHI",
+   "positions": "G",
+   "owner": "fa",
+   "goalie": true,
+   "season": {
+    "gp": 8,
+    "pts": 61.9,
+    "proj": 50.8,
+    "pts_projected": 54.5,
+    "stats": {
+     "Wins": [
+      3.0,
+      2.4
+     ],
+     "Saves": [
+      150.0,
+      142.1
+     ],
+     "Goals against": [
+      16.0,
+      16.3
+     ],
+     "Shutouts": [
+      0.0,
+      0.3
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-20",
+      "opp": "OTT",
+      "pts": 5.0,
+      "proj": 8.4
+     },
+     {
+      "date": "2026-12-18",
+      "opp": "@OTT",
+      "pts": 11.7,
+      "proj": 8.3
+     },
+     {
+      "date": "2026-12-10",
+      "opp": "@WPG",
+      "pts": 6.8,
+      "proj": 8.6
+     },
+     {
+      "date": "2026-12-08",
+      "opp": "@PIT",
+      "pts": 2.8,
+      "proj": null
+     },
+     {
+      "date": "2026-12-04",
+      "opp": "@STL",
+      "pts": 9.8,
+      "proj": 8.5
+     },
+     {
+      "date": "2026-12-03",
+      "opp": "@NSH",
+      "pts": 4.6,
+      "proj": null
+     },
+     {
+      "date": "2026-11-30",
+      "opp": "@WPG",
+      "pts": 11.4,
+      "proj": 8.5
+     },
+     {
+      "date": "2026-11-22",
+      "opp": "@VAN",
+      "pts": 9.7,
+      "proj": 8.6
+     }
+    ],
+    "starts": 6,
+    "relief": 2
+   },
+   "per_game": {
+    "Start": 1.0,
+    "Win": 1.72,
+    "Saves": 8.03,
+    "Goals against": -2.62,
+    "Shutout": 0.28
+   },
+   "stats": {
+    "Wins": 0.43,
+    "Saves": 22.94,
+    "Goals against": 2.62,
+    "Shutouts": 0.06
+   },
+   "xfp": 8.41,
+   "share": 0.543,
+   "starts": [
+    {
+     "date": "2026-12-27",
+     "opp": "PHI",
+     "prob": 0.759,
+     "xfp": 8.41,
+     "why": null
+    }
+   ],
+   "next": {
+    "date": "2026-12-27",
+    "opp": "PHI"
+   },
+   "gp": 8
   },
   "8478024": {
    "id": 8478024,
@@ -13651,15 +13651,15 @@
      null
     ],
     "slot_games": 6,
-    "slot_starts": 3.85,
+    "slot_starts": 3.97,
     "gain": [
-     3.80644103777729,
+     5.201223703275787,
      12.824720911075644
     ],
     "plan": false,
     "when": null,
     "recommended": false,
-    "value": 0.0968
+    "value": 0.1167
    },
    {
     "key": "8478024:8481519",
@@ -19259,10 +19259,10 @@
     "playoff": false,
     "live": false,
     "days": 7,
-    "win": 0.6452,
+    "win": 0.6812,
     "points": [
      247.5,
-     221.0
+     214.3
     ],
     "games": [
      48,
@@ -19399,7 +19399,7 @@
     "playoff": true,
     "live": false,
     "days": 7,
-    "win": 0.6096,
+    "win": 0.6094,
     "points": [
      263.3,
      241.8
@@ -19413,11 +19413,11 @@
      4.4
     ],
     "weighted": true,
-    "playing": 0.8333,
+    "playing": 0.8349,
     "opponents": [
      {
       "team": "Löllöt Höntsääjät",
-      "p": 0.1495,
+      "p": 0.1508,
       "win": 0.6007,
       "points": [
        263.3,
@@ -19430,7 +19430,7 @@
      },
      {
       "team": "Randy",
-      "p": 0.1441,
+      "p": 0.1428,
       "win": 0.4491,
       "points": [
        263.3,
@@ -19443,7 +19443,7 @@
      },
      {
       "team": "Lazy Lew",
-      "p": 0.1336,
+      "p": 0.1341,
       "win": 0.549,
       "points": [
        263.3,
@@ -19456,7 +19456,7 @@
      },
      {
       "team": "Bellova",
-      "p": 0.1178,
+      "p": 0.1174,
       "win": 0.5341,
       "points": [
        263.3,
@@ -19469,11 +19469,11 @@
      },
      {
       "team": "Retrot Chicken Wings",
-      "p": 0.1021,
-      "win": 0.7376,
+      "p": 0.0979,
+      "win": 0.7331,
       "points": [
        263.3,
-       217.0
+       217.9
       ],
       "games": [
        50,
@@ -19482,7 +19482,7 @@
      },
      {
       "team": "Vantaa",
-      "p": 0.0938,
+      "p": 0.095,
       "win": 0.6931,
       "points": [
        263.3,
@@ -19495,7 +19495,7 @@
      },
      {
       "team": "Viktorios",
-      "p": 0.067,
+      "p": 0.0665,
       "win": 0.6461,
       "points": [
        263.3,
@@ -19508,7 +19508,7 @@
      },
      {
       "team": "Vanilla Thunder",
-      "p": 0.047,
+      "p": 0.0486,
       "win": 0.8516,
       "points": [
        263.3,
@@ -19533,21 +19533,8 @@
       ]
      },
      {
-      "team": "HC Bulju",
-      "p": 0.0308,
-      "win": 0.5774,
-      "points": [
-       263.3,
-       248.3
-      ],
-      "games": [
-       50,
-       53
-      ]
-     },
-     {
       "team": "Gwp",
-      "p": 0.0306,
+      "p": 0.0315,
       "win": 0.6546,
       "points": [
        263.3,
@@ -19559,8 +19546,21 @@
       ]
      },
      {
+      "team": "HC Bulju",
+      "p": 0.0309,
+      "win": 0.5774,
+      "points": [
+       263.3,
+       248.3
+      ],
+      "games": [
+       50,
+       53
+      ]
+     },
+     {
       "team": "HAN-NES",
-      "p": 0.0222,
+      "p": 0.0224,
       "win": 0.6101,
       "points": [
        263.3,
@@ -19573,7 +19573,7 @@
      },
      {
       "team": "Bahelin Boys",
-      "p": 0.0128,
+      "p": 0.0129,
       "win": 0.7619,
       "points": [
        263.3,
@@ -19586,7 +19586,7 @@
      },
      {
       "team": "Bottom three",
-      "p": 0.012,
+      "p": 0.0127,
       "win": 0.6319,
       "points": [
        263.3,
@@ -19605,25 +19605,25 @@
     "playoff": true,
     "live": false,
     "days": 7,
-    "win": 0.6548,
+    "win": 0.6531,
     "points": [
      241.4,
-     212.7
+     213.0
     ],
     "games": [
      46,
-     42.1
+     42.2
     ],
     "goalie_starts": [
      5.0,
      4.0
     ],
     "weighted": true,
-    "playing": 0.4762,
+    "playing": 0.4785,
     "opponents": [
      {
       "team": "Randy",
-      "p": 0.1831,
+      "p": 0.1852,
       "win": 0.6202,
       "points": [
        241.4,
@@ -19636,7 +19636,7 @@
      },
      {
       "team": "Bellova",
-      "p": 0.1804,
+      "p": 0.1824,
       "win": 0.5294,
       "points": [
        241.4,
@@ -19649,7 +19649,7 @@
      },
      {
       "team": "Lazy Lew",
-      "p": 0.1751,
+      "p": 0.1722,
       "win": 0.7395,
       "points": [
        241.4,
@@ -19662,7 +19662,7 @@
      },
      {
       "team": "Löllöt Höntsääjät",
-      "p": 0.1239,
+      "p": 0.1256,
       "win": 0.6849,
       "points": [
        241.4,
@@ -19675,7 +19675,7 @@
      },
      {
       "team": "Vantaa",
-      "p": 0.0895,
+      "p": 0.0915,
       "win": 0.5401,
       "points": [
        241.4,
@@ -19688,7 +19688,7 @@
      },
      {
       "team": "Retrot Chicken Wings",
-      "p": 0.0624,
+      "p": 0.0587,
       "win": 0.8748,
       "points": [
        241.4,
@@ -19701,7 +19701,7 @@
      },
      {
       "team": "Viktorios",
-      "p": 0.0454,
+      "p": 0.0447,
       "win": 0.7164,
       "points": [
        241.4,
@@ -19714,7 +19714,7 @@
      },
      {
       "team": "Pastasauce",
-      "p": 0.0273,
+      "p": 0.028,
       "win": 0.599,
       "points": [
        241.4,
@@ -19727,7 +19727,7 @@
      },
      {
       "team": "Vanilla Thunder",
-      "p": 0.0258,
+      "p": 0.0259,
       "win": 0.708,
       "points": [
        241.4,
@@ -19740,7 +19740,7 @@
      },
      {
       "team": "Gwp",
-      "p": 0.0256,
+      "p": 0.0245,
       "win": 0.7184,
       "points": [
        241.4,
@@ -19752,21 +19752,8 @@
       ]
      },
      {
-      "team": "HAN-NES",
-      "p": 0.021,
-      "win": 0.7846,
-      "points": [
-       241.4,
-       187.9
-      ],
-      "games": [
-       46,
-       39
-      ]
-     },
-     {
       "team": "HC Bulju",
-      "p": 0.0204,
+      "p": 0.0215,
       "win": 0.6699,
       "points": [
        241.4,
@@ -19778,8 +19765,21 @@
       ]
      },
      {
+      "team": "HAN-NES",
+      "p": 0.0205,
+      "win": 0.7846,
+      "points": [
+       241.4,
+       187.9
+      ],
+      "games": [
+       46,
+       39
+      ]
+     },
+     {
       "team": "Bottom three",
-      "p": 0.0118,
+      "p": 0.0113,
       "win": 0.6157,
       "points": [
        241.4,
@@ -19792,7 +19792,7 @@
      },
      {
       "team": "Bahelin Boys",
-      "p": 0.0084,
+      "p": 0.0079,
       "win": 0.6675,
       "points": [
        241.4,
@@ -19811,10 +19811,10 @@
     "playoff": true,
     "live": false,
     "days": 7,
-    "win": 0.3987,
+    "win": 0.3994,
     "points": [
      223.5,
-     242.2
+     242.1
     ],
     "games": [
      40,
@@ -19825,11 +19825,11 @@
      4.7
     ],
     "weighted": true,
-    "playing": 0.2597,
+    "playing": 0.2623,
     "opponents": [
      {
       "team": "Bellova",
-      "p": 0.216,
+      "p": 0.2131,
       "win": 0.342,
       "points": [
        223.5,
@@ -19842,7 +19842,7 @@
      },
      {
       "team": "Randy",
-      "p": 0.1979,
+      "p": 0.199,
       "win": 0.3649,
       "points": [
        223.5,
@@ -19855,7 +19855,7 @@
      },
      {
       "team": "Lazy Lew",
-      "p": 0.1629,
+      "p": 0.1613,
       "win": 0.3892,
       "points": [
        223.5,
@@ -19868,7 +19868,7 @@
      },
      {
       "team": "Löllöt Höntsääjät",
-      "p": 0.1124,
+      "p": 0.1144,
       "win": 0.3316,
       "points": [
        223.5,
@@ -19881,7 +19881,7 @@
      },
      {
       "team": "Vantaa",
-      "p": 0.0936,
+      "p": 0.0919,
       "win": 0.3396,
       "points": [
        223.5,
@@ -19894,11 +19894,11 @@
      },
      {
       "team": "Retrot Chicken Wings",
-      "p": 0.0466,
-      "win": 0.5644,
+      "p": 0.0446,
+      "win": 0.5615,
       "points": [
        223.5,
-       212.9
+       213.4
       ],
       "games": [
        40,
@@ -19907,7 +19907,7 @@
      },
      {
       "team": "Viktorios",
-      "p": 0.0408,
+      "p": 0.0427,
       "win": 0.6484,
       "points": [
        223.5,
@@ -19920,7 +19920,7 @@
      },
      {
       "team": "Pastasauce",
-      "p": 0.0323,
+      "p": 0.0332,
       "win": 0.5101,
       "points": [
        223.5,
@@ -19933,7 +19933,7 @@
      },
      {
       "team": "Gwp",
-      "p": 0.0266,
+      "p": 0.0282,
       "win": 0.4693,
       "points": [
        223.5,
@@ -19946,7 +19946,7 @@
      },
      {
       "team": "HC Bulju",
-      "p": 0.0212,
+      "p": 0.0217,
       "win": 0.6255,
       "points": [
        223.5,
@@ -19959,7 +19959,7 @@
      },
      {
       "team": "Bottom three",
-      "p": 0.0177,
+      "p": 0.0168,
       "win": 0.4142,
       "points": [
        223.5,
@@ -19972,7 +19972,7 @@
      },
      {
       "team": "HAN-NES",
-      "p": 0.0135,
+      "p": 0.0137,
       "win": 0.5063,
       "points": [
        223.5,
@@ -19985,7 +19985,7 @@
      },
      {
       "team": "Vanilla Thunder",
-      "p": 0.0119,
+      "p": 0.0122,
       "win": 0.6309,
       "points": [
        223.5,
@@ -19998,7 +19998,7 @@
      },
      {
       "team": "Bahelin Boys",
-      "p": 0.0065,
+      "p": 0.0072,
       "win": 0.5359,
       "points": [
        223.5,
@@ -20012,7 +20012,7 @@
     ]
    }
   ],
-  "expected_wins": 6.41,
+  "expected_wins": 6.45,
   "favored": 8,
   "coin_flips": 0,
   "regular_weeks": 11,
@@ -20514,14 +20514,14 @@
      "t": 0,
      "pf": 2884.0,
      "mean": 222.039,
-     "wins": 15.033,
-     "losses": 7.967,
+     "wins": 15.04,
+     "losses": 7.96,
      "wins_lo": 13.0,
      "wins_hi": 17.0,
      "final_pf": 5327.648,
-     "place": 2.412,
-     "playoffs": 0.986,
-     "first": 0.436,
+     "place": 2.403,
+     "playoffs": 0.987,
+     "first": 0.437,
      "title": 0.203
     },
     {
@@ -20531,15 +20531,15 @@
      "t": 0,
      "pf": 2897.1,
      "mean": 221.449,
-     "wins": 13.878,
-     "losses": 9.122,
+     "wins": 13.883,
+     "losses": 9.117,
      "wins_lo": 12.0,
      "wins_hi": 16.0,
      "final_pf": 5330.944,
-     "place": 3.692,
-     "playoffs": 0.947,
-     "first": 0.194,
-     "title": 0.188
+     "place": 3.682,
+     "playoffs": 0.948,
+     "first": 0.195,
+     "title": 0.19
     },
     {
      "team": "Lazy Lew",
@@ -20548,15 +20548,15 @@
      "t": 0,
      "pf": 2901.35,
      "mean": 218.443,
-     "wins": 13.69,
-     "losses": 9.31,
+     "wins": 13.696,
+     "losses": 9.304,
      "wins_lo": 12.0,
      "wins_hi": 16.0,
      "final_pf": 5303.08,
-     "place": 4.041,
-     "playoffs": 0.926,
-     "first": 0.155,
-     "title": 0.155
+     "place": 4.029,
+     "playoffs": 0.927,
+     "first": 0.156,
+     "title": 0.153
     },
     {
      "team": "Löllöt Höntsääjät",
@@ -20565,13 +20565,13 @@
      "t": 0,
      "pf": 2816.3,
      "mean": 208.036,
-     "wins": 13.61,
-     "losses": 9.39,
+     "wins": 13.615,
+     "losses": 9.385,
      "wins_lo": 11.0,
      "wins_hi": 16.0,
      "final_pf": 5106.527,
-     "place": 4.658,
-     "playoffs": 0.9,
+     "place": 4.644,
+     "playoffs": 0.901,
      "first": 0.099,
      "title": 0.088
     },
@@ -20582,14 +20582,14 @@
      "t": 0,
      "pf": 2852.3,
      "mean": 218.985,
-     "wins": 12.803,
-     "losses": 10.197,
+     "wins": 12.81,
+     "losses": 10.19,
      "wins_lo": 11.0,
      "wins_hi": 15.0,
      "final_pf": 5259.381,
-     "place": 5.512,
-     "playoffs": 0.833,
-     "first": 0.055,
+     "place": 5.497,
+     "playoffs": 0.835,
+     "first": 0.056,
      "title": 0.139
     },
     {
@@ -20598,16 +20598,16 @@
      "l": 4,
      "t": 0,
      "pf": 2600.95,
-     "mean": 198.084,
-     "wins": 12.64,
-     "losses": 10.36,
-     "wins_lo": 11.0,
+     "mean": 197.125,
+     "wins": 12.557,
+     "losses": 10.443,
+     "wins_lo": 10.0,
      "wins_hi": 15.0,
-     "final_pf": 4780.354,
-     "place": 6.996,
-     "playoffs": 0.679,
-     "first": 0.03,
-     "title": 0.034
+     "final_pf": 4769.808,
+     "place": 7.16,
+     "playoffs": 0.661,
+     "first": 0.027,
+     "title": 0.03
     },
     {
      "team": "Vantaa",
@@ -20616,13 +20616,13 @@
      "t": 0,
      "pf": 2664.65,
      "mean": 213.66,
-     "wins": 12.162,
-     "losses": 10.838,
+     "wins": 12.168,
+     "losses": 10.832,
      "wins_lo": 10.0,
      "wins_hi": 14.0,
      "final_pf": 5015.668,
-     "place": 7.229,
-     "playoffs": 0.672,
+     "place": 7.215,
+     "playoffs": 0.674,
      "first": 0.015,
      "title": 0.076
     },
@@ -20633,15 +20633,15 @@
      "t": 0,
      "pf": 2705.4,
      "mean": 198.064,
-     "wins": 11.639,
-     "losses": 11.361,
+     "wins": 11.644,
+     "losses": 11.356,
      "wins_lo": 10.0,
      "wins_hi": 14.0,
      "final_pf": 4885.704,
-     "place": 8.573,
-     "playoffs": 0.491,
+     "place": 8.557,
+     "playoffs": 0.493,
      "first": 0.008,
-     "title": 0.027
+     "title": 0.028
     },
     {
      "team": "Vanilla Thunder",
@@ -20650,15 +20650,15 @@
      "t": 0,
      "pf": 2705.15,
      "mean": 184.663,
-     "wins": 11.397,
-     "losses": 11.603,
+     "wins": 11.402,
+     "losses": 11.598,
      "wins_lo": 9.0,
      "wins_hi": 13.0,
      "final_pf": 4735.702,
-     "place": 9.404,
-     "playoffs": 0.377,
+     "place": 9.389,
+     "playoffs": 0.379,
      "first": 0.004,
-     "title": 0.006
+     "title": 0.007
     },
     {
      "team": "Pastasauce",
@@ -20667,13 +20667,13 @@
      "t": 0,
      "pf": 2754.0,
      "mean": 204.364,
-     "wins": 10.352,
-     "losses": 12.648,
+     "wins": 10.357,
+     "losses": 12.643,
      "wins_lo": 8.0,
      "wins_hi": 12.0,
      "final_pf": 5003.121,
-     "place": 10.496,
-     "playoffs": 0.277,
+     "place": 10.485,
+     "playoffs": 0.278,
      "first": 0.001,
      "title": 0.019
     },
@@ -20684,13 +20684,13 @@
      "t": 0,
      "pf": 2339.75,
      "mean": 199.926,
-     "wins": 10.899,
-     "losses": 12.101,
+     "wins": 10.907,
+     "losses": 12.093,
      "wins_lo": 9.0,
      "wins_hi": 13.0,
      "final_pf": 4537.408,
-     "place": 10.645,
-     "playoffs": 0.255,
+     "place": 10.63,
+     "playoffs": 0.257,
      "first": 0.002,
      "title": 0.015
     },
@@ -20701,15 +20701,15 @@
      "t": 0,
      "pf": 2665.1,
      "mean": 205.278,
-     "wins": 10.348,
-     "losses": 12.652,
+     "wins": 10.352,
+     "losses": 12.648,
      "wins_lo": 8.0,
      "wins_hi": 12.0,
      "final_pf": 4923.834,
-     "place": 10.726,
-     "playoffs": 0.242,
+     "place": 10.719,
+     "playoffs": 0.243,
      "first": 0.001,
-     "title": 0.015
+     "title": 0.016
     },
     {
      "team": "HAN-NES",
@@ -20718,13 +20718,13 @@
      "t": 0,
      "pf": 2525.55,
      "mean": 204.867,
-     "wins": 10.3,
-     "losses": 12.7,
+     "wins": 10.306,
+     "losses": 12.694,
      "wins_lo": 8.0,
      "wins_hi": 12.0,
      "final_pf": 4777.762,
-     "place": 11.174,
-     "playoffs": 0.202,
+     "place": 11.16,
+     "playoffs": 0.204,
      "first": 0.0,
      "title": 0.015
     },
@@ -20735,13 +20735,13 @@
      "t": 0,
      "pf": 2681.1,
      "mean": 215.058,
-     "wins": 9.227,
-     "losses": 13.773,
+     "wins": 9.233,
+     "losses": 13.767,
      "wins_lo": 7.0,
      "wins_hi": 11.0,
      "final_pf": 5045.818,
-     "place": 12.235,
-     "playoffs": 0.112,
+     "place": 12.229,
+     "playoffs": 0.113,
      "first": 0.0,
      "title": 0.015
     },
@@ -20752,13 +20752,13 @@
      "t": 0,
      "pf": 2402.35,
      "mean": 199.152,
-     "wins": 9.735,
-     "losses": 13.265,
+     "wins": 9.741,
+     "losses": 13.259,
      "wins_lo": 8.0,
      "wins_hi": 12.0,
      "final_pf": 4591.997,
-     "place": 12.468,
-     "playoffs": 0.1,
+     "place": 12.461,
+     "playoffs": 0.101,
      "first": 0.0,
      "title": 0.005
     },
@@ -20769,12 +20769,12 @@
      "t": 0,
      "pf": 2202.5,
      "mean": 194.12,
-     "wins": 6.284,
-     "losses": 16.716,
+     "wins": 6.289,
+     "losses": 16.711,
      "wins_lo": 4.0,
      "wins_hi": 8.0,
      "final_pf": 4337.926,
-     "place": 15.74,
+     "place": 15.739,
      "playoffs": 0.001,
      "first": 0.0,
      "title": 0.0
