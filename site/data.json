@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T09:01+00:00",
+ "generated": "2026-12-26T17:01+00:00",
  "date": "2026-12-26",
  "week": 13,
  "opponent": "Randy",
@@ -171,7 +171,7 @@
  ],
  "plan_empty": "No add is worth one of yours now.",
  "changed": "",
- "this_week_line": "For this week alone, the best is Ville Husso for Karel Vejmelka: win 42% -> 49%. Not worth an add: -1 win-pts in all, as dropping Karel Vejmelka costs 8 later, against the 8 an add costs.",
+ "this_week_line": "For this week alone, the best is Colten Ellis for Spencer Knight: win 42% -> 50%. Worth an add too, but it clashes with the plan's.",
  "weeks": [
   {
    "week": 13,
@@ -196,6 +196,64 @@
   }
  ],
  "moves": [
+  {
+   "key": "8481551:8481519",
+   "add": {
+    "id": 8481551,
+    "name": "Colten Ellis",
+    "team": "BUF",
+    "positions": [
+     "G"
+    ]
+   },
+   "drop": {
+    "id": 8481519,
+    "name": "Spencer Knight"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": 5.69,
+   "next_two_pts": 12.07,
+   "later_pts": 0.03,
+   "win": [
+    0.4223,
+    0.5032
+   ],
+   "now_wins": 0.0808,
+   "ahead_wins": [
+    0.0189,
+    0.018
+   ],
+   "ahead_pts": 7.16,
+   "ahead_week_pts": [
+    4.63,
+    2.53
+   ],
+   "held": true,
+   "keep": 0.185,
+   "bin": "goalie, the weakest of 3+",
+   "stays": [
+    0.362,
+    0.185,
+    0.111
+   ],
+   "later_wins": 0.0002,
+   "value": 0.1179,
+   "status": "passes",
+   "why": "worth an add, but the plan's Drew Commesso uses the same drop",
+   "nights": {
+    "from": "2026-12-26",
+    "cells": "8.6.5..5.55..5b"
+   }
+  },
   {
    "key": "8482123:8481519",
    "add": {
@@ -310,64 +368,6 @@
    "nights": {
     "from": "2026-12-26",
     "cells": "7.7.7..74.7.b.b"
-   }
-  },
-  {
-   "key": "8481551:8481519",
-   "add": {
-    "id": 8481551,
-    "name": "Colten Ellis",
-    "team": "BUF",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8481519,
-    "name": "Spencer Knight"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": 4.08,
-   "next_two_pts": 12.07,
-   "later_pts": 0.03,
-   "win": [
-    0.4223,
-    0.4803
-   ],
-   "now_wins": 0.0579,
-   "ahead_wins": [
-    0.0189,
-    0.018
-   ],
-   "ahead_pts": 7.16,
-   "ahead_week_pts": [
-    4.63,
-    2.53
-   ],
-   "held": true,
-   "keep": 0.185,
-   "bin": "goalie, the weakest of 3+",
-   "stays": [
-    0.362,
-    0.185,
-    0.111
-   ],
-   "later_wins": 0.0002,
-   "value": 0.095,
-   "status": "passes",
-   "why": "worth an add, but the plan's Drew Commesso uses the same drop",
-   "nights": {
-    "from": "2026-12-26",
-    "cells": "7.6.5..5.55..5b"
    }
   },
   {
@@ -661,6 +661,64 @@
    }
   },
   {
+   "key": "8481551:8480796",
+   "add": {
+    "id": 8481551,
+    "name": "Colten Ellis",
+    "team": "BUF",
+    "positions": [
+     "G"
+    ]
+   },
+   "drop": {
+    "id": 8480796,
+    "name": "Martin Fehérváry"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": 4.78,
+   "next_two_pts": -4.0,
+   "later_pts": -3.36,
+   "win": [
+    0.4223,
+    0.4901
+   ],
+   "now_wins": 0.0678,
+   "ahead_wins": [
+    -0.0079,
+    -0.008
+   ],
+   "ahead_pts": -2.89,
+   "ahead_week_pts": [
+    -1.79,
+    -1.1
+   ],
+   "held": false,
+   "keep": 0.27,
+   "bin": "goalie",
+   "stays": [
+    0.506,
+    0.27,
+    0.163
+   ],
+   "later_wins": -0.0245,
+   "value": 0.0274,
+   "status": "fails",
+   "why": "dropping Martin Fehérváry costs about 3 pts later, more than this week's +7 win-pts make up for",
+   "nights": {
+    "from": "2026-12-26",
+    "cells": "8.6.5..5.55..5b"
+   }
+  },
+  {
    "key": "8477968:8481519",
    "add": {
     "id": 8477968,
@@ -950,64 +1008,6 @@
    "nights": {
     "from": "2026-12-27",
     "cells": "s.s..sb.s..s.ss"
-   }
-  },
-  {
-   "key": "8481551:8480796",
-   "add": {
-    "id": 8481551,
-    "name": "Colten Ellis",
-    "team": "BUF",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8480796,
-    "name": "Martin Fehérváry"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": 3.28,
-   "next_two_pts": -4.0,
-   "later_pts": -3.36,
-   "win": [
-    0.4223,
-    0.469
-   ],
-   "now_wins": 0.0467,
-   "ahead_wins": [
-    -0.0079,
-    -0.008
-   ],
-   "ahead_pts": -2.89,
-   "ahead_week_pts": [
-    -1.79,
-    -1.1
-   ],
-   "held": false,
-   "keep": 0.27,
-   "bin": "goalie",
-   "stays": [
-    0.506,
-    0.27,
-    0.163
-   ],
-   "later_wins": -0.0245,
-   "value": 0.0062,
-   "status": "fails",
-   "why": "dropping Martin Fehérváry costs about 3 pts later, more than this week's +5 win-pts make up for",
-   "nights": {
-    "from": "2026-12-26",
-    "cells": "7.6.5..5.55..5b"
    }
   },
   {
@@ -8548,6 +8548,131 @@
    "kept": 1.0,
    "replacement": 5.696
   },
+  "8481551": {
+   "id": 8481551,
+   "name": "Colten Ellis",
+   "team": "BUF",
+   "positions": "G",
+   "owner": "fa",
+   "goalie": true,
+   "season": {
+    "gp": 14,
+    "pts": 109.6,
+    "proj": 114.0,
+    "pts_projected": 110.9,
+    "stats": {
+     "Wins": [
+      7.0,
+      6.7
+     ],
+     "Saves": [
+      294.0,
+      302.3
+     ],
+     "Goals against": [
+      38.0,
+      34.9
+     ],
+     "Shutouts": [
+      1.0,
+      0.7
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-22",
+      "opp": "@PIT",
+      "pts": 12.5,
+      "proj": 8.8
+     },
+     {
+      "date": "2026-12-18",
+      "opp": "MTL",
+      "pts": 10.0,
+      "proj": 8.6
+     },
+     {
+      "date": "2026-12-14",
+      "opp": "@OTT",
+      "pts": 9.0,
+      "proj": 8.3
+     },
+     {
+      "date": "2026-12-10",
+      "opp": "EDM",
+      "pts": 7.1,
+      "proj": 8.4
+     },
+     {
+      "date": "2026-12-04",
+      "opp": "@VAN",
+      "pts": 8.7,
+      "proj": 8.8
+     },
+     {
+      "date": "2026-12-01",
+      "opp": "@EDM",
+      "pts": 6.0,
+      "proj": 8.4
+     },
+     {
+      "date": "2026-11-11",
+      "opp": "TBL",
+      "pts": -1.2,
+      "proj": null
+     },
+     {
+      "date": "2026-11-08",
+      "opp": "VGK",
+      "pts": 4.7,
+      "proj": 8.9
+     },
+     {
+      "date": "2026-11-04",
+      "opp": "OTT",
+      "pts": 8.8,
+      "proj": 8.5
+     },
+     {
+      "date": "2026-10-29",
+      "opp": "@ANA",
+      "pts": 9.1,
+      "proj": 9.2
+     }
+    ],
+    "starts": 13,
+    "relief": 1
+   },
+   "per_game": {
+    "Start": 1.0,
+    "Win": 1.74,
+    "Saves": 9.1,
+    "Goals against": -3.06,
+    "Shutout": 0.17
+   },
+   "stats": {
+    "Wins": 0.43,
+    "Saves": 26.0,
+    "Goals against": 3.06,
+    "Shutouts": 0.03
+   },
+   "xfp": 8.95,
+   "share": 0.669,
+   "starts": [
+    {
+     "date": "2026-12-26",
+     "opp": "NJD",
+     "prob": 0.8,
+     "xfp": 8.95,
+     "why": "likely starter"
+    }
+   ],
+   "next": {
+    "date": "2026-12-26",
+    "opp": "NJD"
+   },
+   "gp": 14
+  },
   "8482123": {
    "id": 8482123,
    "name": "Drew Commesso",
@@ -8785,131 +8910,6 @@
     "opp": "@CGY"
    },
    "gp": 27
-  },
-  "8481551": {
-   "id": 8481551,
-   "name": "Colten Ellis",
-   "team": "BUF",
-   "positions": "G",
-   "owner": "fa",
-   "goalie": true,
-   "season": {
-    "gp": 14,
-    "pts": 109.6,
-    "proj": 114.0,
-    "pts_projected": 110.9,
-    "stats": {
-     "Wins": [
-      7.0,
-      6.7
-     ],
-     "Saves": [
-      294.0,
-      302.3
-     ],
-     "Goals against": [
-      38.0,
-      34.9
-     ],
-     "Shutouts": [
-      1.0,
-      0.7
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-22",
-      "opp": "@PIT",
-      "pts": 12.5,
-      "proj": 8.8
-     },
-     {
-      "date": "2026-12-18",
-      "opp": "MTL",
-      "pts": 10.0,
-      "proj": 8.6
-     },
-     {
-      "date": "2026-12-14",
-      "opp": "@OTT",
-      "pts": 9.0,
-      "proj": 8.3
-     },
-     {
-      "date": "2026-12-10",
-      "opp": "EDM",
-      "pts": 7.1,
-      "proj": 8.4
-     },
-     {
-      "date": "2026-12-04",
-      "opp": "@VAN",
-      "pts": 8.7,
-      "proj": 8.8
-     },
-     {
-      "date": "2026-12-01",
-      "opp": "@EDM",
-      "pts": 6.0,
-      "proj": 8.4
-     },
-     {
-      "date": "2026-11-11",
-      "opp": "TBL",
-      "pts": -1.2,
-      "proj": null
-     },
-     {
-      "date": "2026-11-08",
-      "opp": "VGK",
-      "pts": 4.7,
-      "proj": 8.9
-     },
-     {
-      "date": "2026-11-04",
-      "opp": "OTT",
-      "pts": 8.8,
-      "proj": 8.5
-     },
-     {
-      "date": "2026-10-29",
-      "opp": "@ANA",
-      "pts": 9.1,
-      "proj": 9.2
-     }
-    ],
-    "starts": 13,
-    "relief": 1
-   },
-   "per_game": {
-    "Start": 1.0,
-    "Win": 1.74,
-    "Saves": 9.1,
-    "Goals against": -3.06,
-    "Shutout": 0.17
-   },
-   "stats": {
-    "Wins": 0.43,
-    "Saves": 26.0,
-    "Goals against": 3.06,
-    "Shutouts": 0.03
-   },
-   "xfp": 8.95,
-   "share": 0.669,
-   "starts": [
-    {
-     "date": "2026-12-26",
-     "opp": "NJD",
-     "prob": 0.669,
-     "xfp": 8.95,
-     "why": null
-    }
-   ],
-   "next": {
-    "date": "2026-12-26",
-    "opp": "NJD"
-   },
-   "gp": 14
   },
   "8478024": {
    "id": 8478024,
@@ -13592,6 +13592,41 @@
   ],
   "streamers": [
    {
+    "key": "8481551:8481519",
+    "name": "C. Ellis",
+    "positions": "G",
+    "team": "BUF",
+    "drop": "S. Knight",
+    "cells": [
+     "start",
+     null,
+     "start",
+     null,
+     "start",
+     null,
+     null,
+     "start",
+     null,
+     "start",
+     "start",
+     null,
+     null,
+     "start",
+     "bench",
+     null
+    ],
+    "slot_games": 7,
+    "slot_starts": 4.02,
+    "gain": [
+     5.692011183227436,
+     6.653347147752868
+    ],
+    "plan": false,
+    "when": null,
+    "recommended": false,
+    "value": 0.1179
+   },
+   {
     "key": "8482447:8481519",
     "name": "L. Meriläinen",
     "positions": "G",
@@ -13625,41 +13660,6 @@
     "when": null,
     "recommended": false,
     "value": 0.0968
-   },
-   {
-    "key": "8481551:8481519",
-    "name": "C. Ellis",
-    "positions": "G",
-    "team": "BUF",
-    "drop": "S. Knight",
-    "cells": [
-     "start",
-     null,
-     "start",
-     null,
-     "start",
-     null,
-     null,
-     "start",
-     null,
-     "start",
-     "start",
-     null,
-     null,
-     "start",
-     "bench",
-     null
-    ],
-    "slot_games": 7,
-    "slot_starts": 3.88,
-    "gain": [
-     4.083939199036138,
-     6.653347147752868
-    ],
-    "plan": false,
-    "when": null,
-    "recommended": false,
-    "value": 0.095
    },
    {
     "key": "8478024:8481519",
@@ -15084,108 +15084,123 @@
  "watch": [
   {
    "date": "2026-12-26",
-   "id": 8477402,
-   "name": "Pavel Buchnevich",
-   "team": "STL",
-   "positions": "C/LW/RW",
+   "id": 8474716,
+   "name": "Jared Spurgeon",
+   "team": "MIN",
+   "positions": "D",
    "kinds": [
     "promoted"
    ],
-   "why": "DFO moved up to the second line and the first power play, and it has held for 4 days.",
-   "verdict": "-9 win-pts against the 7.6 an add costs: not yet worth one.",
-   "value": -0.0869,
+   "why": "DFO moved up to the top D pair.",
+   "verdict": "-5 win-pts against the 7.6 an add costs: not yet worth one.",
+   "value": -0.0474,
    "price": 0.0762,
    "sent": false
+  },
+  {
+   "date": "2026-12-26",
+   "id": 8477402,
+   "kinds": [
+    "promoted"
+   ],
+   "name": "Pavel Buchnevich",
+   "positions": "C/LW/RW",
+   "price": 0.0762,
+   "sent": false,
+   "team": "STL",
+   "value": -0.0869,
+   "verdict": "-9 win-pts against the 7.6 an add costs: not yet worth one.",
+   "why": "DFO moved up to the second line and the first power play, and it has held for 4 days."
   },
   {
    "date": "2026-12-26",
    "id": 8482858,
-   "name": "Ryker Evans",
-   "team": "SEA",
-   "positions": "D",
    "kinds": [
     "promoted"
    ],
-   "why": "DFO moved up to the top D pair, and it has held for 15 days.",
-   "verdict": "-3 win-pts against the 7.6 an add costs: not yet worth one.",
-   "value": -0.0328,
+   "name": "Ryker Evans",
+   "positions": "D",
    "price": 0.0762,
-   "sent": false
+   "sent": false,
+   "team": "SEA",
+   "value": -0.0328,
+   "verdict": "-3 win-pts against the 7.6 an add costs: not yet worth one.",
+   "why": "DFO moved up to the top D pair, and it has held for 15 days."
   },
   {
    "date": "2026-12-26",
    "id": 8481601,
-   "name": "Simon Holmstrom",
-   "team": "NYI",
-   "positions": "LW/RW",
    "kinds": [
     "promoted"
    ],
-   "why": "DFO moved up to the first line and the first power play, and it has held for 13 days.",
-   "verdict": "-8 win-pts against the 7.6 an add costs: not yet worth one.",
-   "value": -0.0822,
+   "name": "Simon Holmstrom",
+   "positions": "LW/RW",
    "price": 0.0762,
-   "sent": false
+   "sent": false,
+   "team": "NYI",
+   "value": -0.0822,
+   "verdict": "-8 win-pts against the 7.6 an add costs: not yet worth one.",
+   "why": "DFO moved up to the first line and the first power play, and it has held for 13 days."
   },
   {
    "date": "2026-12-26",
    "id": 8482775,
-   "name": "Oliver Kapanen",
-   "team": "MTL",
-   "positions": "C",
    "kinds": [
     "promoted"
    ],
-   "why": "DFO moved up to the second line, and it has held for 14 days.",
-   "verdict": "-13 win-pts against the 7.6 an add costs: not yet worth one.",
-   "value": -0.1256,
+   "name": "Oliver Kapanen",
+   "positions": "C",
    "price": 0.0762,
-   "sent": false
+   "sent": false,
+   "team": "MTL",
+   "value": -0.1256,
+   "verdict": "-13 win-pts against the 7.6 an add costs: not yet worth one.",
+   "why": "DFO moved up to the second line, and it has held for 14 days."
   },
   {
    "date": "2026-12-26",
    "id": 8481553,
-   "name": "Bobby Brink",
-   "team": "MIN",
-   "positions": "RW",
    "kinds": [
     "promoted"
    ],
-   "why": "DFO moved up to the second line, and it has held for 14 days.",
-   "verdict": "-9 win-pts against the 7.6 an add costs: not yet worth one.",
-   "value": -0.0875,
+   "name": "Bobby Brink",
+   "positions": "RW",
    "price": 0.0762,
-   "sent": false
+   "sent": false,
+   "team": "MIN",
+   "value": -0.0875,
+   "verdict": "-9 win-pts against the 7.6 an add costs: not yet worth one.",
+   "why": "DFO moved up to the second line, and it has held for 14 days."
   },
   {
    "date": "2026-12-26",
    "id": 8481607,
-   "name": "Albert Johansson",
-   "team": "DET",
-   "positions": "D",
    "kinds": [
     "promoted"
    ],
-   "why": "DFO moved up to the top D pair, and it has held for 16 days.",
-   "verdict": "-11 win-pts against the 7.6 an add costs: not yet worth one.",
-   "value": -0.1068,
+   "name": "Albert Johansson",
+   "positions": "D",
    "price": 0.0762,
-   "sent": false
+   "sent": false,
+   "team": "DET",
+   "value": -0.1068,
+   "verdict": "-11 win-pts against the 7.6 an add costs: not yet worth one.",
+   "why": "DFO moved up to the top D pair, and it has held for 16 days."
   },
   {
    "date": "2026-12-26",
    "id": 8482700,
-   "name": "Nolan Allan",
-   "team": "SJS",
-   "positions": "D",
    "kinds": [
     "ice time"
    ],
-   "why": "Ice time 18:45 a game in his last 3, up from 15:35. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week.",
-   "verdict": "-19 win-pts against the 7.6 an add costs: not yet worth one.",
-   "value": -0.1891,
+   "name": "Nolan Allan",
+   "positions": "D",
    "price": 0.0762,
-   "sent": true
+   "sent": true,
+   "team": "SJS",
+   "value": -0.1891,
+   "verdict": "-19 win-pts against the 7.6 an add costs: not yet worth one.",
+   "why": "Ice time 18:45 a game in his last 3, up from 15:35. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
   },
   {
    "date": "2026-12-25",

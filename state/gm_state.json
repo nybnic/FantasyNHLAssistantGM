@@ -226,31 +226,27 @@
   "daily_plan": "2026-12-17",
   "dfo_archived": "2026-12-22",
   "goalie_news": {
-    "date": "2026-12-22",
+    "date": "2026-12-26",
     "starters": {
-      "ANA": {
+      "BOS": {
         "confirmed": true,
-        "goalie_name": "Ville Husso"
+        "goalie_name": "Michael DiPietro"
       },
       "BUF": {
         "confirmed": false,
         "goalie_name": "Colten Ellis"
       },
+      "CAR": {
+        "confirmed": false,
+        "goalie_name": "Pyotr Kochetkov"
+      },
       "CGY": {
         "confirmed": true,
         "goalie_name": "Dustin Wolf"
       },
-      "DAL": {
+      "FLA": {
         "confirmed": true,
-        "goalie_name": "Jake Oettinger"
-      },
-      "DET": {
-        "confirmed": true,
-        "goalie_name": "Michal Postava"
-      },
-      "LAK": {
-        "confirmed": true,
-        "goalie_name": "Anton Forsberg"
+        "goalie_name": "Jacob Markstrom"
       },
       "MIN": {
         "confirmed": true,
@@ -258,47 +254,27 @@
       },
       "MTL": {
         "confirmed": true,
-        "goalie_name": "Jacob Fowler"
+        "goalie_name": "Jakub Dobes"
       },
       "NJD": {
-        "confirmed": true,
+        "confirmed": false,
         "goalie_name": "Connor Hellebuyck"
       },
       "NSH": {
-        "confirmed": true,
+        "confirmed": false,
         "goalie_name": "Juuse Saros"
       },
       "NYI": {
         "confirmed": true,
         "goalie_name": "Semyon Varlamov"
       },
-      "NYR": {
-        "confirmed": true,
-        "goalie_name": "Joonas Korpisalo"
-      },
-      "PIT": {
-        "confirmed": true,
-        "goalie_name": "Sergei Murashov"
-      },
-      "SEA": {
-        "confirmed": false,
-        "goalie_name": "Philipp Grubauer"
-      },
-      "STL": {
-        "confirmed": true,
-        "goalie_name": "Joel Hofer"
-      },
-      "TBL": {
-        "confirmed": true,
-        "goalie_name": "Andrei Vasilevskiy"
-      },
       "TOR": {
         "confirmed": false,
         "goalie_name": "Anthony Stolarz"
       },
-      "WPG": {
-        "confirmed": false,
-        "goalie_name": "Stuart Skinner"
+      "WSH": {
+        "confirmed": true,
+        "goalie_name": "Logan Thompson"
       }
     }
   },
@@ -685,7 +661,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-26T09:01+00:00",
+    "at": "2026-12-26T17:01+00:00",
     "moves": [
       {
         "add": {
@@ -921,7 +897,7 @@
       "8474563:promoted": "2026-10-14",
       "8474574:ice time": "2026-11-09",
       "8474586:promoted": "2026-12-15",
-      "8474716:promoted": "2026-11-15",
+      "8474716:promoted": "2026-12-26",
       "8475151:promoted": "2026-11-16",
       "8475167:promoted": "2026-12-14",
       "8475170:promoted": "2026-12-12",
@@ -1427,14 +1403,14 @@
       },
       "8471214": {
         "groups": [
-          "f4",
+          "f3",
           "pp2"
         ],
         "since": {}
       },
       "8471724": {
         "groups": [
-          "d2",
+          "d3",
           "pk2",
           "pp2"
         ],
@@ -1539,16 +1515,17 @@
       },
       "8474716": {
         "groups": [
-          "d2",
+          "d1",
           "pk1"
         ],
-        "since": {}
+        "since": {
+          "d1": "2026-12-26"
+        }
       },
       "8475167": {
         "groups": [
           "f3",
-          "pk2",
-          "pp2"
+          "pk2"
         ],
         "since": {}
       },
@@ -1720,12 +1697,6 @@
         "since": {
           "f1": "2026-12-20"
         }
-      },
-      "8476374": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
       },
       "8476392": {
         "groups": [
@@ -2073,7 +2044,7 @@
       },
       "8477365": {
         "groups": [
-          "d3",
+          "d2",
           "pk2"
         ],
         "since": {}
@@ -2258,6 +2229,13 @@
         ],
         "since": {}
       },
+      "8477950": {
+        "groups": [
+          "f4",
+          "pp2"
+        ],
+        "since": {}
+      },
       "8477953": {
         "groups": [
           "f2",
@@ -2343,13 +2321,6 @@
       "8478109": {
         "groups": [
           "ir"
-        ],
-        "since": {}
-      },
-      "8478115": {
-        "groups": [
-          "f4",
-          "pk2"
         ],
         "since": {}
       },
@@ -2638,8 +2609,7 @@
       },
       "8479385": {
         "groups": [
-          "f3",
-          "pp2"
+          "ir"
         ],
         "since": {}
       },
@@ -2771,11 +2741,11 @@
       },
       "8479999": {
         "groups": [
-          "f1",
+          "f2",
           "pp2"
         ],
         "since": {
-          "f1": "2026-12-20"
+          "f2": "2026-12-26"
         }
       },
       "8480003": {
@@ -2820,7 +2790,7 @@
       },
       "8480035": {
         "groups": [
-          "d2",
+          "d3",
           "pk2"
         ],
         "since": {}
@@ -2840,18 +2810,22 @@
       },
       "8480064": {
         "groups": [
-          "f2",
+          "f3",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-23"
-        }
+        "since": {}
       },
       "8480068": {
         "groups": [
           "f3",
           "pk1",
           "pp2"
+        ],
+        "since": {}
+      },
+      "8480074": {
+        "groups": [
+          "f4"
         ],
         "since": {}
       },
@@ -2899,11 +2873,9 @@
       "8480426": {
         "groups": [
           "d3",
-          "pp1"
+          "pp2"
         ],
-        "since": {
-          "pp1": null
-        }
+        "since": {}
       },
       "8480434": {
         "groups": [
@@ -3112,12 +3084,10 @@
       },
       "8481219": {
         "groups": [
-          "d1",
+          "d3",
           "pk1"
         ],
-        "since": {
-          "d1": "2026-12-15"
-        }
+        "since": {}
       },
       "8481237": {
         "groups": [
@@ -3157,7 +3127,7 @@
       },
       "8481527": {
         "groups": [
-          "d3",
+          "d2",
           "pk1"
         ],
         "since": {}
@@ -3599,6 +3569,12 @@
         ],
         "since": {}
       },
+      "8482460": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
+      },
       "8482482": {
         "groups": [
           "d1",
@@ -3610,19 +3586,15 @@
       },
       "8482511": {
         "groups": [
-          "d2"
+          "d1"
         ],
-        "since": {}
+        "since": {
+          "d1": "2026-12-26"
+        }
       },
       "8482516": {
         "groups": [
           "d2"
-        ],
-        "since": {}
-      },
-      "8482518": {
-        "groups": [
-          "f4"
         ],
         "since": {}
       },
@@ -3809,21 +3781,15 @@
       },
       "8483017": {
         "groups": [
-          "d3",
+          "d2",
           "pp2"
         ],
         "since": {}
       },
       "8483398": {
         "groups": [
-          "d2",
+          "d3",
           "pk2"
-        ],
-        "since": {}
-      },
-      "8483424": {
-        "groups": [
-          "f4"
         ],
         "since": {}
       },
@@ -4018,7 +3984,7 @@
       },
       "8483565": {
         "groups": [
-          "d3"
+          "d2"
         ],
         "since": {}
       },
@@ -4026,6 +3992,13 @@
         "groups": [
           "f4",
           "pk2"
+        ],
+        "since": {}
+      },
+      "8483573": {
+        "groups": [
+          "f4",
+          "pp2"
         ],
         "since": {}
       },
@@ -4091,7 +4064,7 @@
         ],
         "since": {}
       },
-      "8484136": {
+      "8483930": {
         "groups": [
           "f4"
         ],
@@ -4261,12 +4234,10 @@
       },
       "8484770": {
         "groups": [
-          "f2",
+          "f4",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-22"
-        }
+        "since": {}
       },
       "8484783": {
         "groups": [
@@ -4277,10 +4248,12 @@
       },
       "8484797": {
         "groups": [
-          "f3",
+          "f2",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-26"
+        }
       },
       "8484805": {
         "groups": [
@@ -6834,6 +6807,21 @@
         "value": -0.0869,
         "verdict": "-9 win-pts against the 7.6 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line and the first power play, and it has held for 4 days."
+      },
+      {
+        "date": "2026-12-26",
+        "id": 8474716,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Jared Spurgeon",
+        "positions": "D",
+        "price": 0.0762,
+        "sent": false,
+        "team": "MIN",
+        "value": -0.0474,
+        "verdict": "-5 win-pts against the 7.6 an add costs: not yet worth one.",
+        "why": "DFO moved up to the top D pair."
       }
     ]
   },
