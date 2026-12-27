@@ -4534,7 +4534,7 @@
           "positions": [
             "C"
           ],
-          "slot": "C",
+          "slot": null,
           "team": "SJS"
         },
         {
@@ -4543,18 +4543,8 @@
           "positions": [
             "C"
           ],
-          "slot": "C",
+          "slot": null,
           "team": "WPG"
-        },
-        {
-          "id": 8482089,
-          "name": "Jake Neighbours",
-          "positions": [
-            "LW",
-            "RW"
-          ],
-          "slot": "LW",
-          "team": "STL"
         },
         {
           "id": 8476887,
@@ -4562,8 +4552,18 @@
           "positions": [
             "LW"
           ],
-          "slot": "LW",
+          "slot": null,
           "team": "NSH"
+        },
+        {
+          "id": 8477949,
+          "name": "Alex Tuch",
+          "positions": [
+            "LW",
+            "RW"
+          ],
+          "slot": null,
+          "team": "WSH"
         },
         {
           "id": 8482720,
@@ -4572,7 +4572,7 @@
             "LW",
             "RW"
           ],
-          "slot": "RW",
+          "slot": null,
           "team": "CBJ"
         },
         {
@@ -4583,7 +4583,7 @@
             "LW",
             "RW"
           ],
-          "slot": "RW",
+          "slot": null,
           "team": "NSH"
         },
         {
@@ -4592,7 +4592,7 @@
           "positions": [
             "D"
           ],
-          "slot": "D",
+          "slot": null,
           "team": "MTL"
         },
         {
@@ -4601,7 +4601,7 @@
           "positions": [
             "D"
           ],
-          "slot": "D",
+          "slot": null,
           "team": "WPG"
         },
         {
@@ -4610,7 +4610,7 @@
           "positions": [
             "D"
           ],
-          "slot": "D",
+          "slot": null,
           "team": "WSH"
         },
         {
@@ -4619,7 +4619,7 @@
           "positions": [
             "D"
           ],
-          "slot": "D",
+          "slot": null,
           "team": "WSH"
         },
         {
@@ -4628,7 +4628,7 @@
           "positions": [
             "G"
           ],
-          "slot": "G",
+          "slot": null,
           "team": "PHI"
         },
         {
@@ -4637,18 +4637,18 @@
           "positions": [
             "G"
           ],
-          "slot": "G",
+          "slot": null,
           "team": "UTA"
         },
         {
-          "id": 8477949,
-          "name": "Alex Tuch",
+          "id": 8482089,
+          "name": "Jake Neighbours",
           "positions": [
             "LW",
             "RW"
           ],
-          "slot": "BN",
-          "team": "WSH"
+          "slot": null,
+          "team": "STL"
         },
         {
           "id": 8481519,
@@ -4656,7 +4656,7 @@
           "positions": [
             "G"
           ],
-          "slot": "BN",
+          "slot": null,
           "team": "CHI"
         }
       ],
@@ -4681,16 +4681,6 @@
             "team": "EDM"
           },
           {
-            "id": 8482116,
-            "name": "Tim St\u00fctzle",
-            "positions": [
-              "C",
-              "LW"
-            ],
-            "slot": null,
-            "team": "OTT"
-          },
-          {
             "id": 8475170,
             "name": "Brayden Schenn",
             "positions": [
@@ -4701,25 +4691,34 @@
             "team": "NYI"
           },
           {
-            "id": 8476468,
-            "name": "J.T. Miller",
+            "id": 8482476,
+            "name": "Emil Heineman",
             "positions": [
-              "C",
               "LW",
               "RW"
             ],
             "slot": null,
-            "team": "NYR"
+            "team": "NYI"
           },
           {
             "id": 8482155,
             "name": "Alex Laferriere",
             "positions": [
               "C",
-              "LW"
+              "LW",
+              "RW"
             ],
             "slot": null,
             "team": "LAK"
+          },
+          {
+            "id": 8476880,
+            "name": "Tom Wilson",
+            "positions": [
+              "RW"
+            ],
+            "slot": null,
+            "team": "WSH"
           },
           {
             "id": 8476885,
@@ -4758,24 +4757,6 @@
             "team": "TBL"
           },
           {
-            "id": 8476914,
-            "name": "Joonas Korpisalo",
-            "positions": [
-              "G"
-            ],
-            "slot": null,
-            "team": "NYR"
-          },
-          {
-            "id": 8476880,
-            "name": "Tom Wilson",
-            "positions": [
-              "RW"
-            ],
-            "slot": null,
-            "team": "WSH"
-          },
-          {
             "id": 8482137,
             "name": "Yaroslav Askarov",
             "positions": [
@@ -4785,14 +4766,34 @@
             "team": "SJS"
           },
           {
-            "id": 8482476,
-            "name": "Emil Heineman",
+            "id": 8482116,
+            "name": "Tim St\u00fctzle",
             "positions": [
+              "C",
+              "LW"
+            ],
+            "slot": null,
+            "team": "OTT"
+          },
+          {
+            "id": 8476468,
+            "name": "J.T. Miller",
+            "positions": [
+              "C",
               "LW",
               "RW"
             ],
             "slot": null,
-            "team": "NYI"
+            "team": "NYR"
+          },
+          {
+            "id": 8476914,
+            "name": "Joonas Korpisalo",
+            "positions": [
+              "G"
+            ],
+            "slot": null,
+            "team": "NYR"
           }
         ],
         "team": "Randy"
@@ -7244,7 +7245,7 @@
     }
   },
   "live_score": {
-    "at": "2026-12-27T05:47:51+00:00",
+    "at": "2026-12-27T05:50:38+00:00",
     "goalies": [
       6.75,
       10.3
@@ -7415,6 +7416,23 @@
       "value": 0.4678,
       "week_pts": 4.1
     },
+    "8480873:8480865": {
+      "ahead_week_pts": [
+        4.42,
+        3.98
+      ],
+      "ahead_wins": [
+        0.0192,
+        0.0269
+      ],
+      "at": "2026-12-27T05:51+00:00",
+      "date": "2026-12-27",
+      "later_wins": 0.0457,
+      "now_wins": 0.0,
+      "price": 0.0762,
+      "value": 0.0918,
+      "week_pts": 0.0
+    },
     "8481028:8476457": {
       "ahead_week_pts": [
         9.75,
@@ -7519,20 +7537,20 @@
     },
     "8482123:8481519": {
       "ahead_week_pts": [
-        3.18,
+        4.58,
         2.18
       ],
       "ahead_wins": [
-        0.0132,
-        0.0155
+        0.0198,
+        0.0149
       ],
-      "at": "2026-12-26T19:04+00:00",
-      "date": "2026-12-26",
-      "later_wins": 0.0181,
-      "now_wins": 0.0674,
+      "at": "2026-12-27T05:51+00:00",
+      "date": "2026-12-27",
+      "later_wins": 0.0189,
+      "now_wins": 0.1411,
       "price": 0.0762,
-      "value": 0.1142,
-      "week_pts": 4.79
+      "value": 0.1947,
+      "week_pts": 5.75
     },
     "8482447:8481519": {
       "ahead_week_pts": [
@@ -7635,6 +7653,23 @@
       "price": 0.1148,
       "value": 0.1263,
       "week_pts": 3.58
+    },
+    "8484390:8480796": {
+      "ahead_week_pts": [
+        -4.44,
+        2.08
+      ],
+      "ahead_wins": [
+        -0.0213,
+        0.0142
+      ],
+      "at": "2026-12-27T05:51+00:00",
+      "date": "2026-12-27",
+      "later_wins": -0.0297,
+      "now_wins": 0.1197,
+      "price": 0.0762,
+      "value": 0.083,
+      "week_pts": 4.88
     },
     "8484390:8480855": {
       "ahead_week_pts": [
@@ -9218,8 +9253,8 @@
     "2026-12-27": [
       8484801,
       8476460,
-      8482089,
       8476887,
+      8477949,
       8482720,
       8474564,
       8480865,
@@ -9228,7 +9263,7 @@
       8480796,
       8479361,
       8478872,
-      8477949,
+      8482089,
       8481519
     ]
   },
@@ -10227,6 +10262,21 @@
           "yahoo_projected": [
             162.5,
             165.96
+          ]
+        },
+        {
+          "box": [
+            125.55,
+            107.25000000000001
+          ],
+          "through": "2026-12-27",
+          "yahoo": [
+            138.85,
+            122.8
+          ],
+          "yahoo_projected": [
+            170.64,
+            173.29
           ]
         }
       ],
