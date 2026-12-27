@@ -741,7 +741,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-27T11:36+00:00",
+    "at": "2026-12-27T14:31+00:00",
     "moves": [
       {
         "add": {
@@ -784,7 +784,7 @@
         "key": "8480873:8483506",
         "message_id": null,
         "rec_id": null,
-        "value": 0.0956,
+        "value": 0.0955,
         "when": "2026-12-28",
         "why": "monday"
       }
@@ -1442,7 +1442,7 @@
       "8484321:promoted": "2026-12-08",
       "8484386:ice time": "2026-11-28",
       "8484386:promoted": "2026-12-12",
-      "8484387:promoted": "2026-12-10",
+      "8484387:promoted": "2026-12-27",
       "8484388:promoted": "2026-11-13",
       "8484390:promoted": "2026-11-22",
       "8484406:promoted": "2026-12-19",
@@ -1563,6 +1563,16 @@
           "pp2"
         ],
         "since": {}
+      },
+      "8474141": {
+        "groups": [
+          "f2",
+          "pp1"
+        ],
+        "since": {
+          "f2": null,
+          "pp1": null
+        }
       },
       "8474150": {
         "groups": [
@@ -1899,7 +1909,7 @@
       },
       "8476461": {
         "groups": [
-          "f3",
+          "f4",
           "pk1"
         ],
         "since": {}
@@ -2399,12 +2409,6 @@
         ],
         "since": {}
       },
-      "8478047": {
-        "groups": [
-          "f3"
-        ],
-        "since": {}
-      },
       "8478057": {
         "groups": [
           "f4"
@@ -2577,7 +2581,7 @@
       },
       "8478569": {
         "groups": [
-          "f3"
+          "f4"
         ],
         "since": {}
       },
@@ -2936,7 +2940,7 @@
       },
       "8480220": {
         "groups": [
-          "f4",
+          "f3",
           "pk1"
         ],
         "since": {}
@@ -3259,7 +3263,8 @@
       "8481546": {
         "groups": [
           "d3",
-          "pk1"
+          "pk1",
+          "pp2"
         ],
         "since": {}
       },
@@ -3576,11 +3581,10 @@
         "groups": [
           "f2",
           "pk2",
-          "pp1"
+          "pp2"
         ],
         "since": {
-          "f2": "2026-12-21",
-          "pp1": "2026-12-22"
+          "f2": "2026-12-21"
         }
       },
       "8482165": {
@@ -3920,13 +3924,6 @@
         ],
         "since": {}
       },
-      "8483460": {
-        "groups": [
-          "d4",
-          "pp2"
-        ],
-        "since": {}
-      },
       "8483463": {
         "groups": [
           "f2",
@@ -4121,10 +4118,15 @@
         ],
         "since": {}
       },
+      "8483731": {
+        "groups": [
+          "f3"
+        ],
+        "since": {}
+      },
       "8483787": {
         "groups": [
-          "f2",
-          "pp2"
+          "f2"
         ],
         "since": {
           "f2": "2026-12-21"
@@ -4158,13 +4160,6 @@
           "f2": "2026-12-21",
           "pp1": "2026-12-01"
         }
-      },
-      "8484148": {
-        "groups": [
-          "d3",
-          "pp2"
-        ],
-        "since": {}
       },
       "8484152": {
         "groups": [
@@ -4282,9 +4277,12 @@
       },
       "8484387": {
         "groups": [
-          "ir"
+          "f3",
+          "pp1"
         ],
-        "since": {}
+        "since": {
+          "pp1": "2026-12-27"
+        }
       },
       "8484390": {
         "groups": [
@@ -4446,9 +4444,11 @@
       "8485406": {
         "groups": [
           "f4",
-          "pp2"
+          "pp1"
         ],
-        "since": {}
+        "since": {
+          "pp1": "2026-12-27"
+        }
       },
       "8485414": {
         "groups": [
@@ -6837,6 +6837,21 @@
         "value": -0.1292,
         "verdict": "-13 win-pts against the 7.6 an add costs: not yet worth one.",
         "why": "Ice time 17:46 a game in his last 3, up from 14:05. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-27",
+        "id": 8484387,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Matvei Michkov",
+        "positions": "LW/RW",
+        "price": 0.0855,
+        "sent": false,
+        "team": "PHI",
+        "value": 0.0134,
+        "verdict": "+1 win-pts against the 8.5 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first power play."
       }
     ]
   },
