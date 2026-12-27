@@ -723,7 +723,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-27T06:19+00:00",
+    "at": "2026-12-27T09:01+00:00",
     "moves": [
       {
         "add": {
@@ -738,15 +738,10 @@
           "id": 8481519,
           "name": "Spencer Knight"
         },
-        "if_starts": {
-          "goalie": "Jake Allen",
-          "other": "Connor Hellebuyck",
-          "team": "NJD"
-        },
         "key": "8474596:8481519",
         "message_id": 1886,
         "rec_id": "add-2026-12-27-0619-8474596",
-        "value": 0.1478,
+        "value": 0.0805,
         "when": "2026-12-27",
         "why": "now"
       },
@@ -768,7 +763,7 @@
         "key": "8484390:8480796",
         "message_id": 1880,
         "rec_id": "add-2026-12-27-0551-8484390",
-        "value": 0.0818,
+        "value": 0.0888,
         "when": "2026-12-27",
         "why": "now"
       },
@@ -788,7 +783,7 @@
         "key": "8480873:8480865",
         "message_id": null,
         "rec_id": null,
-        "value": 0.0905,
+        "value": 0.0896,
         "when": "2026-12-28",
         "why": "monday"
       }
@@ -1182,7 +1177,7 @@
       "8479369:ice time": "2026-11-06",
       "8479369:promoted": "2026-12-18",
       "8479371:ice time": "2026-12-01",
-      "8479372:ice time": "2026-12-13",
+      "8479372:ice time": "2026-12-27",
       "8479378:ice time": "2026-12-23",
       "8479378:promoted": "2026-11-24",
       "8479385:promoted": "2026-12-18",
@@ -1336,6 +1331,8 @@
       "8482245:promoted": "2026-12-24",
       "8482259:promoted": "2026-12-10",
       "8482408:promoted": "2026-11-16",
+      "8482447:goalie": "2026-12-27",
+      "8482451:ice time": "2026-12-27",
       "8482475:promoted": "2026-11-16",
       "8482476:promoted": "2026-12-14",
       "8482482:ice time": "2026-12-23",
@@ -6789,6 +6786,51 @@
         "value": -0.0143,
         "verdict": "-1 win-pts against the 7.6 an add costs: not yet worth one.",
         "why": "DFO moved up to the first line."
+      },
+      {
+        "date": "2026-12-27",
+        "id": 8482447,
+        "kinds": [
+          "goalie"
+        ],
+        "name": "Leevi Meril\u00e4inen",
+        "positions": "G",
+        "price": 0.0762,
+        "sent": true,
+        "team": "VAN",
+        "value": 0.0257,
+        "verdict": "+3 win-pts against the 7.6 an add costs: not yet worth one.",
+        "why": "He has started 7 of his team's last 10. Expected to start 56% of the games ahead, against 35% projected before the season."
+      },
+      {
+        "date": "2026-12-27",
+        "id": 8482451,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Mikael Pyyhtia",
+        "positions": "LW",
+        "price": 0.0762,
+        "sent": true,
+        "team": "CBJ",
+        "value": -0.111,
+        "verdict": "-11 win-pts against the 7.6 an add costs: not yet worth one.",
+        "why": "Ice time 13:08 a game in his last 3, up from 9:35. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-27",
+        "id": 8479372,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Josh Mahura",
+        "positions": "D",
+        "price": 0.0762,
+        "sent": true,
+        "team": "SEA",
+        "value": -0.1292,
+        "verdict": "-13 win-pts against the 7.6 an add costs: not yet worth one.",
+        "why": "Ice time 17:46 a game in his last 3, up from 14:05. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
