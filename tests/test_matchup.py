@@ -2,10 +2,12 @@ import dataclasses
 import math
 import datetime as dt
 from dataclasses import dataclass
+from types import SimpleNamespace
 
 import pytest
 
 from clients.nhl_client import ScheduledGame
+from clients.dfo_lines import LineInfo
 from engine import availability, ir, matchup, plan, tenure
 from engine.addprice import AddPrice
 from league.roster import RosterPlayer
@@ -533,7 +535,6 @@ def test_tenure_horizon_weighs_each_day_by_survival_and_how_far_off_gaps_realize
 
 
 def test_a_player_out_tonight_counts_later_in_the_week():
-    from clients.dfo_lines import LineInfo
     from engine import availability
     roster = [RosterPlayer(1, "Skater", "BOS", ["C"], "C")]
     schedule = {MON: [_game(MON, "BOS", "TOR")], WED: [_game(WED, "BOS", "NJD")]}
@@ -543,7 +544,6 @@ def test_a_player_out_tonight_counts_later_in_the_week():
 
 
 def test_a_player_out_tonight_is_not_free_to_drop_in_the_long_run():
-    from clients.dfo_lines import LineInfo
     roster = [RosterPlayer(1, "Hurt Star", "BOS", ["C"], "C"), RosterPlayer(2, "Depth", "NJD", ["C"], "C")]
     future = {MON + dt.timedelta(days=d): [_game(MON + dt.timedelta(days=d), "BOS", "NJD")] for d in range(7, 49, 2)}
     lines = {"BOS": {"hurt star": LineInfo(groups={"f1"}, injury="out")}}
@@ -668,7 +668,6 @@ def _full_roster(ir_taken: tuple[str, ...] = ()) -> list[RosterPlayer]:
 
 
 def _stash_setup(injury="ir"):
-    from clients.dfo_lines import LineInfo
     ctx = FakeContext()
     ctx.xfp = {11: 4.0, 113: 0.5}  # the injured star, my weakest
     future = {MON + dt.timedelta(days=d): [_game(MON + dt.timedelta(days=d), *(("BOS", "PIT") if d % 2 else ("NYR", "SEA")))]
@@ -712,7 +711,6 @@ def test_no_stash_without_a_free_slot_that_takes_his_injury():
 
 def test_an_o_stash_takes_ir_plus_once_its_ir_player_slides_to_ir():
     """Nico, 2026-12-18: Samuelsson (Yahoo IR) in IR+ with IR empty: IR+ can be freed."""
-    from clients.dfo_lines import LineInfo
     ctx, future, schedule, lines, star, opponent = _stash_setup(injury="out")  # Yahoo's O: IR+ only
     lines["BOS"]["hurt"] = LineInfo(groups={"ir"}, injury="out", yahoo_tag="ir")  # DFO says out, Yahoo IR
     stash = next(m for m in matchup.candidate_moves(_full_roster(("IR+",)), opponent, [star], ctx, schedule, lines,
@@ -726,7 +724,6 @@ def test_an_o_stash_takes_ir_plus_once_its_ir_player_slides_to_ir():
 
 def test_a_day_to_day_player_to_ir_plus_is_weighed_with_an_add_into_his_spot():
     """Nico, 2026-12-18: Rakell (DTD) to IR+ and Knies into his spot was never weighed."""
-    from clients.dfo_lines import LineInfo
     from engine import plan
     ctx, future, schedule, lines, _, opponent = _stash_setup()
     lines["BOS"]["dee tee"] = LineInfo(groups={"f1"}, injury="dtd", yahoo_tag="dtd")
@@ -1137,7 +1134,6 @@ def test_a_skaters_lineup_night_carries_his_odds_to_play(monkeypatch):
 def test_an_injured_goalies_own_return_reads_how_long_hes_been_out():
     # Bug fix 2026-12-10: _player_day didn't pass `missed`, so a goalie out a month came back on the
     # 1-2 game curve, while his teammates' share of his starts read the games he'd missed.
-    from clients.dfo_lines import LineInfo
     ctx = FakeContext()
     goalie = _goalie(20, "BOS")
     later = MON + dt.timedelta(days=10)
@@ -1160,3 +1156,13 @@ def test_a_back_to_back_days_away_splits_the_second_night_among_three_goalies():
     third = matchup._player_day(_goalie(32, "BOS"), ctx, wed, _game(wed, "BOS", "TOR"), True, {}, {})[2]
     assert third == pytest.approx(availability.second_of_back_to_back(0.1, {30: 0.6, 31: 0.3}))
     assert third < 0.2 < availability.second_of_back_to_back(0.1)
+
+
+def test_own_starts_are_for_goalies_on_the_chart():
+    """The games he dressed for (ModelContext.own_starts) count for a goalie dressed or injured, not
+    for one in the minors: his October starts there would read as his share now (Soderblom, 2026-12-27)."""
+    ctx = SimpleNamespace(own_starts=lambda pid, team: ["his"])
+    assert matchup.own_starts(1, "CHI", ctx, LineInfo(groups={"g"}, goalie_depth=2)) == ["his"]
+    assert matchup.own_starts(1, "CHI", ctx, LineInfo(groups={"ir"}, injury="out")) == ["his"]
+    assert matchup.own_starts(1, "CHI", ctx, None) is None
+    assert matchup.own_starts(1, "CHI", SimpleNamespace(), LineInfo(groups={"g"}, goalie_depth=1)) is None

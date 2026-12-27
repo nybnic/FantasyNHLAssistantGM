@@ -61,8 +61,13 @@ CONFIRMED_START = 0.97
 LIKELY_START = 0.8
 RECENT_STARTS = 10
 SHARE_PRIOR_GAMES = 4
-DEPTH_SHARE = {1: 0.65, 2: 0.35}
-UNKNOWN_SHARE = 0.3
+# A goalie with no preseason projection starts from a backup's share, wherever DFO's chart has
+# him tonight: first on it is often the stand-in for a sick starter (Commesso for Knight,
+# 2026-12-27), and until then that made him a 0.65 starter for every day to the playoffs. Such
+# goalies listed first started 0.25-0.40 of the games from the next to the 25th against
+# 0.47-0.53 predicted; 0.39-0.43 with this (scripts/check_goalie_return.py, 2024-26).
+NO_PROJECTION_SHARE = 0.35
+UNKNOWN_SHARE = 0.3  # ... and not on the chart
 # When a teammate goalie is out (DFO injured), the starts he'd have made go to
 # the healthy goalies in proportion to their shares, this part of them (the
 # rest to a call-up). Without it the absent starter's starts went nowhere and
@@ -270,6 +275,7 @@ def goalie(
     missed: int = 0,
     form: tuple[StartForm | None, float, list[tuple[float, float]]] | None = None,
     mates: dict[int, float] | None = None,
+    own_starts: list[tuple[dt.date, int]] | None = None,
 ) -> Availability:
     """`dfo_starter` is DailyFaceoff's pick for his team tonight
     ({"goalie_name", "confirmed"}) or None; `team_starts` is his team's
@@ -285,18 +291,19 @@ def goalie(
     the baseline scripts/fit_goalie_form.py measures against). `mates`: his
     healthy teammates' start shares by id (`matchup.goalie_mates`), so the
     night after a teammate started goes to the others by share
-    (`after_other_started`), not all to him when a team has 3+ goalies."""
+    (`after_other_started`), not all to him when a team has 3+ goalies.
+    `own_starts`: the starts his share is read from (`start_share`)."""
     injured = _injured(info)
     if injured or _sidelined_dtd(info):
         news = news_back(info, date - dt.timedelta(days=days_ahead), days_ahead) if injured else None
         back = ahead(_curve(injured, missed) if injured else DTD_RETURN, days_ahead, 0.0) if news is None else news
-        return Availability(back * start_share(player_id, date, info, team_starts, prior_share) if back else 0.0,
+        return Availability(back * start_share(player_id, date, info, team_starts, prior_share, own_starts=own_starts) if back else 0.0,
                             injured or "day-to-day")
 
     if dfo_starter:
         return dfo_start(name, dfo_starter)
 
-    share = start_share(player_id, date, info, team_starts, prior_share, absent, rivals)
+    share = start_share(player_id, date, info, team_starts, prior_share, absent, rivals, own_starts)
     past = [(d, pid) for d, pid in team_starts if d < date]
     if past and past[-1][0] == date - dt.timedelta(days=1):
         if past[-1][1] == player_id:
@@ -306,8 +313,11 @@ def goalie(
         p = after_other_started(share, starter)
         return Availability(p, f"~{p:.0%} to start (back-to-back, other goalie started last night)")
     if form is not None:
-        own, odds, mates = form
-        p = min(with_form(share, odds, mates), CONFIRMED_START)
+        own, odds, others = form
+        # His teammates' shares scaled down with his when the team's sum past 1 (start_share).
+        raw = start_share(player_id, date, info, team_starts, prior_share, own_starts=own_starts)
+        scale = min(1.0, 1 / (raw + rivals)) if rivals else 1.0
+        p = min(with_form(share, odds, [(s * scale, o) for s, o in others]), CONFIRMED_START)
         return Availability(p, f"~{p:.0%} to start" + (f" ({form_note(own)})" if own else " (not confirmed yet)"))
     if past and last_result in LAST_RESULT_ODDS and LAST_RESULT_ODDS[last_result] != 1.0:
         last_id, odds = past[-1][1], LAST_RESULT_ODDS[last_result]
@@ -362,16 +372,22 @@ def start_share(
     prior_share: float | None,
     absent: float = 0.0,
     rivals: float = 0.0,
+    own_starts: list[tuple[dt.date, int]] | None = None,
 ) -> float:
     """His share of his team's starts: the last 10 blended with a prior, plus
     his part of `absent` (the starts injured teammates would have made) by his
-    share against `rivals` (his healthy teammates' shares)."""
+    share against `rivals` (his healthy teammates' shares). A team's shares
+    never sum past 1: over it, each is scaled down. `own_starts`: his team's
+    starts in the games he dressed for (`ModelContext.own_starts`), so the games
+    he missed hurt or sick don't read as a lost job; default all of them."""
     if prior_share is None:
-        prior_share = DEPTH_SHARE.get(info.goalie_depth, UNKNOWN_SHARE) if info else UNKNOWN_SHARE
-    recent = [pid for d, pid in team_starts if d < date][-RECENT_STARTS:]
+        prior_share = NO_PROJECTION_SHARE if info and info.goalie_depth else UNKNOWN_SHARE
+    starts = team_starts if own_starts is None else own_starts
+    recent = [pid for d, pid in starts if d < date][-RECENT_STARTS:]
     share = (SHARE_PRIOR_GAMES * prior_share + recent.count(player_id)) / (SHARE_PRIOR_GAMES + len(recent))
-    if absent > 0 and share + rivals > 0:
-        share = min(share + absent * share / (share + rivals), CONFIRMED_START)
+    healthy = share + rivals
+    if healthy > 0 and (absent > 0 or (rivals > 0 and healthy > 1)):
+        share = min(share * min(healthy + absent, 1.0) / healthy, CONFIRMED_START)
     return share
 
 

@@ -117,6 +117,7 @@ python -m scripts.check_preseason --archive ../FantasyNHLAssistantGM-data   # DF
 python -m scripts.check_claims                    # how fast other teams claim free agents (by rank, goalies, the plan's picks): the cost of waiting
 python -m scripts.check_sigma --decompose         # why projected margins shrink: games vs rates, goalie starts, availability, streamers
 python -m scripts.backtest --environment          # a league-wide factor per stat (no gain, 2026-12-09); --shooting: goals from shots x SH%
+python -m scripts.check_goalie_return             # start shares after a goalie missed games, and for stand-ins with no projection
 python -m scripts.fit_goalie_starts               # who starts next: last result, back-to-backs
 python -m scripts.depth                           # every team's depth by slot, needs, spares, 1-for-1s both sides gain (offline)
 python -m scripts.render_slides --png data/charts/slides   # docs/model-overview.pdf from its HTML

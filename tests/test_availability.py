@@ -247,3 +247,32 @@ def test_back_to_back_with_three_goalies_splits_the_night_by_share():
     # Two goalies: as before.
     two = availability.goalie(2, "B", TONIGHT, None, None, starts, 0.3, mates={1: 0.7}).prob
     assert two == pytest.approx(availability.goalie(2, "B", TONIGHT, None, None, starts, 0.3).prob)
+
+
+def test_a_teams_shares_never_sum_past_one_and_a_stand_in_isnt_a_starter_for_good():
+    """2026-12-27, Commesso for Knight: no projection and first on the chart while Knight was ill
+    made Commesso a 0.65 starter, and the two shares summed to 1.1 (1.2 with a third goalie)."""
+    first, second = LineInfo(groups={"g"}, goalie_depth=1), LineInfo(groups={"g"}, goalie_depth=2)
+    assert availability.start_share(3, TONIGHT, first, [], None) == availability.NO_PROJECTION_SHARE
+    assert availability.start_share(3, TONIGHT, second, [], None) == availability.NO_PROJECTION_SHARE
+    assert availability.start_share(3, TONIGHT, None, [], None) == availability.UNKNOWN_SHARE
+    a, b = 0.8, 0.5
+    shares = [availability.start_share(1, TONIGHT, None, [], a, rivals=b),
+              availability.start_share(2, TONIGHT, None, [], b, rivals=a)]
+    assert sum(shares) == pytest.approx(1) and shares[0] / shares[1] == pytest.approx(a / b)
+    assert availability.start_share(1, TONIGHT, None, [], 0.5, rivals=0.3) == 0.5  # under 1: as it is
+    # The conditional logit keeps the scaled sum too.
+    form = availability.StartForm("L", 1, 0.0)
+    p = [availability.goalie(pid, "", TONIGHT, None, None, [], own, rivals=other,
+                             form=(form, odds, [(other, other_odds)])).prob
+         for pid, own, other, odds, other_odds in ((1, a, b, 0.4, 0.9), (2, b, a, 0.9, 0.4))]
+    assert sum(p) == pytest.approx(1)
+
+
+def test_games_missed_ill_dont_cost_a_goalie_his_share():
+    days = [TONIGHT - dt.timedelta(days=2 * n) for n in range(12, 0, -1)]
+    starts = [(d, 1 if i < 8 else 2) for i, d in enumerate(days)]  # he started 8, then missed 4 ill
+    dressed = starts[:8]
+    ill = availability.start_share(1, TONIGHT, None, starts, 0.7)
+    back = availability.start_share(1, TONIGHT, None, starts, 0.7, own_starts=dressed)
+    assert ill == pytest.approx((4 * 0.7 + 6) / 14) and back == pytest.approx((4 * 0.7 + 8) / 12)

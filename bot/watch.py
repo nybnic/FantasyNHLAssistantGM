@@ -77,7 +77,8 @@ def _injured_mates(team: str, pid: int, ctx, lines: dict, today: dt.date) -> lis
         how = ("out for the season" if until == SEASON else
                f"out until about {messages.date_text(until)}" if until else f"out ({info.injury})")
         out.append((f"{name} {how}",
-                    availability.start_share(mate_id, today, info, starts, ctx.prior_start_share(mate_id))))
+                    availability.start_share(mate_id, today, info, starts, ctx.prior_start_share(mate_id),
+                                             own_starts=matchup.own_starts(mate_id, team, ctx, info))))
     return out
 
 
@@ -85,7 +86,7 @@ def goalie_signals(ctx, fa_goalies: list, lines_by_team: dict, today: dt.date) -
     """Free-agent goalies whose team's starter is injured (at once), or who are
     expected to start far more than projected: the share the plan uses (recent
     starts, injured teammates' starts) against his preseason share (DFO's
-    projected starts; without one, his depth's)."""
+    projected starts; without one, a backup's)."""
     out = []
     for g in fa_goalies:
         lines = lines_by_team.get(g.team, {})
@@ -95,7 +96,8 @@ def goalie_signals(ctx, fa_goalies: list, lines_by_team: dict, today: dt.date) -
         starts, prior = ctx.team_starts.get(g.team, []), ctx.prior_start_share(g.id)
         projected = prior if prior is not None else availability.start_share(g.id, today, info, [], None)
         expected = availability.start_share(g.id, today, info, starts, prior,
-                                            *matchup.goalie_absences(g, ctx, lines, today))
+                                            *matchup.goalie_absences(g, ctx, lines, today),
+                                            matchup.own_starts(g.id, g.team, ctx, info))
         mates = _injured_mates(g.team, g.id, ctx, lines, today)
         starter_out = any(share >= STARTER_SHARE for _, share in mates)
         if not starter_out and (expected - projected < SHARE_OVER_PROJECTED or expected < GOALIE_MIN_SHARE):

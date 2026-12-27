@@ -31,11 +31,12 @@ def main() -> None:
             p = type("G", (), {"id": pid, "team": team, "name": name})()
             info = lines.get(normalize_name(name))
             starts = ctx.team_starts.get(team, [])
-            before = availability.start_share(pid, today, info, starts, ctx.prior_start_share(pid))
+            own = matchup.own_starts(pid, team, ctx, info)
+            before = availability.start_share(pid, today, info, starts, ctx.prior_start_share(pid), own_starts=own)
             after = availability.start_share(pid, today, info, starts, ctx.prior_start_share(pid),
-                                             *matchup.goalie_absences(p, ctx, lines, today))
+                                             *matchup.goalie_absences(p, ctx, lines, today), own)
             week = availability.start_share(pid, today, info, starts, ctx.prior_start_share(pid),
-                                            *matchup.goalie_absences(p, ctx, lines, today + dt.timedelta(days=7)))
+                                            *matchup.goalie_absences(p, ctx, lines, today + dt.timedelta(days=7)), own)
             status = (info.injury or "") if info else "not on DFO's chart"
             until = info.out_until if info else None
             rows.append((name, status, "season" if until == dt.date.max else (until or ""), before, after, week))

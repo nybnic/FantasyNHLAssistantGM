@@ -31,6 +31,7 @@ from engine.addprice import AddPrice
 # wins (2 win-pts: about 2 points this week in a close week). A judgment call
 # (Nico, 2026-10-09) until the plans' day-to-day jitter is measured.
 CHANGE_MARGIN = 0.02
+ALTERNATIVES = 5  # moves valued again for "if his partner starts" (starter_conditions)
 
 
 @dataclass
@@ -206,11 +207,13 @@ def starter_conditions(plan: list[Planned], ranked: list[matchup.Move], revalue:
                        starters: dict, today: dt.date, schedule: dict, price: AddPrice | None) -> list[Planned]:
     """A goalie add made today whose team plays tonight with its starter not
     yet confirmed (DailyFaceoff): is it the move whether he starts or not? It
-    is when, with his partner confirmed instead (`revalue(move, name)`: its
-    value with that goalie confirmed tonight; `partner(team, add id)`: the
-    name), it still beats what else would use its drop (`ranked`: the best
-    move sharing the drop, or an open spot, that clashes with no other planned
-    move, its add not his teammate; else the add price). If not, it's made
+    is when, with his partner confirmed instead (`revalue(move, team, name)`: the
+    move valued with that goalie confirmed in the team's net tonight; `partner(team,
+    add id)`: the name), it still beats what else would use its drop (`ranked`: the
+    move sharing the drop, or an open spot, worth the most with the partner confirmed
+    too, that clashes with no other planned move, its add not his teammate; else
+    the add price). Until 2026-12-27 the others kept their value from before the news:
+    "if Knight starts, Allen for Knight", dropping the starter just confirmed. If not, it's made
     once the starter is known: his start, this move; his partner's, the other
     (Nico, 2026-10-20: Kuemper for Pinto at 70% to start, the morning after a
     first-period pull, against Woll for Pinto). Adds are instant, so waiting
@@ -225,11 +228,14 @@ def starter_conditions(plan: list[Planned], ranked: list[matchup.Move], revalue:
             out.append(p)
             continue
         other = partner(team, m.add.id)
-        if_not = revalue(m, other)
+        then = revalue(m, team, other)
+        if_not = then.value if then else None
         others = [q.move for q in plan if q is not p]
-        alt = next((a for a in ranked if key(a) != p.key and not matchup.rejection(a, price)
-                    and (a.drop.id if a.drop else None) == (m.drop.id if m.drop else None)
-                    and not (a.add.is_goalie and a.add.team == team) and not _clash(a, others)), None)
+        rest = [a for a in ranked if key(a) != p.key and not matchup.rejection(a, price)
+                and (a.drop.id if a.drop else None) == (m.drop.id if m.drop else None)
+                and not (a.add.is_goalie and a.add.team == team) and not _clash(a, others)][:ALTERNATIVES]
+        again = [b for b in (revalue(a, team, other) for a in rest) if b and not matchup.rejection(b, price)]
+        alt = max(again, key=lambda b: b.value, default=None)
         bar = alt.value if alt else price.lam
         if if_not is None or if_not >= bar:
             out.append(p)

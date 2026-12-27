@@ -57,9 +57,11 @@ def main() -> None:
     starters = common._safe(goalie_client.get_starters, today, default={})
     pool = [p for p in common.free_agents(players, league) if p.is_goalie]
     def share(p) -> float:
-        return availability.start_share(p.id, today, lines.get(p.team, {}).get(normalize_name(p.name)),
+        info = lines.get(p.team, {}).get(normalize_name(p.name))
+        return availability.start_share(p.id, today, info,
                                         ctx.team_starts.get(p.team, []), ctx.prior_start_share(p.id),
-                                        *matchup.goalie_absences(p, ctx, lines.get(p.team, {}), today))
+                                        *matchup.goalie_absences(p, ctx, lines.get(p.team, {}), today),
+                                        matchup.own_starts(p.id, p.team, ctx, info))
 
     if args.goalie:
         wanted = {normalize_name(n) for n in args.goalie}

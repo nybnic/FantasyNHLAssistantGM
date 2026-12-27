@@ -217,3 +217,33 @@ def test_the_data_check_gives_the_apis_reason_but_not_a_blip(tmp_path, monkeypat
         assert len(nhl_stats._report_rows("goalie/summary", 20262027, dt.date(2026, 12, 14), today, today)) == 1
         assert ("400 Unsupported request (SORT)" in str(health.problems())) is said
     health.clear()
+
+
+def test_the_goalies_dressed_come_from_the_box_scores_once(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from clients import cache
+    from model.context import ModelContext
+    monkeypatch.setattr(cache, "CACHE_DIR", tmp_path)
+    asked = []
+
+    def get(url, params=None):
+        asked.append(url)
+        if "/2/" in url:
+            raise ValueError("down")
+        side = lambda team, ids: [{"playerId": i} for i in ids]
+        box = {"awayTeam": {"abbrev": "CHI"}, "homeTeam": {"abbrev": "OTT"},
+               "playerByGameStats": {"awayTeam": {"goalies": side("CHI", [10, 12])},
+                                     "homeTeam": {"goalies": side("OTT", [20, 21])}}}
+        return SimpleNamespace(json=lambda: box)
+    monkeypatch.setattr(nhl_gamecenter, "get", get)
+    d1, d2 = dt.date(2026, 12, 18), dt.date(2026, 12, 20)
+    games = [SimpleNamespace(date=d1, game_id=1), SimpleNamespace(date=d1, game_id=1), SimpleNamespace(date=d2, game_id=2)]
+    dressed = nhl_gamecenter.dressed_goalies(games)
+    assert dressed == {"CHI": {d1: {10, 12}}, "OTT": {d1: {20, 21}}}  # the game that failed is left out
+    nhl_gamecenter.dressed_goalies(games[:2])
+    assert sum("/1/" in u for u in asked) == 1  # kept
+
+    starts = [(dt.date(2026, 12, 12), 11), (d1, 10), (d2, 10)]
+    ctx = SimpleNamespace(team_starts={"CHI": starts}, dressed=dressed, projected_starts={11: 56})
+    assert ModelContext.own_starts(ctx, 11, "CHI") == [starts[0], starts[2]]  # ill on the 18th; the 20th unknown
+    assert ModelContext.own_starts(ctx, 12, "CHI") == starts  # no projection: a call-up's absences count

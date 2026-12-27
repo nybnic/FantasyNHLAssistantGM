@@ -8,7 +8,7 @@ import datetime as dt
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from clients import dfo_projections, nhl_client, nhl_stats
+from clients import dfo_projections, nhl_client, nhl_gamecenter, nhl_stats
 from clients.nhl_stats import GoalieGame, SkaterGame
 from engine import availability
 from model import games as games_model
@@ -40,6 +40,7 @@ class ModelContext:
     last_results: dict[str, str] = field(default_factory=dict)  # team -> its last start's availability.start_result
     # goalie -> (the team of his last start, his own record then: availability.StartForm)
     start_forms: dict[int, tuple[str, availability.StartForm]] = field(default_factory=dict)
+    dressed: dict[str, dict[dt.date, set[int]]] = field(default_factory=dict)  # team -> game date -> its goalies dressed
 
     def skater(self, player_id: int, position: str, before: dt.date | None = None) -> SkaterProjection:
         """His projection from the games before `before` (default today): an
@@ -93,6 +94,18 @@ class ModelContext:
                 break
             missed += 1
         return missed
+
+    def own_starts(self, player_id: int, team: str) -> list[tuple[dt.date, int]]:
+        """`team_starts` in the games he dressed for, starter or backup: what his start
+        share is read from, so a starter back from an illness isn't one who lost his job
+        (scripts/check_goalie_return.py). Only a goalie with a preseason projection:
+        without one, the games he wasn't there for are mostly the minors, and say he's
+        a call-up. A game without its box score counts."""
+        starts = self.team_starts.get(team, [])
+        if player_id not in self.projected_starts:
+            return starts
+        dressed = self.dressed.get(team, {})
+        return [(d, pid) for d, pid in starts if d not in dressed or player_id in dressed[d]]
 
     def prior_start_share(self, player_id: int) -> float | None:
         gs = self.projected_starts.get(player_id)
@@ -185,4 +198,5 @@ def build(today: dt.date) -> ModelContext:
         projected_gp={pid: row["gp"] for pid, row in skater_rows.items()},
         last_results=last_results,
         start_forms=start_forms,
+        dressed=nhl_gamecenter.dressed_goalies([g for g in this_goalies if g.date < today]),
     )

@@ -286,6 +286,14 @@ def _game_of(games: list[ScheduledGame]) -> dict[str, ScheduledGame]:
     return out
 
 
+def own_starts(pid: int, team: str, ctx, info: LineInfo | None) -> list | None:
+    """availability.start_share's `own_starts` (ModelContext.own_starts) for a goalie on
+    DFO's chart, dressed or injured; None (all his team's starts) for one who isn't, in
+    the minors most likely, and on a context without them."""
+    here = info is not None and (info.goalie_depth or availability._injured(info) or availability._sidelined_dtd(info))
+    return ctx.own_starts(pid, team) if here and hasattr(ctx, "own_starts") else None
+
+
 def goalie_absences(p, ctx, team_lines: dict, date: dt.date) -> tuple[float, float]:
     """(absent, rivals) for his start share on `date`: his injured teammates'
     starts and his healthy teammates' shares (availability.absences). Nothing
@@ -300,7 +308,8 @@ def goalie_absences(p, ctx, team_lines: dict, date: dt.date) -> tuple[float, flo
                  for pid, name in ctx.team_goalies(p.team)]
 
         def share_of(pid, info):
-            return availability.start_share(pid, date, info, team_starts, ctx.prior_start_share(pid))
+            return availability.start_share(pid, date, info, team_starts, ctx.prior_start_share(pid),
+                                            own_starts=own_starts(pid, p.team, ctx, info))
 
         cache[key] = availability.absences(p.id, date, (date - ctx.today).days, mates, team_starts, share_of)
     return cache[key]
@@ -320,7 +329,8 @@ def goalie_mates(p, ctx, team_lines: dict, date: dt.date) -> dict[int, float]:
             info = team_lines.get(normalize_name(name))
             if pid == p.id or availability._injured(info) or availability._sidelined_dtd(info):
                 continue
-            mates[pid] = availability.start_share(pid, date, info, team_starts, ctx.prior_start_share(pid))
+            mates[pid] = availability.start_share(pid, date, info, team_starts, ctx.prior_start_share(pid),
+                                                  own_starts=own_starts(pid, p.team, ctx, info))
         cache[key] = mates
     return cache[key]
 
@@ -349,7 +359,8 @@ def goalie_form(p, ctx, team_lines: dict, date: dt.date, games: int) -> tuple | 
                 info = team_lines.get(normalize_name(name))
                 if pid == p.id or own(pid) is None or availability._injured(info) or availability._sidelined_dtd(info):
                     continue
-                mates.append((availability.start_share(pid, date, info, team_starts, ctx.prior_start_share(pid)),
+                mates.append((availability.start_share(pid, date, info, team_starts, ctx.prior_start_share(pid),
+                                                       own_starts=own_starts(pid, p.team, ctx, info)),
                               availability.form_odds(own(pid), games)))
         cache[key] = (mine, availability.form_odds(mine, games), mates)
     return cache[key]
@@ -378,12 +389,14 @@ def _player_day(p, ctx, date, game, played_yesterday, lines, starters,
         avail = availability.goalie(p.id, p.name, date, info, starters.get(p.team) if date == ctx.today else None,
                                     team_starts, prior, days_ahead,
                                     ctx.last_results.get(p.team) if next_game else None, absent, rivals,
-                                    missed=missed, form=form, mates=mates)
+                                    missed=missed, form=form, mates=mates,
+                                    own_starts=own_starts(p.id, p.team, ctx, info))
         prob = avail.prob
         if date > ctx.today and played_yesterday and prob and avail.note not in ("IR", "out"):
             # Who starts the night before isn't known yet.
             prob = availability.second_of_back_to_back(
-                availability.start_share(p.id, date, info, team_starts, prior, absent, rivals), mates)
+                availability.start_share(p.id, date, info, team_starts, prior, absent, rivals,
+                                         own_starts(p.id, p.team, ctx, info)), mates)
         home = game.home == p.team
         x = ctx.goalie_start(p.id, p.team, game.away if home else game.home, home)["xfp"]
         return prob * x, prob * (GOALIE_START_VARIANCE + x * x) - (prob * x) ** 2, prob
@@ -921,7 +934,8 @@ def season_value(p: RosterPlayer, ctx, lines: dict[str, dict[str, LineInfo]]) ->
         info = lines.get(p.team, {}).get(normalize_name(p.name))
         share = availability.start_share(p.id, ctx.today, info, ctx.team_starts.get(p.team, []),
                                          ctx.prior_start_share(p.id),
-                                         *goalie_absences(p, ctx, lines.get(p.team, {}), ctx.today))
+                                         *goalie_absences(p, ctx, lines.get(p.team, {}), ctx.today),
+                                         own_starts(p.id, p.team, ctx, info))
         return share * TYPICAL_START_XFP
     return ctx.skater(p.id, _position(p)).xfp
 

@@ -187,6 +187,42 @@ def final_games(date: dt.date) -> list[int]:
     return [g["id"] for g in games if g["type"] == REGULAR_SEASON and g["state"] in FINAL_STATES]
 
 
+def dressed_goalies(games: list) -> dict[str, dict[dt.date, set[int]]]:
+    """team -> game date -> the ids of the goalies dressed, backups who never played
+    included (the stats API lists only those who did), for the `games` (GoalieGame
+    rows) given, from their box scores: kept for good, a file per date. A game that
+    can't be read is left out."""
+    by_date: dict[dt.date, set[int]] = {}
+    for g in games:
+        by_date.setdefault(g.date, set()).add(g.game_id)
+
+    def one(game_id: int) -> dict[str, list[int]]:
+        box = get(f"{WEB_URL}/gamecenter/{game_id}/boxscore").json()
+        sides = {box[s]["abbrev"]: [g["playerId"] for g in box["playerByGameStats"][s]["goalies"]]
+                 for s in ("awayTeam", "homeTeam")}
+        if not all(sides.values()):
+            raise ValueError(f"no goalies in game {game_id}'s box score")
+        return sides
+
+    def day(date: dt.date) -> dict[str, dict[str, list[int]]]:
+        ids = by_date[date]
+        try:
+            return cached_json(f"nhl_gamecenter/dressed_{date.isoformat()}", None,
+                               lambda: {str(i): one(i) for i in sorted(ids)},
+                               valid=lambda d: {str(i) for i in ids} <= set(d))
+        except FAILURES:
+            logger.warning("Game center: the goalies dressed on %s failed", date, exc_info=True)
+            return {}
+
+    out: dict[str, dict[dt.date, set[int]]] = {}
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for date, rows in zip(by_date, pool.map(day, by_date)):
+            for sides in rows.values():
+                for team, goalies in sides.items():
+                    out.setdefault(team, {})[date] = set(goalies)
+    return out
+
+
 def rows_for_game(game_id: int, date: dt.date) -> dict[str, list[dict]]:
     def fetch() -> dict[str, list[dict]]:
         box = get(f"{WEB_URL}/gamecenter/{game_id}/boxscore").json()

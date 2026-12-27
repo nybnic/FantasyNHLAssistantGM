@@ -3,6 +3,8 @@ and kept once sent unless it must change (engine/plan.decide)."""
 import datetime as dt
 from types import SimpleNamespace
 
+import pytest
+
 from bot import common, weekly
 from config.settings import load_settings
 from engine import matchup, plan
@@ -182,20 +184,29 @@ def test_a_goalie_add_worth_it_only_if_he_starts_tonight_waits_for_the_confirmat
     ranked = [kuemper, teammate, woll, skater]
     partner = lambda team, gid: "Anton Forsberg"
 
-    def run(if_not, starters=None, when=FRIDAY, ranked=ranked):
+    def run(if_not, starters=None, when=FRIDAY, ranked=ranked, revalued={}):
+        def revalue(m, team, name):
+            assert (team, name) == ("LAK", "Anton Forsberg")
+            value = if_not if m is kuemper else revalued.get(m.add.id)
+            return _goalie_move(m.add.id, m.add.name, m.add.team, value, m.drop) if value is not None else m
         return plan.starter_conditions([plan.Planned(p.move, when, p.why) for p in plan_], ranked,
-                                       lambda m, name: if_not, partner, starters or {}, FRIDAY, tonight, PRICE)
+                                       revalue, partner, starters or {}, FRIDAY, tonight, PRICE)
     out = run(0.30)  # if Forsberg starts, Kuemper's 0.30 is under Woll's 0.37
     c = out[0].condition
-    assert (c.team, c.goalie, c.other, c.alt, c.if_not) == ("LAK", "Darcy Kuemper", "Anton Forsberg", woll, 0.30)
+    assert (c.team, c.goalie, c.other, c.alt) == ("LAK", "Darcy Kuemper", "Anton Forsberg", woll)
+    assert c.if_not == pytest.approx(0.30)
     assert out[1].condition is None  # a skater: nothing to wait for
     assert run(0.38)[0].condition is None  # the move either way
     assert run(0.30, {"LAK": {"goalie_name": "Darcy Kuemper", "confirmed": True}})[0].condition is None  # known
     assert run(0.30, when=FRIDAY + dt.timedelta(days=1))[0].condition is None  # not tonight's question
     # No alternative for the drop: only if he starts, else no add (under the price).
     alone = run(0.05, ranked=[kuemper])[0].condition
-    assert alone.alt is None and alone.if_not == 0.05
+    assert alone.alt is None and alone.if_not == pytest.approx(0.05)
     assert run(0.12, ranked=[kuemper])[0].condition is None  # still worth an add if he sits
+    # 2026-12-27: the alternative is valued with the partner confirmed too. "If Knight starts, Allen for
+    # Knight" dropped the goalie just confirmed: then no add.
+    dropped_starts = run(-0.20, revalued={40: -0.10})[0].condition
+    assert dropped_starts.alt is None and dropped_starts.if_not == pytest.approx(-0.20)
 
 
 def test_a_conditional_card_says_when_and_a_confirmation_the_other_way_changes_the_plan(monkeypatch, tmp_path):

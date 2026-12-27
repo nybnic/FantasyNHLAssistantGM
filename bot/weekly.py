@@ -1149,13 +1149,13 @@ def plan_moves(state: dict, players: list, league: dict, date: dt.date, week: in
     composed = plan_mod.time_moves(composed, planned, wk.ctx, wk.schedule, nxt.schedule, wk.lines, wk.starters,
                                    wk.so_far, wk.days[-1] + dt.timedelta(days=1))
 
-    def revalue(move, starter: str) -> float | None:
-        """The move's value with `starter` confirmed in his team's net tonight."""
-        confirmed = {**wk.starters, move.add.team: {"goalie_name": starter, "confirmed": True}}
+    def revalue(move, team: str, starter: str) -> matchup.Move | None:
+        """The move valued with `starter` confirmed in `team`'s net tonight."""
+        confirmed = {**wk.starters, team: {"goalie_name": starter, "confirmed": True}}
         again = matchup.candidate_moves(planned, wk.them, candidates, wk.ctx, wk.schedule, wk.lines, confirmed,
                                         wk.future, wk.weeks_after, wk.available_from, wk.so_far,
                                         wk.later_weight, wk.ahead, only={move.add.id})
-        return next((m.value for m in again if plan_mod.key(m) == plan_mod.key(move)), None)
+        return next((m for m in again if plan_mod.key(m) == plan_mod.key(move)), None)
 
     composed = plan_mod.starter_conditions(composed, ranked, revalue, partial(goalie_partner, wk.ctx), wk.starters,
                                            date, wk.schedule, wk.price)
