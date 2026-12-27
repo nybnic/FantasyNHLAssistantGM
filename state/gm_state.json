@@ -741,7 +741,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-27T14:31+00:00",
+    "at": "2026-12-27T15:50+00:00",
     "moves": [
       {
         "add": {
@@ -764,7 +764,7 @@
         "key": "8484996:8481519",
         "message_id": 1895,
         "rec_id": "add-2026-12-27-1136-8484996",
-        "value": 0.0931,
+        "value": 0.0897,
         "when": "2026-12-27",
         "why": "now"
       },
@@ -784,7 +784,7 @@
         "key": "8480873:8483506",
         "message_id": null,
         "rec_id": null,
-        "value": 0.0955,
+        "value": 0.0891,
         "when": "2026-12-28",
         "why": "monday"
       }
@@ -1007,6 +1007,7 @@
       "8475167:promoted": "2026-12-14",
       "8475170:promoted": "2026-12-12",
       "8475172:promoted": "2026-11-03",
+      "8475184:promoted": "2026-12-27",
       "8475208:promoted": "2026-10-14",
       "8475231:promoted": "2026-11-02",
       "8475279:promoted": "2026-12-06",
@@ -1208,7 +1209,7 @@
       "8480043:ice time": "2026-12-11",
       "8480049:promoted": "2026-11-29",
       "8480064:promoted": "2026-12-23",
-      "8480074:promoted": "2026-12-07",
+      "8480074:promoted": "2026-12-27",
       "8480078:promoted": "2026-11-21",
       "8480113:promoted": "2026-11-16",
       "8480185:promoted": "2026-11-18",
@@ -1455,6 +1456,7 @@
       "8484783:promoted": "2026-11-04",
       "8484790:ice time": "2026-11-04",
       "8484790:promoted": "2026-10-18",
+      "8484794:promoted": "2026-12-27",
       "8484797:promoted": "2026-12-22",
       "8484798:ice time": "2026-11-23",
       "8484798:promoted": "2026-11-23",
@@ -1504,7 +1506,7 @@
       },
       "8471214": {
         "groups": [
-          "f4",
+          "f3",
           "pp2"
         ],
         "since": {}
@@ -1526,7 +1528,8 @@
       "8473533": {
         "groups": [
           "f3",
-          "pk1"
+          "pk1",
+          "pp2"
         ],
         "since": {}
       },
@@ -1642,23 +1645,25 @@
       },
       "8475171": {
         "groups": [
-          "d3"
+          "d3",
+          "pk2"
         ],
         "since": {}
       },
       "8475179": {
         "groups": [
-          "d3",
-          "pk1"
+          "d3"
         ],
         "since": {}
       },
       "8475184": {
         "groups": [
           "f3",
-          "pp2"
+          "pp1"
         ],
-        "since": {}
+        "since": {
+          "pp1": "2026-12-27"
+        }
       },
       "8475200": {
         "groups": [
@@ -1931,8 +1936,7 @@
       "8476469": {
         "groups": [
           "f3",
-          "pk2",
-          "pp2"
+          "pk2"
         ],
         "since": {}
       },
@@ -2017,8 +2021,7 @@
       "8476873": {
         "groups": [
           "f4",
-          "pk2",
-          "pp2"
+          "pk2"
         ],
         "since": {}
       },
@@ -2184,7 +2187,6 @@
       "8477426": {
         "groups": [
           "f2",
-          "pk2",
           "pp2"
         ],
         "since": {
@@ -2194,12 +2196,10 @@
       "8477429": {
         "groups": [
           "f2",
-          "pk2",
-          "pp1"
+          "pk2"
         ],
         "since": {
-          "f2": "2026-12-12",
-          "pp1": "2026-12-27"
+          "f2": "2026-12-12"
         }
       },
       "8477444": {
@@ -2331,7 +2331,7 @@
       "8477932": {
         "groups": [
           "d1",
-          "pk2",
+          "pk1",
           "pp2"
         ],
         "since": {
@@ -2617,7 +2617,7 @@
       "8478859": {
         "groups": [
           "d2",
-          "pk1"
+          "pk2"
         ],
         "since": {}
       },
@@ -2742,7 +2742,8 @@
       },
       "8479520": {
         "groups": [
-          "f4"
+          "f4",
+          "pk2"
         ],
         "since": {}
       },
@@ -2914,9 +2915,11 @@
       },
       "8480074": {
         "groups": [
-          "f4"
+          "f1"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-27"
+        }
       },
       "8480113": {
         "groups": [
@@ -2928,7 +2931,7 @@
       "8480185": {
         "groups": [
           "f3",
-          "pk1"
+          "pk2"
         ],
         "since": {}
       },
@@ -3070,7 +3073,8 @@
       "8480873": {
         "groups": [
           "d1",
-          "pk2"
+          "pk2",
+          "pp2"
         ],
         "since": {
           "d1": "2026-12-11"
@@ -3084,12 +3088,10 @@
       },
       "8480891": {
         "groups": [
-          "d1",
+          "d3",
           "pk2"
         ],
-        "since": {
-          "d1": "2026-11-26"
-        }
+        "since": {}
       },
       "8480980": {
         "groups": [
@@ -3486,7 +3488,8 @@
       },
       "8482088": {
         "groups": [
-          "f4"
+          "f4",
+          "pp2"
         ],
         "since": {}
       },
@@ -3540,7 +3543,7 @@
       "8482113": {
         "groups": [
           "f3",
-          "pk1",
+          "pk2",
           "pp2"
         ],
         "since": {}
@@ -3876,7 +3879,8 @@
       },
       "8483395": {
         "groups": [
-          "f4"
+          "f4",
+          "ir"
         ],
         "since": {}
       },
@@ -3884,6 +3888,12 @@
         "groups": [
           "d3",
           "pk2"
+        ],
+        "since": {}
+      },
+      "8483424": {
+        "groups": [
+          "f4"
         ],
         "since": {}
       },
@@ -4079,8 +4089,7 @@
       },
       "8483573": {
         "groups": [
-          "f3",
-          "pp2"
+          "f4"
         ],
         "since": {}
       },
@@ -4163,10 +4172,11 @@
       },
       "8484152": {
         "groups": [
-          "d3",
+          "d1",
           "pp1"
         ],
         "since": {
+          "d1": "2026-12-27",
           "pp1": "2026-12-03"
         }
       },
@@ -4325,10 +4335,12 @@
       },
       "8484794": {
         "groups": [
-          "f1"
+          "f1",
+          "pp1"
         ],
         "since": {
-          "f1": null
+          "f1": null,
+          "pp1": "2026-12-27"
         }
       },
       "8484797": {
@@ -6852,6 +6864,51 @@
         "value": 0.0134,
         "verdict": "+1 win-pts against the 8.5 an add costs: not yet worth one.",
         "why": "DFO moved up to the first power play."
+      },
+      {
+        "date": "2026-12-27",
+        "id": 8484794,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Michael Brandsegg-Nyg\u00e5rd",
+        "positions": "LW/RW",
+        "price": 0.0855,
+        "sent": false,
+        "team": "DET",
+        "value": -0.0035,
+        "verdict": "-0 win-pts against the 8.5 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first power play."
+      },
+      {
+        "date": "2026-12-27",
+        "id": 8475184,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Chris Kreider",
+        "positions": "LW/RW",
+        "price": 0.0855,
+        "sent": false,
+        "team": "MTL",
+        "value": -0.0565,
+        "verdict": "-6 win-pts against the 8.5 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first power play."
+      },
+      {
+        "date": "2026-12-27",
+        "id": 8480074,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Alexandre Texier",
+        "positions": "LW/RW",
+        "price": 0.0855,
+        "sent": false,
+        "team": "MTL",
+        "value": -0.0974,
+        "verdict": "-10 win-pts against the 8.5 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first line."
       }
     ]
   },
