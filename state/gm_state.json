@@ -255,24 +255,24 @@
   },
   "injury_tags": {
     "8476483": {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "name": "Rickard Rakell",
       "source": "yahoo",
       "status": "ir",
       "team": "PIT"
     },
     "8480807": {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "name": "Mattias Samuelsson",
       "source": "yahoo",
       "status": "ir",
       "team": "BUF"
     },
     "8482137": {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "name": "Yaroslav Askarov",
       "source": "yahoo",
-      "status": "out",
+      "status": "ir",
       "team": "SJS"
     }
   },
@@ -449,6 +449,24 @@
       "drop_name": "Spencer Knight",
       "ir": {},
       "message_id": 1895,
+      "type": "add"
+    },
+    "add-2026-12-28-0422-8480873": {
+      "add": {
+        "id": 8480873,
+        "name": "Rasmus Sandin",
+        "positions": [
+          "D"
+        ],
+        "slot": null,
+        "team": "WSH"
+      },
+      "add_slot": null,
+      "date": "2026-12-28",
+      "drop": 8483506,
+      "drop_name": "Sam Rinzel",
+      "ir": {},
+      "message_id": 1905,
       "type": "add"
     },
     "lineup-2026-12-14-1730": {
@@ -685,33 +703,8 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-27T18:35+00:00",
+    "at": "2026-12-28T04:22+00:00",
     "moves": [
-      {
-        "add": {
-          "id": 8484996,
-          "name": "Ilya Nabokov",
-          "positions": [
-            "G"
-          ],
-          "team": "COL"
-        },
-        "drop": {
-          "id": 8481519,
-          "name": "Spencer Knight"
-        },
-        "if_starts": {
-          "goalie": "Ilya Nabokov",
-          "other": "Scott Wedgewood",
-          "team": "COL"
-        },
-        "key": "8484996:8481519",
-        "message_id": 1895,
-        "rec_id": "add-2026-12-27-1136-8484996",
-        "value": 0.0879,
-        "when": "2026-12-27",
-        "why": "now"
-      },
       {
         "add": {
           "id": 8480873,
@@ -726,14 +719,14 @@
           "name": "Sam Rinzel"
         },
         "key": "8480873:8483506",
-        "message_id": null,
-        "rec_id": null,
-        "value": 0.0891,
+        "message_id": 1905,
+        "rec_id": "add-2026-12-28-0422-8480873",
+        "value": 0.1079,
         "when": "2026-12-28",
-        "why": "monday"
+        "why": "now"
       }
     ],
-    "week": 13
+    "week": 14
   },
   "plan_check": false,
   "relay_alert": "2026-09-29",
@@ -922,7 +915,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785215,
+  "telegram_offset": 929785218,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -1801,12 +1794,6 @@
           "pp1": "2026-12-23"
         }
       },
-      "8476422": {
-        "groups": [
-          "d3"
-        ],
-        "since": {}
-      },
       "8476429": {
         "groups": [
           "d3",
@@ -2464,6 +2451,12 @@
         ],
         "since": {}
       },
+      "8478454": {
+        "groups": [
+          "d3"
+        ],
+        "since": {}
+      },
       "8478458": {
         "groups": [
           "f1",
@@ -3001,7 +2994,7 @@
       },
       "8480840": {
         "groups": [
-          "f4"
+          "f3"
         ],
         "since": {}
       },
@@ -4465,7 +4458,7 @@
       },
       "8486130": {
         "groups": [
-          "f3"
+          "f4"
         ],
         "since": {}
       },
