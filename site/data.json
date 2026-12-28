@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T05:24+00:00",
+ "generated": "2026-12-28T09:01+00:00",
  "date": "2026-12-28",
  "week": 14,
  "opponent": "Vanilla Thunder",
@@ -3072,6 +3072,64 @@
    }
   },
   {
+   "key": "8477499:8480865",
+   "add": {
+    "id": 8477499,
+    "name": "Rasmus Ristolainen",
+    "team": "PHI",
+    "positions": [
+     "D"
+    ]
+   },
+   "drop": {
+    "id": 8480865,
+    "name": "Noah Dobson"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 3,
+   "week_pts": 3.72,
+   "next_two_pts": 1.0,
+   "later_pts": -3.3,
+   "win": [
+    0.9149,
+    0.9257
+   ],
+   "now_wins": 0.0108,
+   "ahead_wins": [
+    0.0121,
+    -0.0058
+   ],
+   "ahead_pts": 1.05,
+   "ahead_week_pts": [
+    1.78,
+    -0.73
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0238,
+   "value": -0.0066,
+   "status": "fails",
+   "why": "dropping Noah Dobson costs about 3 pts later, more than this week's +1 win-pts make up for",
+   "nights": {
+    "from": "2027-01-03",
+    "cells": "ss..s.ss.s..ss"
+   }
+  },
+  {
    "key": "8476878:8482089",
    "add": {
     "id": 8476878,
@@ -3656,64 +3714,6 @@
    "nights": {
     "from": "2027-01-04",
     "cells": "s..s.ss.s.b.b"
-   }
-  },
-  {
-   "key": "8480817:8480865",
-   "add": {
-    "id": 8480817,
-    "name": "K'Andre Miller",
-    "team": "CAR",
-    "positions": [
-     "D"
-    ]
-   },
-   "drop": {
-    "id": 8480865,
-    "name": "Noah Dobson"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 4,
-   "week_pts": 2.79,
-   "next_two_pts": 1.76,
-   "later_pts": -4.52,
-   "win": [
-    0.9149,
-    0.9231
-   ],
-   "now_wins": 0.0083,
-   "ahead_wins": [
-    -0.006,
-    0.0154
-   ],
-   "ahead_pts": 1.04,
-   "ahead_week_pts": [
-    -0.87,
-    1.91
-   ],
-   "held": false,
-   "keep": 0.379,
-   "bin": "skater, 2nd lowest",
-   "stays": [
-    0.656,
-    0.379,
-    0.165
-   ],
-   "later_wins": -0.0326,
-   "value": -0.015,
-   "status": "fails",
-   "why": "dropping Noah Dobson costs about 5 pts later, more than this week's +1 win-pts make up for",
-   "nights": {
-    "from": "2026-12-28",
-    "cells": "ss.s.s..s.s.s..s.ss.s"
    }
   }
  ],
@@ -12843,6 +12843,166 @@
    "kept": 1.0,
    "replacement": 4.366
   },
+  "8477499": {
+   "id": 8477499,
+   "name": "Rasmus Ristolainen",
+   "team": "PHI",
+   "positions": "D",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 24,
+    "pts": 91.8,
+    "proj": 89.4,
+    "pts_projected": 91.8,
+    "stats": {
+     "Goals": [
+      3.0,
+      1.6
+     ],
+     "Assists": [
+      4.0,
+      5.1
+     ],
+     "PP points": [
+      0.0,
+      0.3
+     ],
+     "SH points": [
+      0.0,
+      0.4
+     ],
+     "GWG": [
+      0.0,
+      0.3
+     ],
+     "Shots": [
+      34.0,
+      30.7
+     ],
+     "Hits": [
+      37.0,
+      38.2
+     ],
+     "Blocks": [
+      31.0,
+      33.4
+     ],
+     "Faceoff wins": [
+      0.0,
+      0.0
+     ],
+     "+/-": [
+      6.0,
+      1.0
+     ],
+     "PIM": [
+      6.0,
+      7.2
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-27",
+      "opp": "CHI",
+      "pts": 4.3,
+      "proj": 3.8
+     },
+     {
+      "date": "2026-12-21",
+      "opp": "CBJ",
+      "pts": 3.9,
+      "proj": 3.8
+     },
+     {
+      "date": "2026-12-20",
+      "opp": "BOS",
+      "pts": 4.7,
+      "proj": 3.7
+     },
+     {
+      "date": "2026-12-18",
+      "opp": "DET",
+      "pts": 3.2,
+      "proj": 3.7
+     },
+     {
+      "date": "2026-12-16",
+      "opp": "NYR",
+      "pts": 3.6,
+      "proj": 3.7
+     },
+     {
+      "date": "2026-12-14",
+      "opp": "FLA",
+      "pts": 2.6,
+      "proj": 3.7
+     },
+     {
+      "date": "2026-12-11",
+      "opp": "CGY",
+      "pts": 1.6,
+      "proj": 3.8
+     },
+     {
+      "date": "2026-12-08",
+      "opp": "WPG",
+      "pts": 3.3,
+      "proj": 3.8
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "MIN",
+      "pts": 6.0,
+      "proj": 3.7
+     },
+     {
+      "date": "2026-12-03",
+      "opp": "NYI",
+      "pts": 1.3,
+      "proj": 3.7
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 0.289,
+    "Assists": 0.586,
+    "PP, SH, GWG": 0.051,
+    "Shots": 0.704,
+    "Hits": 0.965,
+    "Blocks": 1.099,
+    "Faceoffs": 0.0,
+    "+/- and PIM": 0.14
+   },
+   "xfp": 3.834,
+   "stats": {
+    "Goals": 0.072,
+    "Assists": 0.213,
+    "PP points": 0.011,
+    "SH points": 0.016,
+    "GWG": 0.011,
+    "Shots": 1.409,
+    "Hits": 1.609,
+    "Blocks": 1.374,
+    "Faceoff wins": 0.0,
+    "+/-": 0.09,
+    "PIM": 0.316
+   },
+   "toi": 19.78,
+   "pp_toi": 0.12,
+   "pp_share": {
+    "season": 0.023,
+    "recent": 0.102,
+    "recent_games": 5,
+    "trend": 1
+   },
+   "gp": 24,
+   "play": 0.97,
+   "note": "",
+   "durability": 0.851,
+   "kept": 1.0,
+   "replacement": 4.366
+  },
   "8476878": {
    "id": 8476878,
    "name": "Zemgus Girgensons",
@@ -13995,7 +14155,41 @@
   "me": [],
   "them": []
  },
- "forecast": null,
+ "forecast": {
+  "at": "2026-12-28T05:24+00:00",
+  "so_far": [
+   0.0,
+   0.0
+  ],
+  "expected": [
+   257.51,
+   178.52
+  ],
+  "final": [
+   249.61,
+   186.42
+  ],
+  "by_day": [
+   {
+    "2026-12-28": 41.2,
+    "2026-12-29": 50.93,
+    "2026-12-30": 10.13,
+    "2026-12-31": 42.36,
+    "2027-01-01": 33.25,
+    "2027-01-02": 64.64,
+    "2027-01-03": 15.0
+   },
+   {
+    "2026-12-28": 24.9,
+    "2026-12-29": 39.7,
+    "2026-12-30": 17.19,
+    "2026-12-31": 28.53,
+    "2027-01-01": 12.59,
+    "2027-01-02": 51.56,
+    "2027-01-03": 4.04
+   }
+  ]
+ },
  "schedule": {
   "days": [
    {
@@ -17046,6 +17240,142 @@
   "playoffs_from": 24
  },
  "watch": [
+  {
+   "date": "2026-12-28",
+   "id": 8486067,
+   "name": "Gavin McKenna",
+   "team": "TOR",
+   "positions": "LW/RW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the second line, and it has held for 2 days.",
+   "verdict": "-7 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0746,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2026-12-28",
+   "id": 8477499,
+   "name": "Rasmus Ristolainen",
+   "team": "PHI",
+   "positions": "D",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the top D pair, and it has held for 37 days.",
+   "verdict": "-1 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0066,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2026-12-28",
+   "id": 8477429,
+   "name": "Andrew Copp",
+   "team": "DET",
+   "positions": "C/LW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the second line, and it has held for 16 days.",
+   "verdict": "-2 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0158,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2026-12-28",
+   "id": 8481568,
+   "name": "Alex Vlasic",
+   "team": "CHI",
+   "positions": "D",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the top D pair, and it has held for 25 days.",
+   "verdict": "-5 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0469,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2026-12-28",
+   "id": 8485395,
+   "name": "James Hagens",
+   "team": "BOS",
+   "positions": "C",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the second line, and it has held for 10 days.",
+   "verdict": "-12 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.1157,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2026-12-28",
+   "id": 8482178,
+   "name": "Ian Moore",
+   "team": "ANA",
+   "positions": "D",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the top D pair, and it has held for 31 days.",
+   "verdict": "-3 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0309,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2026-12-28",
+   "id": 8480840,
+   "name": "Oskar Bäck",
+   "team": "DAL",
+   "positions": "C/LW",
+   "kinds": [
+    "ice time"
+   ],
+   "why": "Ice time 13:50 a game in his last 3, up from 10:50. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week.",
+   "verdict": "-9 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0865,
+   "price": 0.0706,
+   "sent": true
+  },
+  {
+   "date": "2026-12-28",
+   "id": 8479351,
+   "name": "Sam Steel",
+   "team": "DAL",
+   "positions": "C/LW",
+   "kinds": [
+    "ice time"
+   ],
+   "why": "Ice time 18:24 a game in his last 3, up from 15:00. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week.",
+   "verdict": "-6 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0636,
+   "price": 0.0706,
+   "sent": true
+  },
+  {
+   "date": "2026-12-28",
+   "id": 8484938,
+   "name": "Arttu Hyry",
+   "team": "DAL",
+   "positions": "RW",
+   "kinds": [
+    "promoted",
+    "ice time"
+   ],
+   "why": "DFO moved up to the first line, and it has held for 6 days. Ice time 19:00 a game in his last 3, up from 14:37. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week.",
+   "verdict": "+4 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": 0.0423,
+   "price": 0.0706,
+   "sent": true
+  },
   {
    "date": "2026-12-27",
    "id": 8481641,
