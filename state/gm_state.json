@@ -226,23 +226,31 @@
   "daily_plan": "2026-12-17",
   "dfo_archived": "2026-12-27",
   "goalie_news": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "starters": {
-      "DAL": {
-        "confirmed": true,
-        "goalie_name": "Jake Oettinger"
+      "BUF": {
+        "confirmed": false,
+        "goalie_name": "Colten Ellis"
       },
       "EDM": {
         "confirmed": true,
-        "goalie_name": "Devon Levi"
+        "goalie_name": "Tristan Jarry"
       },
-      "OTT": {
+      "FLA": {
         "confirmed": true,
-        "goalie_name": "Linus Ullmark"
+        "goalie_name": "Akira Schmid"
       },
-      "PHI": {
+      "MIN": {
         "confirmed": true,
-        "goalie_name": "Joseph Woll"
+        "goalie_name": "Filip Gustavsson"
+      },
+      "WPG": {
+        "confirmed": true,
+        "goalie_name": "Stuart Skinner"
+      },
+      "WSH": {
+        "confirmed": false,
+        "goalie_name": "Logan Thompson"
       }
     }
   },
@@ -742,7 +750,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-28T16:22+00:00",
+    "at": "2026-12-28T17:01+00:00",
     "moves": [
       {
         "add": {
@@ -1830,6 +1838,13 @@
           "pp1": "2026-12-28"
         }
       },
+      "8476331": {
+        "groups": [
+          "d3",
+          "pk2"
+        ],
+        "since": {}
+      },
       "8476392": {
         "groups": [
           "f3",
@@ -1952,13 +1967,6 @@
         "groups": [
           "f4",
           "pk1"
-        ],
-        "since": {}
-      },
-      "8476480": {
-        "groups": [
-          "f4",
-          "pp2"
         ],
         "since": {}
       },
@@ -3119,6 +3127,12 @@
         ],
         "since": {}
       },
+      "8481043": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
+      },
       "8481056": {
         "groups": [
           "d1",
@@ -3273,13 +3287,6 @@
         }
       },
       "8481563": {
-        "groups": [
-          "d3",
-          "pk2"
-        ],
-        "since": {}
-      },
-      "8481567": {
         "groups": [
           "d3",
           "pk2"
@@ -4037,7 +4044,8 @@
       },
       "8483510": {
         "groups": [
-          "d1"
+          "d1",
+          "pp2"
         ],
         "since": {
           "d1": "2026-12-26"
