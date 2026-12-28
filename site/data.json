@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T09:01+00:00",
+ "generated": "2026-12-28T09:33+00:00",
  "date": "2026-12-28",
  "week": 14,
  "opponent": "Vanilla Thunder",
@@ -91,17 +91,17 @@
    ]
   },
   "season": {
-   "playoffs": 0.7505,
-   "title": 0.0892,
-   "leverage": 0.2262,
-   "typical": 0.203,
-   "seed": 5.0341,
-   "regular_season": 0.0256,
-   "runner_up": 0.0913,
-   "third": 0.094,
-   "prize": 0.0742,
-   "prize_leverage": 0.027,
-   "note": " (Standings through week 12: send a new screenshot.)",
+   "playoffs": 0.6538,
+   "title": 0.0756,
+   "leverage": 0.2327,
+   "typical": 0.2374,
+   "seed": 5.4769,
+   "regular_season": 0.0127,
+   "runner_up": 0.0783,
+   "third": 0.0827,
+   "prize": 0.0611,
+   "prize_leverage": 0.0232,
+   "note": "",
    "strengths": {
     "Bellova": [
      223.32,
@@ -3072,64 +3072,6 @@
    }
   },
   {
-   "key": "8477499:8480865",
-   "add": {
-    "id": 8477499,
-    "name": "Rasmus Ristolainen",
-    "team": "PHI",
-    "positions": [
-     "D"
-    ]
-   },
-   "drop": {
-    "id": 8480865,
-    "name": "Noah Dobson"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 3,
-   "week_pts": 3.72,
-   "next_two_pts": 1.0,
-   "later_pts": -3.3,
-   "win": [
-    0.9149,
-    0.9257
-   ],
-   "now_wins": 0.0108,
-   "ahead_wins": [
-    0.0121,
-    -0.0058
-   ],
-   "ahead_pts": 1.05,
-   "ahead_week_pts": [
-    1.78,
-    -0.73
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0238,
-   "value": -0.0066,
-   "status": "fails",
-   "why": "dropping Noah Dobson costs about 3 pts later, more than this week's +1 win-pts make up for",
-   "nights": {
-    "from": "2027-01-03",
-    "cells": "ss..s.ss.s..ss"
-   }
-  },
-  {
    "key": "8476878:8482089",
    "add": {
     "id": 8476878,
@@ -3714,6 +3656,64 @@
    "nights": {
     "from": "2027-01-04",
     "cells": "s..s.ss.s.b.b"
+   }
+  },
+  {
+   "key": "8480817:8480865",
+   "add": {
+    "id": 8480817,
+    "name": "K'Andre Miller",
+    "team": "CAR",
+    "positions": [
+     "D"
+    ]
+   },
+   "drop": {
+    "id": 8480865,
+    "name": "Noah Dobson"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 4,
+   "week_pts": 2.79,
+   "next_two_pts": 1.76,
+   "later_pts": -4.52,
+   "win": [
+    0.9149,
+    0.9231
+   ],
+   "now_wins": 0.0083,
+   "ahead_wins": [
+    -0.006,
+    0.0154
+   ],
+   "ahead_pts": 1.04,
+   "ahead_week_pts": [
+    -0.87,
+    1.91
+   ],
+   "held": false,
+   "keep": 0.379,
+   "bin": "skater, 2nd lowest",
+   "stays": [
+    0.656,
+    0.379,
+    0.165
+   ],
+   "later_wins": -0.0326,
+   "value": -0.015,
+   "status": "fails",
+   "why": "dropping Noah Dobson costs about 5 pts later, more than this week's +1 win-pts make up for",
+   "nights": {
+    "from": "2026-12-28",
+    "cells": "ss.s.s..s.s.s..s.ss.s"
    }
   }
  ],
@@ -12843,166 +12843,6 @@
    "kept": 1.0,
    "replacement": 4.366
   },
-  "8477499": {
-   "id": 8477499,
-   "name": "Rasmus Ristolainen",
-   "team": "PHI",
-   "positions": "D",
-   "owner": "fa",
-   "goalie": false,
-   "season": {
-    "gp": 24,
-    "pts": 91.8,
-    "proj": 89.4,
-    "pts_projected": 91.8,
-    "stats": {
-     "Goals": [
-      3.0,
-      1.6
-     ],
-     "Assists": [
-      4.0,
-      5.1
-     ],
-     "PP points": [
-      0.0,
-      0.3
-     ],
-     "SH points": [
-      0.0,
-      0.4
-     ],
-     "GWG": [
-      0.0,
-      0.3
-     ],
-     "Shots": [
-      34.0,
-      30.7
-     ],
-     "Hits": [
-      37.0,
-      38.2
-     ],
-     "Blocks": [
-      31.0,
-      33.4
-     ],
-     "Faceoff wins": [
-      0.0,
-      0.0
-     ],
-     "+/-": [
-      6.0,
-      1.0
-     ],
-     "PIM": [
-      6.0,
-      7.2
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-27",
-      "opp": "CHI",
-      "pts": 4.3,
-      "proj": 3.8
-     },
-     {
-      "date": "2026-12-21",
-      "opp": "CBJ",
-      "pts": 3.9,
-      "proj": 3.8
-     },
-     {
-      "date": "2026-12-20",
-      "opp": "BOS",
-      "pts": 4.7,
-      "proj": 3.7
-     },
-     {
-      "date": "2026-12-18",
-      "opp": "DET",
-      "pts": 3.2,
-      "proj": 3.7
-     },
-     {
-      "date": "2026-12-16",
-      "opp": "NYR",
-      "pts": 3.6,
-      "proj": 3.7
-     },
-     {
-      "date": "2026-12-14",
-      "opp": "FLA",
-      "pts": 2.6,
-      "proj": 3.7
-     },
-     {
-      "date": "2026-12-11",
-      "opp": "CGY",
-      "pts": 1.6,
-      "proj": 3.8
-     },
-     {
-      "date": "2026-12-08",
-      "opp": "WPG",
-      "pts": 3.3,
-      "proj": 3.8
-     },
-     {
-      "date": "2026-12-05",
-      "opp": "MIN",
-      "pts": 6.0,
-      "proj": 3.7
-     },
-     {
-      "date": "2026-12-03",
-      "opp": "NYI",
-      "pts": 1.3,
-      "proj": 3.7
-     }
-    ]
-   },
-   "per_game": {
-    "Goals": 0.289,
-    "Assists": 0.586,
-    "PP, SH, GWG": 0.051,
-    "Shots": 0.704,
-    "Hits": 0.965,
-    "Blocks": 1.099,
-    "Faceoffs": 0.0,
-    "+/- and PIM": 0.14
-   },
-   "xfp": 3.834,
-   "stats": {
-    "Goals": 0.072,
-    "Assists": 0.213,
-    "PP points": 0.011,
-    "SH points": 0.016,
-    "GWG": 0.011,
-    "Shots": 1.409,
-    "Hits": 1.609,
-    "Blocks": 1.374,
-    "Faceoff wins": 0.0,
-    "+/-": 0.09,
-    "PIM": 0.316
-   },
-   "toi": 19.78,
-   "pp_toi": 0.12,
-   "pp_share": {
-    "season": 0.023,
-    "recent": 0.102,
-    "recent_games": 5,
-    "trend": 1
-   },
-   "gp": 24,
-   "play": 0.97,
-   "note": "",
-   "durability": 0.851,
-   "kept": 1.0,
-   "replacement": 4.366
-  },
   "8476878": {
    "id": 8476878,
    "name": "Zemgus Girgensons",
@@ -17243,138 +17083,138 @@
   {
    "date": "2026-12-28",
    "id": 8486067,
-   "name": "Gavin McKenna",
-   "team": "TOR",
-   "positions": "LW/RW",
    "kinds": [
     "promoted"
    ],
-   "why": "DFO moved up to the second line, and it has held for 2 days.",
-   "verdict": "-7 win-pts against the 7.1 an add costs: not yet worth one.",
-   "value": -0.0746,
+   "name": "Gavin McKenna",
+   "positions": "LW/RW",
    "price": 0.0706,
-   "sent": false
+   "sent": false,
+   "team": "TOR",
+   "value": -0.0746,
+   "verdict": "-7 win-pts against the 7.1 an add costs: not yet worth one.",
+   "why": "DFO moved up to the second line, and it has held for 2 days."
   },
   {
    "date": "2026-12-28",
    "id": 8477499,
-   "name": "Rasmus Ristolainen",
-   "team": "PHI",
-   "positions": "D",
    "kinds": [
     "promoted"
    ],
-   "why": "DFO moved up to the top D pair, and it has held for 37 days.",
-   "verdict": "-1 win-pts against the 7.1 an add costs: not yet worth one.",
-   "value": -0.0066,
+   "name": "Rasmus Ristolainen",
+   "positions": "D",
    "price": 0.0706,
-   "sent": false
+   "sent": false,
+   "team": "PHI",
+   "value": -0.0066,
+   "verdict": "-1 win-pts against the 7.1 an add costs: not yet worth one.",
+   "why": "DFO moved up to the top D pair, and it has held for 37 days."
   },
   {
    "date": "2026-12-28",
    "id": 8477429,
-   "name": "Andrew Copp",
-   "team": "DET",
-   "positions": "C/LW",
    "kinds": [
     "promoted"
    ],
-   "why": "DFO moved up to the second line, and it has held for 16 days.",
-   "verdict": "-2 win-pts against the 7.1 an add costs: not yet worth one.",
-   "value": -0.0158,
+   "name": "Andrew Copp",
+   "positions": "C/LW",
    "price": 0.0706,
-   "sent": false
+   "sent": false,
+   "team": "DET",
+   "value": -0.0158,
+   "verdict": "-2 win-pts against the 7.1 an add costs: not yet worth one.",
+   "why": "DFO moved up to the second line, and it has held for 16 days."
   },
   {
    "date": "2026-12-28",
    "id": 8481568,
-   "name": "Alex Vlasic",
-   "team": "CHI",
-   "positions": "D",
    "kinds": [
     "promoted"
    ],
-   "why": "DFO moved up to the top D pair, and it has held for 25 days.",
-   "verdict": "-5 win-pts against the 7.1 an add costs: not yet worth one.",
-   "value": -0.0469,
+   "name": "Alex Vlasic",
+   "positions": "D",
    "price": 0.0706,
-   "sent": false
+   "sent": false,
+   "team": "CHI",
+   "value": -0.0469,
+   "verdict": "-5 win-pts against the 7.1 an add costs: not yet worth one.",
+   "why": "DFO moved up to the top D pair, and it has held for 25 days."
   },
   {
    "date": "2026-12-28",
    "id": 8485395,
-   "name": "James Hagens",
-   "team": "BOS",
-   "positions": "C",
    "kinds": [
     "promoted"
    ],
-   "why": "DFO moved up to the second line, and it has held for 10 days.",
-   "verdict": "-12 win-pts against the 7.1 an add costs: not yet worth one.",
-   "value": -0.1157,
+   "name": "James Hagens",
+   "positions": "C",
    "price": 0.0706,
-   "sent": false
+   "sent": false,
+   "team": "BOS",
+   "value": -0.1157,
+   "verdict": "-12 win-pts against the 7.1 an add costs: not yet worth one.",
+   "why": "DFO moved up to the second line, and it has held for 10 days."
   },
   {
    "date": "2026-12-28",
    "id": 8482178,
-   "name": "Ian Moore",
-   "team": "ANA",
-   "positions": "D",
    "kinds": [
     "promoted"
    ],
-   "why": "DFO moved up to the top D pair, and it has held for 31 days.",
-   "verdict": "-3 win-pts against the 7.1 an add costs: not yet worth one.",
-   "value": -0.0309,
+   "name": "Ian Moore",
+   "positions": "D",
    "price": 0.0706,
-   "sent": false
+   "sent": false,
+   "team": "ANA",
+   "value": -0.0309,
+   "verdict": "-3 win-pts against the 7.1 an add costs: not yet worth one.",
+   "why": "DFO moved up to the top D pair, and it has held for 31 days."
   },
   {
    "date": "2026-12-28",
    "id": 8480840,
-   "name": "Oskar Bäck",
-   "team": "DAL",
-   "positions": "C/LW",
    "kinds": [
     "ice time"
    ],
-   "why": "Ice time 13:50 a game in his last 3, up from 10:50. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week.",
-   "verdict": "-9 win-pts against the 7.1 an add costs: not yet worth one.",
-   "value": -0.0865,
+   "name": "Oskar Bäck",
+   "positions": "C/LW",
    "price": 0.0706,
-   "sent": true
+   "sent": true,
+   "team": "DAL",
+   "value": -0.0865,
+   "verdict": "-9 win-pts against the 7.1 an add costs: not yet worth one.",
+   "why": "Ice time 13:50 a game in his last 3, up from 10:50. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
   },
   {
    "date": "2026-12-28",
    "id": 8479351,
-   "name": "Sam Steel",
-   "team": "DAL",
-   "positions": "C/LW",
    "kinds": [
     "ice time"
    ],
-   "why": "Ice time 18:24 a game in his last 3, up from 15:00. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week.",
-   "verdict": "-6 win-pts against the 7.1 an add costs: not yet worth one.",
-   "value": -0.0636,
+   "name": "Sam Steel",
+   "positions": "C/LW",
    "price": 0.0706,
-   "sent": true
+   "sent": true,
+   "team": "DAL",
+   "value": -0.0636,
+   "verdict": "-6 win-pts against the 7.1 an add costs: not yet worth one.",
+   "why": "Ice time 18:24 a game in his last 3, up from 15:00. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
   },
   {
    "date": "2026-12-28",
    "id": 8484938,
-   "name": "Arttu Hyry",
-   "team": "DAL",
-   "positions": "RW",
    "kinds": [
     "promoted",
     "ice time"
    ],
-   "why": "DFO moved up to the first line, and it has held for 6 days. Ice time 19:00 a game in his last 3, up from 14:37. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week.",
-   "verdict": "+4 win-pts against the 7.1 an add costs: not yet worth one.",
-   "value": 0.0423,
+   "name": "Arttu Hyry",
+   "positions": "RW",
    "price": 0.0706,
-   "sent": true
+   "sent": true,
+   "team": "DAL",
+   "value": 0.0423,
+   "verdict": "+4 win-pts against the 7.1 an add costs: not yet worth one.",
+   "why": "DFO moved up to the first line, and it has held for 6 days. Ice time 19:00 a game in his last 3, up from 14:37. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
   },
   {
    "date": "2026-12-27",
@@ -21477,25 +21317,25 @@
     "playoff": true,
     "live": false,
     "days": 7,
-    "win": 0.5349,
+    "win": 0.5379,
     "points": [
      255.2,
-     248.6
+     248.1
     ],
     "games": [
      49,
-     48.9
+     48.6
     ],
     "goalie_starts": [
      5.3,
-     4.8
+     4.9
     ],
     "weighted": true,
-    "playing": 0.7505,
+    "playing": 0.6538,
     "opponents": [
      {
       "team": "Löllöt Höntsääjät",
-      "p": 0.1527,
+      "p": 0.1727,
       "win": 0.5176,
       "points": [
        255.2,
@@ -21507,21 +21347,8 @@
       ]
      },
      {
-      "team": "Randy",
-      "p": 0.1514,
-      "win": 0.399,
-      "points": [
-       255.2,
-       275.1
-      ],
-      "games": [
-       49,
-       50
-      ]
-     },
-     {
       "team": "Bellova",
-      "p": 0.1407,
+      "p": 0.1641,
       "win": 0.4745,
       "points": [
        255.2,
@@ -21533,12 +21360,12 @@
       ]
      },
      {
-      "team": "Lazy Lew",
-      "p": 0.1364,
-      "win": 0.5324,
+      "team": "Randy",
+      "p": 0.1621,
+      "win": 0.399,
       "points": [
        255.2,
-       249.0
+       275.1
       ],
       "games": [
        49,
@@ -21547,7 +21374,7 @@
      },
      {
       "team": "Retrot Chicken Wings",
-      "p": 0.1331,
+      "p": 0.153,
       "win": 0.6735,
       "points": [
        255.2,
@@ -21559,8 +21386,21 @@
       ]
      },
      {
+      "team": "Lazy Lew",
+      "p": 0.1043,
+      "win": 0.5324,
+      "points": [
+       255.2,
+       249.0
+      ],
+      "games": [
+       49,
+       50
+      ]
+     },
+     {
       "team": "Vantaa",
-      "p": 0.0738,
+      "p": 0.0827,
       "win": 0.6502,
       "points": [
        255.2,
@@ -21572,21 +21412,8 @@
       ]
      },
      {
-      "team": "Gwp",
-      "p": 0.0576,
-      "win": 0.4951,
-      "points": [
-       255.2,
-       256.1
-      ],
-      "games": [
-       49,
-       51
-      ]
-     },
-     {
       "team": "Viktorios",
-      "p": 0.05,
+      "p": 0.0601,
       "win": 0.6032,
       "points": [
        255.2,
@@ -21598,8 +21425,34 @@
       ]
      },
      {
+      "team": "Gwp",
+      "p": 0.0366,
+      "win": 0.4951,
+      "points": [
+       255.2,
+       256.1
+      ],
+      "games": [
+       49,
+       51
+      ]
+     },
+     {
+      "team": "Bahelin Boys",
+      "p": 0.0226,
+      "win": 0.6708,
+      "points": [
+       255.2,
+       223.1
+      ],
+      "games": [
+       49,
+       44
+      ]
+     },
+     {
       "team": "HC Bulju",
-      "p": 0.0394,
+      "p": 0.0171,
       "win": 0.4745,
       "points": [
        255.2,
@@ -21612,7 +21465,7 @@
      },
      {
       "team": "HAN-NES",
-      "p": 0.0317,
+      "p": 0.0132,
       "win": 0.5354,
       "points": [
        255.2,
@@ -21624,34 +21477,8 @@
       ]
      },
      {
-      "team": "Bahelin Boys",
-      "p": 0.0152,
-      "win": 0.6708,
-      "points": [
-       255.2,
-       223.1
-      ],
-      "games": [
-       49,
-       44
-      ]
-     },
-     {
-      "team": "Vanilla Thunder",
-      "p": 0.0092,
-      "win": 0.8459,
-      "points": [
-       255.2,
-       181.9
-      ],
-      "games": [
-       49,
-       39
-      ]
-     },
-     {
       "team": "Pastasauce",
-      "p": 0.0052,
+      "p": 0.007,
       "win": 0.7575,
       "points": [
        255.2,
@@ -21663,8 +21490,21 @@
       ]
      },
      {
+      "team": "Vanilla Thunder",
+      "p": 0.0037,
+      "win": 0.8459,
+      "points": [
+       255.2,
+       181.9
+      ],
+      "games": [
+       49,
+       39
+      ]
+     },
+     {
       "team": "Bottom three",
-      "p": 0.0036,
+      "p": 0.0008,
       "win": 0.603,
       "points": [
        255.2,
@@ -21683,25 +21523,25 @@
     "playoff": true,
     "live": false,
     "days": 7,
-    "win": 0.6185,
+    "win": 0.6149,
     "points": [
      237.1,
-     215.4
+     216.0
     ],
     "games": [
      46,
-     42.2
+     42.3
     ],
     "goalie_starts": [
      4.6,
      4.3
     ],
     "weighted": true,
-    "playing": 0.3716,
+    "playing": 0.3205,
     "opponents": [
      {
       "team": "Bellova",
-      "p": 0.1886,
+      "p": 0.1925,
       "win": 0.4894,
       "points": [
        237.1,
@@ -21714,7 +21554,7 @@
      },
      {
       "team": "Randy",
-      "p": 0.1693,
+      "p": 0.1891,
       "win": 0.5878,
       "points": [
        237.1,
@@ -21726,21 +21566,8 @@
       ]
      },
      {
-      "team": "Lazy Lew",
-      "p": 0.1249,
-      "win": 0.7338,
-      "points": [
-       237.1,
-       194.1
-      ],
-      "games": [
-       46,
-       40
-      ]
-     },
-     {
       "team": "Löllöt Höntsääjät",
-      "p": 0.1243,
+      "p": 0.131,
       "win": 0.6406,
       "points": [
        237.1,
@@ -21753,7 +21580,7 @@
      },
      {
       "team": "Retrot Chicken Wings",
-      "p": 0.1109,
+      "p": 0.1164,
       "win": 0.77,
       "points": [
        237.1,
@@ -21765,8 +21592,21 @@
       ]
      },
      {
+      "team": "Lazy Lew",
+      "p": 0.1039,
+      "win": 0.7338,
+      "points": [
+       237.1,
+       194.1
+      ],
+      "games": [
+       46,
+       40
+      ]
+     },
+     {
       "team": "Vantaa",
-      "p": 0.0767,
+      "p": 0.0917,
       "win": 0.5166,
       "points": [
        237.1,
@@ -21779,7 +21619,7 @@
      },
      {
       "team": "Gwp",
-      "p": 0.064,
+      "p": 0.0468,
       "win": 0.5801,
       "points": [
        237.1,
@@ -21792,7 +21632,7 @@
      },
      {
       "team": "Viktorios",
-      "p": 0.0444,
+      "p": 0.0449,
       "win": 0.6831,
       "points": [
        237.1,
@@ -21805,7 +21645,7 @@
      },
      {
       "team": "HC Bulju",
-      "p": 0.0417,
+      "p": 0.0259,
       "win": 0.6027,
       "points": [
        237.1,
@@ -21817,21 +21657,8 @@
       ]
      },
      {
-      "team": "HAN-NES",
-      "p": 0.0304,
-      "win": 0.7166,
-      "points": [
-       237.1,
-       197.7
-      ],
-      "games": [
-       46,
-       41
-      ]
-     },
-     {
       "team": "Bahelin Boys",
-      "p": 0.0153,
+      "p": 0.0253,
       "win": 0.6362,
       "points": [
        237.1,
@@ -21843,8 +21670,34 @@
       ]
      },
      {
+      "team": "HAN-NES",
+      "p": 0.02,
+      "win": 0.7166,
+      "points": [
+       237.1,
+       197.7
+      ],
+      "games": [
+       46,
+       41
+      ]
+     },
+     {
+      "team": "Pastasauce",
+      "p": 0.0066,
+      "win": 0.6985,
+      "points": [
+       237.1,
+       201.0
+      ],
+      "games": [
+       46,
+       38
+      ]
+     },
+     {
       "team": "Bottom three",
-      "p": 0.0048,
+      "p": 0.0031,
       "win": 0.6068,
       "points": [
        237.1,
@@ -21857,7 +21710,7 @@
      },
      {
       "team": "Vanilla Thunder",
-      "p": 0.0024,
+      "p": 0.0028,
       "win": 0.7452,
       "points": [
        237.1,
@@ -21866,19 +21719,6 @@
       "games": [
        46,
        41
-      ]
-     },
-     {
-      "team": "Pastasauce",
-      "p": 0.0022,
-      "win": 0.6985,
-      "points": [
-       237.1,
-       201.0
-      ],
-      "games": [
-       46,
-       38
       ]
      }
     ]
@@ -21889,10 +21729,10 @@
     "playoff": true,
     "live": false,
     "days": 7,
-    "win": 0.3489,
+    "win": 0.351,
     "points": [
      216.8,
-     245.1
+     244.8
     ],
     "games": [
      39,
@@ -21900,14 +21740,14 @@
     ],
     "goalie_starts": [
      4.5,
-     5.0
+     4.9
     ],
     "weighted": true,
-    "playing": 0.1805,
+    "playing": 0.1539,
     "opponents": [
      {
       "team": "Bellova",
-      "p": 0.2111,
+      "p": 0.2014,
       "win": 0.2915,
       "points": [
        216.8,
@@ -21920,7 +21760,7 @@
      },
      {
       "team": "Randy",
-      "p": 0.1884,
+      "p": 0.1819,
       "win": 0.2992,
       "points": [
        216.8,
@@ -21932,21 +21772,8 @@
       ]
      },
      {
-      "team": "Lazy Lew",
-      "p": 0.1091,
-      "win": 0.3796,
-      "points": [
-       216.8,
-       238.3
-      ],
-      "games": [
-       39,
-       47
-      ]
-     },
-     {
       "team": "Löllöt Höntsääjät",
-      "p": 0.1014,
+      "p": 0.115,
       "win": 0.2711,
       "points": [
        216.8,
@@ -21958,8 +21785,21 @@
       ]
      },
      {
+      "team": "Lazy Lew",
+      "p": 0.1105,
+      "win": 0.3796,
+      "points": [
+       216.8,
+       238.3
+      ],
+      "games": [
+       39,
+       47
+      ]
+     },
+     {
       "team": "Retrot Chicken Wings",
-      "p": 0.0853,
+      "p": 0.0962,
       "win": 0.4512,
       "points": [
        216.8,
@@ -21971,21 +21811,8 @@
       ]
      },
      {
-      "team": "Gwp",
-      "p": 0.0831,
-      "win": 0.3051,
-      "points": [
-       216.8,
-       253.1
-      ],
-      "games": [
-       39,
-       51
-      ]
-     },
-     {
       "team": "Vantaa",
-      "p": 0.0676,
+      "p": 0.0884,
       "win": 0.3086,
       "points": [
        216.8,
@@ -21997,34 +21824,21 @@
       ]
      },
      {
-      "team": "HC Bulju",
-      "p": 0.046,
-      "win": 0.5528,
+      "team": "Gwp",
+      "p": 0.0572,
+      "win": 0.3051,
       "points": [
        216.8,
-       208.0
+       253.1
       ],
       "games": [
        39,
-       40
-      ]
-     },
-     {
-      "team": "HAN-NES",
-      "p": 0.0427,
-      "win": 0.4113,
-      "points": [
-       216.8,
-       232.3
-      ],
-      "games": [
-       39,
-       49
+       51
       ]
      },
      {
       "team": "Viktorios",
-      "p": 0.0316,
+      "p": 0.037,
       "win": 0.6179,
       "points": [
        216.8,
@@ -22037,7 +21851,7 @@
      },
      {
       "team": "Bahelin Boys",
-      "p": 0.0233,
+      "p": 0.0364,
       "win": 0.434,
       "points": [
        216.8,
@@ -22049,21 +21863,34 @@
       ]
      },
      {
-      "team": "Bottom three",
-      "p": 0.0066,
-      "win": 0.3904,
+      "team": "HC Bulju",
+      "p": 0.0364,
+      "win": 0.5528,
       "points": [
        216.8,
-       236.2
+       208.0
       ],
       "games": [
        39,
-       50
+       40
+      ]
+     },
+     {
+      "team": "HAN-NES",
+      "p": 0.0279,
+      "win": 0.4113,
+      "points": [
+       216.8,
+       232.3
+      ],
+      "games": [
+       39,
+       49
       ]
      },
      {
       "team": "Pastasauce",
-      "p": 0.0028,
+      "p": 0.011,
       "win": 0.5511,
       "points": [
        216.8,
@@ -22075,16 +21902,16 @@
       ]
      },
      {
-      "team": "Vanilla Thunder",
-      "p": 0.0011,
-      "win": 0.6362,
+      "team": "Bottom three",
+      "p": 0.0006,
+      "win": 0.3904,
       "points": [
        216.8,
-       193.2
+       236.2
       ],
       "games": [
        39,
-       42
+       50
       ]
      }
     ]
@@ -22474,385 +22301,386 @@
     9,
     10,
     11,
-    12
+    12,
+    13
    ],
    "table": [
     {
      "team": "Randy",
-     "wins": 102.0,
-     "games": 135,
-     "share": 0.756
+     "wins": 115.0,
+     "games": 150,
+     "share": 0.767
+    },
+    {
+     "team": "Nico's Groovy Team",
+     "wins": 101.0,
+     "games": 150,
+     "share": 0.673
     },
     {
      "team": "Lazy Lew",
      "wins": 99.0,
-     "games": 135,
-     "share": 0.733
-    },
-    {
-     "team": "Nico's Groovy Team",
-     "wins": 90.0,
-     "games": 135,
-     "share": 0.667
-    },
-    {
-     "team": "Bellova",
-     "wins": 80.0,
-     "games": 135,
-     "share": 0.593
+     "games": 150,
+     "share": 0.66
     },
     {
      "team": "Vantaa",
-     "wins": 78.0,
-     "games": 135,
-     "share": 0.578
+     "wins": 90.0,
+     "games": 150,
+     "share": 0.6
+    },
+    {
+     "team": "Bellova",
+     "wins": 89.0,
+     "games": 150,
+     "share": 0.593
     },
     {
      "team": "Pastasauce",
-     "wins": 73.0,
-     "games": 135,
-     "share": 0.541
+     "wins": 88.0,
+     "games": 150,
+     "share": 0.587
     },
     {
      "team": "Löllöt Höntsääjät",
-     "wins": 72.0,
-     "games": 135,
-     "share": 0.533
+     "wins": 76.0,
+     "games": 150,
+     "share": 0.507
     },
     {
      "team": "Bottom three",
-     "wins": 71.0,
-     "games": 135,
-     "share": 0.526
+     "wins": 73.0,
+     "games": 150,
+     "share": 0.487
     },
     {
      "team": "Retrot Chicken Wings",
-     "wins": 62.0,
-     "games": 135,
-     "share": 0.459
-    },
-    {
-     "team": "HC Bulju",
-     "wins": 58.0,
-     "games": 135,
-     "share": 0.43
-    },
-    {
-     "team": "Vanilla Thunder",
-     "wins": 58.0,
-     "games": 135,
-     "share": 0.43
-    },
-    {
-     "team": "Viktorios",
-     "wins": 58.0,
-     "games": 135,
-     "share": 0.43
+     "wins": 72.0,
+     "games": 150,
+     "share": 0.48
     },
     {
      "team": "Bahelin Boys",
-     "wins": 56.0,
-     "games": 135,
-     "share": 0.415
+     "wins": 70.0,
+     "games": 150,
+     "share": 0.467
+    },
+    {
+     "team": "HC Bulju",
+     "wins": 65.0,
+     "games": 150,
+     "share": 0.433
+    },
+    {
+     "team": "Vanilla Thunder",
+     "wins": 64.0,
+     "games": 150,
+     "share": 0.427
+    },
+    {
+     "team": "Viktorios",
+     "wins": 63.0,
+     "games": 150,
+     "share": 0.42
     },
     {
      "team": "HAN-NES",
-     "wins": 51.0,
-     "games": 135,
-     "share": 0.378
+     "wins": 52.0,
+     "games": 150,
+     "share": 0.347
     },
     {
      "team": "Gwp",
-     "wins": 40.0,
-     "games": 135,
-     "share": 0.296
+     "wins": 43.0,
+     "games": 150,
+     "share": 0.287
     },
     {
      "team": "Jättiläisentie Giants",
-     "wins": 32.0,
-     "games": 135,
-     "share": 0.237
+     "wins": 40.0,
+     "games": 150,
+     "share": 0.267
     }
    ],
-   "rank": 3,
-   "share": 0.667,
-   "expected_wins": 6.0,
-   "actual_wins": 5.0,
-   "luck": -1.0,
+   "rank": 2,
+   "share": 0.673,
+   "expected_wins": 6.73,
+   "actual_wins": null,
+   "luck": null,
    "season_wins": 6
   },
   "standings": {
-   "through": 12,
+   "through": 13,
    "week": 14,
    "rows": [
     {
      "team": "Bellova",
      "w": 8,
-     "l": 4,
+     "l": 5,
      "t": 0,
-     "pf": 2884.0,
+     "pf": 3051.8,
      "mean": 223.324,
      "wins": 14.463,
      "losses": 8.537,
      "wins_lo": 13.0,
      "wins_hi": 16.0,
-     "final_pf": 5118.326,
-     "place": 2.332,
-     "playoffs": 0.987,
-     "first": 0.46,
-     "title": 0.215
+     "final_pf": 5286.126,
+     "place": 2.921,
+     "playoffs": 0.978,
+     "first": 0.309,
+     "title": 0.216
     },
     {
      "team": "Randy",
-     "w": 7,
+     "w": 8,
      "l": 5,
      "t": 0,
-     "pf": 2897.1,
+     "pf": 3083.15,
      "mean": 221.498,
-     "wins": 13.263,
-     "losses": 9.737,
-     "wins_lo": 11.0,
-     "wins_hi": 15.0,
-     "final_pf": 5110.434,
-     "place": 3.78,
-     "playoffs": 0.942,
-     "first": 0.186,
-     "title": 0.185
+     "wins": 14.263,
+     "losses": 8.737,
+     "wins_lo": 12.0,
+     "wins_hi": 16.0,
+     "final_pf": 5296.484,
+     "place": 3.145,
+     "playoffs": 0.97,
+     "first": 0.273,
+     "title": 0.192
     },
     {
      "team": "Löllöt Höntsääjät",
-     "w": 8,
+     "w": 9,
      "l": 4,
      "t": 0,
-     "pf": 2816.3,
+     "pf": 2953.65,
      "mean": 210.42,
-     "wins": 13.309,
-     "losses": 9.691,
-     "wins_lo": 11.0,
-     "wins_hi": 15.0,
-     "final_pf": 4922.333,
-     "place": 4.245,
-     "playoffs": 0.923,
-     "first": 0.131,
-     "title": 0.09
+     "wins": 14.309,
+     "losses": 8.691,
+     "wins_lo": 12.0,
+     "wins_hi": 16.0,
+     "final_pf": 5059.683,
+     "place": 3.631,
+     "playoffs": 0.958,
+     "first": 0.196,
+     "title": 0.099
+    },
+    {
+     "team": "Retrot Chicken Wings",
+     "w": 9,
+     "l": 4,
+     "t": 0,
+     "pf": 2772.55,
+     "mean": 206.853,
+     "wins": 13.995,
+     "losses": 9.005,
+     "wins_lo": 12.0,
+     "wins_hi": 16.0,
+     "final_pf": 4841.629,
+     "place": 4.53,
+     "playoffs": 0.91,
+     "first": 0.125,
+     "title": 0.075
     },
     {
      "team": "Lazy Lew",
      "w": 7,
-     "l": 5,
+     "l": 6,
      "t": 0,
-     "pf": 2901.35,
+     "pf": 3018.95,
      "mean": 212.651,
      "wins": 12.559,
      "losses": 10.441,
      "wins_lo": 11.0,
      "wins_hi": 15.0,
-     "final_pf": 5026.568,
-     "place": 5.099,
-     "playoffs": 0.864,
-     "first": 0.081,
-     "title": 0.098
+     "final_pf": 5144.168,
+     "place": 6.078,
+     "playoffs": 0.789,
+     "first": 0.037,
+     "title": 0.096
     },
     {
-     "team": "Retrot Chicken Wings",
-     "w": 8,
-     "l": 4,
+     "team": "Vantaa",
+     "w": 7,
+     "l": 6,
      "t": 0,
-     "pf": 2600.95,
-     "mean": 206.853,
-     "wins": 12.995,
-     "losses": 10.005,
-     "wins_lo": 11.0,
-     "wins_hi": 15.0,
-     "final_pf": 4670.029,
-     "place": 5.351,
-     "playoffs": 0.839,
-     "first": 0.08,
-     "title": 0.071
+     "pf": 2839.65,
+     "mean": 212.136,
+     "wins": 12.464,
+     "losses": 10.536,
+     "wins_lo": 10.0,
+     "wins_hi": 14.0,
+     "final_pf": 4961.875,
+     "place": 6.755,
+     "playoffs": 0.716,
+     "first": 0.024,
+     "title": 0.081
     },
     {
      "team": "Nico's Groovy Team",
      "w": 6,
-     "l": 6,
+     "l": 7,
      "t": 0,
-     "pf": 2852.3,
+     "pf": 3027.25,
      "mean": 212.577,
      "wins": 11.875,
      "losses": 11.125,
      "wins_lo": 10.0,
      "wins_hi": 14.0,
-     "final_pf": 4976.395,
-     "place": 6.426,
-     "playoffs": 0.75,
-     "first": 0.026,
-     "title": 0.089
+     "final_pf": 5151.345,
+     "place": 7.287,
+     "playoffs": 0.654,
+     "first": 0.013,
+     "title": 0.076
     },
     {
-     "team": "Vantaa",
-     "w": 6,
-     "l": 6,
+     "team": "Viktorios",
+     "w": 8,
+     "l": 5,
      "t": 0,
-     "pf": 2664.65,
-     "mean": 212.136,
-     "wins": 11.464,
-     "losses": 11.536,
-     "wins_lo": 9.0,
-     "wins_hi": 13.0,
-     "final_pf": 4786.875,
-     "place": 7.746,
+     "pf": 2847.6,
+     "mean": 197.481,
+     "wins": 12.181,
+     "losses": 10.819,
+     "wins_lo": 10.0,
+     "wins_hi": 14.0,
+     "final_pf": 4823.807,
+     "place": 7.675,
      "playoffs": 0.595,
-     "first": 0.011,
-     "title": 0.067
+     "first": 0.016,
+     "title": 0.028
     },
     {
      "team": "Gwp",
      "w": 6,
-     "l": 6,
+     "l": 7,
      "t": 0,
-     "pf": 2339.75,
+     "pf": 2476.45,
      "mean": 213.978,
      "wins": 11.655,
      "losses": 11.345,
      "wins_lo": 10.0,
      "wins_hi": 14.0,
-     "final_pf": 4478.211,
-     "place": 8.207,
-     "playoffs": 0.526,
-     "first": 0.012,
-     "title": 0.065
+     "final_pf": 4614.911,
+     "place": 9.116,
+     "playoffs": 0.415,
+     "first": 0.003,
+     "title": 0.05
     },
     {
-     "team": "Viktorios",
-     "w": 7,
-     "l": 5,
+     "team": "Bahelin Boys",
+     "w": 6,
+     "l": 7,
      "t": 0,
-     "pf": 2705.4,
-     "mean": 197.481,
-     "wins": 11.181,
-     "losses": 11.819,
+     "pf": 2595.95,
+     "mean": 208.496,
+     "wins": 11.112,
+     "losses": 11.888,
      "wins_lo": 9.0,
      "wins_hi": 13.0,
-     "final_pf": 4681.607,
-     "place": 8.631,
-     "playoffs": 0.469,
-     "first": 0.009,
-     "title": 0.022
+     "final_pf": 4680.358,
+     "place": 9.946,
+     "playoffs": 0.315,
+     "first": 0.001,
+     "title": 0.03
     },
     {
      "team": "HC Bulju",
      "w": 5,
-     "l": 7,
+     "l": 8,
      "t": 0,
-     "pf": 2665.1,
+     "pf": 2817.0,
      "mean": 212.609,
      "wins": 10.499,
      "losses": 12.501,
      "wins_lo": 8.0,
      "wins_hi": 12.0,
-     "final_pf": 4791.971,
-     "place": 9.458,
-     "playoffs": 0.376,
-     "first": 0.002,
-     "title": 0.044
+     "final_pf": 4943.871,
+     "place": 10.259,
+     "playoffs": 0.279,
+     "first": 0.001,
+     "title": 0.031
     },
     {
      "team": "HAN-NES",
      "w": 5,
-     "l": 7,
+     "l": 8,
      "t": 0,
-     "pf": 2525.55,
+     "pf": 2651.5,
      "mean": 212.07,
      "wins": 10.465,
      "losses": 12.535,
      "wins_lo": 8.0,
      "wins_hi": 12.0,
-     "final_pf": 4644.831,
-     "place": 9.985,
-     "playoffs": 0.308,
-     "first": 0.002,
-     "title": 0.033
+     "final_pf": 4770.781,
+     "place": 10.806,
+     "playoffs": 0.217,
+     "first": 0.0,
+     "title": 0.02
     },
     {
-     "team": "Bahelin Boys",
-     "w": 5,
+     "team": "Pastasauce",
+     "w": 6,
      "l": 7,
      "t": 0,
-     "pf": 2402.35,
-     "mean": 208.496,
-     "wins": 10.112,
-     "losses": 12.888,
+     "pf": 2957.1,
+     "mean": 189.591,
+     "wins": 9.561,
+     "losses": 13.439,
      "wins_lo": 8.0,
      "wins_hi": 12.0,
-     "final_pf": 4486.758,
-     "place": 11.032,
-     "playoffs": 0.202,
+     "final_pf": 4854.025,
+     "place": 12.066,
+     "playoffs": 0.113,
      "first": 0.0,
-     "title": 0.017
+     "title": 0.004
     },
     {
      "team": "Vanilla Thunder",
      "w": 8,
-     "l": 4,
+     "l": 5,
      "t": 0,
-     "pf": 2705.15,
+     "pf": 2848.9,
      "mean": 170.443,
      "wins": 9.966,
      "losses": 13.034,
      "wins_lo": 8.0,
      "wins_hi": 12.0,
-     "final_pf": 4408.382,
-     "place": 11.667,
-     "playoffs": 0.118,
-     "first": 0.0,
-     "title": 0.001
-    },
-    {
-     "team": "Pastasauce",
-     "w": 5,
-     "l": 7,
-     "t": 0,
-     "pf": 2754.0,
-     "mean": 189.591,
-     "wins": 8.561,
-     "losses": 14.439,
-     "wins_lo": 7.0,
-     "wins_hi": 11.0,
-     "final_pf": 4650.925,
-     "place": 12.985,
-     "playoffs": 0.057,
+     "final_pf": 4552.132,
+     "place": 12.325,
+     "playoffs": 0.07,
      "first": 0.0,
      "title": 0.001
     },
     {
      "team": "Bottom three",
      "w": 3,
-     "l": 9,
+     "l": 10,
      "t": 0,
-     "pf": 2681.1,
+     "pf": 2812.65,
      "mean": 208.66,
      "wins": 8.147,
      "losses": 14.853,
      "wins_lo": 6.0,
      "wins_hi": 10.0,
-     "final_pf": 4767.239,
-     "place": 13.231,
-     "playoffs": 0.044,
+     "final_pf": 4898.789,
+     "place": 13.788,
+     "playoffs": 0.024,
      "first": 0.0,
-     "title": 0.004
+     "title": 0.003
     },
     {
      "team": "Jättiläisentie Giants",
-     "w": 2,
+     "w": 3,
      "l": 10,
      "t": 0,
-     "pf": 2202.5,
+     "pf": 2365.1,
      "mean": 189.362,
-     "wins": 5.486,
-     "losses": 17.514,
-     "wins_lo": 4.0,
-     "wins_hi": 7.0,
-     "final_pf": 4095.985,
-     "place": 15.825,
+     "wins": 6.486,
+     "losses": 16.514,
+     "wins_lo": 5.0,
+     "wins_hi": 8.0,
+     "final_pf": 4258.585,
+     "place": 15.674,
      "playoffs": 0.0,
      "first": 0.0,
      "title": 0.0
