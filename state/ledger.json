@@ -12100,37 +12100,57 @@
   },
   "trade_market": {
     "latest": {
-      "at": "2026-12-21T09:42+00:00",
+      "at": "2026-12-28T09:53+00:00",
       "buy_low": [
         {
-          "games": 36,
+          "games": 16,
+          "id": 8477493,
+          "name": "Aleksander Barkov",
+          "owner": "Gwp",
+          "pace": 5.53,
+          "playoff_games": 11,
+          "proj": 6.45,
+          "team": "FLA"
+        },
+        {
+          "games": 38,
           "id": 8471675,
           "name": "Sidney Crosby",
           "owner": "Bellova",
-          "pace": 5.34,
+          "pace": 5.08,
           "playoff_games": 10,
-          "proj": 6.08,
+          "proj": 5.94,
           "team": "PIT"
         },
         {
-          "games": 33,
+          "games": 35,
           "id": 8476880,
           "name": "Tom Wilson",
           "owner": "Randy",
-          "pace": 4.78,
+          "pace": 4.62,
           "playoff_games": 12,
-          "proj": 5.48,
+          "proj": 5.44,
           "team": "WSH"
         },
         {
-          "games": 29,
+          "games": 31,
           "id": 8476453,
           "name": "Nikita Kucherov",
           "owner": "HAN-NES",
-          "pace": 6.68,
+          "pace": 6.55,
           "playoff_games": 10,
-          "proj": 7.28,
+          "proj": 7.29,
           "team": "TBL"
+        },
+        {
+          "games": 34,
+          "id": 8482699,
+          "name": "Dylan Guenther",
+          "owner": "Vantaa",
+          "pace": 4.75,
+          "playoff_games": 9,
+          "proj": 5.35,
+          "team": "UTA"
         }
       ],
       "deadline": "2027-03-03",
@@ -12141,93 +12161,72 @@
           "get": "Sam Reinhart",
           "get_games": 11,
           "get_team": "FLA",
-          "get_value": 6.42,
+          "get_value": 6.6,
           "give": "Mark Scheifele",
           "give_games": 9,
           "give_team": "WPG",
-          "give_value": 6.59,
-          "me": 0.6,
-          "me_playoffs": 3.7,
+          "give_value": 6.52,
+          "me": 1.3,
+          "me_playoffs": 4.5,
           "partner": "Gwp",
-          "playoffs": 0.0072,
-          "pool": 0.0151,
-          "them": -1.9,
-          "them_playoffs": -10.6,
-          "title": 0.0273
+          "playoffs": 0.0256,
+          "pool": 0.0114,
+          "them": -2.5,
+          "them_playoffs": -11.3,
+          "title": 0.0185
+        },
+        {
+          "get": "Martin Necas",
+          "get_games": 11,
+          "get_team": "COL",
+          "get_value": 6.07,
+          "give": "Steven Stamkos",
+          "give_games": 9,
+          "give_team": "NSH",
+          "give_value": 5.75,
+          "me": -0.9,
+          "me_playoffs": 6.5,
+          "partner": "HAN-NES",
+          "playoffs": -0.018,
+          "pool": 0.0109,
+          "them": -0.6,
+          "them_playoffs": -3.4,
+          "title": 0.022
         },
         {
           "get": "Brock Nelson",
           "get_games": 11,
           "get_team": "COL",
-          "get_value": 6.24,
+          "get_value": 6.27,
           "give": "Mark Scheifele",
           "give_games": 9,
           "give_team": "WPG",
-          "give_value": 6.59,
-          "me": -0.7,
-          "me_playoffs": 4.6,
+          "give_value": 6.52,
+          "me": -0.4,
+          "me_playoffs": 5.0,
           "partner": "Randy",
-          "playoffs": -0.009,
-          "pool": 0.0148,
-          "them": -0.1,
-          "them_playoffs": -3.0,
-          "title": 0.0323
-        },
-        {
-          "get": "Pierre-Luc Dubois",
-          "get_games": 12,
-          "get_team": "WSH",
-          "get_value": 4.72,
-          "give": "Matthew Knies",
-          "give_games": 9,
-          "give_team": "CBJ",
-          "give_value": 4.9,
-          "me": -1.2,
-          "me_playoffs": 2.6,
-          "partner": "Bottom three",
-          "playoffs": -0.0168,
-          "pool": 0.006,
-          "them": -1.3,
-          "them_playoffs": -6.9,
-          "title": 0.0149
+          "playoffs": -0.0083,
+          "pool": 0.0087,
+          "them": -0.4,
+          "them_playoffs": -2.0,
+          "title": 0.0163
         }
       ],
-      "rosters_through": "2026-12-20",
-      "sell_high": [
-        {
-          "games": 36,
-          "id": 8474564,
-          "name": "Steven Stamkos",
-          "owner": "Nico's Groovy Team",
-          "pace": 6.36,
-          "playoff_games": 9,
-          "proj": 5.56,
-          "team": "NSH"
-        },
-        {
-          "games": 37,
-          "id": 8484801,
-          "name": "Macklin Celebrini",
-          "owner": "Nico's Groovy Team",
-          "pace": 8.71,
-          "playoff_games": 11,
-          "proj": 8.17,
-          "team": "SJS"
-        }
-      ],
+      "rosters_through": "2026-12-26",
+      "sell_high": [],
       "trades": [
         {
           "balance": [
-            "7F 5D 3G (2 hurt)",
-            "7F 5D 4G (2 hurt)"
+            "8F 3D 3G (1 hurt)",
+            "8F 3D 4G (1 hurt)"
           ],
           "get": [
             {
               "id": 8478402,
               "name": "Connor McDavid",
-              "pace": 10.69,
+              "pace": 10.85,
               "playoff_games": 10,
-              "proj": 9.46,
+              "proj": 9.6,
               "team": "EDM"
             }
           ],
@@ -12238,9 +12237,9 @@
             {
               "id": 8476460,
               "name": "Mark Scheifele",
-              "pace": 6.67,
+              "pace": 6.5,
               "playoff_games": 9,
-              "proj": 6.59,
+              "proj": 6.52,
               "team": "WPG"
             },
             {
@@ -12256,26 +12255,26 @@
             3,
             4
           ],
-          "me": 12.0,
+          "me": 11.6,
           "my_adds": [
-            "Drew Commesso"
+            "Ilya Nabokov"
           ],
           "partner": "Randy",
-          "them": -8.9,
-          "win_even": 0.58
+          "them": -10.4,
+          "win_even": 0.581
         },
         {
           "balance": [
-            "9F 4D 2G (1 hurt)",
-            "9F 4D 3G (1 hurt)"
+            "9F 3D 2G",
+            "9F 3D 3G"
           ],
           "get": [
             {
               "id": 8477934,
               "name": "Leon Draisaitl",
-              "pace": 10.36,
+              "pace": 10.41,
               "playoff_games": 10,
-              "proj": 9.23,
+              "proj": 9.31,
               "team": "EDM"
             }
           ],
@@ -12286,9 +12285,9 @@
             {
               "id": 8476460,
               "name": "Mark Scheifele",
-              "pace": 6.67,
+              "pace": 6.5,
               "playoff_games": 9,
-              "proj": 6.59,
+              "proj": 6.52,
               "team": "WPG"
             },
             {
@@ -12304,74 +12303,26 @@
             3,
             4
           ],
-          "me": 10.9,
+          "me": 10.3,
           "my_adds": [
-            "Drew Commesso"
+            "Ilya Nabokov"
           ],
           "partner": "Viktorios",
-          "them": -4.2,
+          "them": -4.6,
           "win_even": 0.572
         },
         {
           "balance": [
-            "8F 4D 2G",
-            "8F 4D 3G"
-          ],
-          "get": [
-            {
-              "id": 8480839,
-              "name": "Rasmus Dahlin",
-              "pace": 6.23,
-              "playoff_games": 10,
-              "proj": 6.22,
-              "team": "BUF"
-            }
-          ],
-          "get_rounds": [
-            3
-          ],
-          "give": [
-            {
-              "id": 8480796,
-              "name": "Martin Feh\u00e9rv\u00e1ry",
-              "pace": 3.67,
-              "playoff_games": 12,
-              "proj": 4.04,
-              "team": "WSH"
-            },
-            {
-              "id": 8481519,
-              "name": "Spencer Knight",
-              "pace": null,
-              "playoff_games": 10,
-              "proj": null,
-              "team": "CHI"
-            }
-          ],
-          "give_rounds": [
-            13,
-            4
-          ],
-          "me": 7.8,
-          "my_adds": [
-            "Drew Commesso"
-          ],
-          "partner": "Pastasauce",
-          "them": -4.0,
-          "win_even": 0.552
-        },
-        {
-          "balance": [
-            "8F 4D 3G (1 hurt)",
-            "8F 4D 4G (1 hurt)"
+            "9F 4D 3G (2 hurt)",
+            "9F 4D 4G (2 hurt)"
           ],
           "get": [
             {
               "id": 8476453,
               "name": "Nikita Kucherov",
-              "pace": 6.68,
+              "pace": 6.55,
               "playoff_games": 10,
-              "proj": 7.28,
+              "proj": 7.29,
               "team": "TBL"
             }
           ],
@@ -12382,9 +12333,9 @@
             {
               "id": 8482089,
               "name": "Jake Neighbours",
-              "pace": 5.84,
+              "pace": 5.69,
               "playoff_games": 11,
-              "proj": 5.44,
+              "proj": 5.33,
               "team": "STL"
             },
             {
@@ -12400,16 +12351,64 @@
             16,
             4
           ],
-          "me": 7.6,
+          "me": 6.6,
           "my_adds": [
-            "Drew Commesso"
+            "Ilya Nabokov"
           ],
           "partner": "HAN-NES",
-          "them": -9.5,
-          "win_even": 0.551
+          "them": -5.6,
+          "win_even": 0.546
+        },
+        {
+          "balance": [
+            "6F 4D 3G",
+            "6F 4D 4G"
+          ],
+          "get": [
+            {
+              "id": 8481542,
+              "name": "Moritz Seider",
+              "pace": 5.78,
+              "playoff_games": 10,
+              "proj": 6.08,
+              "team": "DET"
+            }
+          ],
+          "get_rounds": [
+            2
+          ],
+          "give": [
+            {
+              "id": 8480865,
+              "name": "Noah Dobson",
+              "pace": 3.76,
+              "playoff_games": 10,
+              "proj": 4.3,
+              "team": "MTL"
+            },
+            {
+              "id": 8481519,
+              "name": "Spencer Knight",
+              "pace": null,
+              "playoff_games": 10,
+              "proj": null,
+              "team": "CHI"
+            }
+          ],
+          "give_rounds": [
+            6,
+            4
+          ],
+          "me": 5.5,
+          "my_adds": [
+            "Ilya Nabokov"
+          ],
+          "partner": "Pastasauce",
+          "them": -7.4,
+          "win_even": 0.539
         }
       ],
-      "week": 13
+      "week": 14
     },
     "log": [
       {
@@ -12523,9 +12522,65 @@
         "partner": "HAN-NES",
         "them": -9.5,
         "week": 13
+      },
+      {
+        "date": "2026-12-28",
+        "get": [
+          "Connor McDavid"
+        ],
+        "give": [
+          "Mark Scheifele",
+          "Spencer Knight"
+        ],
+        "me": 11.6,
+        "partner": "Randy",
+        "them": -10.4,
+        "week": 14
+      },
+      {
+        "date": "2026-12-28",
+        "get": [
+          "Leon Draisaitl"
+        ],
+        "give": [
+          "Mark Scheifele",
+          "Spencer Knight"
+        ],
+        "me": 10.3,
+        "partner": "Viktorios",
+        "them": -4.6,
+        "week": 14
+      },
+      {
+        "date": "2026-12-28",
+        "get": [
+          "Nikita Kucherov"
+        ],
+        "give": [
+          "Jake Neighbours",
+          "Spencer Knight"
+        ],
+        "me": 6.6,
+        "partner": "HAN-NES",
+        "them": -5.6,
+        "week": 14
+      },
+      {
+        "date": "2026-12-28",
+        "get": [
+          "Moritz Seider"
+        ],
+        "give": [
+          "Noah Dobson",
+          "Spencer Knight"
+        ],
+        "me": 5.5,
+        "partner": "Pastasauce",
+        "them": -7.4,
+        "week": 14
       }
     ],
-    "sent_week": 13
+    "sent_week": 14
   },
   "transactions_seen": {
     "2026-09-30T10:49|add|viktorios|ecowan": "2026-09-30T10:49",
