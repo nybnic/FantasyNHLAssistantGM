@@ -244,6 +244,10 @@
         "confirmed": true,
         "goalie_name": "Filip Gustavsson"
       },
+      "SJS": {
+        "confirmed": true,
+        "goalie_name": "Alex Nedeljkovic"
+      },
       "WPG": {
         "confirmed": true,
         "goalie_name": "Stuart Skinner"
@@ -750,7 +754,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-28T17:01+00:00",
+    "at": "2026-12-28T17:15+00:00",
     "moves": [
       {
         "add": {
@@ -768,7 +772,7 @@
         "key": "8480873:8483506",
         "message_id": 1905,
         "rec_id": "add-2026-12-28-0422-8480873",
-        "value": 0.1316,
+        "value": 0.1319,
         "when": "2026-12-28",
         "why": "now"
       },
@@ -988,7 +992,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785231,
+  "telegram_offset": 929785232,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -1038,7 +1042,7 @@
       "8475791:promoted": "2026-12-20",
       "8475794:promoted": "2026-11-15",
       "8475799:promoted": "2026-11-16",
-      "8475809:goalie": "2026-12-06",
+      "8475809:goalie": "2026-12-28",
       "8475831:no1": "2026-10-13",
       "8475848:promoted": "2026-10-24",
       "8476292:promoted": "2026-12-21",
@@ -3529,14 +3533,6 @@
       "8482111": {
         "groups": [
           "d2",
-          "pp2"
-        ],
-        "since": {}
-      },
-      "8482113": {
-        "groups": [
-          "f3",
-          "pk2",
           "pp2"
         ],
         "since": {}
@@ -6849,6 +6845,21 @@
         "value": -0.0746,
         "verdict": "-7 win-pts against the 7.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line, and it has held for 2 days."
+      },
+      {
+        "date": "2026-12-28",
+        "id": 8475809,
+        "kinds": [
+          "goalie"
+        ],
+        "name": "Scott Wedgewood",
+        "positions": "G",
+        "price": 0.0706,
+        "sent": true,
+        "team": "COL",
+        "value": 0.0455,
+        "verdict": "+5 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "His starter Mackenzie Blackwood out (out). Expected to start 52% of the games ahead, against 51% projected before the season."
       }
     ]
   },
