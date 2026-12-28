@@ -627,7 +627,7 @@ def _nabokov_to_vanilla_thunder(state: dict, players: list[RosterPlayer], league
 def _nabokov_to_bellova(state: dict, players: list[RosterPlayer], league: dict) -> None:
     # 2026-12-20 (Nico: "Bot couldn't place ilya nabokov"): Transactions read Bellova's 11:15
     # add/drop as "l.Nabokov" (no space after the dot) for Mike Matheson. The drop was applied,
-    # the add was no player by that name (league/parse.INITIAL_RUN_ON now splits it), so
+    # the add was no player by that name (clients/names._DOT_RUN_ON now splits it), so
     # Nabokov stayed a free agent the plan could suggest.
     misread = "2026-12-20T11:15|add/drop|bellova|lnabokov,mmatheson" in state.get("transactions_seen", {})
     if misread and NABOKOV not in teams.rostered_ids(league) | {p.id for p in players}:

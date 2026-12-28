@@ -147,11 +147,6 @@ CUT_NAME_SHOWN = 4
 # read names no one.
 OCR_INITIALS = {"l": "i", "i": "l"}
 
-# OCR can drop the space after the initial's dot: "l.Nabokov" for Ilya Nabokov
-# (Transactions, 2026-12-20), which then read as one word and named no one.
-INITIAL_RUN_ON = re.compile(r"^(\s*[^\W\d_])\.(?=[^\W\d_])")
-
-
 # OCR can drop, add or misread a letter of a full first name: "Danil Tarasov" for Daniil
 # (the league chat, 2026-11-05 and 2026-12-22), whose drop was left out. A first name
 # this long, one letter off, matches when the last name and position agree and only he fits.
@@ -188,8 +183,6 @@ def match_shown_names(rows: list[dict], players: list[dict], prefer: set[int] = 
     found = Found()
     for row in rows:
         shown = normalize_name(row["name"]).split()
-        if len(shown) == 1 and INITIAL_RUN_ON.match(row["name"]):  # not "J.T. Miller"
-            shown = normalize_name(INITIAL_RUN_ON.sub(r"\1. ", row["name"])).split()
         if not shown:
             continue
         initial = shown[0] if len(shown) > 1 and len(shown[0]) == 1 else None

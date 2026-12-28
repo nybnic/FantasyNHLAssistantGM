@@ -16,8 +16,15 @@ NAME_ALIASES = {
 _ALIAS_IN_TEXT = re.compile(r"(?<![a-z])(" + "|".join(map(re.escape, NAME_ALIASES)) + r")(?![a-z])")
 
 
+# OCR can drop the space after an initial's dot: "l.Nabokov" (Transactions, 2026-12-20),
+# "T.J.Hughes" (the league chat, 2026-12-28), which then read as one word and named no
+# one. A dot running into a word gets its space back; "T.J." itself stays together.
+_DOT_RUN_ON = re.compile(r"\.(?=[A-Za-z]{2})")
+
+
 def _ascii_lower(text: str) -> str:
     ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    ascii_text = _DOT_RUN_ON.sub(". ", ascii_text)
     return re.sub(r"[^a-z ]", "", ascii_text.lower().replace("-", " "))
 
 

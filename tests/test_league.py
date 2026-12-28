@@ -2,6 +2,7 @@ import datetime as dt
 
 import pytest
 
+from bot import ingest
 from league import parse, roster, teams, weeks
 from league.roster import RosterPlayer
 from scripts.seed_league import sections
@@ -262,6 +263,18 @@ def test_an_initial_without_a_space_after_its_dot_still_matches():
     found = parse.match_shown_names([_row("l.Nabokov"), _row("I.NABOKOV"), _row("M.Matheson"),
                                      _row("J.T. Miller")], registry)
     assert [p.id for p in found.players] == [1, 2, 3] and not found.problems
+
+
+def test_two_initials_without_a_space_after_them_still_match():
+    # 2026-12-28: the league chat read "T.J.Hughes", so Viktorios' drop couldn't be placed, and
+    # the move, already seen as "T.J. Hughes", counted as a new one.
+    registry = [{"id": 1, "name": "T.J. Hughes", "team": "COL", "position": "R"},
+                {"id": 2, "name": "Jack Hughes", "team": "NJD", "position": "C"},
+                {"id": 3, "name": "J.T. Miller", "team": "NYR", "position": "C"}]
+    for shown in ("T.J.Hughes", "T.J. Hughes", "T.J.HUGHES", "TJ Hughes", "T.Hughes"):
+        found = parse.match_shown_names([_row(shown), _row("J.T.Miller")], registry)
+        assert [p.id for p in found.players] == [1, 3] and not found.problems, shown
+    assert ingest._tx_name("T.J.Hughes") == ingest._tx_name("T.J. Hughes") == ingest._tx_name("T. Hughes")
 
 
 def test_a_shown_injury_tag_goes_with_the_player_matched():
