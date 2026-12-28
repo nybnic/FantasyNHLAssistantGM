@@ -221,6 +221,26 @@
       },
       "sent": true,
       "updates": 0
+    },
+    "2026-12-28": {
+      "recommended": {
+        "8474564": "LW",
+        "8476460": "C",
+        "8476887": "LW",
+        "8477949": "RW",
+        "8478872": "G",
+        "8478911": "D",
+        "8479361": "BN",
+        "8480145": "D",
+        "8480865": "D",
+        "8481519": "G",
+        "8482089": "RW",
+        "8482720": "BN",
+        "8483506": "D",
+        "8484801": "C"
+      },
+      "sent": true,
+      "updates": 0
     }
   },
   "daily_plan": "2026-12-17",
@@ -247,6 +267,10 @@
       "SJS": {
         "confirmed": true,
         "goalie_name": "Alex Nedeljkovic"
+      },
+      "VAN": {
+        "confirmed": false,
+        "goalie_name": "Kevin Lankinen"
       },
       "WPG": {
         "confirmed": true,
@@ -313,7 +337,7 @@
   "last_error": "2026-12-20",
   "market_request": false,
   "matchup_shots": null,
-  "news_checked": "2026-12-27",
+  "news_checked": "2026-12-28",
   "pending": {
     "add-2026-12-18-0756-8482720": {
       "add": {
@@ -750,11 +774,32 @@
       "date": "2026-12-27",
       "message_id": 1896,
       "type": "lineup"
+    },
+    "lineup-2026-12-28-1731": {
+      "assignment": {
+        "8474564": "LW",
+        "8476460": "C",
+        "8476887": "LW",
+        "8477949": "RW",
+        "8478872": "G",
+        "8478911": "D",
+        "8479361": "BN",
+        "8480145": "D",
+        "8480865": "D",
+        "8481519": "G",
+        "8482089": "RW",
+        "8482720": "BN",
+        "8483506": "D",
+        "8484801": "C"
+      },
+      "date": "2026-12-28",
+      "message_id": 1941,
+      "type": "lineup"
     }
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-28T17:15+00:00",
+    "at": "2026-12-28T17:31+00:00",
     "moves": [
       {
         "add": {
@@ -1154,7 +1199,7 @@
       "8478413:promoted": "2026-10-24",
       "8478416:promoted": "2026-11-08",
       "8478438:ice time": "2026-11-02",
-      "8478438:promoted": "2026-12-14",
+      "8478438:promoted": "2026-12-28",
       "8478443:promoted": "2026-10-27",
       "8478444:promoted": "2026-11-01",
       "8478454:ice time": "2026-11-20",
@@ -2320,7 +2365,7 @@
       },
       "8477845": {
         "groups": [
-          "d2",
+          "d3",
           "ir"
         ],
         "since": {}
@@ -2449,12 +2494,6 @@
           "d1": null
         }
       },
-      "8478147": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
-      },
       "8478396": {
         "groups": [
           "d2",
@@ -2501,10 +2540,13 @@
       },
       "8478438": {
         "groups": [
-          "f4",
-          "pp2"
+          "f2",
+          "pp1"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-28",
+          "pp1": "2026-12-28"
+        }
       },
       "8478443": {
         "groups": [
@@ -3099,7 +3141,9 @@
       },
       "8480980": {
         "groups": [
-          "ir"
+          "f4",
+          "ir",
+          "pk1"
         ],
         "since": {}
       },
@@ -3408,7 +3452,8 @@
       },
       "8481725": {
         "groups": [
-          "f3"
+          "f4",
+          "pp2"
         ],
         "since": {}
       },
@@ -3562,14 +3607,6 @@
       "8482145": {
         "groups": [
           "ir"
-        ],
-        "since": {}
-      },
-      "8482148": {
-        "groups": [
-          "f3",
-          "pk1",
-          "pp2"
         ],
         "since": {}
       },
@@ -3778,12 +3815,10 @@
       },
       "8482758": {
         "groups": [
-          "f2",
+          "f3",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-18"
-        }
+        "since": {}
       },
       "8482765": {
         "groups": [
@@ -3881,7 +3916,7 @@
       },
       "8483398": {
         "groups": [
-          "d3",
+          "d2",
           "pk2"
         ],
         "since": {}
@@ -3978,13 +4013,11 @@
       },
       "8483487": {
         "groups": [
-          "f2",
+          "f3",
           "pk2",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-22"
-        }
+        "since": {}
       },
       "8483490": {
         "groups": [
@@ -4126,6 +4159,12 @@
       "8483731": {
         "groups": [
           "f3"
+        ],
+        "since": {}
+      },
+      "8483771": {
+        "groups": [
+          "f4"
         ],
         "since": {}
       },
@@ -4398,7 +4437,7 @@
       },
       "8485351": {
         "groups": [
-          "f4"
+          "f3"
         ],
         "since": {}
       },
@@ -4446,11 +4485,10 @@
         "groups": [
           "f2",
           "pk1",
-          "pp1"
+          "pp2"
         ],
         "since": {
-          "f2": null,
-          "pp1": "2026-12-18"
+          "f2": null
         }
       },
       "8485469": {
@@ -6860,6 +6898,21 @@
         "value": 0.0455,
         "verdict": "+5 win-pts against the 7.1 an add costs: not yet worth one.",
         "why": "His starter Mackenzie Blackwood out (out). Expected to start 52% of the games ahead, against 51% projected before the season."
+      },
+      {
+        "date": "2026-12-28",
+        "id": 8478438,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Tommy Novak",
+        "positions": "C/LW",
+        "price": 0.0706,
+        "sent": false,
+        "team": "PIT",
+        "value": -0.0851,
+        "verdict": "-9 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line and the first power play."
       }
     ]
   },
