@@ -258,14 +258,28 @@
       "date": "2026-12-28",
       "name": "Rickard Rakell",
       "source": "yahoo",
-      "status": "ir",
+      "status": "out",
       "team": "PIT"
+    },
+    "8477946": {
+      "date": "2026-12-28",
+      "name": "Dylan Larkin",
+      "source": "yahoo",
+      "status": "ir",
+      "team": "MTL"
+    },
+    "8478911": {
+      "date": "2026-12-28",
+      "name": "Matt Roy",
+      "source": "yahoo",
+      "status": "dtd",
+      "team": "WSH"
     },
     "8480807": {
       "date": "2026-12-28",
       "name": "Mattias Samuelsson",
       "source": "yahoo",
-      "status": "ir",
+      "status": "out",
       "team": "BUF"
     },
     "8482137": {
@@ -274,6 +288,13 @@
       "source": "yahoo",
       "status": "ir",
       "team": "SJS"
+    },
+    "8483515": {
+      "date": "2026-12-28",
+      "name": "Juraj Slafkovsk\u00fd",
+      "source": "yahoo",
+      "status": "out",
+      "team": "MTL"
     }
   },
   "ir_noted": [],
@@ -467,6 +488,24 @@
       "drop_name": "Sam Rinzel",
       "ir": {},
       "message_id": 1905,
+      "type": "add"
+    },
+    "add-2026-12-28-1622-8481551": {
+      "add": {
+        "id": 8481551,
+        "name": "Colten Ellis",
+        "positions": [
+          "G"
+        ],
+        "slot": null,
+        "team": "BUF"
+      },
+      "add_slot": null,
+      "date": "2026-12-28",
+      "drop": 8481519,
+      "drop_name": "Spencer Knight",
+      "ir": {},
+      "message_id": 1937,
       "type": "add"
     },
     "lineup-2026-12-14-1730": {
@@ -703,7 +742,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-28T16:17+00:00",
+    "at": "2026-12-28T16:22+00:00",
     "moves": [
       {
         "add": {
@@ -721,7 +760,32 @@
         "key": "8480873:8483506",
         "message_id": 1905,
         "rec_id": "add-2026-12-28-0422-8480873",
-        "value": 0.127,
+        "value": 0.1316,
+        "when": "2026-12-28",
+        "why": "now"
+      },
+      {
+        "add": {
+          "id": 8481551,
+          "name": "Colten Ellis",
+          "positions": [
+            "G"
+          ],
+          "team": "BUF"
+        },
+        "drop": {
+          "id": 8481519,
+          "name": "Spencer Knight"
+        },
+        "if_starts": {
+          "goalie": "Colten Ellis",
+          "other": "Ukko-Pekka Luukkonen",
+          "team": "BUF"
+        },
+        "key": "8481551:8481519",
+        "message_id": 1937,
+        "rec_id": "add-2026-12-28-1622-8481551",
+        "value": 0.0707,
         "when": "2026-12-28",
         "why": "now"
       }
@@ -916,7 +980,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785228,
+  "telegram_offset": 929785231,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -2449,15 +2513,6 @@
           "d3"
         ],
         "since": {}
-      },
-      "8478458": {
-        "groups": [
-          "f1",
-          "pp2"
-        ],
-        "since": {
-          "f1": "2026-12-19"
-        }
       },
       "8478462": {
         "groups": [

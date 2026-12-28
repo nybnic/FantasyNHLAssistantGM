@@ -4531,7 +4531,7 @@
           "positions": [
             "C"
           ],
-          "slot": null,
+          "slot": "C",
           "team": "SJS"
         },
         {
@@ -4540,7 +4540,7 @@
           "positions": [
             "C"
           ],
-          "slot": null,
+          "slot": "C",
           "team": "WPG"
         },
         {
@@ -4550,18 +4550,17 @@
             "LW",
             "RW"
           ],
-          "slot": null,
+          "slot": "LW",
           "team": "WSH"
         },
         {
-          "id": 8482089,
-          "name": "Jake Neighbours",
+          "id": 8476887,
+          "name": "Filip Forsberg",
           "positions": [
-            "LW",
-            "RW"
+            "LW"
           ],
-          "slot": null,
-          "team": "STL"
+          "slot": "LW",
+          "team": "NSH"
         },
         {
           "id": 8482720,
@@ -4570,7 +4569,7 @@
             "LW",
             "RW"
           ],
-          "slot": null,
+          "slot": "RW",
           "team": "CBJ"
         },
         {
@@ -4578,10 +4577,9 @@
           "name": "Steven Stamkos",
           "positions": [
             "C",
-            "LW",
-            "RW"
+            "LW"
           ],
-          "slot": null,
+          "slot": "RW",
           "team": "NSH"
         },
         {
@@ -4590,7 +4588,7 @@
           "positions": [
             "D"
           ],
-          "slot": null,
+          "slot": "D",
           "team": "MTL"
         },
         {
@@ -4599,7 +4597,7 @@
           "positions": [
             "D"
           ],
-          "slot": null,
+          "slot": "D",
           "team": "WPG"
         },
         {
@@ -4608,7 +4606,7 @@
           "positions": [
             "D"
           ],
-          "slot": null,
+          "slot": "D",
           "team": "WSH"
         },
         {
@@ -4617,7 +4615,7 @@
           "positions": [
             "D"
           ],
-          "slot": null,
+          "slot": "D",
           "team": "CHI"
         },
         {
@@ -4626,7 +4624,7 @@
           "positions": [
             "G"
           ],
-          "slot": null,
+          "slot": "G",
           "team": "PHI"
         },
         {
@@ -4635,17 +4633,18 @@
           "positions": [
             "G"
           ],
-          "slot": null,
+          "slot": "G",
           "team": "CHI"
         },
         {
-          "id": 8476887,
-          "name": "Filip Forsberg",
+          "id": 8482089,
+          "name": "Jake Neighbours",
           "positions": [
-            "LW"
+            "LW",
+            "RW"
           ],
-          "slot": null,
-          "team": "NSH"
+          "slot": "BN",
+          "team": "STL"
         },
         {
           "id": 8478872,
@@ -4653,66 +4652,20 @@
           "positions": [
             "G"
           ],
-          "slot": null,
+          "slot": "BN",
           "team": "UTA"
         }
       ],
       "them": {
         "players": [
           {
-            "id": 8485366,
-            "name": "Matthew Schaefer",
-            "positions": [
-              "D"
-            ],
-            "slot": null,
-            "team": "NYI"
-          },
-          {
-            "id": 8483515,
-            "name": "Juraj Slafkovsk\u00fd",
-            "positions": [
-              "LW",
-              "RW"
-            ],
-            "slot": null,
-            "team": "MTL"
-          },
-          {
-            "id": 8474578,
-            "name": "Erik Karlsson",
-            "positions": [
-              "D"
-            ],
-            "slot": null,
-            "team": "PIT"
-          },
-          {
-            "id": 8481528,
-            "name": "Dylan Cozens",
+            "id": 8480002,
+            "name": "Nico Hischier",
             "positions": [
               "C"
             ],
             "slot": null,
-            "team": "OTT"
-          },
-          {
-            "id": 8478468,
-            "name": "Jeremy Lauzon",
-            "positions": [
-              "D"
-            ],
-            "slot": null,
-            "team": "VGK"
-          },
-          {
-            "id": 8477946,
-            "name": "Dylan Larkin",
-            "positions": [
-              "C"
-            ],
-            "slot": null,
-            "team": "MTL"
+            "team": "NJD"
           },
           {
             "id": 8479420,
@@ -4725,15 +4678,6 @@
             "team": "BUF"
           },
           {
-            "id": 8480002,
-            "name": "Nico Hischier",
-            "positions": [
-              "C"
-            ],
-            "slot": null,
-            "team": "NJD"
-          },
-          {
             "id": 8479337,
             "name": "Alex DeBrincat",
             "positions": [
@@ -4742,6 +4686,63 @@
             ],
             "slot": null,
             "team": "DET"
+          },
+          {
+            "id": 8478444,
+            "name": "Brock Boeser",
+            "positions": [
+              "LW",
+              "RW"
+            ],
+            "slot": null,
+            "team": "VAN"
+          },
+          {
+            "id": 8478458,
+            "name": "Jack Roslovic",
+            "positions": [
+              "C",
+              "RW"
+            ],
+            "slot": null,
+            "team": "TOR"
+          },
+          {
+            "id": 8481528,
+            "name": "Dylan Cozens",
+            "positions": [
+              "C",
+              "RW"
+            ],
+            "slot": null,
+            "team": "OTT"
+          },
+          {
+            "id": 8485366,
+            "name": "Matthew Schaefer",
+            "positions": [
+              "D"
+            ],
+            "slot": null,
+            "team": "NYI"
+          },
+          {
+            "id": 8474578,
+            "name": "Erik Karlsson",
+            "positions": [
+              "D"
+            ],
+            "slot": null,
+            "team": "PIT"
+          },
+          {
+            "id": 8478468,
+            "name": "Jeremy Lauzon",
+            "positions": [
+              "D"
+            ],
+            "slot": null,
+            "team": "VGK"
           },
           {
             "id": 8481581,
@@ -4753,15 +4754,6 @@
             "team": "DAL"
           },
           {
-            "id": 8479406,
-            "name": "Filip Gustavsson",
-            "positions": [
-              "G"
-            ],
-            "slot": null,
-            "team": "MIN"
-          },
-          {
             "id": 8476932,
             "name": "Anthony Stolarz",
             "positions": [
@@ -4771,13 +4763,13 @@
             "team": "TOR"
           },
           {
-            "id": 8482487,
-            "name": "Jakub Dobes",
+            "id": 8479406,
+            "name": "Filip Gustavsson",
             "positions": [
               "G"
             ],
             "slot": null,
-            "team": "MTL"
+            "team": "MIN"
           },
           {
             "id": 8474586,
@@ -4789,14 +4781,32 @@
             "team": "SEA"
           },
           {
-            "id": 8478444,
-            "name": "Brock Boeser",
+            "id": 8482487,
+            "name": "Jakub Dobes",
+            "positions": [
+              "G"
+            ],
+            "slot": null,
+            "team": "MTL"
+          },
+          {
+            "id": 8477946,
+            "name": "Dylan Larkin",
+            "positions": [
+              "C"
+            ],
+            "slot": "IR",
+            "team": "MTL"
+          },
+          {
+            "id": 8483515,
+            "name": "Juraj Slafkovsk\u00fd",
             "positions": [
               "LW",
               "RW"
             ],
-            "slot": null,
-            "team": "VAN"
+            "slot": "IR+",
+            "team": "MTL"
           }
         ],
         "team": "Vanilla Thunder"
@@ -7365,22 +7375,22 @@
     }
   },
   "live_score": {
-    "at": "2026-12-28T04:21:59+00:00",
+    "at": "2026-12-28T16:21:11+00:00",
     "goalies": [
-      18.75,
-      12.45
+      0.0,
+      0.0
     ],
-    "opponent": "Randy",
+    "opponent": "Vanilla Thunder",
     "projected": [
-      174.95,
-      186.05
+      282.96,
+      214.08
     ],
     "score": [
-      174.95,
-      186.05
+      19.2,
+      18.06
     ],
     "through": "2026-12-28",
-    "week": 13
+    "week": 14
   },
   "move_forecasts": {
     "8474596:8481519": {
@@ -7579,12 +7589,12 @@
         0.0126,
         0.0101
       ],
-      "at": "2026-12-28T16:17+00:00",
+      "at": "2026-12-28T16:22+00:00",
       "date": "2026-12-28",
-      "later_wins": 0.07,
-      "now_wins": 0.0343,
+      "later_wins": 0.0706,
+      "now_wins": 0.0383,
       "price": 0.0706,
-      "value": 0.127,
+      "value": 0.1316,
       "week_pts": 5.98
     },
     "8481028:8476457": {
@@ -7623,20 +7633,20 @@
     },
     "8481551:8481519": {
       "ahead_week_pts": [
-        4.05,
-        2.05
+        2.73,
+        0.9
       ],
       "ahead_wins": [
-        0.0179,
-        0.0143
+        0.0185,
+        0.0072
       ],
-      "at": "2026-12-22T19:31+00:00",
-      "date": "2026-12-22",
-      "later_wins": -0.0015,
-      "now_wins": 0.0545,
-      "price": 0.0762,
-      "value": 0.0852,
-      "week_pts": 10.76
+      "at": "2026-12-28T16:22+00:00",
+      "date": "2026-12-28",
+      "later_wins": 0.0019,
+      "now_wins": 0.043,
+      "price": 0.0706,
+      "value": 0.0707,
+      "week_pts": 7.32
     },
     "8482076:8481519": {
       "ahead_week_pts": [
@@ -9457,7 +9467,7 @@
       8484801,
       8476460,
       8477949,
-      8482089,
+      8476887,
       8482720,
       8474564,
       8480865,
@@ -9466,7 +9476,7 @@
       8483506,
       8479361,
       8481519,
-      8476887,
+      8482089,
       8478872
     ]
   },
@@ -9475,8 +9485,7 @@
       "name": "Steven Stamkos",
       "positions": [
         "C",
-        "LW",
-        "RW"
+        "LW"
       ],
       "team": "NSH"
     },
@@ -10589,7 +10598,36 @@
         ],
         "win": 0.7693
       },
-      "opponent": "Vanilla Thunder"
+      "live": [
+        {
+          "box": [
+            0.0,
+            0.0
+          ],
+          "through": "2026-12-28",
+          "yahoo": [
+            19.2,
+            18.06
+          ],
+          "yahoo_projected": [
+            282.96,
+            214.08
+          ]
+        }
+      ],
+      "opponent": "Vanilla Thunder",
+      "yahoo_first": {
+        "at": "2026-12-28T16:21:11+00:00",
+        "projected": [
+          282.96,
+          214.08
+        ],
+        "score": [
+          19.2,
+          18.06
+        ],
+        "through": "2026-12-28"
+      }
     },
     "2": {
       "final": {
