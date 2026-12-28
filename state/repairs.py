@@ -20,6 +20,7 @@ SHERWOOD = 8480748
 NABOKOV, DIPIETRO = 8484996, 8480022
 SAMUELSSON = 8480807
 TARASOV, MIDDLETON = 8480193, 8478136
+BOESER = 8478444
 
 
 def apply(state: dict, players: list[RosterPlayer], league: dict) -> None:
@@ -679,6 +680,19 @@ def _samuelsson_ir_tag(state: dict, players: list[RosterPlayer], league: dict) -
         state["plan_check"] = True
 
 
+def _boeser_to_vanilla_thunder(state: dict, players: list[RosterPlayer], league: dict) -> None:
+    # 2026-12-28 (Nico: "Fix that boeser is as per latest bot screenshot"): the league chat's
+    # "Vanilla Thunder added Brock Boeser" (17:57) was read right, but Bottom three's drop of him
+    # was in no screenshot, so the add was taken for a misread. He was the only move of that
+    # 18:00 screenshot not placed, so rosters are current as of it.
+    unplaced = "2026-12-28T17:57|add|vanillathunder|bboeser" in state.get("transactions_seen", {})
+    if unplaced and BOESER in {p.id for p in teams.players(league, "Bottom three")}:
+        teams.add_player(league, "Vanilla Thunder", RosterPlayer(BOESER, "Brock Boeser", "VAN", ["LW", "RW"], None))
+        state["league_adds"].setdefault("Vanilla Thunder", []).append("2026-12-28")
+        league["moves_through"] = max(league.get("moves_through") or "", "2026-12-28T18:00")
+        state["plan_check"] = True
+
+
 REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropped", _murashov_dropped),
            ("2026-10-03 league adds from the log", _league_adds_from_log),
            ("2026-10-03 week 1 board and standings", _week_1_board),
@@ -712,4 +726,5 @@ REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropp
            ("2026-12-20 nabokov to bellova", _nabokov_to_bellova),
            ("2026-12-21 nabokov off bellova", _nabokov_off_bellova),
            ("2026-12-22 tarasov off hc bulju", _tarasov_off_hc_bulju),
-           ("2026-12-22 middleton off randy", _middleton_off_randy)]
+           ("2026-12-22 middleton off randy", _middleton_off_randy),
+           ("2026-12-28 boeser to vanilla thunder", _boeser_to_vanilla_thunder)]

@@ -1082,6 +1082,20 @@ def test_tarasov_and_middleton_leave_the_teams_that_dropped_them():
     assert league["moves_through"] == "2026-12-22T06:45"
 
 
+def test_boeser_moves_to_vanilla_thunder_once():
+    boeser = {"id": repairs.BOESER, "name": "Brock Boeser", "team": "VAN", "positions": ["LW", "RW"], "slot": None}
+    state = {"transactions_seen": {"2026-12-28T17:57|add|vanillathunder|bboeser": "2026-12-28T17:57"},
+             "league_adds": {"Vanilla Thunder": ["2026-12-28"]}}  # Eberle's
+    league = {"teams": {"Bottom three": {"players": [boeser]}, "Vanilla Thunder": {"players": []}}, "taken": [],
+              "moves_through": "2026-12-28T13:20"}
+    for _ in range(2):
+        repairs._boeser_to_vanilla_thunder(state, [], league)
+    assert league["teams"]["Bottom three"]["players"] == []
+    assert league["teams"]["Vanilla Thunder"]["players"] == [boeser]
+    assert state["league_adds"]["Vanilla Thunder"] == ["2026-12-28"] * 2 and state["plan_check"]
+    assert league["moves_through"] == "2026-12-28T18:00"
+
+
 def test_last_weeks_result_goes_out_monday_noon_once(monkeypatch, tmp_path):
     settings, state, players, sent, _ = _setup(monkeypatch, tmp_path, [])
     view = {"week": 1, "opponent": "Bahelin Boys", "finished": True, "final": [170.0, 160.0],
