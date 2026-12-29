@@ -766,7 +766,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-29T07:43+00:00",
+    "at": "2026-12-29T16:36+00:00",
     "moves": [],
     "week": 14
   },
@@ -959,7 +959,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785244,
+  "telegram_offset": 929785245,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -971,6 +971,7 @@
       "8471215:ice time": "2026-11-23",
       "8473512:promoted": "2026-11-05",
       "8473533:promoted": "2026-12-06",
+      "8473575:goalie": "2026-12-29",
       "8473986:promoted": "2026-12-23",
       "8473994:promoted": "2026-12-20",
       "8474013:ice time": "2026-11-30",
@@ -1313,7 +1314,7 @@
       "8482175:promoted": "2026-11-27",
       "8482176:ice time": "2026-11-01",
       "8482176:promoted": "2026-12-01",
-      "8482177:promoted": "2026-12-15",
+      "8482177:promoted": "2026-12-29",
       "8482178:promoted": "2026-12-28",
       "8482201:promoted": "2026-12-20",
       "8482245:promoted": "2026-12-24",
@@ -1385,7 +1386,7 @@
       "8483499:promoted": "2026-12-19",
       "8483500:promoted": "2026-11-24",
       "8483505:ice time": "2026-11-30",
-      "8483505:promoted": "2026-12-14",
+      "8483505:promoted": "2026-12-29",
       "8483506:ice time": "2026-11-08",
       "8483506:promoted": "2026-12-18",
       "8483510:promoted": "2026-12-21",
@@ -2212,11 +2213,11 @@
       },
       "8477444": {
         "groups": [
-          "f1",
+          "f2",
           "pp1"
         ],
         "since": {
-          "f1": "2026-12-08",
+          "f2": "2026-12-29",
           "pp1": "2026-12-17"
         }
       },
@@ -2453,6 +2454,12 @@
         "since": {
           "d1": null
         }
+      },
+      "8478173": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
       },
       "8478396": {
         "groups": [
@@ -2703,8 +2710,7 @@
       },
       "8479378": {
         "groups": [
-          "d1",
-          "pk2"
+          "d1"
         ],
         "since": {
           "d1": null
@@ -2926,9 +2932,11 @@
       },
       "8480188": {
         "groups": [
-          "f4"
+          "f1"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-29"
+        }
       },
       "8480220": {
         "groups": [
@@ -3279,14 +3287,6 @@
           "d1": "2026-12-03"
         }
       },
-      "8481577": {
-        "groups": [
-          "f2"
-        ],
-        "since": {
-          "f2": null
-        }
-      },
       "8481580": {
         "groups": [
           "f2",
@@ -3562,10 +3562,12 @@
       },
       "8482177": {
         "groups": [
-          "f3",
+          "f2",
           "pk2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-29"
+        }
       },
       "8482178": {
         "groups": [
@@ -3627,12 +3629,6 @@
         "groups": [
           "d2",
           "pp2"
-        ],
-        "since": {}
-      },
-      "8482516": {
-        "groups": [
-          "d3"
         ],
         "since": {}
       },
@@ -3966,10 +3962,12 @@
       },
       "8483505": {
         "groups": [
-          "f3",
+          "f2",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-29"
+        }
       },
       "8483510": {
         "groups": [
@@ -4342,12 +4340,10 @@
       },
       "8485395": {
         "groups": [
-          "f2",
+          "f3",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-18"
-        }
+        "since": {}
       },
       "8485402": {
         "groups": [
@@ -6849,6 +6845,51 @@
         "value": -0.0924,
         "verdict": "-9 win-pts against the 7.1 an add costs: not yet worth one.",
         "why": "Ice time 17:31 a game in his last 3, up from 14:18. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-29",
+        "id": 8473575,
+        "kinds": [
+          "goalie"
+        ],
+        "name": "Semyon Varlamov",
+        "positions": "G",
+        "price": null,
+        "sent": true,
+        "team": "NYI",
+        "value": null,
+        "verdict": "No move with him passes the plan's checks this week (waivers, or he'd cost points now).",
+        "why": "He has started 5 of his team's last 10. Expected to start 64% of the games ahead, against 35% projected before the season."
+      },
+      {
+        "date": "2026-12-29",
+        "id": 8482177,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Marat Khusnutdinov",
+        "positions": "C/LW",
+        "price": 0.0706,
+        "sent": false,
+        "team": "BOS",
+        "value": -0.1101,
+        "verdict": "-11 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
+      },
+      {
+        "date": "2026-12-29",
+        "id": 8483505,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Matthew Poitras",
+        "positions": "C",
+        "price": 0.0706,
+        "sent": false,
+        "team": "BOS",
+        "value": -0.1315,
+        "verdict": "-13 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
       }
     ]
   },
