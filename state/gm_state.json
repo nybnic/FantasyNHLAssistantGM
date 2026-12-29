@@ -766,7 +766,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-29T06:04+00:00",
+    "at": "2026-12-29T06:09+00:00",
     "moves": [
       {
         "add": {
@@ -985,7 +985,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785240,
+  "telegram_offset": 929785242,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -1370,6 +1370,7 @@
       "8482745:promoted": "2026-12-28",
       "8482751:ice time": "2026-11-21",
       "8482758:promoted": "2026-12-19",
+      "8482765:ice time": "2026-12-29",
       "8482765:promoted": "2026-10-27",
       "8482775:promoted": "2026-12-26",
       "8482802:ice time": "2026-11-29",
@@ -6851,6 +6852,21 @@
         "value": -0.0301,
         "verdict": "-3 win-pts against the 7.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the top D pair, and it has held for 1 days."
+      },
+      {
+        "date": "2026-12-29",
+        "id": 8482765,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Isak Rosen",
+        "positions": "RW",
+        "price": 0.0706,
+        "sent": true,
+        "team": "WPG",
+        "value": -0.1477,
+        "verdict": "-15 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "Ice time 11:15 a game in his last 3, up from 8:06. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
