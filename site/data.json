@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T17:31+00:00",
+ "generated": "2026-12-29T18:01+00:00",
  "date": "2026-12-29",
  "week": 14,
  "opponent": "Vanilla Thunder",
@@ -313,6 +313,64 @@
    }
   },
   {
+   "key": "8484996:8481519",
+   "add": {
+    "id": 8484996,
+    "name": "Ilya Nabokov",
+    "team": "COL",
+    "positions": [
+     "G"
+    ]
+   },
+   "drop": {
+    "id": 8481519,
+    "name": "Spencer Knight"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 3,
+   "week_pts": 1.84,
+   "next_two_pts": 6.39,
+   "later_pts": 0.75,
+   "win": [
+    0.6524,
+    0.6673
+   ],
+   "now_wins": 0.0149,
+   "ahead_wins": [
+    0.027,
+    0.0032
+   ],
+   "ahead_pts": 4.25,
+   "ahead_week_pts": [
+    3.85,
+    0.4
+   ],
+   "held": true,
+   "keep": 0.185,
+   "bin": "goalie, the weakest of 3+",
+   "stays": [
+    0.362,
+    0.185,
+    0.111
+   ],
+   "later_wins": 0.0056,
+   "value": 0.0507,
+   "status": "fails",
+   "why": "worth 5.1 win-pts, under the 7.1 an add costs",
+   "nights": {
+    "from": "2026-12-31",
+    "cells": "5.5.5.5.5.5.b.5.5"
+   }
+  },
+  {
    "key": "8484390:8482089",
    "add": {
     "id": 8484390,
@@ -370,64 +428,6 @@
    "nights": {
     "from": "2027-01-01",
     "cells": "ss.s..s.ss.s.s.s"
-   }
-  },
-  {
-   "key": "8484996:8481519",
-   "add": {
-    "id": 8484996,
-    "name": "Ilya Nabokov",
-    "team": "COL",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8481519,
-    "name": "Spencer Knight"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 3,
-   "week_pts": 1.57,
-   "next_two_pts": 6.39,
-   "later_pts": 0.75,
-   "win": [
-    0.6524,
-    0.6649
-   ],
-   "now_wins": 0.0125,
-   "ahead_wins": [
-    0.027,
-    0.0032
-   ],
-   "ahead_pts": 4.25,
-   "ahead_week_pts": [
-    3.85,
-    0.4
-   ],
-   "held": true,
-   "keep": 0.185,
-   "bin": "goalie, the weakest of 3+",
-   "stays": [
-    0.362,
-    0.185,
-    0.111
-   ],
-   "later_wins": 0.0056,
-   "value": 0.0483,
-   "status": "fails",
-   "why": "worth 4.8 win-pts, under the 7.1 an add costs",
-   "nights": {
-    "from": "2026-12-29",
-    "cells": "7.5.5.5.5.5.5.b.5.5"
    }
   },
   {
@@ -9072,9 +9072,9 @@
     {
      "date": "2026-12-29",
      "opp": "@MTL",
-     "prob": 0.607,
+     "prob": 0.97,
      "xfp": 8.74,
-     "why": null
+     "why": "confirmed starter"
     },
     {
      "date": "2026-12-31",
@@ -9258,6 +9258,115 @@
    "kept": 1.0,
    "replacement": 4.303
   },
+  "8484996": {
+   "id": 8484996,
+   "name": "Ilya Nabokov",
+   "team": "COL",
+   "positions": "G",
+   "owner": "fa",
+   "goalie": true,
+   "season": {
+    "gp": 5,
+    "pts": 46.0,
+    "proj": 44.1,
+    "pts_projected": 46.0,
+    "stats": {
+     "Wins": [
+      3.0,
+      2.9
+     ],
+     "Saves": [
+      123.0,
+      110.6
+     ],
+     "Goals against": [
+      14.0,
+      12.8
+     ],
+     "Shutouts": [
+      0.0,
+      0.3
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-20",
+      "opp": "SEA",
+      "pts": 10.4,
+      "proj": 9.0
+     },
+     {
+      "date": "2026-12-16",
+      "opp": "NYI",
+      "pts": 12.1,
+      "proj": 8.7
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "WSH",
+      "pts": 8.8,
+      "proj": 9.0
+     },
+     {
+      "date": "2026-12-08",
+      "opp": "@STL",
+      "pts": 1.2,
+      "proj": 8.8
+     },
+     {
+      "date": "2026-12-07",
+      "opp": "@NYI",
+      "pts": 13.4,
+      "proj": 8.6
+     }
+    ],
+    "starts": 5,
+    "relief": 0
+   },
+   "per_game": {
+    "Start": 1.0,
+    "Win": 2.51,
+    "Saves": 7.51,
+    "Goals against": -2.49,
+    "Shutout": 0.32
+   },
+   "stats": {
+    "Wins": 0.63,
+    "Saves": 21.46,
+    "Goals against": 2.49,
+    "Shutouts": 0.06
+   },
+   "xfp": 8.85,
+   "share": 0.476,
+   "starts": [
+    {
+     "date": "2026-12-29",
+     "opp": "STL",
+     "prob": 0.03,
+     "xfp": 8.85,
+     "why": "Scott Wedgewood confirmed to start"
+    },
+    {
+     "date": "2026-12-31",
+     "opp": "@UTA",
+     "prob": 0.521,
+     "xfp": 8.97,
+     "why": null
+    },
+    {
+     "date": "2027-01-02",
+     "opp": "@VGK",
+     "prob": 0.521,
+     "xfp": 8.86,
+     "why": null
+    }
+   ],
+   "next": {
+    "date": "2026-12-29",
+    "opp": "STL"
+   },
+   "gp": 5
+  },
   "8484390": {
    "id": 8484390,
    "name": "Roman Kantserov",
@@ -9418,115 +9527,6 @@
    "kept": 1.0,
    "replacement": 5.675
   },
-  "8484996": {
-   "id": 8484996,
-   "name": "Ilya Nabokov",
-   "team": "COL",
-   "positions": "G",
-   "owner": "fa",
-   "goalie": true,
-   "season": {
-    "gp": 5,
-    "pts": 46.0,
-    "proj": 44.1,
-    "pts_projected": 46.0,
-    "stats": {
-     "Wins": [
-      3.0,
-      2.9
-     ],
-     "Saves": [
-      123.0,
-      110.6
-     ],
-     "Goals against": [
-      14.0,
-      12.8
-     ],
-     "Shutouts": [
-      0.0,
-      0.3
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-20",
-      "opp": "SEA",
-      "pts": 10.4,
-      "proj": 9.0
-     },
-     {
-      "date": "2026-12-16",
-      "opp": "NYI",
-      "pts": 12.1,
-      "proj": 8.7
-     },
-     {
-      "date": "2026-12-12",
-      "opp": "WSH",
-      "pts": 8.8,
-      "proj": 9.0
-     },
-     {
-      "date": "2026-12-08",
-      "opp": "@STL",
-      "pts": 1.2,
-      "proj": 8.8
-     },
-     {
-      "date": "2026-12-07",
-      "opp": "@NYI",
-      "pts": 13.4,
-      "proj": 8.6
-     }
-    ],
-    "starts": 5,
-    "relief": 0
-   },
-   "per_game": {
-    "Start": 1.0,
-    "Win": 2.51,
-    "Saves": 7.51,
-    "Goals against": -2.49,
-    "Shutout": 0.32
-   },
-   "stats": {
-    "Wins": 0.63,
-    "Saves": 21.46,
-    "Goals against": 2.49,
-    "Shutouts": 0.06
-   },
-   "xfp": 8.85,
-   "share": 0.476,
-   "starts": [
-    {
-     "date": "2026-12-29",
-     "opp": "STL",
-     "prob": 0.729,
-     "xfp": 8.85,
-     "why": null
-    },
-    {
-     "date": "2026-12-31",
-     "opp": "@UTA",
-     "prob": 0.521,
-     "xfp": 8.97,
-     "why": null
-    },
-    {
-     "date": "2027-01-02",
-     "opp": "@VGK",
-     "prob": 0.521,
-     "xfp": 8.86,
-     "why": null
-    }
-   ],
-   "next": {
-    "date": "2026-12-29",
-    "opp": "STL"
-   },
-   "gp": 5
-  },
   "8475809": {
    "id": 8475809,
    "name": "Scott Wedgewood",
@@ -9641,9 +9641,9 @@
     {
      "date": "2026-12-29",
      "opp": "STL",
-     "prob": 0.266,
+     "prob": 0.97,
      "xfp": 9.35,
-     "why": null
+     "why": "confirmed starter"
     },
     {
      "date": "2026-12-31",
@@ -15040,6 +15040,45 @@
     "value": 0.0589
    },
    {
+    "key": "8484996:8481519",
+    "name": "I. Nabokov",
+    "positions": "G",
+    "team": "COL",
+    "drop": "S. Knight",
+    "cells": [
+     "bench",
+     null,
+     "start",
+     null,
+     "start",
+     null,
+     "start",
+     null,
+     "start",
+     null,
+     "start",
+     null,
+     "start",
+     null,
+     "bench",
+     null,
+     "start",
+     null,
+     "start",
+     null
+    ],
+    "slot_games": 8,
+    "slot_starts": 4.16,
+    "gain": [
+     1.8375589035130417,
+     5.532047396030663
+    ],
+    "plan": false,
+    "when": null,
+    "recommended": false,
+    "value": 0.0507
+   },
+   {
     "key": "8484390:8482089",
     "name": "R. Kantserov",
     "positions": "C/LW/RW",
@@ -15077,45 +15116,6 @@
     "when": null,
     "recommended": false,
     "value": 0.0507
-   },
-   {
-    "key": "8484996:8481519",
-    "name": "I. Nabokov",
-    "positions": "G",
-    "team": "COL",
-    "drop": "S. Knight",
-    "cells": [
-     "start",
-     null,
-     "start",
-     null,
-     "start",
-     null,
-     "start",
-     null,
-     "start",
-     null,
-     "start",
-     null,
-     "start",
-     null,
-     "bench",
-     null,
-     "start",
-     null,
-     "start",
-     null
-    ],
-    "slot_games": 9,
-    "slot_starts": 4.89,
-    "gain": [
-     1.5720042494210986,
-     5.532047396030663
-    ],
-    "plan": false,
-    "when": null,
-    "recommended": false,
-    "value": 0.0483
    },
    {
     "key": "8475809:8481519",
