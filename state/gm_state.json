@@ -223,7 +223,7 @@
       "updates": 0
     }
   },
-  "daily_plan": "2026-12-17",
+  "daily_plan": "2026-12-28",
   "dfo_archived": "2026-12-28",
   "goalie_news": {
     "date": "2026-12-28",
@@ -766,34 +766,8 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-29T06:09+00:00",
-    "moves": [
-      {
-        "add": {
-          "id": 8484996,
-          "name": "Ilya Nabokov",
-          "positions": [
-            "G"
-          ],
-          "team": "COL"
-        },
-        "drop": {
-          "id": 8481519,
-          "name": "Spencer Knight"
-        },
-        "if_starts": {
-          "goalie": "Ilya Nabokov",
-          "other": "Scott Wedgewood",
-          "team": "COL"
-        },
-        "key": "8484996:8481519",
-        "message_id": 1957,
-        "rec_id": "add-2026-12-29-0604-8484996",
-        "value": 0.0708,
-        "when": "2026-12-29",
-        "why": "now"
-      }
-    ],
+    "at": "2026-12-29T07:43+00:00",
+    "moves": [],
     "week": 14
   },
   "plan_check": false,
@@ -985,7 +959,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785242,
+  "telegram_offset": 929785243,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
@@ -1073,6 +1047,7 @@
       "8476873:promoted": "2026-12-01",
       "8476878:ice time": "2026-11-13",
       "8476878:promoted": "2026-12-02",
+      "8476879:ice time": "2026-12-29",
       "8476882:promoted": "2026-12-12",
       "8476892:ice time": "2026-11-28",
       "8476892:promoted": "2026-11-05",
@@ -2060,6 +2035,15 @@
           "pp2"
         ],
         "since": {}
+      },
+      "8476892": {
+        "groups": [
+          "d1",
+          "pk1"
+        ],
+        "since": {
+          "d1": null
+        }
       },
       "8476902": {
         "groups": [
@@ -3682,16 +3666,6 @@
           "pk2"
         ],
         "since": {}
-      },
-      "8482659": {
-        "groups": [
-          "f1",
-          "pp1"
-        ],
-        "since": {
-          "f1": "2026-12-12",
-          "pp1": "2026-12-04"
-        }
       },
       "8482666": {
         "groups": [
@@ -6867,6 +6841,21 @@
         "value": -0.1477,
         "verdict": "-15 win-pts against the 7.1 an add costs: not yet worth one.",
         "why": "Ice time 11:15 a game in his last 3, up from 8:06. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2026-12-29",
+        "id": 8476879,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Cody Ceci",
+        "positions": "D",
+        "price": 0.0706,
+        "sent": true,
+        "team": "LAK",
+        "value": -0.0924,
+        "verdict": "-9 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "Ice time 17:31 a game in his last 3, up from 14:18. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
