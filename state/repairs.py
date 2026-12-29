@@ -693,6 +693,25 @@ def _boeser_to_vanilla_thunder(state: dict, players: list[RosterPlayer], league:
         state["plan_check"] = True
 
 
+def _week_14_cut_off_row(state: dict, players: list[RosterPlayer], league: dict) -> None:
+    # 2026-12-29 (Nico: "Bot reads that the situation is 0-0"): the matchup's scrolled-down
+    # screenshots start with a cut-off row (Roy, Lauzon), whose numbers were read as the score:
+    # their projections on Monday (19.20 - 18.06, truly 0 - 0) and 0.00s on Tuesday (truly
+    # 34.45 - 35.35, from the first screenshot). clients/screenshot now takes the score only from its card.
+    week = state["results"].get("14", {})
+    marks = {m["through"]: m for m in week.get("live", [])}
+    if (monday := marks.get("2026-12-28")) and monday["yahoo"] == [19.2, 18.06]:
+        monday["yahoo"] = [0.0, 0.0]
+    if (first := week.get("yahoo_first")) and first["score"] == [19.2, 18.06]:
+        first["score"] = [0.0, 0.0]
+    if (tuesday := marks.get("2026-12-29")) and tuesday["yahoo"] == [0.0, 0.0]:
+        tuesday.update(yahoo=[34.45, 35.35], yahoo_projected=[])
+    live = state.get("live_score") or {}
+    if live.get("week") == 14 and live.get("through") == "2026-12-29" and live["score"] == [0.0, 0.0]:
+        state["live_score"] = {**live, "score": [34.45, 35.35], "projected": []}
+        state["plan_check"] = True
+
+
 REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropped", _murashov_dropped),
            ("2026-10-03 league adds from the log", _league_adds_from_log),
            ("2026-10-03 week 1 board and standings", _week_1_board),
@@ -727,4 +746,5 @@ REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropp
            ("2026-12-21 nabokov off bellova", _nabokov_off_bellova),
            ("2026-12-22 tarasov off hc bulju", _tarasov_off_hc_bulju),
            ("2026-12-22 middleton off randy", _middleton_off_randy),
-           ("2026-12-28 boeser to vanilla thunder", _boeser_to_vanilla_thunder)]
+           ("2026-12-28 boeser to vanilla thunder", _boeser_to_vanilla_thunder),
+           ("2026-12-29 week 14 cut-off row", _week_14_cut_off_row)]

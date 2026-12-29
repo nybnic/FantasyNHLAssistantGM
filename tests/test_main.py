@@ -2142,3 +2142,18 @@ def test_playoff_swaps_are_listed_by_what_they_add_to_the_pool(monkeypatch):
     assert [s["get"] for s in out] == ["big"] and out[0]["pool"] == 0.016  # 0.002 and -0.006 under the bar
     monkeypatch.setattr(daily.board, "load", lambda: None)
     assert daily.playoff_swaps({}, [], {}, [], None, {}, {}, {}, {}, None, 12) == []  # no strengths yet
+
+
+def test_week_14s_cut_off_row_repair_restores_yahoos_score():
+    from state import repairs
+    state = {"live_score": {"week": 14, "through": "2026-12-29", "score": [0.0, 0.0], "projected": [34.45, 35.35]},
+             "results": {"14": {"yahoo_first": {"score": [19.2, 18.06]},
+                                "live": [{"through": "2026-12-28", "yahoo": [19.2, 18.06]},
+                                         {"through": "2026-12-29", "yahoo": [0.0, 0.0]}]}}}
+    repairs._week_14_cut_off_row(state, [], {})
+    assert state["live_score"]["score"] == [34.45, 35.35] and state["live_score"]["projected"] == []
+    assert [m["yahoo"] for m in state["results"]["14"]["live"]] == [[0.0, 0.0], [34.45, 35.35]]
+    assert state["results"]["14"]["yahoo_first"]["score"] == [0.0, 0.0] and state["plan_check"]
+    newer = {"live_score": {"week": 14, "through": "2026-12-30", "score": [80.0, 70.0]}, "results": {}}
+    repairs._week_14_cut_off_row(newer, [], {})
+    assert newer["live_score"]["score"] == [80.0, 70.0] and "plan_check" not in newer

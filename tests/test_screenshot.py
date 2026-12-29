@@ -413,6 +413,47 @@ def test_before_any_games_the_top_card_is_yahoos_projection_not_the_score(monkey
     assert shot["week"] == 2 and shot["totals"]  # "Week 2 1": the picker's arrow read as a 1
 
 
+# OCR of Nico's week 14 matchup (2026-12-29): the top of the page, then scrolled down, where the
+# first row's name is cut off and its numbers were read as the score.
+CARD_LINES = [
+    (54, 244, 20, "NICO'SGROOVYTEAM"), (396, 244, 20, "VANILLA THUNDER"), (150, 285, 36, "34.45"),
+    (354, 285, 36, "35.35"), (150, 332, 18, "34.45"), (401, 332, 18, "35.35"), (54, 370, 18, "7/47"),
+    (237, 370, 18, "Games Played"), (500, 370, 18, "5/44"), (92, 440, 20, "Week 14"),
+]
+CUT_OFF_LINES = [
+    (25, 229, 17, "D·WSH"), (210, 230, 19, "0.00"), (343, 230, 19, "0.00"), (501, 229, 17, "D·VGK"),
+    (25, 250, 17, "Final (W)4-2vsEDM"), (407, 250, 17, "Final(L)3-4@MIN"),
+]
+WHOLE_ROW = [
+    (25, 502, 18, "S. KNIGHT"), (210, 502, 19, "0.00"), (343, 502, 19, "7.95"), (449, 502, 18, "F. GUSTAVSSON"),
+    (25, 526, 17, "G·CHI"), (210, 526, 19, "0.00"), (343, 526, 19, "0.00"), (501, 526, 17, "G·MIN"),
+]
+
+
+def _week_14(monkeypatch, lines):
+    monkeypatch.setattr(screenshot, "_read_lines", lambda img: lines + WHOLE_ROW)
+    buf = io.BytesIO()
+    Image.new("RGB", (590, 1280)).save(buf, "PNG")
+    return screenshot.read(buf.getvalue())
+
+
+def test_a_cut_off_rows_points_are_not_the_score(monkeypatch):
+    shot = _week_14(monkeypatch, CUT_OFF_LINES)
+    assert shot["kind"] == "matchup" and shot["score"] is None and shot["projected"] is None
+
+
+def test_a_projection_equal_to_the_score_with_games_to_come_is_no_forecast(monkeypatch):
+    shot = _week_14(monkeypatch, CARD_LINES)
+    assert shot["score"] == (34.45, 35.35) and shot["projected"] is None
+    over = [(x, y, h, {"7/47": "47/47", "5/44": "44/44"}.get(t, t)) for x, y, h, t in CARD_LINES]
+    assert _week_14(monkeypatch, over)["projected"] == (34.45, 35.35)
+
+
+def test_a_card_scrolled_past_its_score_gives_none(monkeypatch):
+    shot = _week_14(monkeypatch, [line for line in CARD_LINES if line[1] > 300])
+    assert shot["score"] is None and shot["projected"] is None
+
+
 def test_the_week_label_survives_the_pickers_arrows():
     lines = lambda t: [(0, 0, 0, t)]
     assert screenshot._week_label(lines("Week 2 1")) == 2 and screenshot._week_label(lines("Week 19")) == 19

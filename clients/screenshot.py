@@ -308,16 +308,31 @@ def _matchup(img: Image.Image, lines: list) -> dict:
         if len(level) == 1 and all(abs(y - py) >= 20 for py, _ in pairs):
             pairs.append((y, tuple(v for _, v in sorted([(x, v), level[0]]))))
     pairs = [pair for _, pair in pairs]
-    if score is None and pairs:
-        score, pairs = pairs[0], pairs[1:]
+    played = [int(m.group(1)) for _, _, t in header if (m := _GAMES_PLAYED.match(t.replace(" ", "")))]
+    to_play = [int(m.group(2)) - int(m.group(1)) for _, _, t in header
+               if (m := _GAMES_PLAYED.match(t.replace(" ", "")))]
+    if score is None:
+        # Scrolled down, the app shows no score (since 2026-12), and the numbers above the first
+        # whole row are a cut-off player's: Roy's and Lauzon's 0.00s replaced the first
+        # screenshot's 34.45 - 35.35 (2026-12-29). Only the top card, with its "Games Played
+        # 7/47", holds the score, over Yahoo's projection. One pair alone after a game is the
+        # projection of a card half scrolled away.
+        card = bool(played) or any(_squash(t) == "gamesplayed" for _, _, t in header)
+        if card and (len(pairs) > 1 or not any(played)):
+            score, pairs = (pairs[0], pairs[1:]) if pairs else (None, [])
+        else:
+            pairs = []
     if pairs:
         projected = pairs[0]
     # Before the week's first game the top card shows dashes for the score and
     # only Yahoo's projections, which would read as the score: "Games Played
     # 0/43" for both says it's 0 - 0.
-    played = [int(m.group(1)) for _, _, t in header if (m := _GAMES_PLAYED.match(t.replace(" ", "")))]
     if len(played) == 2 and not any(played) and score and any(score):
         score, projected = (0.0, 0.0), projected or score
+    # As its day turns Yahoo can project nothing for the games to come (every player 0.00), so
+    # its projection is the score itself (2026-12-29): no forecast.
+    if projected == score and sum(to_play) > 0:
+        projected = None
     labels = ([t for x, _, t in header if x < 0.5 * w], [t for x, _, t in header if x >= 0.5 * w])
     header_lines = [(x, y, 0.0, t) for x, y, t in header]
     return {"score": score, "projected": projected, "labels": labels, "rows": rows,
