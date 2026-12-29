@@ -835,7 +835,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-29T19:01+00:00",
+    "at": "2026-12-29T20:30+00:00",
     "moves": [],
     "week": 14
   },
@@ -1135,7 +1135,7 @@
       "8476979:ice time": "2026-10-29",
       "8476979:promoted": "2026-12-17",
       "8477015:ice time": "2026-11-17",
-      "8477015:promoted": "2026-12-01",
+      "8477015:promoted": "2026-12-29",
       "8477018:promoted": "2026-12-03",
       "8477035:goalie": "2026-10-24",
       "8477335:ice time": "2026-12-13",
@@ -2215,11 +2215,12 @@
       },
       "8477015": {
         "groups": [
-          "f3",
+          "f1",
           "pk1",
           "pp1"
         ],
         "since": {
+          "f1": "2026-12-29",
           "pp1": null
         }
       },
@@ -2493,6 +2494,12 @@
         ],
         "since": {}
       },
+      "8478047": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
+      },
       "8478057": {
         "groups": [
           "f4"
@@ -2544,7 +2551,7 @@
       "8478399": {
         "groups": [
           "d1",
-          "pk2"
+          "pk1"
         ],
         "since": {
           "d1": "2026-12-07"
@@ -2654,14 +2661,8 @@
       },
       "8478542": {
         "groups": [
-          "f3",
+          "f4",
           "pk2"
-        ],
-        "since": {}
-      },
-      "8478569": {
-        "groups": [
-          "f4"
         ],
         "since": {}
       },
@@ -2905,7 +2906,7 @@
       },
       "8479996": {
         "groups": [
-          "ir"
+          "f3"
         ],
         "since": {}
       },
@@ -3165,7 +3166,8 @@
       },
       "8480990": {
         "groups": [
-          "d3"
+          "d3",
+          "pp2"
         ],
         "since": {}
       },
@@ -4100,12 +4102,6 @@
         ],
         "since": {}
       },
-      "8483695": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
-      },
       "8483731": {
         "groups": [
           "f3"
@@ -4159,6 +4155,13 @@
         "since": {
           "f2": "2026-12-21"
         }
+      },
+      "8484148": {
+        "groups": [
+          "d3",
+          "pp2"
+        ],
+        "since": {}
       },
       "8484152": {
         "groups": [
@@ -6938,6 +6941,21 @@
         "value": -0.1315,
         "verdict": "-13 win-pts against the 7.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line."
+      },
+      {
+        "date": "2026-12-29",
+        "id": 8477015,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Connor Brown",
+        "positions": "RW",
+        "price": null,
+        "sent": false,
+        "team": "NJD",
+        "value": null,
+        "verdict": "No move with him passes the plan's checks this week (waivers, or he'd cost points now).",
+        "why": "DFO moved up to the first line."
       }
     ]
   },
