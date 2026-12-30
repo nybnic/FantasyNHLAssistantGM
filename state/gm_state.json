@@ -821,7 +821,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-30T18:00+00:00",
+    "at": "2026-12-30T19:00+00:00",
     "moves": [
       {
         "add": {
@@ -839,7 +839,7 @@
         "key": "8482982:8481519",
         "message_id": 1979,
         "rec_id": "add-2026-12-30-0544-8482982",
-        "value": 0.1041,
+        "value": 0.1042,
         "when": "2026-12-30",
         "why": "now"
       },
@@ -859,7 +859,7 @@
         "key": "8480873:8483506",
         "message_id": 1980,
         "rec_id": "add-2026-12-30-0544-8480873",
-        "value": 0.0869,
+        "value": 0.087,
         "when": "2026-12-30",
         "why": "now"
       }
@@ -1095,7 +1095,7 @@
       "8475455:ice time": "2026-12-13",
       "8475660:no1": "2026-10-13",
       "8475692:promoted": "2026-12-24",
-      "8475722:promoted": "2026-12-11",
+      "8475722:promoted": "2026-12-30",
       "8475726:promoted": "2026-12-30",
       "8475745:ice time": "2026-10-21",
       "8475745:promoted": "2026-12-02",
@@ -1470,7 +1470,7 @@
       "8483463:ice time": "2026-11-22",
       "8483463:promoted": "2026-12-22",
       "8483464:promoted": "2026-12-27",
-      "8483468:promoted": "2026-12-14",
+      "8483468:promoted": "2026-12-30",
       "8483476:promoted": "2026-12-22",
       "8483485:ice time": "2026-12-20",
       "8483487:promoted": "2026-12-20",
@@ -1799,9 +1799,13 @@
       },
       "8475722": {
         "groups": [
-          "ir"
+          "f2",
+          "pp1"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-30",
+          "pp1": "2026-12-30"
+        }
       },
       "8475726": {
         "groups": [
@@ -2959,12 +2963,6 @@
         ],
         "since": {}
       },
-      "8480064": {
-        "groups": [
-          "ir"
-        ],
-        "since": {}
-      },
       "8480068": {
         "groups": [
           "f3",
@@ -3275,12 +3273,10 @@
       },
       "8481522": {
         "groups": [
-          "f2",
+          "f3",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-28"
-        }
+        "since": {}
       },
       "8481523": {
         "groups": [
@@ -3876,7 +3872,7 @@
       },
       "8482896": {
         "groups": [
-          "f4",
+          "f3",
           "pk1"
         ],
         "since": {}
@@ -3981,10 +3977,12 @@
       },
       "8483468": {
         "groups": [
-          "f3",
+          "f2",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-30"
+        }
       },
       "8483476": {
         "groups": [
@@ -4298,7 +4296,7 @@
       },
       "8484255": {
         "groups": [
-          "f3"
+          "f4"
         ],
         "since": {}
       },
@@ -6987,6 +6985,36 @@
         "value": -0.0691,
         "verdict": "-7 win-pts against the 7.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the first power play."
+      },
+      {
+        "date": "2026-12-30",
+        "id": 8483468,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Jiri Kulich",
+        "positions": "C",
+        "price": 0.0706,
+        "sent": false,
+        "team": "BUF",
+        "value": -0.0856,
+        "verdict": "-9 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
+      },
+      {
+        "date": "2026-12-30",
+        "id": 8475722,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Jason Zucker",
+        "positions": "LW",
+        "price": 0.0706,
+        "sent": false,
+        "team": "BUF",
+        "value": -0.0284,
+        "verdict": "-3 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line and the first power play."
       }
     ]
   },
