@@ -816,7 +816,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-30T09:00+00:00",
+    "at": "2026-12-30T15:01+00:00",
     "moves": [
       {
         "add": {
@@ -1100,7 +1100,7 @@
       "8475791:ice time": "2026-12-06",
       "8475791:promoted": "2026-12-20",
       "8475794:promoted": "2026-11-15",
-      "8475799:promoted": "2026-11-16",
+      "8475799:promoted": "2026-12-30",
       "8475809:goalie": "2026-12-28",
       "8475831:no1": "2026-10-13",
       "8475848:promoted": "2026-10-24",
@@ -1852,9 +1852,12 @@
       },
       "8475799": {
         "groups": [
-          "f3"
+          "f1",
+          "pp2"
         ],
-        "since": {}
+        "since": {
+          "f1": "2026-12-30"
+        }
       },
       "8475810": {
         "groups": [
@@ -2044,11 +2047,10 @@
       },
       "8476539": {
         "groups": [
-          "f1",
+          "f3",
           "pp1"
         ],
         "since": {
-          "f1": "2026-12-27",
           "pp1": "2026-11-17"
         }
       },
@@ -2693,7 +2695,7 @@
       },
       "8478851": {
         "groups": [
-          "d3",
+          "d2",
           "pk1"
         ],
         "since": {}
@@ -2865,8 +2867,7 @@
       },
       "8479705": {
         "groups": [
-          "f4",
-          "pp2"
+          "f4"
         ],
         "since": {}
       },
@@ -3326,8 +3327,7 @@
       },
       "8481535": {
         "groups": [
-          "f2",
-          "pp2"
+          "f2"
         ],
         "since": {
           "f2": "2026-10-30"
@@ -4135,7 +4135,7 @@
       },
       "8483686": {
         "groups": [
-          "d2"
+          "d3"
         ],
         "since": {}
       },
@@ -6956,6 +6956,21 @@
         "value": -0.0108,
         "verdict": "-1 win-pts against the 7.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line, and it has held for 35 days."
+      },
+      {
+        "date": "2026-12-30",
+        "id": 8475799,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Nino Niederreiter",
+        "positions": "LW/RW",
+        "price": 0.0706,
+        "sent": false,
+        "team": "NSH",
+        "value": -0.0748,
+        "verdict": "-7 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first line."
       }
     ]
   },
