@@ -264,6 +264,10 @@
         "confirmed": true,
         "goalie_name": "Casey DeSmith"
       },
+      "NYR": {
+        "confirmed": false,
+        "goalie_name": "Joonas Korpisalo"
+      },
       "OTT": {
         "confirmed": true,
         "goalie_name": "Linus Ullmark"
@@ -861,7 +865,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-31T17:30+00:00",
+    "at": "2026-12-31T18:31+00:00",
     "moves": [],
     "week": 14
   },
@@ -1071,7 +1075,7 @@
       "8473994:promoted": "2026-12-20",
       "8474013:ice time": "2026-11-30",
       "8474013:promoted": "2026-11-02",
-      "8474141:promoted": "2026-11-18",
+      "8474141:promoted": "2026-12-31",
       "8474150:promoted": "2026-12-30",
       "8474151:ice time": "2026-11-13",
       "8474151:promoted": "2026-10-30",
@@ -1175,7 +1179,7 @@
       "8477444:ice time": "2026-12-13",
       "8477444:promoted": "2026-12-27",
       "8477446:promoted": "2026-11-19",
-      "8477451:promoted": "2026-12-16",
+      "8477451:promoted": "2026-12-31",
       "8477479:promoted": "2026-11-12",
       "8477480:goalie": "2026-12-21",
       "8477484:goalie": "2026-10-13",
@@ -1648,16 +1652,20 @@
       },
       "8474102": {
         "groups": [
-          "f3",
+          "f4",
           "pp2"
         ],
         "since": {}
       },
       "8474141": {
         "groups": [
-          "ir"
+          "f3",
+          "ir",
+          "pp1"
         ],
-        "since": {}
+        "since": {
+          "pp1": "2026-12-31"
+        }
       },
       "8474150": {
         "groups": [
@@ -1760,7 +1768,7 @@
       },
       "8475220": {
         "groups": [
-          "f3"
+          "f4"
         ],
         "since": {}
       },
@@ -1900,7 +1908,7 @@
       },
       "8476278": {
         "groups": [
-          "f4",
+          "f3",
           "pk2"
         ],
         "since": {}
@@ -2141,6 +2149,7 @@
       "8476882": {
         "groups": [
           "f3",
+          "pk2",
           "pp2"
         ],
         "since": {}
@@ -2346,10 +2355,12 @@
       },
       "8477451": {
         "groups": [
-          "f4",
+          "f2",
           "pp2"
         ],
-        "since": {}
+        "since": {
+          "f2": "2026-12-31"
+        }
       },
       "8477456": {
         "groups": [
@@ -2602,13 +2613,6 @@
           "d1": "2026-12-07"
         }
       },
-      "8478413": {
-        "groups": [
-          "f3",
-          "pk2"
-        ],
-        "since": {}
-      },
       "8478416": {
         "groups": [
           "d2",
@@ -2681,13 +2685,6 @@
         "since": {
           "f1": "2026-12-27"
         }
-      },
-      "8478476": {
-        "groups": [
-          "d4",
-          "pp2"
-        ],
-        "since": {}
       },
       "8478500": {
         "groups": [
@@ -2831,7 +2828,7 @@
       },
       "8479393": {
         "groups": [
-          "f4"
+          "f3"
         ],
         "since": {}
       },
@@ -3144,7 +3141,7 @@
       },
       "8480840": {
         "groups": [
-          "f3"
+          "f4"
         ],
         "since": {}
       },
@@ -3221,6 +3218,12 @@
         }
       },
       "8481032": {
+        "groups": [
+          "f4"
+        ],
+        "since": {}
+      },
+      "8481043": {
         "groups": [
           "f4"
         ],
@@ -3467,12 +3470,10 @@
       },
       "8481641": {
         "groups": [
-          "f1",
+          "f3",
           "pk2"
         ],
-        "since": {
-          "f1": "2026-12-27"
-        }
+        "since": {}
       },
       "8481656": {
         "groups": [
@@ -3848,13 +3849,6 @@
         ],
         "since": {}
       },
-      "8482765": {
-        "groups": [
-          "f3",
-          "pp2"
-        ],
-        "since": {}
-      },
       "8482775": {
         "groups": [
           "f2",
@@ -3969,8 +3963,7 @@
       },
       "8483450": {
         "groups": [
-          "f3",
-          "pp2"
+          "f3"
         ],
         "since": {}
       },
@@ -4092,7 +4085,8 @@
       },
       "8483510": {
         "groups": [
-          "d1"
+          "d1",
+          "pp2"
         ],
         "since": {
           "d1": "2026-12-26"
@@ -4121,13 +4115,11 @@
       },
       "8483525": {
         "groups": [
-          "f2",
+          "f3",
           "pk2",
           "pp2"
         ],
-        "since": {
-          "f2": "2026-12-28"
-        }
+        "since": {}
       },
       "8483553": {
         "groups": [
@@ -4209,12 +4201,6 @@
         "since": {}
       },
       "8483930": {
-        "groups": [
-          "f4"
-        ],
-        "since": {}
-      },
-      "8484136": {
         "groups": [
           "f4"
         ],
@@ -4472,11 +4458,10 @@
       "8485391": {
         "groups": [
           "f1",
-          "pp1"
+          "pp2"
         ],
         "since": {
-          "f1": "2026-12-06",
-          "pp1": "2026-12-29"
+          "f1": "2026-12-06"
         }
       },
       "8485395": {
@@ -7008,6 +6993,36 @@
         "value": -0.1542,
         "verdict": "-15 win-pts against the 7.1 an add costs: not yet worth one.",
         "why": "His starter Ville Husso out until about Tue 26 Jan. Expected to start 20% of the games ahead, against 35% projected before the season."
+      },
+      {
+        "date": "2026-12-31",
+        "id": 8474141,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Patrick Kane",
+        "positions": "RW",
+        "price": 0.0706,
+        "sent": false,
+        "team": "CHI",
+        "value": 0.0173,
+        "verdict": "+2 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first power play."
+      },
+      {
+        "date": "2026-12-31",
+        "id": 8477451,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Ryan Hartman",
+        "positions": "C/RW",
+        "price": 0.0706,
+        "sent": false,
+        "team": "MIN",
+        "value": -0.0044,
+        "verdict": "-0 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the second line."
       }
     ]
   },
