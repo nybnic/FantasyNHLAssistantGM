@@ -221,6 +221,26 @@
       },
       "sent": true,
       "updates": 0
+    },
+    "2026-12-31": {
+      "recommended": {
+        "8474564": "BN",
+        "8476460": "C",
+        "8476887": "LW",
+        "8477949": "RW",
+        "8478872": "G",
+        "8478911": "D",
+        "8479361": "BN",
+        "8480145": "D",
+        "8480865": "D",
+        "8481519": "G",
+        "8482089": "LW",
+        "8482720": "RW",
+        "8483506": "D",
+        "8484801": "C"
+      },
+      "sent": true,
+      "updates": 0
     }
   },
   "daily_plan": "2026-12-30",
@@ -232,6 +252,10 @@
         "confirmed": true,
         "goalie_name": "Cam Talbot"
       },
+      "CGY": {
+        "confirmed": true,
+        "goalie_name": "Dustin Wolf"
+      },
       "COL": {
         "confirmed": true,
         "goalie_name": "Scott Wedgewood"
@@ -239,6 +263,14 @@
       "DAL": {
         "confirmed": true,
         "goalie_name": "Casey DeSmith"
+      },
+      "OTT": {
+        "confirmed": true,
+        "goalie_name": "Linus Ullmark"
+      },
+      "PIT": {
+        "confirmed": true,
+        "goalie_name": "Arturs Silovs"
       },
       "UTA": {
         "confirmed": true,
@@ -295,7 +327,7 @@
   "last_error": "2026-12-20",
   "market_request": false,
   "matchup_shots": null,
-  "news_checked": "2026-12-30",
+  "news_checked": "2026-12-31",
   "pending": {
     "add-2026-12-18-0756-8482720": {
       "add": {
@@ -804,11 +836,32 @@
       "date": "2026-12-30",
       "message_id": 1987,
       "type": "lineup"
+    },
+    "lineup-2026-12-31-1730": {
+      "assignment": {
+        "8474564": "BN",
+        "8476460": "C",
+        "8476887": "LW",
+        "8477949": "RW",
+        "8478872": "G",
+        "8478911": "D",
+        "8479361": "BN",
+        "8480145": "D",
+        "8480865": "D",
+        "8481519": "G",
+        "8482089": "LW",
+        "8482720": "RW",
+        "8483506": "D",
+        "8484801": "C"
+      },
+      "date": "2026-12-31",
+      "message_id": 2015,
+      "type": "lineup"
     }
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-31T17:00+00:00",
+    "at": "2026-12-31T17:30+00:00",
     "moves": [],
     "week": 14
   },
@@ -4388,6 +4441,7 @@
       "8484938": {
         "groups": [
           "f1",
+          "ir",
           "pk1",
           "pp2"
         ],
