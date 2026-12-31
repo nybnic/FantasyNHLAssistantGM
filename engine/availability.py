@@ -276,6 +276,7 @@ def goalie(
     form: tuple[StartForm | None, float, list[tuple[float, float]]] | None = None,
     mates: dict[int, float] | None = None,
     own_starts: list[tuple[dt.date, int]] | None = None,
+    returned: float = 0.0,
 ) -> Availability:
     """`dfo_starter` is DailyFaceoff's pick for his team tonight
     ({"goalie_name", "confirmed"}) or None; `team_starts` is his team's
@@ -292,7 +293,8 @@ def goalie(
     healthy teammates' start shares by id (`matchup.goalie_mates`), so the
     night after a teammate started goes to the others by share
     (`after_other_started`), not all to him when a team has 3+ goalies.
-    `own_starts`: the starts his share is read from (`start_share`)."""
+    `own_starts`: the starts his share is read from (`start_share`). `returned`:
+    the starts his injured teammates make themselves that day (`absences`' `back`)."""
     injured = _injured(info)
     if injured or _sidelined_dtd(info):
         news = news_back(info, date - dt.timedelta(days=days_ahead), days_ahead) if injured else None
@@ -303,7 +305,7 @@ def goalie(
     if dfo_starter:
         return dfo_start(name, dfo_starter)
 
-    share = start_share(player_id, date, info, team_starts, prior_share, absent, rivals, own_starts)
+    share = start_share(player_id, date, info, team_starts, prior_share, absent, rivals, returned, own_starts)
     past = [(d, pid) for d, pid in team_starts if d < date]
     if past and past[-1][0] == date - dt.timedelta(days=1):
         if past[-1][1] == player_id:
@@ -316,7 +318,7 @@ def goalie(
         own, odds, others = form
         # His teammates' shares scaled down with his when the team's sum past 1 (start_share).
         raw = start_share(player_id, date, info, team_starts, prior_share, own_starts=own_starts)
-        scale = min(1.0, 1 / (raw + rivals)) if rivals else 1.0
+        scale = min(1.0, (1 - returned) / (raw + rivals)) if rivals else 1.0
         p = min(with_form(share, odds, [(s * scale, o) for s, o in others]), CONFIRMED_START)
         return Availability(p, f"~{p:.0%} to start" + (f" ({form_note(own)})" if own else " (not confirmed yet)"))
     if past and last_result in LAST_RESULT_ODDS and LAST_RESULT_ODDS[last_result] != 1.0:
@@ -372,12 +374,16 @@ def start_share(
     prior_share: float | None,
     absent: float = 0.0,
     rivals: float = 0.0,
+    back: float = 0.0,
     own_starts: list[tuple[dt.date, int]] | None = None,
 ) -> float:
     """His share of his team's starts: the last 10 blended with a prior, plus
     his part of `absent` (the starts injured teammates would have made) by his
     share against `rivals` (his healthy teammates' shares). A team's shares
-    never sum past 1: over it, each is scaled down. `own_starts`: his team's
+    never sum past 1: over it, each is scaled down. `back`: the starts injured
+    teammates are expected to make themselves that day, so the healthy ones
+    share the rest (2026-12-31, Colorado's odds summed to 1.25 with Blackwood
+    back in some; scripts/check_goalie_back.py). `own_starts`: his team's
     starts in the games he dressed for (`ModelContext.own_starts`), so the games
     he missed hurt or sick don't read as a lost job; default all of them."""
     if prior_share is None:
@@ -386,20 +392,21 @@ def start_share(
     recent = [pid for d, pid in starts if d < date][-RECENT_STARTS:]
     share = (SHARE_PRIOR_GAMES * prior_share + recent.count(player_id)) / (SHARE_PRIOR_GAMES + len(recent))
     healthy = share + rivals
-    if healthy > 0 and (absent > 0 or (rivals > 0 and healthy > 1)):
-        share = min(share * min(healthy + absent, 1.0) / healthy, CONFIRMED_START)
+    if healthy > 0 and (absent > 0 or back > 0 or (rivals > 0 and healthy > 1)):
+        share = min(share * min(healthy + absent, 1.0 - back) / healthy, CONFIRMED_START)
     return share
 
 
 def absences(player_id: int, date: dt.date, days_ahead: int, teammates: list[tuple], team_starts,
-             share_of) -> tuple[float, float]:
-    """(absent, rivals) for `start_share`: `teammates` are his team's other
+             share_of) -> tuple[float, float, float]:
+    """(absent, rivals, back) for `start_share`: `teammates` are his team's other
     goalies as (id, LineInfo or None, games missed in a row); `share_of(id, info)`
     is a goalie's own blended share. An injured teammate's share counts as absent
     times his odds of still being out that day (his return curve), times
     ABSENT_TO_TEAMMATES; with a news timeline (`news_back`), times
-    ABSENT_TO_TEAMMATES_KNOWN. A healthy one's is a rival's."""
-    absent = rivals = 0.0
+    ABSENT_TO_TEAMMATES_KNOWN; times his odds of being back, as `back`. A healthy
+    one's is a rival's."""
+    absent = rivals = returned = 0.0
     for pid, info, missed in teammates:
         if pid == player_id:
             continue
@@ -411,10 +418,12 @@ def absences(player_id: int, date: dt.date, days_ahead: int, teammates: list[tup
                 back = ahead(_curve(injured, missed) if injured else DTD_RETURN, days_ahead, 0.0)
                 absent += ABSENT_TO_TEAMMATES * share * (1 - back)
             else:
+                back = news
                 absent += ABSENT_TO_TEAMMATES_KNOWN * share * (1 - news)
+            returned += share * back
         else:
             rivals += share
-    return absent, rivals
+    return absent, rivals, min(returned, 1.0)
 
 
 def _others(share: float, mates: dict[int, float] | None) -> dict[int, float]:

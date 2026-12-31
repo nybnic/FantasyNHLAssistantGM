@@ -508,12 +508,12 @@ class LiveOdds:
         day = self._day(at)
         team = self.s.team(pid, at)
         info = day["status"].get(pid, (None, 0))[0]
-        absent, rivals = self._absences(pid, team, at, at, day)
+        absent, rivals, back = self._absences(pid, team, at, at, day)
         return availability.start_share(pid, at, info, day["starts"].get(team, []), self.prior_share(pid),
-                                        absent, rivals)
+                                        absent, rivals, back)
 
-    def _absences(self, pid: int, team: str, at: dt.date, d: dt.date, day: dict) -> tuple[float, float]:
-        """matchup.goalie_absences: (absent, rivals) for his share on `d`."""
+    def _absences(self, pid: int, team: str, at: dt.date, d: dt.date, day: dict) -> tuple[float, float, float]:
+        """matchup.goalie_absences: (absent, rivals, back) for his share on `d`."""
         team_starts = day["starts"].get(team, [])
         mates = [(q, *day["status"].get(q, (None, 0))) for q in day["goalies"].get(team, [])]
 
@@ -563,16 +563,16 @@ class LiveOdds:
             days_ahead = (d - at).days
             first = next((x for x in s.sorted_days.get(team, []) if x >= at), None)
             next_game = d == first
-            absent, rivals = self._absences(pid, team, at, d, day)
+            absent, rivals, back = self._absences(pid, team, at, d, day)
             form = self._form(pid, team, d, availability.games_ahead(days_ahead, next_game), day)
             tonight = self.starter_on.get((team, at))
             starter = {"goalie_name": _letters(tonight), "confirmed": True} if d == at and tonight else None
             avail = availability.goalie(pid, _letters(pid), d, info, starter, team_starts, prior, days_ahead,
                                         day["last_results"].get(team) if next_game else None, absent, rivals,
-                                        form=form)
+                                        form=form, returned=back)
             prob = avail.prob
             if d > at and d - dt.timedelta(days=1) in s.team_days[team] and prob and avail.note not in ("IR", "out"):
-                share = availability.start_share(pid, d, info, team_starts, prior, absent, rivals)
+                share = availability.start_share(pid, d, info, team_starts, prior, absent, rivals, back)
                 mates = self._healthy_shares(pid, team, at, d, day) if START_ODDS == "live-b2b" else []
                 prob = (second_night(share, mates) if len(mates) >= 2
                         else availability.second_of_back_to_back(share))

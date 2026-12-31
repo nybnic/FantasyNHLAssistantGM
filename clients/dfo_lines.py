@@ -109,8 +109,13 @@ def rows(team: str) -> list[dict]:
     return cached_json(f"dfo_lines_v2/{team}", HOUR, fetch)  # v2: with the news (2026-10-13)
 
 
-def team_lines(team: str) -> dict[str, LineInfo]:
-    """Normalized player name -> LineInfo for one NHL team code."""
+def team_lines(team: str, today: dt.date | None = None) -> dict[str, LineInfo]:
+    """Normalized player name -> LineInfo for one NHL team code. Day-to-day in the
+    injured section with news of a return date still ahead reads as "out": DFO's
+    status is a stock label then (2026-12-31, Husso "dtd", "out for the next 4-6
+    weeks"). The archive's 20 such players to 30 Dec played 8% of the games before
+    that date and 54% after; as day-to-day the bot had them at 95% and 97%."""
+    today = today or dt.date.today()
     out: dict[str, LineInfo] = {}
     for row in rows(team):
         info = out.setdefault(normalize_name(row["name"]), LineInfo())
@@ -121,4 +126,6 @@ def team_lines(team: str) -> dict[str, LineInfo]:
         info.game_time_decision = info.game_time_decision or row["gtd"]
         if row["injury"] and row.get("news") and row.get("news_at"):
             info.out_until = injury_news.out_until(row["news"], dt.date.fromisoformat(row["news_at"]))
+            if row["injury"] == "dtd" and row["group"] == "ir" and info.out_until and info.out_until > today:
+                info.injury = "out"
     return out

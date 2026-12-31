@@ -1184,3 +1184,19 @@ def test_tonights_confirmed_starter_moves_tomorrows_back_to_back():
         his = second({"BOS": {"goalie_name": "Aa", "confirmed": True}}, long_run)
         partners = second({"BOS": {"goalie_name": "Bb", "confirmed": True}}, long_run)
         assert his < 0.15 < second({}, long_run) < partners and partners > 0.9
+
+
+def test_a_teams_start_odds_leave_room_for_an_injured_goalies_return():
+    # 2026-12-31: Wedgewood, Nabokov and an injured Blackwood summed to 1.25 a night, back-to-backs included.
+    ctx = FakeContext()
+    ctx.prior_start_share = lambda pid: {30: 0.6, 31: 0.5, 32: 0.4}[pid]
+    names = {30: "Hurt", 31: "Bb", 32: "Cc"}
+    ctx.team_goalies = lambda team: list(names.items())
+    ctx.goalie_missed = lambda pid, team: 11
+    lines = {"BOS": {"hurt": LineInfo(groups={"ir"}, injury="out"), "bb": LineInfo(groups={"g"}, goalie_depth=1),
+                     "cc": LineInfo(groups={"g"}, goalie_depth=2)}}
+    later = MON + dt.timedelta(days=30)
+    for played_yesterday in (False, True):
+        odds = {pid: matchup._player_day(RosterPlayer(pid, name, "BOS", ["G"]), ctx, later, _game(later, "BOS", "TOR"),
+                                         played_yesterday, lines, {}, True)[2] for pid, name in names.items()}
+        assert odds[30] > 0.2 and sum(odds.values()) == pytest.approx(1.0, abs=0.04)

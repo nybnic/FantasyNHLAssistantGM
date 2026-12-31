@@ -43,3 +43,22 @@ def test_dfo_line_info_carries_the_news_timeline(monkeypatch):
     assert lines["igor shesterkin"].out_until == SEASON
     assert lines["dylan garand"].out_until is None  # healthy: his news is no injury timeline
     assert lines["old row"].out_until is None
+
+
+def test_day_to_day_with_weeks_to_go_by_the_news_is_out(monkeypatch):
+    # 2026-12-31, Husso: DFO's status "dtd", its news "out for the next 4-6 weeks", and the plan gave him starts.
+    from clients import dfo_lines
+    today = dt.date(2026, 12, 31)
+
+    def rows(group, news, at):
+        return lambda team: [{"name": "Ville Husso", "group": group, "slot": "ir4", "injury": "dtd", "gtd": False,
+                              "news": news, "news_at": at}]
+
+    def status():
+        return dfo_lines.team_lines("ANA", today)["ville husso"].injury
+    monkeypatch.setattr(dfo_lines, "rows", rows("ir", "Husso (lower-body) will be out for the next 4-6 weeks.", "2026-12-29"))
+    assert status() == "out"
+    monkeypatch.setattr(dfo_lines, "rows", rows("ir", "Husso is expected to miss a week.", "2026-12-20"))
+    assert status() == "dtd"  # the date has passed: day-to-day again
+    monkeypatch.setattr(dfo_lines, "rows", rows("ir", "Husso (illness) is day-to-day.", "2026-12-29"))
+    assert status() == "dtd"

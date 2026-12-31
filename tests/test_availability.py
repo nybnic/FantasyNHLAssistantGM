@@ -136,14 +136,20 @@ def test_an_injured_starters_starts_go_to_his_healthy_teammates(monkeypatch):
         return shares[pid]
 
     monkeypatch.setattr(availability, "ABSENT_TO_TEAMMATES", 0.0)
-    assert availability.absences(2, day, 0, mates, [], share_of) == (0.0, 0.05)  # off: nothing freed
+    assert availability.absences(2, day, 0, mates, [], share_of)[:2] == (0.0, 0.05)  # off: nothing freed
     monkeypatch.setattr(availability, "ABSENT_TO_TEAMMATES", 1.0)
-    absent, rivals = availability.absences(2, day, 0, mates, [], share_of)
+    absent, rivals, back = availability.absences(2, day, 0, mates, [], share_of)
     assert (absent, rivals) == (pytest.approx(0.70), 0.05)  # out tonight: all of his share
-    later, _ = availability.absences(2, day, 30, mates, [], share_of)
+    later, _, later_back = availability.absences(2, day, 30, mates, [], share_of)
     curve = availability.return_curve(max(21, availability.IR_MIN_MISSED))
     assert later == pytest.approx(0.70 * (1 - availability.ahead(curve, 30, 0.0)))  # some chance he's back
     assert later < absent
+    # 2026-12-31 (Wedgewood behind Blackwood, Colorado's odds summed to 1.25): the starts he makes himself
+    # once back come from the healthy ones, and the team's sum to 1.
+    assert back == 0.0 and later_back == pytest.approx(0.70 * availability.ahead(curve, 30, 0.0))
+    healthy = [availability.start_share(pid, day, None, [], own, later, other, later_back)
+               for pid, own, other in ((2, 0.6, 0.5), (3, 0.5, 0.6))]
+    assert sum(healthy) + later_back == pytest.approx(1.0) and healthy[0] / healthy[1] == pytest.approx(1.2)
 
 
 def test_a_news_timeline_beats_the_return_curve():
@@ -197,8 +203,8 @@ def test_a_teammate_known_out_frees_more_of_his_starts():
     def share_of(pid, info):
         return 0.7
 
-    by_curve, _ = availability.absences(2, TONIGHT, 7, [(1, curve, 2)], [], share_of)
-    by_news, _ = availability.absences(2, TONIGHT, 7, [(1, season, 2)], [], share_of)
+    by_curve, *_ = availability.absences(2, TONIGHT, 7, [(1, curve, 2)], [], share_of)
+    by_news, *_ = availability.absences(2, TONIGHT, 7, [(1, season, 2)], [], share_of)
     assert by_news == pytest.approx(availability.ABSENT_TO_TEAMMATES_KNOWN * 0.7)
     assert by_curve < by_news
 
