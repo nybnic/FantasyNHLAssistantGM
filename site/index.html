@@ -343,7 +343,7 @@
   .nc-table > :nth-child(3n+2), .nc-table > :nth-child(3n) { text-align: right; }
   .nc-table b { font-size: 22px; }
   .nc-dots { display: grid; gap: 8px; align-items: center; }
-  .nc-dotrow { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nc-dotrow { display: flex; gap: 3px; flex-wrap: wrap; }
   .nc-dot { display: block; width: 13px; height: 13px; border-radius: 50%; box-sizing: border-box; }
   .nc-parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; font-size: 13px; color: #B7C2D3; }
   .nc-parts b { font-size: 15px; }
@@ -772,7 +772,7 @@ function lineupRows(grid, ix) {
   });
   if (plan) (s.plan || []).forEach(r => groups[GROUP_OF(r.positions)].push({
     name: lastName(r.name), sub: r.when && r.when > data.date ? `+ from ${fmtDay(r.when, { weekday: "short", day: "numeric" })}` : "+ today",
-    cls: "add", dots: ix.map(i => dot(r.cells[i], aqua)) }));
+    cls: "add", dots: ix.map(i => dot(r.cells[i], aqua, r.probs ? r.probs[i] : null)) }));
   // The free agents worth the most win-pts (best first), each with his best move's win-pts; a tap opens the move.
   const streams = (s.streamers || []).map(r => ({ name: lastName(r.name), key: r.key, cls: "fa",
                                                     sub: `${r.positions} · ${r.team}` + (r.value != null ? ` · ${wp(r.value)}` : ""),
@@ -2058,26 +2058,33 @@ function moveCard(key = CARD_KEY) {
     : own ? own.map(c => c === "b" ? "bench" : c === "o" ? "out" : c === "." ? null : "start")
     : G ? s.days.map(x => { const i = G.days.findIndex(y => y.date === x.date);
                             return i >= 0 && theirGames[i] ? "game" : null; }) : null;
-  const addProbs = own && a.goalie ? own.map(c => /\d/.test(c) ? Number(c) / 10 : c === "s" ? 1 : null) : null;
+  const addProbs = addRow ? addRow.probs : own && a.goalie ? own.map(c => /\d/.test(c) ? Number(c) / 10 : c === "s" ? 1 : null) : null;
   if (addCells) {
-    const sides = [[a, gameDots(addCells, addProbs, "#4D9BF0", from)]]
-      .concat(dropRow ? [[d, gameDots(dropRow.cells, dropRow.probs, "#F07A45", from)]] : []);
+    // A goalie is read by his odds to start, on every night his team plays: a third goalie fills in when
+    // one of the two ahead of him sits, so no ring; his number is expected starts, not games.
+    const nightly = (pl, cells, probs) => pl.goalie && probs ? cells.map((c, i) => c && probs[i] != null ? "start" : c) : cells;
+    const starts = (pl, probs) => pl.goalie && probs
+      ? f1(s.days.reduce((t, x, i) => t + (x.date >= from && probs[i] || 0), 0)) : null;
+    const sides = [[a, gameDots(nightly(a, addCells, addProbs), addProbs, "#4D9BF0", from), starts(a, addProbs)]]
+      .concat(dropRow ? [[d, gameDots(nightly(d, dropRow.cells, dropRow.probs), dropRow.probs, "#F07A45", from), starts(d, dropRow.probs)]] : []);
+    const byStarts = sides.filter(x => x[2] != null).length, onlyStarts = byStarts === sides.length;
     const weeksShown = [...new Set(s.days.filter(x => x.date >= from).map(x => x.week))];
     const box = el("div", { class: "nc-tile" });
     const count = by => Object.values(by).flat().filter(i => !i.style.border && !i.classList.contains("out")).length;
-    box.append(el("b", { style: "font-size:14px" }, "Lineup games, from " + (p ? p.day.replace(/ \(.*\)/, "") : fmtDay(from).replace(",", ""))));
+    box.append(el("b", { style: "font-size:14px" }, (onlyStarts ? "Expected starts, from " : byStarts ? "Lineup games (goalie: expected starts), from " : "Lineup games, from ") + (p ? p.day.replace(/ \(.*\)/, "") : fmtDay(from).replace(",", ""))));
     const grid = el("div", { class: "nc-dots" });
-    grid.style.gridTemplateColumns = `76px repeat(${weeksShown.length}, minmax(0, 1fr)) 24px`;
+    grid.style.gridTemplateColumns = `84px repeat(${weeksShown.length}, minmax(0, 1fr)) 28px`;
     grid.append(el("span"), ...weeksShown.map(w => el("span", { class: "nc-dim" }, `Wk ${w}`)), el("span"));
-    sides.forEach(([pl, by]) => {
+    sides.forEach(([pl, by, expected]) => {
       grid.append(el("span", { style: "font-size:14px;font-weight:600" }, lastName(pl.name)));
       weeksShown.forEach(w => { const c = el("span", { class: "nc-dotrow" }); c.append(...(by[w] || [])); grid.append(c); });
-      grid.append(el("b", { class: "num", style: "text-align:right" }, String(count(by))));
+      grid.append(el("b", { class: "num", style: "text-align:right" }, expected ?? String(count(by))));
     });
     box.append(grid);
     const key = el("div", { class: "nc-dim wrap" });
     key.textContent = (addRow || own ? "" : "Grey: his games (his lineup spot not worked out) · ")
-                      + "Filled: in your best lineup that night · ring: no slot free · ×: not expected to play";
+                      + (byStarts ? "A goalie's game is filled by his odds to start" : "")
+                      + (onlyStarts ? "" : (byStarts ? " · " : "") + "Filled: in your best lineup that night · ring: no slot free · ×: not expected to play");
     box.append(key);
     card.append(box);
   }

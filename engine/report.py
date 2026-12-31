@@ -45,16 +45,18 @@ def _add_row(entry: dict, days: list[dict], plan: bool = False) -> dict:
     lineups of this week, next and (when given) the one after (entry: {"move",
     "this_week", "next_week", "third_week"}, and for a planned move its "when")."""
     m = entry["move"]
-    merged, starts = {}, 0.0
+    merged, odds, starts = {}, {}, 0.0
     for wk in (entry["this_week"], entry["next_week"], entry.get("third_week")):
         for d, day in (wk.lineups if wk else {}).items():
             if m.add.id in day:
                 slot, prob = day[m.add.id]
                 merged[d.isoformat()] = matchup.night_kind(slot, prob, m.add.is_goalie)
+                odds[d.isoformat()] = prob if m.add.is_goalie else None
                 starts += prob if slot != BENCH else 0.0
     cells = [merged.get(d["date"]) for d in days]
     return {"key": move_key(m), "name": _short(m.add.name), "positions": "/".join(m.add.positions),
             "team": m.add.team, "drop": _short(m.drop.name) if m.drop else None, "cells": cells,
+            "probs": [odds.get(d["date"]) for d in days],  # a goalie's start odds, as my own rows carry
             "slot_games": cells.count("start"), "slot_starts": round(starts, 2) if m.add.is_goalie else None,
             "gain": [m.week_gain, entry.get("next_gain", 0.0)], "plan": plan,
             "when": entry["when"].isoformat() if entry.get("when") else None}
