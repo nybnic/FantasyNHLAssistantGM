@@ -51,6 +51,8 @@ def _detail(p: Planned) -> str:
     if p.why == "monday" and m.monday and m.drop:
         when = f"made Monday, with next week's add, so {m.drop.name} plays his games left this week"
     claim = (f"; {locked_text(m)}" if m.locked else
+             f"; on waivers until {date_text(m.plays_from)}, so only if nobody claims him"
+             if m.plays_from and m.monday else
              f"; a claim, plays from {date_text(m.plays_from)}" if m.plays_from else "")
     claim += (f"; holds the spot until {m.until_back} {'are' if ' and ' in m.until_back else 'is'} back"
               if m.until_back else "")

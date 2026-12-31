@@ -1151,8 +1151,11 @@ def candidate_moves(
             tried.append((drop, week, gain, trial_future, plays_from, locked))
         for drop, week, gain, trial_future, plays_from, locked in tried:
             monday = False
-            if week.expected - current.expected < -MAX_WEEK_COST and drop and plays_from is None:
-                week, monday = _after_drop_games(roster, add, drop, ctx, schedule, lines, starters, so_far, current)
+            if week.expected - current.expected < -MAX_WEEK_COST and drop:
+                week, monday = _after_drop_games(roster, add, drop, ctx, schedule, lines, starters, so_far, current,
+                                                 plays_from)
+                if monday and locked:
+                    plays_from, locked = None, ""  # today's lock is long over by Monday
             if week.expected - current.expected < -MAX_WEEK_COST:
                 continue
             # Each later day counts by the odds he's still mine then: one I'd stream
@@ -1445,12 +1448,14 @@ def monday_after(schedule: dict[dt.date, list[ScheduledGame]]) -> dt.date:
 
 def _after_drop_games(roster: list[RosterPlayer], add: RosterPlayer, drop: RosterPlayer, ctx,
                       schedule: dict[dt.date, list[ScheduledGame]], lines, starters, so_far,
-                      current: TeamWeek) -> tuple[TeamWeek, bool]:
+                      current: TeamWeek, plays_from: dt.date | None = None) -> tuple[TeamWeek, bool]:
     """A swap that costs more than MAX_WEEK_COST this week made now, made after
     the drop's games instead: (this week as it would play, made Monday?). The
     best of the days after each of his games left this week, if it costs at
     most MAX_WEEK_COST (plan.time_moves then picks that day); else next Monday,
-    which leaves this week as it is and takes one of Monday's adds."""
+    which leaves this week as it is and takes one of Monday's adds. `plays_from`: the
+    first day the move can be made (first_day: a waiver claim, Yahoo's lock). Until
+    2026-12-31 such a move got no second look and was left out (Doan, on waivers)."""
     trial = _swap(roster, add, None)
     best = None
     for d in sorted(schedule):
@@ -1459,6 +1464,8 @@ def _after_drop_games(roster: list[RosterPlayer], add: RosterPlayer, drop: Roste
         after = d + dt.timedelta(days=1)
         if after not in schedule:
             continue  # his last game is the week's last: that's Monday
+        if plays_from and after < plays_from:
+            continue
         week = project("me", trial, ctx, schedule, lines, starters, joins={add.id: after}, so_far=so_far,
                        leaves={drop.id: after})
         if best is None or week.expected > best.expected:
@@ -1548,8 +1555,8 @@ def streamers(
     for m in sorted(best.values(), key=lambda m: m.value, reverse=True):
         if len(out) == STREAMERS_SHOWN:
             break
-        trial, joins, leaves = _deferred(roster, m.add, m.drop, (available_from or {}).get(m.add.id)
-                                         or (monday_after(schedule) if m.monday else None))
+        trial, joins, leaves = _deferred(roster, m.add, m.drop, monday_after(schedule) if m.monday
+                                         else (available_from or {}).get(m.add.id))
         nxt = (project("me", trial, ctx, next_schedule, lines, starters, True, joins, leaves=leaves)
                if next_schedule else None)
         gain = (nxt.expected - base_next) if nxt else 0.0
@@ -1608,6 +1615,8 @@ def move_text(move: Move, opened_by: str | None = None) -> str:
     head = f"Add {p.name} ({p.team}, {'/'.join(p.positions)}, {_games(move.games)} left this week)"
     if move.plays_from and move.locked:
         head += f". {move.locked}'s game today has started (locked in Yahoo): make it {move.plays_from:%a %d %b}"
+    elif move.plays_from and move.monday:
+        head += f". He's on waivers until {move.plays_from:%a %d %b}: add him Monday if nobody claims him"
     elif move.plays_from:
         head += (f". He's on waivers: claim him, he plays from {move.plays_from:%a %d %b}, "
                  "and a claim puts you last in waiver priority")

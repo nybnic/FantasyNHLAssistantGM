@@ -1071,6 +1071,42 @@ def test_a_swap_that_costs_the_drops_games_this_week_is_made_after_them_not_left
     assert m.monday and m.week_gain == 0.0 and m.win_after == m.win_before
 
 
+def test_a_waiver_claim_that_costs_the_drops_games_is_made_after_them_or_monday_too():
+    # 2026-12-31, Doan: on waivers until Saturday, so any swap for him cost the drop's weekend
+    # games and he was left out, while a free agent in the same spot was valued as a Monday add.
+    from bot import messages
+    THU = WED + dt.timedelta(days=1)
+    roster = [RosterPlayer(1, "Star", "SEA", ["C"], "C"), RosterPlayer(2, "Depth", "BOS", ["D"], "D")]
+    claim = RosterPlayer(9, "Claim", "NYR", ["D"])
+    opponent = matchup.TeamWeek("them", 0, 5.0, 10.0, 2, 3, 0, 1.0)
+
+    def swap(schedule, ctx=None, waivers=None):
+        moves = matchup.candidate_moves(roster, opponent, [claim], ctx or FakeContext(), schedule, {}, {}, future={},
+                                        weeks_after=0, available_from=waivers)
+        return next(m for m in moves if m.drop and m.drop.id == 2)
+
+    late = {MON: [_game(MON, "SEA", "PHI")], TUE: [_game(TUE, "SEA", "NJD")], WED: [_game(WED, "BOS", "NJD")]}
+    m = swap(late, waivers={9: TUE})  # the drop plays the week's last day: Monday
+    assert m.monday and m.plays_from == TUE and m.week_gain == 0.0 and m.win_after == m.win_before
+    assert _compose([dataclasses.replace(m, long_term=30.0, later_weight=0.009)], _price(0.05, 0.009))[0].when \
+        == MON + dt.timedelta(days=7)
+    assert "on waivers until Tue 10 Nov: add him Monday if nobody claims him" in matchup.move_text(m)
+    assert "on waivers until Tue 10 Nov, so only if nobody claims him" in messages._detail(
+        plan.Planned(m, MON + dt.timedelta(days=7), "monday"))
+
+    # A day left after his last game: made then, never before the claim clears.
+    early = {MON: [_game(MON, "BOS", "PHI")], TUE: [_game(TUE, "SEA", "NJD")], WED: [_game(WED, "BOS", "PHI")],
+             THU: [_game(THU, "SEA", "PHI")]}
+    m = swap(early, waivers={9: TUE})
+    assert not m.monday and m.plays_from == TUE and m.week_gain == pytest.approx(0.0)
+
+    # Yahoo's lock is the same: valued for Monday, when it's over.
+    ctx = FakeContext()
+    ctx.locked = {2: TUE}
+    m = swap({**late, MON: [_game(MON, "BOS", "PHI")]}, ctx)
+    assert m.monday and m.plays_from is None and not m.locked and m.week_gain == 0.0
+
+
 def test_a_swap_made_monday_takes_mondays_add_even_with_this_weeks_left():
     samuelsson = RosterPlayer(6, "Mattias Samuelsson", "BUF", ["D"])
     olivier = matchup.Move(RosterPlayer(1, "Mathieu Olivier", "CBJ", ["RW"]), samuelsson, week_gain=0.0,
