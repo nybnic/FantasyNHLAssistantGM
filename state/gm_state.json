@@ -270,19 +270,33 @@
     "NHL stats": "2026-12-22"
   },
   "injury_tags": {
+    "8476483": {
+      "date": "2026-12-31",
+      "name": "Rickard Rakell",
+      "source": "yahoo",
+      "status": "out",
+      "team": "PIT"
+    },
     "8477946": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "name": "Dylan Larkin",
       "source": "yahoo",
       "status": "ir",
       "team": "MTL"
     },
     "8480807": {
-      "date": "2026-12-29",
+      "date": "2026-12-31",
       "name": "Mattias Samuelsson",
       "source": "yahoo",
       "status": "ir",
       "team": "BUF"
+    },
+    "8483515": {
+      "date": "2026-12-31",
+      "name": "Juraj Slafkovsk\u00fd",
+      "source": "yahoo",
+      "status": "out",
+      "team": "MTL"
     }
   },
   "ir_noted": [],
@@ -550,6 +564,24 @@
       "message_id": 1979,
       "type": "add"
     },
+    "add-2026-12-31-0540-8475809": {
+      "add": {
+        "id": 8475809,
+        "name": "Scott Wedgewood",
+        "positions": [
+          "G"
+        ],
+        "slot": null,
+        "team": "COL"
+      },
+      "add_slot": null,
+      "date": "2026-12-31",
+      "drop": 8481519,
+      "drop_name": "Spencer Knight",
+      "ir": {},
+      "message_id": 1995,
+      "type": "add"
+    },
     "lineup-2026-12-17-1731": {
       "assignment": {
         "8474564": "BN",
@@ -784,46 +816,26 @@
   },
   "plan": {
     "activations": [],
-    "at": "2026-12-30T19:30+00:00",
+    "at": "2026-12-31T05:40+00:00",
     "moves": [
       {
         "add": {
-          "id": 8482982,
-          "name": "Jet Greaves",
+          "id": 8475809,
+          "name": "Scott Wedgewood",
           "positions": [
             "G"
           ],
-          "team": "CBJ"
+          "team": "COL"
         },
         "drop": {
           "id": 8481519,
           "name": "Spencer Knight"
         },
-        "key": "8482982:8481519",
-        "message_id": 1979,
-        "rec_id": "add-2026-12-30-0544-8482982",
-        "value": 0.1042,
-        "when": "2026-12-30",
-        "why": "now"
-      },
-      {
-        "add": {
-          "id": 8480873,
-          "name": "Rasmus Sandin",
-          "positions": [
-            "D"
-          ],
-          "team": "WSH"
-        },
-        "drop": {
-          "id": 8483506,
-          "name": "Sam Rinzel"
-        },
-        "key": "8480873:8483506",
-        "message_id": 1980,
-        "rec_id": "add-2026-12-30-0544-8480873",
-        "value": 0.087,
-        "when": "2026-12-30",
+        "key": "8475809:8481519",
+        "message_id": 1995,
+        "rec_id": "add-2026-12-31-0540-8475809",
+        "value": 0.1549,
+        "when": "2026-12-31",
         "why": "now"
       }
     ],
@@ -1018,7 +1030,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785250,
+  "telegram_offset": 929785253,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
