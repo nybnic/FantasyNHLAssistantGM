@@ -366,37 +366,72 @@ def goalie_form(p, ctx, team_lines: dict, date: dt.date, games: int) -> tuple | 
     return cache[key]
 
 
+def _start_odds(p, ctx, date, team_lines: dict, starters: dict, next_game: bool) -> availability.Availability:
+    """A goalie's odds to start his team's game on `date` (availability.goalie), whoever starts the day before."""
+    info, days_ahead = team_lines.get(normalize_name(p.name)), (date - ctx.today).days
+    absent, rivals = goalie_absences(p, ctx, team_lines, date)
+    # How long he's been out sets his own return, as for his teammates' share of his starts (bug fix
+    # 2026-12-10: without it an injured goalie came back on the 1-2 game curve however long he'd been out).
+    missed = ctx.goalie_missed(p.id, p.team) if hasattr(ctx, "goalie_missed") else 0
+    return availability.goalie(p.id, p.name, date, info, starters.get(p.team) if date == ctx.today else None,
+                               ctx.team_starts.get(p.team, []), ctx.prior_start_share(p.id), days_ahead,
+                               ctx.last_results.get(p.team) if next_game else None, absent, rivals,
+                               missed=missed,
+                               form=goalie_form(p, ctx, team_lines, date, availability.games_ahead(days_ahead, next_game)),
+                               mates=goalie_mates(p, ctx, team_lines, date),
+                               own_starts=own_starts(p.id, p.team, ctx, info))
+
+
+def _tonight_pick(team: str, date: dt.date, ctx, starters: dict) -> tuple | None:
+    """DFO's starter for `team` when `date` is today, as a cache key (a plan run also values other picks)."""
+    pick = starters.get(team) if date == ctx.today else None
+    return (pick["goalie_name"], pick["confirmed"]) if pick else None
+
+
+def _first_night(p, ctx, date: dt.date, team_lines: dict, starters: dict, next_game: bool,
+                 mates: dict[int, float]) -> tuple[float, dict[int, float]] | None:
+    """availability.second_of_back_to_back's `first`: his and his healthy teammates' odds on
+    `date`, the first night. None without teammates. Cached on the context per goalie."""
+    if not mates:
+        return None
+    cache = ctx.__dict__.setdefault("_first_nights", {})
+
+    def odds(q) -> float:
+        key = (q.id, q.team, date, next_game, _tonight_pick(q.team, date, ctx, starters))
+        if key not in cache:
+            cache[key] = _start_odds(q, ctx, date, team_lines, starters, next_game).prob
+        return cache[key]
+
+    names = dict(ctx.team_goalies(p.team))
+    return odds(p), {pid: odds(RosterPlayer(pid, names[pid], p.team, ["G"])) for pid in mates}
+
+
 def _player_day(p, ctx, date, game, played_yesterday, lines, starters,
-                long_run: bool = False, next_game: bool = False) -> tuple[float, float, float]:
+                long_run: bool = False, next_game: bool = False,
+                next_was_yesterday: bool = False) -> tuple[float, float, float]:
     """(expected points, variance, start probability) for one game. Goalies'
     start probability counts toward the minimum; a skater's is his odds to play
     (his status that day, before durability), which only the lineup shown reads
     (LIKELY_OUT).
     `long_run` also discounts skaters by their projected games played, which
     today's injury report can't show for games weeks away. `next_game`: his
-    team's first game from today (each goalie's own last start moves it most)."""
+    team's first game from today (each goalie's own last start moves it most);
+    `next_was_yesterday`: that was the day before, a back-to-back's first night."""
     team_lines = lines.get(p.team, {})
     info = team_lines.get(normalize_name(p.name))
     days_ahead = (date - ctx.today).days
     if p.is_goalie:
         team_starts, prior = ctx.team_starts.get(p.team, []), ctx.prior_start_share(p.id)
         absent, rivals = goalie_absences(p, ctx, team_lines, date)
-        form = goalie_form(p, ctx, team_lines, date, availability.games_ahead(days_ahead, next_game))
         mates = goalie_mates(p, ctx, team_lines, date)
-        # How long he's been out sets his own return, as for his teammates' share of his starts (bug fix
-        # 2026-12-10: without it an injured goalie came back on the 1-2 game curve however long he'd been out).
-        missed = ctx.goalie_missed(p.id, p.team) if hasattr(ctx, "goalie_missed") else 0
-        avail = availability.goalie(p.id, p.name, date, info, starters.get(p.team) if date == ctx.today else None,
-                                    team_starts, prior, days_ahead,
-                                    ctx.last_results.get(p.team) if next_game else None, absent, rivals,
-                                    missed=missed, form=form, mates=mates,
-                                    own_starts=own_starts(p.id, p.team, ctx, info))
+        avail = _start_odds(p, ctx, date, team_lines, starters, next_game)
         prob = avail.prob
         if date > ctx.today and played_yesterday and prob and avail.note not in ("IR", "out"):
-            # Who starts the night before isn't known yet.
+            # Who starts the night before isn't known yet: its odds are carried into this one.
             prob = availability.second_of_back_to_back(
                 availability.start_share(p.id, date, info, team_starts, prior, absent, rivals,
-                                         own_starts(p.id, p.team, ctx, info)), mates)
+                                         own_starts(p.id, p.team, ctx, info)), mates,
+                _first_night(p, ctx, date - dt.timedelta(days=1), team_lines, starters, next_was_yesterday, mates))
         home = game.home == p.team
         x = ctx.goalie_start(p.id, p.team, game.away if home else game.home, home)["xfp"]
         return prob * x, prob * (GOALIE_START_VARIANCE + x * x) - (prob * x) ** 2, prob
@@ -411,15 +446,19 @@ def _player_day(p, ctx, date, game, played_yesterday, lines, starters,
     return prob * x, prob * (SKATER_VARIANCE_PER_XFP * x + x * x) - (prob * x) ** 2, plays
 
 
-def _player_day_cached(p, ctx, date, game, played_yesterday, lines, starters, long_run, next_game):
+def _player_day_cached(p, ctx, date, game, played_yesterday, lines, starters, long_run, next_game,
+                       next_was_yesterday=False):
     """_player_day, kept per context for the long run's days (every trial roster
     asks for the same players' same days; the whole season's are ~150 a plan run)."""
     if not long_run:
-        return _player_day(p, ctx, date, game, played_yesterday, lines, starters, long_run, next_game)
+        return _player_day(p, ctx, date, game, played_yesterday, lines, starters, long_run, next_game,
+                           next_was_yesterday)
     cache = ctx.__dict__.setdefault("_long_run_days", {})
-    key = (p.id, p.team, tuple(p.positions), date, played_yesterday, next_game, id(lines))
+    key = (p.id, p.team, tuple(p.positions), date, played_yesterday, next_game, id(lines), next_was_yesterday,
+           _tonight_pick(p.team, date - dt.timedelta(days=1), ctx, starters) if p.is_goalie else None)
     if key not in cache:
-        cache[key] = _player_day(p, ctx, date, game, played_yesterday, lines, starters, long_run, next_game)
+        cache[key] = _player_day(p, ctx, date, game, played_yesterday, lines, starters, long_run, next_game,
+                                 next_was_yesterday)
     return cache[key]
 
 
@@ -605,7 +644,8 @@ def _project_week(name, roster, ctx, schedule, lines, starters, long_run, joins,
             game = game_of.get(p.team)
             if game and joins.get(p.id, date) <= date < leaves.get(p.id, date + dt.timedelta(days=1)):
                 values[p.id] = _player_day_cached(p, ctx, date, game, p.team in yesterday, lines, starters,
-                                                  long_run, first_game.get(p.team) == date)
+                                                  long_run, first_game.get(p.team) == date,
+                                                  first_game.get(p.team) == date - dt.timedelta(days=1))
         # Only goalies fill G slots, so skaters and goalies are set apart.
         candidates = [lineup.Candidate(p.id, tuple(p.positions), values[p.id][0])
                       for p in roster if p.id in values and not p.is_goalie]

@@ -119,6 +119,7 @@ python -m scripts.check_sigma --decompose         # why projected margins shrink
 python -m scripts.backtest --environment          # a league-wide factor per stat (no gain, 2026-12-09); --shooting: goals from shots x SH%
 python -m scripts.check_goalie_return             # start shares after a goalie missed games, and for stand-ins with no projection
 python -m scripts.fit_goalie_starts               # who starts next: last result, back-to-backs
+python -m scripts.check_back_to_back              # a back-to-back's second night: the first night's odds carried in, or shares alone
 python -m scripts.depth                           # every team's depth by slot, needs, spares, 1-for-1s both sides gain (offline)
 python -m scripts.render_slides --png data/charts/slides   # docs/model-overview.pdf from its HTML
 python docs/video/render.py                     # the explainer video -> data/charts/video.mp4 (~17 min; --stills 12,70 to check a change)

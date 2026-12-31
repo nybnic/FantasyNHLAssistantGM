@@ -434,7 +434,8 @@ def after_other_started(share: float, starter: float) -> float:
     return (1 - starter * BACK_TO_BACK_REPEAT) * share / (1 - starter)
 
 
-def second_of_back_to_back(share: float, mates: dict[int, float] | None = None) -> float:
+def second_of_back_to_back(share: float, mates: dict[int, float] | None = None,
+                           first: tuple[float, dict[int, float]] | None = None) -> float:
     """Start odds for the second night of a back-to-back that's still days
     away, when nobody knows yet who starts the first night: he starts both
     (share x share x BACK_TO_BACK_REPEAT), or a teammate starts the first and
@@ -442,8 +443,19 @@ def second_of_back_to_back(share: float, mates: dict[int, float] | None = None) 
     shares by id; without them (or with one) the other goalie holds 1 - share.
     Bug fix 2026-12-10 (scripts/replay.py --start-odds live-b2b): the two-goalie
     rule gave a third goalie of share 0.1 ~0.78, and a team's odds summed to
-    1.46 on those nights; by share they sum to 1."""
+    1.46 on those nights; by share they sum to 1.
+    `first`: the first night's odds, his own and his healthy teammates' by id: his last
+    result, form or a confirmed starter move that night, so the second goes the other
+    way. Without them, everyone's share. 2026-12-31 (Nico: "the summed start
+    probability should be close to 100% for Knight"): after a loss he had 0.40 + 0.39,
+    the second night read off his share alone; scripts/check_back_to_back.py."""
     others = _others(share, mates)
+    if first is not None:
+        mine, theirs = first
+        total = sum(theirs.get(pid, 0.0) for pid in others)
+        if total > 0:
+            return mine * share * BACK_TO_BACK_REPEAT + sum(
+                (1 - mine) * theirs.get(pid, 0.0) / total * after_other_started(share, o) for pid, o in others.items())
     if len(others) < 2:
         others = {0: 1 - share}
     return share * share * BACK_TO_BACK_REPEAT + sum(o * after_other_started(share, o) for o in others.values())

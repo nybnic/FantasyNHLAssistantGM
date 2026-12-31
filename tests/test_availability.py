@@ -234,6 +234,16 @@ def test_back_to_back_with_three_goalies_splits_the_night_by_share():
             for i, s in shares.items()}
     assert sum(odds.values()) == pytest.approx(1.0)
     assert odds[3] < 0.2 < availability.second_of_back_to_back(0.1)
+    # 2026-12-31 (Knight after a loss, 0.40 + 0.39): the first night's odds carry into the second. A goalie
+    # less likely to start the first is likelier to start the second, and the team still starts one.
+    first = {1: 0.4, 2: 0.5, 3: 0.1}
+    second = {i: availability.second_of_back_to_back(s, {j: m for j, m in shares.items() if j != i},
+                                                     (first[i], {j: f for j, f in first.items() if j != i}))
+              for i, s in shares.items()}
+    assert sum(second.values()) == pytest.approx(1.0)
+    assert second[1] > odds[1] + 0.1 and 0.9 < first[1] + second[1] < 1.05
+    same = availability.second_of_back_to_back(0.6, {2: 0.3, 3: 0.1}, (0.6, {2: 0.3, 3: 0.1}))
+    assert same == pytest.approx(odds[1])  # everyone's share on the first night: as before
     # The starter known: the night goes to the others by share, not all to a third goalie.
     starts = [(TONIGHT - dt.timedelta(days=3), 2), (TONIGHT - dt.timedelta(days=1), 1)]
     third = availability.goalie(3, "C", TONIGHT, None, None, starts, 0.1, mates={1: 0.6, 2: 0.3}).prob

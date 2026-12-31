@@ -54,7 +54,8 @@ def week_values(p: dict, ctx, schedule: dict, lines: dict, starters: dict) -> di
             continue
         yesterday = matchup._game_of(schedule.get(date - dt.timedelta(days=1), []))
         mean, _, _ = matchup._player_day(player, ctx, date, game, p["team"] in yesterday, lines, starters,
-                                         next_game=first.get(p["team"]) == date)
+                                         next_game=first.get(p["team"]) == date,
+                                         next_was_yesterday=first.get(p["team"]) == date - dt.timedelta(days=1))
         games += 1
         total += mean
         if player.is_goalie:

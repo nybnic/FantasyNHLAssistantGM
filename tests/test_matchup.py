@@ -1166,3 +1166,21 @@ def test_own_starts_are_for_goalies_on_the_chart():
     assert matchup.own_starts(1, "CHI", ctx, LineInfo(groups={"ir"}, injury="out")) == ["his"]
     assert matchup.own_starts(1, "CHI", ctx, None) is None
     assert matchup.own_starts(1, "CHI", SimpleNamespace(), LineInfo(groups={"g"}, goalie_depth=1)) is None
+
+
+def test_tonights_confirmed_starter_moves_tomorrows_back_to_back():
+    # 2026-12-31: the second night read everyone's share, whoever was confirmed for the first.
+    ctx = FakeContext()
+    ctx.prior_start_share = lambda pid: {30: 0.6, 31: 0.4}[pid]
+    ctx.team_goalies = lambda team: [(30, "Aa"), (31, "Bb")]
+    ctx.goalie_missed = lambda pid, team: 0
+    tue = MON + dt.timedelta(days=1)
+    goalie = RosterPlayer(30, "Aa", "BOS", ["G"])
+
+    def second(starters, long_run=False):
+        return matchup._player_day_cached(goalie, ctx, tue, _game(tue, "BOS", "TOR"), True, {}, starters, long_run,
+                                          False, True)[2]
+    for long_run in (False, True):  # the long run's days are cached: per pick
+        his = second({"BOS": {"goalie_name": "Aa", "confirmed": True}}, long_run)
+        partners = second({"BOS": {"goalie_name": "Bb", "confirmed": True}}, long_run)
+        assert his < 0.15 < second({}, long_run) < partners and partners > 0.9

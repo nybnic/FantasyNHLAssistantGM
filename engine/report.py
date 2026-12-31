@@ -474,7 +474,8 @@ def player_view(p: RosterPlayer, ctx, lines: dict, starters: dict, schedule: dic
             if not game:
                 continue
             played = p.team in matchup._game_of(schedule.get(d - dt.timedelta(days=1), []))
-            mean, _, prob = matchup._player_day(p, ctx, d, game, played, lines, starters, next_game=not starts)
+            mean, _, prob = matchup._player_day(p, ctx, d, game, played, lines, starters, next_game=not starts,
+                                                 next_was_yesterday=played and len(starts) == 1)
             home = game.home == p.team
             stats = ctx.goalie_start(p.id, p.team, game.away if home else game.home, home)
             line = line or stats
