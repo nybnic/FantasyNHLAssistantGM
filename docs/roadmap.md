@@ -98,10 +98,6 @@ A rule changes only with replay, backtest or calibration evidence (CLAUDE.md, Ru
 one recommendation land here and are tested in batches:
 - `plan.CHANGE_MARGIN` 0.02; keepers held for Wednesday; more weight on later points; the add price
   (item 5).
-- A goalie's starts before his team's last 10 (2026-12-31, Greaves for Knight): his share reads the last 10 and a preseason
-  projection only, so Talbot (19 of 39, no projection) reads as a backup at 0.35 and Knight (28 of 38) as 0.51. Each older start
-  at 0.1 of a recent one, a quick check without injuries: log loss +0.0037 (0.0012) on 2022-25, +0.0051 (0.0018) on 2025-26. What-if
-  on 31 Dec: Greaves for Knight +9.3 -> +5.9, under the price, and no add. Next: in `check_goalie_return` (games dressed), then ship.
 - An injured goalie's return curve stops rising at 28-41 days (2026-12-31, Blackwood, at most 0.45): regulars out 3+ games made 0.37
   of the starts 42+ days on against 0.30 expected (`scripts/check_goalie_back.py`). A bucket further out?
 - "Games ago" for a goalie back from an absence (2026-12-27, Knight): his last start's result by all his team's games
@@ -531,3 +527,4 @@ before the first game, the new week at 0.00: Yahoo's forecast for all 16 teams).
 | 2026-12-31 | A goalie swap's move card compares like with like (Nico: Wedgewood for Knight showed 9 lineup games to 6 though COL and CHI play the same number). The plan's add had no start odds in the schedule grid (`report._add_row`), so each of his games was a full dot and a whole game, while the drop's were filled by his odds and his nights as my third goalie (rings) weren't counted. Now both are filled by their odds to start and the number is expected starts (5.4 to 4.4); the plan's goalie in the Schedule tab too. Display only: the move's value was already net (14.8 less 6.4 = +8.35 pts this week) | (this commit) |
 | 2026-12-31 | A back-to-back's second night carries the first night's start odds (Nico: Knight's 40% + 39% should sum to about 100%). Backtested in `scripts/check_back_to_back.py` (new): +0.0175 (0.0068) log loss, better in all three seasons (decision log). Dry run, 31 Dec: Knight's Saturday 39% -> 51%; Wedgewood for Knight +15.5 -> +14.2 win-pts (this week +8.35 -> +7.4 pts), still the plan | (this commit) |
 | 2026-12-31 | The goalie suggestions checked for flaws (Nico): every team's start odds summed. An injured goalie's return now takes starts from his teammates (`scripts/check_goalie_back.py`, new), and day-to-day with weeks to go by the news is out (Husso); decision log. explain_week, 31 Dec: Wedgewood for Knight +14.2 -> +6.5 (fails), Greaves for Knight +9.3 the best | (this commit) |
+| 2026-12-31 | A goalie's starts before his team's last 10 count at 0.15 (`availability.EARLIER_WEIGHT`, `scripts/check_goalie_earlier.py`, new; Nico: "push if it holds"): 2025-26 log loss +0.0043 (0.0013), decision log. Dry run, 31 Dec: the plan goes from Wedgewood for Knight to no add | (this commit) |

@@ -291,4 +291,18 @@ def test_games_missed_ill_dont_cost_a_goalie_his_share():
     dressed = starts[:8]
     ill = availability.start_share(1, TONIGHT, None, starts, 0.7)
     back = availability.start_share(1, TONIGHT, None, starts, 0.7, own_starts=dressed)
-    assert ill == pytest.approx((4 * 0.7 + 6) / 14) and back == pytest.approx((4 * 0.7 + 8) / 12)
+    w = availability.EARLIER_WEIGHT  # his 2 starts before the last 10
+    assert ill == pytest.approx((4 * 0.7 + 6 + 2 * w) / (14 + 2 * w)) and back == pytest.approx((4 * 0.7 + 8) / 12)
+
+
+def test_starts_before_the_last_ten_count_a_little():
+    # 2026-12-31, Greaves for Knight: 28 of 38 starts read as a 0.51 goalie, 19 of 39 as a backup.
+    day = TONIGHT
+    order = [1] * 22 + [2] * 6 + [1] * 5 + [2] * 5
+    starts = [(day - dt.timedelta(days=2 * (len(order) - i)), pid) for i, pid in enumerate(order)]
+    was = availability.start_share(1, day, None, starts, 0.6, earlier=0.0)
+    assert was == pytest.approx((4 * 0.6 + 5) / 14)
+    w = availability.EARLIER_WEIGHT
+    now = availability.start_share(1, day, None, starts, 0.6)
+    assert now == pytest.approx((4 * 0.6 + 5 + 22 * w) / (14 + 28 * w)) and was < now < 27 / 38
+    assert availability.start_share(1, day, None, starts[-10:], 0.6) == was  # no earlier games: as before

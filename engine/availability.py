@@ -61,6 +61,11 @@ CONFIRMED_START = 0.97
 LIKELY_START = 0.8
 RECENT_STARTS = 10
 SHARE_PRIOR_GAMES = 4
+# A start before those last 10 counts this much of one of them (2026-12-31, Nico on Greaves
+# for Knight: Knight, 28 of 38 starts, read as 0.51, and Talbot, 19 of 39 with no projection,
+# as a backup). scripts/check_goalie_earlier.py: fit 2022-25, 2025-26 log loss +0.0043
+# (0.0013); goalies who started 0.2+ more of the earlier games: made 0.42, was 0.38, now 0.42.
+EARLIER_WEIGHT = 0.15
 # A goalie with no preseason projection starts from a backup's share, wherever DFO's chart has
 # him tonight: first on it is often the stand-in for a sick starter (Commesso for Knight,
 # 2026-12-27), and until then that made him a 0.65 starter for every day to the playoffs. Such
@@ -376,8 +381,10 @@ def start_share(
     rivals: float = 0.0,
     back: float = 0.0,
     own_starts: list[tuple[dt.date, int]] | None = None,
+    earlier: float | None = None,
 ) -> float:
-    """His share of his team's starts: the last 10 blended with a prior, plus
+    """His share of his team's starts: the last 10 blended with a prior and,
+    lightly, the season before them (`earlier`, default EARLIER_WEIGHT), plus
     his part of `absent` (the starts injured teammates would have made) by his
     share against `rivals` (his healthy teammates' shares). A team's shares
     never sum past 1: over it, each is scaled down. `back`: the starts injured
@@ -389,8 +396,11 @@ def start_share(
     if prior_share is None:
         prior_share = NO_PROJECTION_SHARE if info and info.goalie_depth else UNKNOWN_SHARE
     starts = team_starts if own_starts is None else own_starts
-    recent = [pid for d, pid in starts if d < date][-RECENT_STARTS:]
-    share = (SHARE_PRIOR_GAMES * prior_share + recent.count(player_id)) / (SHARE_PRIOR_GAMES + len(recent))
+    past = [pid for d, pid in starts if d < date]
+    recent, older = past[-RECENT_STARTS:], past[:-RECENT_STARTS]
+    weight = EARLIER_WEIGHT if earlier is None else earlier
+    share = ((SHARE_PRIOR_GAMES * prior_share + recent.count(player_id) + weight * older.count(player_id))
+             / (SHARE_PRIOR_GAMES + len(recent) + weight * len(older)))
     healthy = share + rivals
     if healthy > 0 and (absent > 0 or back > 0 or (rivals > 0 and healthy > 1)):
         share = min(share * min(healthy + absent, 1.0 - back) / healthy, CONFIRMED_START)
