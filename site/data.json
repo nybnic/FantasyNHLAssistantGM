@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T07:08+00:00",
+ "generated": "2026-12-31T07:43+00:00",
  "date": "2026-12-31",
  "week": 14,
  "opponent": "Vanilla Thunder",
@@ -62,7 +62,7 @@
    "pace": 1.7
   },
   "later_weight": 0.00751,
-  "tau": 20.92,
+  "tau": 20.94,
   "ahead": [
    {
     "week": 15,
@@ -88,15 +88,15 @@
    ]
   },
   "season": {
-   "playoffs": 0.6276,
-   "title": 0.1015,
-   "leverage": 0.2538,
+   "playoffs": 0.6277,
+   "title": 0.1012,
+   "leverage": 0.2539,
    "typical": 0.2398,
-   "seed": 5.3368,
-   "regular_season": 0.0237,
-   "runner_up": 0.0843,
-   "third": 0.0894,
-   "prize": 0.0774,
+   "seed": 5.3374,
+   "regular_season": 0.0236,
+   "runner_up": 0.0845,
+   "third": 0.0892,
+   "prize": 0.0773,
    "prize_leverage": 0.0354,
    "note": "",
    "strengths": {
@@ -161,8 +161,8 @@
      32.32
     ],
     "HAN-NES": [
-     184.98,
-     32.89
+     184.52,
+     32.86
     ]
    }
   }
@@ -597,7 +597,7 @@
     0.074
    ],
    "later_wins": -0.0171,
-   "value": 0.045,
+   "value": 0.0451,
    "status": "fails",
    "why": "dropping Jake Neighbours costs about 2 pts later, more than this week's +0 win-pts make up for",
    "nights": {
@@ -3050,7 +3050,7 @@
     0.074
    ],
    "later_wins": -0.0221,
-   "value": -0.0061,
+   "value": -0.006,
    "status": "fails",
    "why": "dropping Jake Neighbours costs about 3 pts later, more than this week's +0 win-pts make up for",
    "nights": {
@@ -16495,17 +16495,17 @@
   {
    "date": "2026-12-31",
    "id": 8476316,
-   "name": "Laurent Brossoit",
-   "team": "ANA",
-   "positions": "G",
    "kinds": [
     "goalie"
    ],
-   "why": "His starter Ville Husso out until about Tue 26 Jan. Expected to start 20% of the games ahead, against 35% projected before the season.",
-   "verdict": "-15 win-pts against the 7.1 an add costs: not yet worth one.",
-   "value": -0.1542,
+   "name": "Laurent Brossoit",
+   "positions": "G",
    "price": 0.0706,
-   "sent": true
+   "sent": true,
+   "team": "ANA",
+   "value": -0.1542,
+   "verdict": "-15 win-pts against the 7.1 an add costs: not yet worth one.",
+   "why": "His starter Ville Husso out until about Tue 26 Jan. Expected to start 20% of the games ahead, against 35% projected before the season."
   },
   {
    "date": "2026-12-31",
@@ -20794,10 +20794,10 @@
     "playoff": false,
     "live": false,
     "days": 7,
-    "win": 0.6481,
+    "win": 0.6491,
     "points": [
      243.4,
-     215.6
+     215.5
     ],
     "games": [
      47,
@@ -20834,7 +20834,7 @@
     "playoff": true,
     "live": false,
     "days": 7,
-    "win": 0.5882,
+    "win": 0.5883,
     "points": [
      256.4,
      239.7
@@ -20848,11 +20848,11 @@
      3.9
     ],
     "weighted": true,
-    "playing": 0.6276,
+    "playing": 0.6277,
     "opponents": [
      {
       "team": "Randy",
-      "p": 0.1563,
+      "p": 0.1558,
       "win": 0.4352,
       "points": [
        256.4,
@@ -20865,7 +20865,7 @@
      },
      {
       "team": "Retrot Chicken Wings",
-      "p": 0.1436,
+      "p": 0.1437,
       "win": 0.6845,
       "points": [
        256.4,
@@ -20904,7 +20904,7 @@
      },
      {
       "team": "Vantaa",
-      "p": 0.1192,
+      "p": 0.119,
       "win": 0.6157,
       "points": [
        256.4,
@@ -20917,7 +20917,7 @@
      },
      {
       "team": "Bellova",
-      "p": 0.106,
+      "p": 0.1067,
       "win": 0.6291,
       "points": [
        256.4,
@@ -20930,7 +20930,7 @@
      },
      {
       "team": "Lazy Lew",
-      "p": 0.0951,
+      "p": 0.0953,
       "win": 0.5655,
       "points": [
        256.4,
@@ -20956,7 +20956,7 @@
      },
      {
       "team": "HC Bulju",
-      "p": 0.0229,
+      "p": 0.0231,
       "win": 0.4612,
       "points": [
        256.4,
@@ -20981,21 +20981,8 @@
       ]
      },
      {
-      "team": "Gwp",
-      "p": 0.0169,
-      "win": 0.5938,
-      "points": [
-       256.4,
-       238.6
-      ],
-      "games": [
-       49,
-       50
-      ]
-     },
-     {
       "team": "Pastasauce",
-      "p": 0.0169,
+      "p": 0.0167,
       "win": 0.6967,
       "points": [
        256.4,
@@ -21007,16 +20994,29 @@
       ]
      },
      {
-      "team": "HAN-NES",
-      "p": 0.0005,
-      "win": 0.6813,
+      "team": "Gwp",
+      "p": 0.0166,
+      "win": 0.5938,
       "points": [
        256.4,
-       220.9
+       238.6
       ],
       "games": [
        49,
-       52
+       50
+      ]
+     },
+     {
+      "team": "HAN-NES",
+      "p": 0.0005,
+      "win": 0.6457,
+      "points": [
+       256.4,
+       228.1
+      ],
+      "games": [
+       49,
+       54
       ]
      }
     ]
@@ -21027,10 +21027,10 @@
     "playoff": true,
     "live": false,
     "days": 7,
-    "win": 0.64,
+    "win": 0.6399,
     "points": [
      238.1,
-     212.4
+     212.5
     ],
     "games": [
      46,
@@ -21041,11 +21041,11 @@
      3.6
     ],
     "weighted": true,
-    "playing": 0.343,
+    "playing": 0.3429,
     "opponents": [
      {
       "team": "Randy",
-      "p": 0.1743,
+      "p": 0.1744,
       "win": 0.6293,
       "points": [
        238.1,
@@ -21058,7 +21058,7 @@
      },
      {
       "team": "Viktorios",
-      "p": 0.1373,
+      "p": 0.1379,
       "win": 0.5763,
       "points": [
        238.1,
@@ -21084,7 +21084,7 @@
      },
      {
       "team": "Vantaa",
-      "p": 0.1236,
+      "p": 0.1237,
       "win": 0.4768,
       "points": [
        238.1,
@@ -21097,7 +21097,7 @@
      },
      {
       "team": "Löllöt Höntsääjät",
-      "p": 0.1055,
+      "p": 0.1059,
       "win": 0.6805,
       "points": [
        238.1,
@@ -21110,7 +21110,7 @@
      },
      {
       "team": "Lazy Lew",
-      "p": 0.0988,
+      "p": 0.0992,
       "win": 0.7516,
       "points": [
        238.1,
@@ -21123,7 +21123,7 @@
      },
      {
       "team": "Bellova",
-      "p": 0.0918,
+      "p": 0.0919,
       "win": 0.5934,
       "points": [
        238.1,
@@ -21136,7 +21136,7 @@
      },
      {
       "team": "Vanilla Thunder",
-      "p": 0.0452,
+      "p": 0.0443,
       "win": 0.6699,
       "points": [
        238.1,
@@ -21162,7 +21162,7 @@
      },
      {
       "team": "Bahelin Boys",
-      "p": 0.0274,
+      "p": 0.0277,
       "win": 0.6483,
       "points": [
        238.1,
@@ -21188,7 +21188,7 @@
      },
      {
       "team": "Gwp",
-      "p": 0.0166,
+      "p": 0.016,
       "win": 0.707,
       "points": [
        238.1,
@@ -21211,19 +21211,6 @@
        46,
        42
       ]
-     },
-     {
-      "team": "HAN-NES",
-      "p": 0.0003,
-      "win": 0.8192,
-      "points": [
-       238.1,
-       175.8
-      ],
-      "games": [
-       46,
-       41
-      ]
      }
     ]
    },
@@ -21233,25 +21220,25 @@
     "playoff": true,
     "live": false,
     "days": 7,
-    "win": 0.4153,
+    "win": 0.4155,
     "points": [
      218.0,
      234.2
     ],
     "games": [
      39,
-     46.9
+     46.8
     ],
     "goalie_starts": [
      4.7,
      3.8
     ],
     "weighted": true,
-    "playing": 0.1858,
+    "playing": 0.1857,
     "opponents": [
      {
       "team": "Vantaa",
-      "p": 0.1873,
+      "p": 0.1858,
       "win": 0.264,
       "points": [
        218.0,
@@ -21264,7 +21251,7 @@
      },
      {
       "team": "Randy",
-      "p": 0.1588,
+      "p": 0.1583,
       "win": 0.334,
       "points": [
        218.0,
@@ -21276,21 +21263,8 @@
       ]
      },
      {
-      "team": "Viktorios",
-      "p": 0.1173,
-      "win": 0.6263,
-      "points": [
-       218.0,
-       196.7
-      ],
-      "games": [
-       39,
-       39
-      ]
-     },
-     {
       "team": "Retrot Chicken Wings",
-      "p": 0.1146,
+      "p": 0.1169,
       "win": 0.455,
       "points": [
        218.0,
@@ -21302,8 +21276,21 @@
       ]
      },
      {
+      "team": "Viktorios",
+      "p": 0.1163,
+      "win": 0.6263,
+      "points": [
+       218.0,
+       196.7
+      ],
+      "games": [
+       39,
+       39
+      ]
+     },
+     {
       "team": "Lazy Lew",
-      "p": 0.1028,
+      "p": 0.1023,
       "win": 0.4117,
       "points": [
        218.0,
@@ -21316,7 +21303,7 @@
      },
      {
       "team": "Löllöt Höntsääjät",
-      "p": 0.0877,
+      "p": 0.0878,
       "win": 0.3103,
       "points": [
        218.0,
@@ -21329,7 +21316,7 @@
      },
      {
       "team": "Bellova",
-      "p": 0.0775,
+      "p": 0.0781,
       "win": 0.5049,
       "points": [
        218.0,
@@ -21342,7 +21329,7 @@
      },
      {
       "team": "HC Bulju",
-      "p": 0.0511,
+      "p": 0.0506,
       "win": 0.5394,
       "points": [
        218.0,
@@ -21381,7 +21368,7 @@
      },
      {
       "team": "Pastasauce",
-      "p": 0.0178,
+      "p": 0.0183,
       "win": 0.5365,
       "points": [
        218.0,
@@ -21394,7 +21381,7 @@
      },
      {
       "team": "Gwp",
-      "p": 0.0156,
+      "p": 0.0162,
       "win": 0.4043,
       "points": [
        218.0,
@@ -21408,14 +21395,14 @@
      {
       "team": "HAN-NES",
       "p": 0.0016,
-      "win": 0.5635,
+      "win": 0.6072,
       "points": [
        218.0,
-       207.1
+       199.5
       ],
       "games": [
        39,
-       49
+       47
       ]
      },
      {
@@ -21937,12 +21924,12 @@
      "t": 0,
      "pf": 3083.15,
      "mean": 215.579,
-     "wins": 14.076,
-     "losses": 8.924,
+     "wins": 14.079,
+     "losses": 8.921,
      "wins_lo": 12.0,
      "wins_hi": 16.0,
      "final_pf": 5237.316,
-     "place": 3.459,
+     "place": 3.457,
      "playoffs": 0.947,
      "first": 0.275,
      "title": 0.168
@@ -21954,15 +21941,15 @@
      "t": 0,
      "pf": 2772.55,
      "mean": 207.6,
-     "wins": 14.312,
-     "losses": 8.688,
+     "wins": 14.314,
+     "losses": 8.686,
      "wins_lo": 12.0,
      "wins_hi": 16.0,
      "final_pf": 4849.099,
      "place": 4.192,
      "playoffs": 0.908,
      "first": 0.196,
-     "title": 0.1
+     "title": 0.101
     },
     {
      "team": "Löllöt Höntsääjät",
@@ -21971,14 +21958,14 @@
      "t": 0,
      "pf": 2953.65,
      "mean": 201.642,
-     "wins": 13.803,
-     "losses": 9.197,
+     "wins": 13.806,
+     "losses": 9.194,
      "wins_lo": 12.0,
      "wins_hi": 16.0,
      "final_pf": 4971.897,
-     "place": 4.68,
+     "place": 4.679,
      "playoffs": 0.878,
-     "first": 0.15,
+     "first": 0.151,
      "title": 0.07
     },
     {
@@ -21988,14 +21975,14 @@
      "t": 0,
      "pf": 2847.6,
      "mean": 210.603,
-     "wins": 13.596,
-     "losses": 9.404,
+     "wins": 13.597,
+     "losses": 9.403,
      "wins_lo": 12.0,
      "wins_hi": 16.0,
      "final_pf": 4955.081,
-     "place": 5.06,
+     "place": 5.062,
      "playoffs": 0.848,
-     "first": 0.118,
+     "first": 0.117,
      "title": 0.116
     },
     {
@@ -22005,13 +21992,13 @@
      "t": 0,
      "pf": 2839.65,
      "mean": 218.576,
-     "wins": 13.247,
-     "losses": 9.753,
+     "wins": 13.248,
+     "losses": 9.752,
      "wins_lo": 11.0,
      "wins_hi": 15.0,
      "final_pf": 5026.276,
-     "place": 5.375,
-     "playoffs": 0.825,
+     "place": 5.377,
+     "playoffs": 0.824,
      "first": 0.089,
      "title": 0.172
     },
@@ -22022,13 +22009,13 @@
      "t": 0,
      "pf": 3051.8,
      "mean": 201.446,
-     "wins": 12.888,
-     "losses": 10.112,
+     "wins": 12.891,
+     "losses": 10.109,
      "wins_lo": 11.0,
      "wins_hi": 15.0,
      "final_pf": 5067.321,
-     "place": 5.896,
-     "playoffs": 0.776,
+     "place": 5.893,
+     "playoffs": 0.777,
      "first": 0.073,
      "title": 0.059
     },
@@ -22039,15 +22026,15 @@
      "t": 0,
      "pf": 3018.95,
      "mean": 208.496,
-     "wins": 12.49,
-     "losses": 10.51,
+     "wins": 12.493,
+     "losses": 10.507,
      "wins_lo": 10.0,
      "wins_hi": 14.0,
      "final_pf": 5102.636,
-     "place": 6.467,
+     "place": 6.463,
      "playoffs": 0.72,
      "first": 0.049,
-     "title": 0.086
+     "title": 0.085
     },
     {
      "team": "Nico's Groovy Team",
@@ -22056,15 +22043,15 @@
      "t": 0,
      "pf": 3027.25,
      "mean": 214.078,
-     "wins": 11.94,
-     "losses": 11.06,
+     "wins": 11.943,
+     "losses": 11.057,
      "wins_lo": 10.0,
      "wins_hi": 14.0,
      "final_pf": 5166.361,
      "place": 7.321,
      "playoffs": 0.628,
      "first": 0.024,
-     "title": 0.102
+     "title": 0.101
     },
     {
      "team": "Vanilla Thunder",
@@ -22073,12 +22060,12 @@
      "t": 0,
      "pf": 2848.9,
      "mean": 194.799,
-     "wins": 12.194,
-     "losses": 10.806,
+     "wins": 12.197,
+     "losses": 10.803,
      "wins_lo": 10.0,
      "wins_hi": 14.0,
      "final_pf": 4795.639,
-     "place": 8.003,
+     "place": 8.0,
      "playoffs": 0.52,
      "first": 0.02,
      "title": 0.027
@@ -22090,12 +22077,12 @@
      "t": 0,
      "pf": 2817.0,
      "mean": 214.453,
-     "wins": 10.906,
-     "losses": 12.094,
+     "wins": 10.907,
+     "losses": 12.093,
      "wins_lo": 9.0,
      "wins_hi": 13.0,
      "final_pf": 4962.32,
-     "place": 9.749,
+     "place": 9.748,
      "playoffs": 0.306,
      "first": 0.003,
      "title": 0.05
@@ -22107,12 +22094,12 @@
      "t": 0,
      "pf": 2595.95,
      "mean": 206.33,
-     "wins": 11.184,
-     "losses": 11.816,
+     "wins": 11.186,
+     "losses": 11.814,
      "wins_lo": 9.0,
      "wins_hi": 13.0,
      "final_pf": 4658.699,
-     "place": 10.077,
+     "place": 10.072,
      "playoffs": 0.265,
      "first": 0.001,
      "title": 0.028
@@ -22124,13 +22111,13 @@
      "t": 0,
      "pf": 2957.1,
      "mean": 196.031,
-     "wins": 10.354,
-     "losses": 12.646,
+     "wins": 10.356,
+     "losses": 12.644,
      "wins_lo": 8.0,
      "wins_hi": 12.0,
      "final_pf": 4918.41,
-     "place": 10.763,
-     "playoffs": 0.194,
+     "place": 10.761,
+     "playoffs": 0.195,
      "first": 0.001,
      "title": 0.01
     },
@@ -22141,12 +22128,12 @@
      "t": 0,
      "pf": 2476.45,
      "mean": 200.674,
-     "wins": 10.777,
-     "losses": 12.223,
+     "wins": 10.78,
+     "losses": 12.22,
      "wins_lo": 9.0,
      "wins_hi": 13.0,
      "final_pf": 4481.896,
-     "place": 10.999,
+     "place": 10.994,
      "playoffs": 0.172,
      "first": 0.001,
      "title": 0.012
@@ -22157,14 +22144,14 @@
      "l": 8,
      "t": 0,
      "pf": 2651.5,
-     "mean": 184.981,
-     "wins": 8.348,
-     "losses": 14.652,
+     "mean": 184.518,
+     "wins": 8.312,
+     "losses": 14.688,
      "wins_lo": 6.0,
      "wins_hi": 10.0,
-     "final_pf": 4499.932,
-     "place": 13.942,
-     "playoffs": 0.01,
+     "final_pf": 4495.295,
+     "place": 13.975,
+     "playoffs": 0.009,
      "first": 0.0,
      "title": 0.0
     },
@@ -22175,12 +22162,12 @@
      "t": 0,
      "pf": 2812.65,
      "mean": 193.759,
-     "wins": 7.1,
-     "losses": 15.9,
+     "wins": 7.104,
+     "losses": 15.896,
      "wins_lo": 5.0,
      "wins_hi": 9.0,
      "final_pf": 4749.8,
-     "place": 14.688,
+     "place": 14.682,
      "playoffs": 0.003,
      "first": 0.0,
      "title": 0.0
@@ -22192,12 +22179,12 @@
      "t": 0,
      "pf": 2365.1,
      "mean": 190.259,
-     "wins": 6.785,
-     "losses": 16.215,
+     "wins": 6.788,
+     "losses": 16.212,
      "wins_lo": 5.0,
      "wins_hi": 9.0,
      "final_pf": 4267.561,
-     "place": 15.329,
+     "place": 15.324,
      "playoffs": 0.0,
      "first": 0.0,
      "title": 0.0
