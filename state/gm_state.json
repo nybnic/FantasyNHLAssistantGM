@@ -838,7 +838,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2027-01-01T18:31+00:00",
+    "at": "2027-01-01T19:31+00:00",
     "moves": [],
     "week": 14
   },
@@ -1246,7 +1246,7 @@
       "8479390:promoted": "2026-11-28",
       "8479398:promoted": "2026-11-30",
       "8479442:ice time": "2026-10-21",
-      "8479525:promoted": "2026-12-09",
+      "8479525:promoted": "2027-01-01",
       "8479591:promoted": "2026-11-08",
       "8479638:promoted": "2026-11-24",
       "8479639:ice time": "2026-12-29",
@@ -1468,6 +1468,7 @@
       "8483506:ice time": "2026-11-08",
       "8483506:promoted": "2026-12-18",
       "8483510:promoted": "2026-12-21",
+      "8483513:promoted": "2027-01-01",
       "8483521:promoted": "2026-10-24",
       "8483524:ice time": "2026-10-31",
       "8483525:promoted": "2026-12-28",
@@ -1713,12 +1714,6 @@
         ],
         "since": {}
       },
-      "8475179": {
-        "groups": [
-          "d3"
-        ],
-        "since": {}
-      },
       "8475184": {
         "groups": [
           "f3",
@@ -1778,6 +1773,12 @@
         "groups": [
           "d3",
           "pk1"
+        ],
+        "since": {}
+      },
+      "8475462": {
+        "groups": [
+          "d3"
         ],
         "since": {}
       },
@@ -1862,12 +1863,10 @@
       },
       "8475799": {
         "groups": [
-          "f1",
+          "f4",
           "pp2"
         ],
-        "since": {
-          "f1": "2026-12-30"
-        }
+        "since": {}
       },
       "8475842": {
         "groups": [
@@ -2822,9 +2821,12 @@
       },
       "8479525": {
         "groups": [
-          "ir"
+          "f1",
+          "pp2"
         ],
-        "since": {}
+        "since": {
+          "f1": "2027-01-01"
+        }
       },
       "8479576": {
         "groups": [
@@ -3137,13 +3139,6 @@
         ],
         "since": {}
       },
-      "8480891": {
-        "groups": [
-          "d3",
-          "pk2"
-        ],
-        "since": {}
-      },
       "8480980": {
         "groups": [
           "f4",
@@ -3446,7 +3441,7 @@
       "8481726": {
         "groups": [
           "f4",
-          "pk2"
+          "pk1"
         ],
         "since": {}
       },
@@ -3741,6 +3736,13 @@
           "f2": "2026-12-30",
           "pp1": null
         }
+      },
+      "8482700": {
+        "groups": [
+          "d3",
+          "pk2"
+        ],
+        "since": {}
       },
       "8482703": {
         "groups": [
@@ -4048,9 +4050,12 @@
       },
       "8483513": {
         "groups": [
-          "f4"
+          "f1",
+          "pk2"
         ],
-        "since": {}
+        "since": {
+          "f1": "2027-01-01"
+        }
       },
       "8483514": {
         "groups": [
@@ -7111,6 +7116,36 @@
         "value": -0.1124,
         "verdict": "-11 win-pts against the 7.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the second line."
+      },
+      {
+        "date": "2027-01-01",
+        "id": 8479525,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Ross Colton",
+        "positions": "C/LW",
+        "price": 0.0706,
+        "sent": false,
+        "team": "NSH",
+        "value": -0.0042,
+        "verdict": "-0 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first line."
+      },
+      {
+        "date": "2027-01-01",
+        "id": 8483513,
+        "kinds": [
+          "promoted"
+        ],
+        "name": "Reid Schaefer",
+        "positions": "LW",
+        "price": 0.0706,
+        "sent": false,
+        "team": "NSH",
+        "value": -0.0686,
+        "verdict": "-7 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "DFO moved up to the first line."
       }
     ]
   },
