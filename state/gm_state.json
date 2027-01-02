@@ -2,26 +2,6 @@
   "awaiting": null,
   "awaiting_drop": null,
   "briefings": {
-    "2026-12-18": {
-      "recommended": {
-        "8474564": "LW",
-        "8476460": "C",
-        "8476483": "RW",
-        "8476887": "LW",
-        "8477949": "RW",
-        "8478872": "BN",
-        "8478911": "D",
-        "8479361": "G",
-        "8480145": "D",
-        "8480796": "D",
-        "8480865": "D",
-        "8481519": "G",
-        "8482089": "BN",
-        "8484801": "C"
-      },
-      "sent": true,
-      "updates": 0
-    },
     "2026-12-19": {
       "recommended": {
         "8474564": "BN",
@@ -272,28 +252,35 @@
   },
   "goalie_recheck": false,
   "health_alerts": {
-    "DailyFaceoff line charts": "2026-12-30",
-    "DailyFaceoff starting goalies": "2026-12-30",
+    "DailyFaceoff line charts": "2027-01-02",
+    "DailyFaceoff starting goalies": "2027-01-02",
     "Data archive": "2026-11-04",
     "NHL stats": "2026-12-22"
   },
   "injury_tags": {
+    "8476483": {
+      "date": "2027-01-02",
+      "name": "Rickard Rakell",
+      "source": "yahoo",
+      "status": "out",
+      "team": "PIT"
+    },
     "8477946": {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "name": "Dylan Larkin",
       "source": "yahoo",
       "status": "ir",
       "team": "MTL"
     },
     "8480807": {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "name": "Mattias Samuelsson",
       "source": "yahoo",
-      "status": "ir",
+      "status": "out",
       "team": "BUF"
     },
     "8483515": {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "name": "Juraj Slafkovsk\u00fd",
       "source": "yahoo",
       "status": "out",
@@ -306,47 +293,6 @@
   "matchup_shots": null,
   "news_checked": "2027-01-01",
   "pending": {
-    "add-2026-12-18-0756-8482720": {
-      "add": {
-        "id": 8482720,
-        "name": "Matthew Knies",
-        "positions": [
-          "LW",
-          "RW"
-        ],
-        "slot": null,
-        "team": "CBJ"
-      },
-      "add_slot": null,
-      "date": "2026-12-18",
-      "drop": null,
-      "drop_name": null,
-      "ir": {
-        "8476483": "IR+",
-        "8480807": "IR"
-      },
-      "message_id": 1711,
-      "type": "add"
-    },
-    "add-2026-12-18-1839-8482720": {
-      "add": {
-        "id": 8482720,
-        "name": "Matthew Knies",
-        "positions": [
-          "LW",
-          "RW"
-        ],
-        "slot": null,
-        "team": "CBJ"
-      },
-      "add_slot": null,
-      "date": "2026-12-18",
-      "drop": null,
-      "drop_name": null,
-      "ir": {},
-      "message_id": 1719,
-      "type": "add"
-    },
     "add-2026-12-20-1801-8482076": {
       "add": {
         "id": 8482076,
@@ -583,27 +529,6 @@
       "message_id": 1995,
       "type": "add"
     },
-    "lineup-2026-12-18-1701": {
-      "assignment": {
-        "8474564": "LW",
-        "8476460": "C",
-        "8476483": "RW",
-        "8476887": "LW",
-        "8477949": "RW",
-        "8478872": "BN",
-        "8478911": "D",
-        "8479361": "G",
-        "8480145": "D",
-        "8480796": "D",
-        "8480865": "D",
-        "8481519": "G",
-        "8482089": "BN",
-        "8484801": "C"
-      },
-      "date": "2026-12-18",
-      "message_id": 1712,
-      "type": "lineup"
-    },
     "lineup-2026-12-19-1601": {
       "assignment": {
         "8474564": "BN",
@@ -838,7 +763,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2027-01-01T19:31+00:00",
+    "at": "2027-01-02T04:20+00:00",
     "moves": [],
     "week": 14
   },
@@ -1031,7 +956,7 @@
     "team": "Nico's Groovy Team"
   },
   "standings_rows": [],
-  "telegram_offset": 929785263,
+  "telegram_offset": 929785265,
   "trade_request": null,
   "transaction_rows": [],
   "transaction_rows_at": null,
