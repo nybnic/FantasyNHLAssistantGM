@@ -763,7 +763,7 @@
   },
   "plan": {
     "activations": [],
-    "at": "2027-01-02T09:01+00:00",
+    "at": "2027-01-02T09:31+00:00",
     "moves": [],
     "week": 14
   },
@@ -1068,6 +1068,7 @@
       "8477015:ice time": "2026-11-17",
       "8477015:promoted": "2026-12-29",
       "8477018:promoted": "2026-12-03",
+      "8477021:ice time": "2027-01-02",
       "8477035:goalie": "2026-10-24",
       "8477335:ice time": "2026-12-13",
       "8477365:ice time": "2026-12-11",
@@ -1407,6 +1408,7 @@
       "8483679:promoted": "2026-11-17",
       "8483686:ice time": "2026-11-26",
       "8483690:promoted": "2026-12-08",
+      "8483695:ice time": "2027-01-02",
       "8483710:goalie": "2026-12-20",
       "8483731:promoted": "2026-12-31",
       "8483752:promoted": "2027-01-01",
@@ -1427,6 +1429,7 @@
       "8484160:ice time": "2026-10-23",
       "8484164:promoted": "2026-11-22",
       "8484197:promoted": "2026-12-02",
+      "8484201:ice time": "2027-01-02",
       "8484201:promoted": "2026-11-24",
       "8484210:ice time": "2026-10-14",
       "8484220:promoted": "2026-12-13",
@@ -7057,6 +7060,51 @@
         "value": -0.0867,
         "verdict": "-9 win-pts against the 7.1 an add costs: not yet worth one.",
         "why": "DFO moved up to the first line and the first power play, and it has held for 14 days."
+      },
+      {
+        "date": "2027-01-02",
+        "id": 8484201,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Nico Myatovic",
+        "positions": "LW",
+        "price": 0.0706,
+        "sent": true,
+        "team": "ANA",
+        "value": -0.0821,
+        "verdict": "-8 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "Ice time 15:00 a game in his last 3, up from 11:43. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2027-01-02",
+        "id": 8477021,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Alexander Kerfoot",
+        "positions": "C/LW/RW",
+        "price": 0.0706,
+        "sent": true,
+        "team": "NSH",
+        "value": -0.1167,
+        "verdict": "-12 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "Ice time 19:06 a game in his last 3, up from 14:50. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
+      },
+      {
+        "date": "2027-01-02",
+        "id": 8483695,
+        "kinds": [
+          "ice time"
+        ],
+        "name": "Amadeus Lombardi",
+        "positions": "C",
+        "price": 0.0706,
+        "sent": true,
+        "team": "NJD",
+        "value": -0.1593,
+        "verdict": "-16 win-pts against the 7.1 an add costs: not yet worth one.",
+        "why": "Ice time 12:33 a game in his last 3, up from 9:01. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week."
       }
     ]
   },
