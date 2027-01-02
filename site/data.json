@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T04:22+00:00",
+ "generated": "2027-01-02T09:01+00:00",
  "date": "2027-01-02",
  "week": 14,
  "opponent": "Vanilla Thunder",
@@ -54,18 +54,18 @@
   },
   "price": {
    "lam": 0.0706,
-   "later_weight": 0.00744,
+   "later_weight": 0.00746,
    "pace": 1.7
   },
-  "later_weight": 0.00744,
-  "tau": 22.97,
+  "later_weight": 0.00746,
+  "tau": 22.62,
   "ahead": [
    {
     "week": 15,
     "opponent": "Vantaa",
-    "margin": 18.78,
-    "sd": 49.17,
-    "win": 0.6487
+    "margin": 25.59,
+    "sd": 48.65,
+    "win": 0.7006
    },
    {
     "week": 16,
@@ -84,25 +84,21 @@
    ]
   },
   "season": {
-   "playoffs": 0.7487,
-   "title": 0.1214,
-   "leverage": 0.245,
-   "typical": 0.2159,
-   "seed": 5.0011,
-   "regular_season": 0.0321,
-   "runner_up": 0.1035,
-   "third": 0.1047,
-   "prize": 0.0938,
-   "prize_leverage": 0.0372,
+   "playoffs": 0.7647,
+   "title": 0.1315,
+   "leverage": 0.2386,
+   "typical": 0.2081,
+   "seed": 4.8975,
+   "regular_season": 0.0351,
+   "runner_up": 0.1065,
+   "third": 0.1072,
+   "prize": 0.1,
+   "prize_leverage": 0.0365,
    "note": "",
    "strengths": {
     "Randy": [
      219.83,
      34.91
-    ],
-    "Vantaa": [
-     218.0,
-     34.75
     ],
     "HC Bulju": [
      215.42,
@@ -111,6 +107,10 @@
     "Nico's Groovy Team": [
      214.02,
      33.57
+    ],
+    "Vantaa": [
+     211.01,
+     34.18
     ],
     "Bellova": [
      208.07,
@@ -178,9 +178,9 @@
   {
    "week": 15,
    "opponent": "Vantaa",
-   "win": 0.6487,
-   "margin": 18.78,
-   "win_plan": 0.6487
+   "win": 0.7006,
+   "margin": 25.59,
+   "win_plan": 0.7006
   },
   {
    "week": 16,
@@ -225,7 +225,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0403,
+    0.0378,
     0.0303
    ],
    "ahead_pts": 9.14,
@@ -241,8 +241,8 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0126,
-   "value": 0.058,
+   "later_wins": -0.0127,
+   "value": 0.0555,
    "status": "fails",
    "why": "dropping Jake Neighbours costs about 2 pts later, more than this week's +0 win-pts make up for",
    "nights": {
@@ -283,7 +283,7 @@
    ],
    "now_wins": 0.0014,
    "ahead_wins": [
-    0.0126,
+    0.0119,
     0.0084
    ],
    "ahead_pts": 2.71,
@@ -299,13 +299,71 @@
     0.379,
     0.165
    ],
-   "later_wins": 0.0284,
-   "value": 0.0509,
+   "later_wins": 0.0285,
+   "value": 0.0503,
    "status": "fails",
-   "why": "worth 5.1 win-pts, under the 7.1 an add costs",
+   "why": "worth 5.0 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-02",
     "cells": "s.ss..ss..s.s.s"
+   }
+  },
+  {
+   "key": "8480873:8483506",
+   "add": {
+    "id": 8480873,
+    "name": "Rasmus Sandin",
+    "team": "WSH",
+    "positions": [
+     "D"
+    ]
+   },
+   "drop": {
+    "id": 8483506,
+    "name": "Sam Rinzel"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": 0.42,
+   "next_two_pts": 2.96,
+   "later_pts": 4.09,
+   "win": [
+    0.9637,
+    0.9649
+   ],
+   "now_wins": 0.0012,
+   "ahead_wins": [
+    0.0101,
+    0.0071
+   ],
+   "ahead_pts": 2.29,
+   "ahead_week_pts": [
+    1.42,
+    0.87
+   ],
+   "held": false,
+   "keep": 0.379,
+   "bin": "skater, 2nd lowest",
+   "stays": [
+    0.656,
+    0.379,
+    0.165
+   ],
+   "later_wins": 0.0305,
+   "value": 0.049,
+   "status": "fails",
+   "why": "worth 4.9 win-pts, under the 7.1 an add costs",
+   "nights": {
+    "from": "2027-01-02",
+    "cells": "s.s.s.s.s.s.s.s"
    }
   },
   {
@@ -343,7 +401,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0498,
+    0.0466,
     -0.0045
    ],
    "ahead_pts": 6.25,
@@ -360,70 +418,12 @@
     0.074
    ],
    "later_wins": 0.0049,
-   "value": 0.0502,
+   "value": 0.0471,
    "status": "fails",
-   "why": "worth 5.0 win-pts, under the 7.1 an add costs",
+   "why": "worth 4.7 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-04",
     "cells": "s..s.ss.s.s.s"
-   }
-  },
-  {
-   "key": "8480873:8483506",
-   "add": {
-    "id": 8480873,
-    "name": "Rasmus Sandin",
-    "team": "WSH",
-    "positions": [
-     "D"
-    ]
-   },
-   "drop": {
-    "id": 8483506,
-    "name": "Sam Rinzel"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": 0.42,
-   "next_two_pts": 2.96,
-   "later_pts": 4.09,
-   "win": [
-    0.9637,
-    0.9649
-   ],
-   "now_wins": 0.0012,
-   "ahead_wins": [
-    0.0107,
-    0.0071
-   ],
-   "ahead_pts": 2.29,
-   "ahead_week_pts": [
-    1.42,
-    0.87
-   ],
-   "held": false,
-   "keep": 0.379,
-   "bin": "skater, 2nd lowest",
-   "stays": [
-    0.656,
-    0.379,
-    0.165
-   ],
-   "later_wins": 0.0304,
-   "value": 0.0495,
-   "status": "fails",
-   "why": "worth 4.9 win-pts, under the 7.1 an add costs",
-   "nights": {
-    "from": "2027-01-02",
-    "cells": "s.s.s.s.s.s.s.s"
    }
   },
   {
@@ -460,7 +460,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0211,
+    0.0199,
     0.0148
    ],
    "ahead_pts": 4.63,
@@ -477,9 +477,9 @@
     0.074
    ],
    "later_wins": 0.0054,
-   "value": 0.0413,
+   "value": 0.0401,
    "status": "fails",
-   "why": "worth 4.1 win-pts, under the 7.1 an add costs",
+   "why": "worth 4.0 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-05",
     "cells": "s.s.s..ss.s"
@@ -518,7 +518,7 @@
    ],
    "now_wins": 0.0025,
    "ahead_wins": [
-    -0.0039,
+    -0.0037,
     0.0075
    ],
    "ahead_pts": 0.4,
@@ -534,8 +534,8 @@
     0.185,
     0.111
    ],
-   "later_wins": 0.0294,
-   "value": 0.0355,
+   "later_wins": 0.0295,
+   "value": 0.0358,
    "status": "fails",
    "why": "worth 3.6 win-pts, under the 7.1 an add costs",
    "nights": {
@@ -576,7 +576,7 @@
    ],
    "now_wins": 0.0067,
    "ahead_wins": [
-    0.0027,
+    0.0026,
     -0.0041
    ],
    "ahead_pts": -0.14,
@@ -592,8 +592,8 @@
     0.27,
     0.163
    ],
-   "later_wins": 0.0299,
-   "value": 0.0353,
+   "later_wins": 0.03,
+   "value": 0.0352,
    "status": "fails",
    "why": "worth 3.5 win-pts, under the 7.1 an add costs",
    "nights": {
@@ -635,7 +635,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0181,
+    0.017,
     0.0124
    ],
    "ahead_pts": 3.93,
@@ -652,9 +652,9 @@
     0.074
    ],
    "later_wins": 0.0018,
-   "value": 0.0323,
+   "value": 0.0313,
    "status": "fails",
-   "why": "worth 3.2 win-pts, under the 7.1 an add costs",
+   "why": "worth 3.1 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-04",
     "cells": "s.s..s.s.s.sb"
@@ -694,7 +694,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0478,
+    0.0448,
     -0.0094
    ],
    "ahead_pts": 5.37,
@@ -711,7 +711,7 @@
     0.165
    ],
    "later_wins": -0.0093,
-   "value": 0.0292,
+   "value": 0.0261,
    "status": "fails",
    "why": "dropping Jake Neighbours costs about 1 pts later, more than this week's +0 win-pts make up for",
    "nights": {
@@ -752,7 +752,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0414,
+    0.0388,
     -0.0081
    ],
    "ahead_pts": 4.63,
@@ -769,7 +769,7 @@
     0.074
    ],
    "later_wins": -0.0071,
-   "value": 0.0262,
+   "value": 0.0237,
    "status": "fails",
    "why": "dropping Jake Neighbours costs about 1 pts later, more than this week's +0 win-pts make up for",
    "nights": {
@@ -810,7 +810,7 @@
    ],
    "now_wins": -0.0004,
    "ahead_wins": [
-    0.024,
+    0.0227,
     -0.0024
    ],
    "ahead_pts": 2.94,
@@ -827,9 +827,9 @@
     0.255
    ],
    "later_wins": 0.0029,
-   "value": 0.0242,
+   "value": 0.0228,
    "status": "fails",
-   "why": "worth 2.4 win-pts, under the 7.1 an add costs",
+   "why": "worth 2.3 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-02",
     "cells": "s.s.s.s.s.s.s.s"
@@ -868,7 +868,7 @@
    ],
    "now_wins": 0.0008,
    "ahead_wins": [
-    0.0066,
+    0.0062,
     0.0038
    ],
    "ahead_pts": 1.35,
@@ -884,8 +884,8 @@
     0.208,
     0.074
    ],
-   "later_wins": 0.0108,
-   "value": 0.0221,
+   "later_wins": 0.0109,
+   "value": 0.0218,
    "status": "fails",
    "why": "worth 2.2 win-pts, under the 7.1 an add costs",
    "nights": {
@@ -926,7 +926,7 @@
    ],
    "now_wins": -0.0002,
    "ahead_wins": [
-    0.026,
+    0.0245,
     -0.001
    ],
    "ahead_pts": 3.38,
@@ -943,7 +943,7 @@
     0.255
    ],
    "later_wins": -0.0028,
-   "value": 0.022,
+   "value": 0.0205,
    "status": "fails",
    "why": "dropping Noah Dobson costs about 0 pts later, more than this week's -0 win-pts make up for",
    "nights": {
@@ -985,7 +985,7 @@
    ],
    "now_wins": -0.002,
    "ahead_wins": [
-    0.0179,
+    0.0169,
     -0.0075
    ],
    "ahead_pts": 1.48,
@@ -1002,9 +1002,9 @@
     0.074
    ],
    "later_wins": 0.0118,
-   "value": 0.0202,
+   "value": 0.0192,
    "status": "fails",
-   "why": "worth 2.0 win-pts, under the 7.1 an add costs",
+   "why": "worth 1.9 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-03",
     "cells": "s.s..ss..s.s.b"
@@ -1043,7 +1043,7 @@
    ],
    "now_wins": -0.0023,
    "ahead_wins": [
-    0.0164,
+    0.0155,
     -0.0083
    ],
    "ahead_pts": 1.18,
@@ -1060,9 +1060,9 @@
     0.074
    ],
    "later_wins": 0.0087,
-   "value": 0.0145,
+   "value": 0.0136,
    "status": "fails",
-   "why": "worth 1.5 win-pts, under the 7.1 an add costs",
+   "why": "worth 1.4 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-03",
     "cells": "s.s..ss..s.s.b"
@@ -1102,7 +1102,7 @@
    ],
    "now_wins": -0.0025,
    "ahead_wins": [
-    0.0148,
+    0.014,
     0.029
    ],
    "ahead_pts": 5.5,
@@ -1118,8 +1118,8 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0291,
-   "value": 0.0122,
+   "later_wins": -0.0292,
+   "value": 0.0113,
    "status": "fails",
    "why": "dropping Jake Neighbours costs about 4 pts later, more than this week's -0 win-pts make up for",
    "nights": {
@@ -1161,7 +1161,7 @@
    ],
    "now_wins": -0.0025,
    "ahead_wins": [
-    0.0153,
+    0.0144,
     -0.0089
    ],
    "ahead_pts": 0.95,
@@ -1178,129 +1178,12 @@
     0.074
    ],
    "later_wins": 0.0065,
-   "value": 0.0104,
+   "value": 0.0095,
    "status": "fails",
    "why": "worth 1.0 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-03",
     "cells": "s.s..ss..s.s.b"
-   }
-  },
-  {
-   "key": "8482159:8482089",
-   "add": {
-    "id": 8482159,
-    "name": "Tyson Foerster",
-    "team": "PHI",
-    "positions": [
-     "LW",
-     "RW"
-    ]
-   },
-   "drop": {
-    "id": 8482089,
-    "name": "Jake Neighbours"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": -0.79,
-   "next_two_pts": 5.25,
-   "later_pts": -2.56,
-   "win": [
-    0.9637,
-    0.9613
-   ],
-   "now_wins": -0.0023,
-   "ahead_wins": [
-    0.0401,
-    -0.0086
-   ],
-   "ahead_pts": 4.4,
-   "ahead_week_pts": [
-    5.45,
-    -1.05
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.019,
-   "value": 0.0102,
-   "status": "fails",
-   "why": "dropping Jake Neighbours costs about 3 pts later, more than this week's -0 win-pts make up for",
-   "nights": {
-    "from": "2027-01-03",
-    "cells": "ss..s.ss.s..sb"
-   }
-  },
-  {
-   "key": "8485406:8482089",
-   "add": {
-    "id": 8485406,
-    "name": "Porter Martone",
-    "team": "PHI",
-    "positions": [
-     "RW"
-    ]
-   },
-   "drop": {
-    "id": 8482089,
-    "name": "Jake Neighbours"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": -0.79,
-   "next_two_pts": 5.23,
-   "later_pts": -2.57,
-   "win": [
-    0.9637,
-    0.9613
-   ],
-   "now_wins": -0.0024,
-   "ahead_wins": [
-    0.0401,
-    -0.0086
-   ],
-   "ahead_pts": 4.38,
-   "ahead_week_pts": [
-    5.44,
-    -1.05
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0191,
-   "value": 0.01,
-   "status": "fails",
-   "why": "dropping Jake Neighbours costs about 3 pts later, more than this week's -0 win-pts make up for",
-   "nights": {
-    "from": "2027-01-03",
-    "cells": "ss..s.ss.s..sb"
    }
   },
   {
@@ -1337,7 +1220,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0181,
+    0.0171,
     0.0159
    ],
    "ahead_pts": 4.35,
@@ -1353,8 +1236,8 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.024,
-   "value": 0.01,
+   "later_wins": -0.0241,
+   "value": 0.0089,
    "status": "fails",
    "why": "dropping Matthew Knies costs about 3 pts later, more than this week's +0 win-pts make up for",
    "nights": {
@@ -1396,7 +1279,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    -0.0017,
+    -0.0016,
     0.0199
    ],
    "ahead_pts": 2.2,
@@ -1413,12 +1296,129 @@
     0.074
    ],
    "later_wins": -0.0096,
-   "value": 0.0086,
+   "value": 0.0087,
    "status": "fails",
    "why": "dropping Matthew Knies costs about 1 pts later, more than this week's +0 win-pts make up for",
    "nights": {
     "from": "2027-01-05",
     "cells": "s.s.s..ss.s"
+   }
+  },
+  {
+   "key": "8482159:8482089",
+   "add": {
+    "id": 8482159,
+    "name": "Tyson Foerster",
+    "team": "PHI",
+    "positions": [
+     "LW",
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8482089,
+    "name": "Jake Neighbours"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": -0.79,
+   "next_two_pts": 5.25,
+   "later_pts": -2.56,
+   "win": [
+    0.9637,
+    0.9613
+   ],
+   "now_wins": -0.0023,
+   "ahead_wins": [
+    0.0377,
+    -0.0086
+   ],
+   "ahead_pts": 4.4,
+   "ahead_week_pts": [
+    5.45,
+    -1.05
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0191,
+   "value": 0.0077,
+   "status": "fails",
+   "why": "dropping Jake Neighbours costs about 3 pts later, more than this week's -0 win-pts make up for",
+   "nights": {
+    "from": "2027-01-03",
+    "cells": "ss..s.ss.s..sb"
+   }
+  },
+  {
+   "key": "8485406:8482089",
+   "add": {
+    "id": 8485406,
+    "name": "Porter Martone",
+    "team": "PHI",
+    "positions": [
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8482089,
+    "name": "Jake Neighbours"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": -0.79,
+   "next_two_pts": 5.23,
+   "later_pts": -2.57,
+   "win": [
+    0.9637,
+    0.9613
+   ],
+   "now_wins": -0.0024,
+   "ahead_wins": [
+    0.0376,
+    -0.0086
+   ],
+   "ahead_pts": 4.38,
+   "ahead_week_pts": [
+    5.44,
+    -1.05
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0192,
+   "value": 0.0075,
+   "status": "fails",
+   "why": "dropping Jake Neighbours costs about 3 pts later, more than this week's -0 win-pts make up for",
+   "nights": {
+    "from": "2027-01-03",
+    "cells": "ss..s.ss.s..sb"
    }
   },
   {
@@ -1455,7 +1455,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    -0.004,
+    -0.0038,
     0.0132
    ],
    "ahead_pts": 1.08,
@@ -1472,71 +1472,12 @@
     0.074
    ],
    "later_wins": -0.0023,
-   "value": 0.0069,
+   "value": 0.0071,
    "status": "fails",
    "why": "dropping Sam Rinzel costs about 0 pts later, more than this week's +0 win-pts make up for",
    "nights": {
     "from": "2027-01-05",
     "cells": "s.s.s..ss.s"
-   }
-  },
-  {
-   "key": "8484829:8483506",
-   "add": {
-    "id": 8484829,
-    "name": "Justin Hryckowian",
-    "team": "DAL",
-    "positions": [
-     "C",
-     "LW"
-    ]
-   },
-   "drop": {
-    "id": 8483506,
-    "name": "Sam Rinzel"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": 0.0,
-   "next_two_pts": 4.88,
-   "later_pts": -2.52,
-   "win": [
-    0.9637,
-    0.9637
-   ],
-   "now_wins": 0.0,
-   "ahead_wins": [
-    0.0158,
-    0.0092
-   ],
-   "ahead_pts": 3.23,
-   "ahead_week_pts": [
-    2.11,
-    1.12
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0188,
-   "value": 0.0062,
-   "status": "fails",
-   "why": "dropping Sam Rinzel costs about 3 pts later, more than this week's +0 win-pts make up for",
-   "nights": {
-    "from": "2027-01-04",
-    "cells": "s.s.ss..s.bs.s"
    }
   },
   {
@@ -1573,7 +1514,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    -0.0047,
+    -0.0045,
     0.0175
    ],
    "ahead_pts": 1.5,
@@ -1590,12 +1531,71 @@
     0.074
    ],
    "later_wins": -0.007,
-   "value": 0.0058,
+   "value": 0.006,
    "status": "fails",
    "why": "dropping Matthew Knies costs about 1 pts later, more than this week's +0 win-pts make up for",
    "nights": {
     "from": "2027-01-04",
     "cells": "s.s..s.s.s.sb"
+   }
+  },
+  {
+   "key": "8484829:8483506",
+   "add": {
+    "id": 8484829,
+    "name": "Justin Hryckowian",
+    "team": "DAL",
+    "positions": [
+     "C",
+     "LW"
+    ]
+   },
+   "drop": {
+    "id": 8483506,
+    "name": "Sam Rinzel"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": 0.0,
+   "next_two_pts": 4.88,
+   "later_pts": -2.52,
+   "win": [
+    0.9637,
+    0.9637
+   ],
+   "now_wins": 0.0,
+   "ahead_wins": [
+    0.0149,
+    0.0092
+   ],
+   "ahead_pts": 3.23,
+   "ahead_week_pts": [
+    2.11,
+    1.12
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0188,
+   "value": 0.0053,
+   "status": "fails",
+   "why": "dropping Sam Rinzel costs about 3 pts later, more than this week's +0 win-pts make up for",
+   "nights": {
+    "from": "2027-01-04",
+    "cells": "s.s.ss..s.bs.s"
    }
   },
   {
@@ -1631,7 +1631,7 @@
    ],
    "now_wins": -0.0008,
    "ahead_wins": [
-    0.02,
+    0.0189,
     -0.0044
    ],
    "ahead_pts": 2.14,
@@ -1647,73 +1647,13 @@
     0.379,
     0.165
    ],
-   "later_wins": -0.0093,
-   "value": 0.0055,
+   "later_wins": -0.0094,
+   "value": 0.0043,
    "status": "fails",
    "why": "dropping Noah Dobson costs about 1 pts later, more than this week's -0 win-pts make up for",
    "nights": {
     "from": "2027-01-02",
     "cells": "s.s.s.s.s.s.s.s"
-   }
-  },
-  {
-   "key": "8484390:8482720",
-   "add": {
-    "id": 8484390,
-    "name": "Roman Kantserov",
-    "team": "CHI",
-    "positions": [
-     "C",
-     "LW",
-     "RW"
-    ]
-   },
-   "drop": {
-    "id": 8482720,
-    "name": "Matthew Knies"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": true,
-   "when": null,
-   "games": 1,
-   "week_pts": 0.0,
-   "next_two_pts": 0.21,
-   "later_pts": -0.74,
-   "win": [
-    0.9637,
-    0.9637
-   ],
-   "now_wins": 0.0,
-   "ahead_wins": [
-    0.0279,
-    -0.0207
-   ],
-   "ahead_pts": 1.2,
-   "ahead_week_pts": [
-    3.75,
-    -2.55
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0055,
-   "value": 0.0016,
-   "status": "fails",
-   "why": "dropping Matthew Knies costs about 1 pts later, more than this week's +0 win-pts make up for",
-   "nights": {
-    "from": "2027-01-04",
-    "cells": "s..s.ss.s.b.b"
    }
   },
   {
@@ -1750,7 +1690,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    -0.0071,
+    -0.0067,
     0.0108
    ],
    "ahead_pts": 0.38,
@@ -1767,7 +1707,7 @@
     0.074
    ],
    "later_wins": -0.0026,
-   "value": 0.0011,
+   "value": 0.0015,
    "status": "fails",
    "why": "dropping Sam Rinzel costs about 0 pts later, more than this week's +0 win-pts make up for",
    "nights": {
@@ -1808,7 +1748,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0076,
+    0.0072,
     -0.0073
    ],
    "ahead_pts": 0.12,
@@ -1825,12 +1765,130 @@
     0.163
    ],
    "later_wins": 0.0006,
-   "value": 0.001,
+   "value": 0.0006,
    "status": "fails",
    "why": "worth 0.1 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-05",
     "cells": "7.73...7..74"
+   }
+  },
+  {
+   "key": "8482982:8483506",
+   "add": {
+    "id": 8482982,
+    "name": "Jet Greaves",
+    "team": "CBJ",
+    "positions": [
+     "G"
+    ]
+   },
+   "drop": {
+    "id": 8483506,
+    "name": "Sam Rinzel"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 0.8,
+   "next_two_pts": -5.13,
+   "later_pts": 3.5,
+   "win": [
+    0.9637,
+    0.9667
+   ],
+   "now_wins": 0.003,
+   "ahead_wins": [
+    -0.0198,
+    -0.009
+   ],
+   "ahead_pts": -3.84,
+   "ahead_week_pts": [
+    -2.74,
+    -1.1
+   ],
+   "held": false,
+   "keep": 0.27,
+   "bin": "goalie",
+   "stays": [
+    0.506,
+    0.27,
+    0.163
+   ],
+   "later_wins": 0.0261,
+   "value": 0.0003,
+   "status": "fails",
+   "why": "worth 0.0 win-pts, under the 7.1 an add costs",
+   "nights": {
+    "from": "2027-01-02",
+    "cells": "92.7.73...7..74"
+   }
+  },
+  {
+   "key": "8484390:8482720",
+   "add": {
+    "id": 8484390,
+    "name": "Roman Kantserov",
+    "team": "CHI",
+    "positions": [
+     "C",
+     "LW",
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8482720,
+    "name": "Matthew Knies"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": true,
+   "when": null,
+   "games": 1,
+   "week_pts": 0.0,
+   "next_two_pts": 0.21,
+   "later_pts": -0.74,
+   "win": [
+    0.9637,
+    0.9637
+   ],
+   "now_wins": 0.0,
+   "ahead_wins": [
+    0.0262,
+    -0.0207
+   ],
+   "ahead_pts": 1.2,
+   "ahead_week_pts": [
+    3.75,
+    -2.55
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0055,
+   "value": -0.0,
+   "status": "fails",
+   "why": "dropping Matthew Knies costs about 1 pts later, more than this week's +0 win-pts make up for",
+   "nights": {
+    "from": "2027-01-04",
+    "cells": "s..s.ss.s.b.b"
    }
   },
   {
@@ -1867,7 +1925,7 @@
    ],
    "now_wins": -0.0023,
    "ahead_wins": [
-    0.0163,
+    0.0154,
     -0.0083
    ],
    "ahead_pts": 1.16,
@@ -1883,71 +1941,13 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0054,
-   "value": 0.0003,
+   "later_wins": -0.0055,
+   "value": -0.0006,
    "status": "fails",
    "why": "dropping Jake Neighbours costs about 1 pts later, more than this week's -0 win-pts make up for",
    "nights": {
     "from": "2027-01-03",
     "cells": "s.s.ss...s..sb"
-   }
-  },
-  {
-   "key": "8482982:8483506",
-   "add": {
-    "id": 8482982,
-    "name": "Jet Greaves",
-    "team": "CBJ",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8483506,
-    "name": "Sam Rinzel"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 0.8,
-   "next_two_pts": -5.13,
-   "later_pts": 3.5,
-   "win": [
-    0.9637,
-    0.9667
-   ],
-   "now_wins": 0.003,
-   "ahead_wins": [
-    -0.0209,
-    -0.009
-   ],
-   "ahead_pts": -3.84,
-   "ahead_week_pts": [
-    -2.74,
-    -1.1
-   ],
-   "held": false,
-   "keep": 0.27,
-   "bin": "goalie",
-   "stays": [
-    0.506,
-    0.27,
-    0.163
-   ],
-   "later_wins": 0.026,
-   "value": -0.0008,
-   "status": "fails",
-   "why": "worth -0.1 win-pts, under the 7.1 an add costs",
-   "nights": {
-    "from": "2027-01-02",
-    "cells": "92.7.73...7..74"
    }
   },
   {
@@ -1983,7 +1983,7 @@
    ],
    "now_wins": -0.0001,
    "ahead_wins": [
-    -0.0008,
+    -0.0007,
     -0.0004
    ],
    "ahead_pts": -0.16,
@@ -2006,64 +2006,6 @@
    "nights": {
     "from": "2027-01-02",
     "cells": "s..s.s.ss.s.s.s"
-   }
-  },
-  {
-   "key": "8476312:8483506",
-   "add": {
-    "id": 8476312,
-    "name": "Josh Manson",
-    "team": "COL",
-    "positions": [
-     "D"
-    ]
-   },
-   "drop": {
-    "id": 8483506,
-    "name": "Sam Rinzel"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": -0.06,
-   "next_two_pts": -0.45,
-   "later_pts": -0.36,
-   "win": [
-    0.9637,
-    0.9635
-   ],
-   "now_wins": -0.0002,
-   "ahead_wins": [
-    -0.0015,
-    -0.0009
-   ],
-   "ahead_pts": -0.3,
-   "ahead_week_pts": [
-    -0.2,
-    -0.1
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0027,
-   "value": -0.0052,
-   "status": "fails",
-   "why": "dropping Sam Rinzel costs about 0 pts later, more than this week's -0 win-pts make up for",
-   "nights": {
-    "from": "2027-01-02",
-    "cells": "s.s.s.s.s.s.s.s"
    }
   },
   {
@@ -2099,7 +2041,7 @@
    ],
    "now_wins": 0.0004,
    "ahead_wins": [
-    -0.0186,
+    -0.0177,
     0.0191
    ],
    "ahead_pts": -0.13,
@@ -2115,13 +2057,71 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0061,
-   "value": -0.0052,
+   "later_wins": -0.0062,
+   "value": -0.0043,
    "status": "fails",
    "why": "dropping Sam Rinzel costs about 1 pts later, more than this week's +0 win-pts make up for",
    "nights": {
     "from": "2027-01-02",
     "cells": "s..s.s.s..s.ss.s"
+   }
+  },
+  {
+   "key": "8476312:8483506",
+   "add": {
+    "id": 8476312,
+    "name": "Josh Manson",
+    "team": "COL",
+    "positions": [
+     "D"
+    ]
+   },
+   "drop": {
+    "id": 8483506,
+    "name": "Sam Rinzel"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": -0.06,
+   "next_two_pts": -0.45,
+   "later_pts": -0.36,
+   "win": [
+    0.9637,
+    0.9635
+   ],
+   "now_wins": -0.0002,
+   "ahead_wins": [
+    -0.0014,
+    -0.0009
+   ],
+   "ahead_pts": -0.3,
+   "ahead_week_pts": [
+    -0.2,
+    -0.1
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0027,
+   "value": -0.0051,
+   "status": "fails",
+   "why": "dropping Sam Rinzel costs about 0 pts later, more than this week's -0 win-pts make up for",
+   "nights": {
+    "from": "2027-01-02",
+    "cells": "s.s.s.s.s.s.s.s"
    }
   },
   {
@@ -2158,7 +2158,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0076,
+    0.0071,
     0.0059
    ],
    "ahead_pts": 1.72,
@@ -2174,13 +2174,71 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0215,
-   "value": -0.0081,
+   "later_wins": -0.0216,
+   "value": -0.0086,
    "status": "fails",
    "why": "dropping Noah Dobson costs about 3 pts later, more than this week's +0 win-pts make up for",
    "nights": {
     "from": "2027-01-05",
     "cells": "s.s.s..ss.s"
+   }
+  },
+  {
+   "key": "8476473:8483506",
+   "add": {
+    "id": 8476473,
+    "name": "Connor Murphy",
+    "team": "EDM",
+    "positions": [
+     "D"
+    ]
+   },
+   "drop": {
+    "id": 8483506,
+    "name": "Sam Rinzel"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 3.72,
+   "next_two_pts": 0.07,
+   "later_pts": -2.07,
+   "win": [
+    0.9637,
+    0.9732
+   ],
+   "now_wins": 0.0095,
+   "ahead_wins": [
+    -0.0201,
+    0.0165
+   ],
+   "ahead_pts": -0.77,
+   "ahead_week_pts": [
+    -2.77,
+    2.01
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0155,
+   "value": -0.0095,
+   "status": "fails",
+   "why": "dropping Sam Rinzel costs about 2 pts later, more than this week's +1 win-pts make up for",
+   "nights": {
+    "from": "2027-01-02",
+    "cells": "ss.s.s.s.s.s.s.s"
    }
   },
   {
@@ -2217,7 +2275,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0271,
+    0.0255,
     0.0019
    ],
    "ahead_pts": 3.88,
@@ -2233,8 +2291,8 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0381,
-   "value": -0.0091,
+   "later_wins": -0.0382,
+   "value": -0.0108,
    "status": "fails",
    "why": "dropping Noah Dobson costs about 5 pts later, more than this week's +0 win-pts make up for",
    "nights": {
@@ -2277,7 +2335,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0256,
+    0.0241,
     -0.0272
    ],
    "ahead_pts": 0.08,
@@ -2293,71 +2351,13 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0086,
-   "value": -0.0103,
+   "later_wins": -0.0087,
+   "value": -0.0118,
    "status": "fails",
    "why": "dropping Sam Rinzel costs about 1 pts later, more than this week's +0 win-pts make up for",
    "nights": {
     "from": "2027-01-04",
     "cells": "s..s.ss.s.b.b"
-   }
-  },
-  {
-   "key": "8476473:8483506",
-   "add": {
-    "id": 8476473,
-    "name": "Connor Murphy",
-    "team": "EDM",
-    "positions": [
-     "D"
-    ]
-   },
-   "drop": {
-    "id": 8483506,
-    "name": "Sam Rinzel"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": 3.72,
-   "next_two_pts": 0.07,
-   "later_pts": -2.07,
-   "win": [
-    0.9637,
-    0.9732
-   ],
-   "now_wins": 0.0095,
-   "ahead_wins": [
-    -0.0211,
-    0.0165
-   ],
-   "ahead_pts": -0.77,
-   "ahead_week_pts": [
-    -2.77,
-    2.01
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0154,
-   "value": -0.0105,
-   "status": "fails",
-   "why": "dropping Sam Rinzel costs about 2 pts later, more than this week's +1 win-pts make up for",
-   "nights": {
-    "from": "2027-01-02",
-    "cells": "ss.s.s.s.s.s.s.s"
    }
   },
   {
@@ -2394,7 +2394,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0045,
+    0.0043,
     0.0035
    ],
    "ahead_pts": 1.02,
@@ -2410,72 +2410,13 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0219,
-   "value": -0.0139,
+   "later_wins": -0.022,
+   "value": -0.0142,
    "status": "fails",
    "why": "dropping Noah Dobson costs about 3 pts later, more than this week's +0 win-pts make up for",
    "nights": {
     "from": "2027-01-04",
     "cells": "s.s..s.s.s.sb"
-   }
-  },
-  {
-   "key": "8484387:8482089",
-   "add": {
-    "id": 8484387,
-    "name": "Matvei Michkov",
-    "team": "PHI",
-    "positions": [
-     "LW",
-     "RW"
-    ]
-   },
-   "drop": {
-    "id": 8482089,
-    "name": "Jake Neighbours"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": true,
-   "when": null,
-   "games": 1,
-   "week_pts": 0.0,
-   "next_two_pts": 2.52,
-   "later_pts": -4.26,
-   "win": [
-    0.9637,
-    0.9637
-   ],
-   "now_wins": 0.0,
-   "ahead_wins": [
-    0.0302,
-    -0.0125
-   ],
-   "ahead_pts": 2.53,
-   "ahead_week_pts": [
-    4.07,
-    -1.54
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0317,
-   "value": -0.014,
-   "status": "fails",
-   "why": "dropping Jake Neighbours costs about 4 pts later, more than this week's +0 win-pts make up for",
-   "nights": {
-    "from": "2027-01-04",
-    "cells": "s..s.ss.s..sb"
    }
   },
   {
@@ -2512,7 +2453,7 @@
    ],
    "now_wins": -0.0012,
    "ahead_wins": [
-    0.0179,
+    0.0169,
     -0.0035
    ],
    "ahead_pts": 1.97,
@@ -2528,8 +2469,8 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0277,
-   "value": -0.0145,
+   "later_wins": -0.0278,
+   "value": -0.0156,
    "status": "fails",
    "why": "dropping Matthew Knies costs about 4 pts later, more than this week's -0 win-pts make up for",
    "nights": {
@@ -2570,7 +2511,7 @@
    ],
    "now_wins": -0.0012,
    "ahead_wins": [
-    0.0179,
+    0.0168,
     -0.0036
    ],
    "ahead_pts": 1.95,
@@ -2586,8 +2527,8 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0278,
-   "value": -0.0147,
+   "later_wins": -0.0279,
+   "value": -0.0158,
    "status": "fails",
    "why": "dropping Matthew Knies costs about 4 pts later, more than this week's -0 win-pts make up for",
    "nights": {
@@ -2596,18 +2537,19 @@
    }
   },
   {
-   "key": "8481593:8480865",
+   "key": "8484387:8482089",
    "add": {
-    "id": 8481593,
-    "name": "Jayden Struble",
-    "team": "NSH",
+    "id": 8484387,
+    "name": "Matvei Michkov",
+    "team": "PHI",
     "positions": [
-     "D"
+     "LW",
+     "RW"
     ]
    },
    "drop": {
-    "id": 8480865,
-    "name": "Noah Dobson"
+    "id": 8482089,
+    "name": "Jake Neighbours"
    },
    "ir_slot": null,
    "ir_slide": null,
@@ -2616,25 +2558,25 @@
    "until_back": null,
    "plays_from": null,
    "locked": null,
-   "monday": false,
+   "monday": true,
    "when": null,
    "games": 1,
-   "week_pts": -0.59,
-   "next_two_pts": 0.13,
-   "later_pts": -2.54,
+   "week_pts": 0.0,
+   "next_two_pts": 2.52,
+   "later_pts": -4.26,
    "win": [
     0.9637,
-    0.9619
+    0.9637
    ],
-   "now_wins": -0.0018,
+   "now_wins": 0.0,
    "ahead_wins": [
-    0.0108,
-    -0.0077
+    0.0284,
+    -0.0125
    ],
-   "ahead_pts": 0.49,
+   "ahead_pts": 2.53,
    "ahead_week_pts": [
-    1.43,
-    -0.95
+    4.07,
+    -1.54
    ],
    "held": true,
    "keep": 0.208,
@@ -2644,13 +2586,13 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0189,
-   "value": -0.0176,
+   "later_wins": -0.0318,
+   "value": -0.0159,
    "status": "fails",
-   "why": "dropping Noah Dobson costs about 3 pts later, more than this week's -0 win-pts make up for",
+   "why": "dropping Jake Neighbours costs about 4 pts later, more than this week's +0 win-pts make up for",
    "nights": {
-    "from": "2027-01-02",
-    "cells": "s..s.s.ss.s.s.s"
+    "from": "2027-01-04",
+    "cells": "s..s.ss.s..sb"
    }
   },
   {
@@ -2686,7 +2628,7 @@
    ],
    "now_wins": 0.0102,
    "ahead_wins": [
-    -0.0185,
+    -0.0175,
     -0.0147
    ],
    "ahead_pts": -4.23,
@@ -2703,9 +2645,9 @@
     0.074
    ],
    "later_wins": 0.0053,
-   "value": -0.0177,
+   "value": -0.0168,
    "status": "fails",
-   "why": "worth -1.8 win-pts, under the 7.1 an add costs",
+   "why": "worth -1.7 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-02",
     "cells": "ss.s.s.s....s.s"
@@ -2745,7 +2687,7 @@
    ],
    "now_wins": -0.0014,
    "ahead_wins": [
-    -0.0081,
+    -0.0077,
     0.0342
    ],
    "ahead_pts": 3.07,
@@ -2761,8 +2703,8 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0429,
-   "value": -0.0182,
+   "later_wins": -0.043,
+   "value": -0.0179,
    "status": "fails",
    "why": "dropping Matthew Knies costs about 6 pts later, more than this week's -0 win-pts make up for",
    "nights": {
@@ -2771,20 +2713,18 @@
    }
   },
   {
-   "key": "8481533:8482089",
+   "key": "8481593:8480865",
    "add": {
-    "id": 8481533,
-    "name": "Trevor Zegras",
-    "team": "PHI",
+    "id": 8481593,
+    "name": "Jayden Struble",
+    "team": "NSH",
     "positions": [
-     "C",
-     "LW",
-     "RW"
+     "D"
     ]
    },
    "drop": {
-    "id": 8482089,
-    "name": "Jake Neighbours"
+    "id": 8480865,
+    "name": "Noah Dobson"
    },
    "ir_slot": null,
    "ir_slide": null,
@@ -2793,25 +2733,25 @@
    "until_back": null,
    "plays_from": null,
    "locked": null,
-   "monday": true,
+   "monday": false,
    "when": null,
    "games": 1,
-   "week_pts": 0.0,
-   "next_two_pts": 2.06,
-   "later_pts": -4.54,
+   "week_pts": -0.59,
+   "next_two_pts": 0.13,
+   "later_pts": -2.54,
    "win": [
     0.9637,
-    0.9637
+    0.9619
    ],
-   "now_wins": 0.0,
+   "now_wins": -0.0018,
    "ahead_wins": [
-    0.0285,
-    -0.0132
+    0.0102,
+    -0.0077
    ],
-   "ahead_pts": 2.22,
+   "ahead_pts": 0.49,
    "ahead_week_pts": [
-    3.84,
-    -1.62
+    1.43,
+    -0.95
    ],
    "held": true,
    "keep": 0.208,
@@ -2821,13 +2761,13 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0338,
-   "value": -0.0185,
+   "later_wins": -0.019,
+   "value": -0.0183,
    "status": "fails",
-   "why": "dropping Jake Neighbours costs about 5 pts later, more than this week's +0 win-pts make up for",
+   "why": "dropping Noah Dobson costs about 3 pts later, more than this week's -0 win-pts make up for",
    "nights": {
-    "from": "2027-01-04",
-    "cells": "s..s.ss.s..sb"
+    "from": "2027-01-02",
+    "cells": "s..s.s.ss.s.s.s"
    }
   },
   {
@@ -2863,7 +2803,7 @@
    ],
    "now_wins": 0.0015,
    "ahead_wins": [
-    -0.0077,
+    -0.0073,
     -0.0169
    ],
    "ahead_pts": -3.1,
@@ -2880,9 +2820,9 @@
     0.163
    ],
    "later_wins": 0.0043,
-   "value": -0.0189,
+   "value": -0.0185,
    "status": "fails",
-   "why": "worth -1.9 win-pts, under the 7.1 an add costs",
+   "why": "worth -1.8 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-02",
     "cells": "92.7.73...7..74"
@@ -2922,7 +2862,7 @@
    ],
    "now_wins": 0.002,
    "ahead_wins": [
-    0.0156,
+    0.0147,
     -0.0101
    ],
    "ahead_pts": 0.85,
@@ -2938,8 +2878,8 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0264,
-   "value": -0.019,
+   "later_wins": -0.0265,
+   "value": -0.02,
    "status": "fails",
    "why": "dropping Sam Rinzel costs about 4 pts later, more than this week's +0 win-pts make up for",
    "nights": {
@@ -2980,7 +2920,7 @@
    ],
    "now_wins": 0.0019,
    "ahead_wins": [
-    0.0156,
+    0.0147,
     -0.0102
    ],
    "ahead_pts": 0.83,
@@ -2996,13 +2936,131 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0265,
-   "value": -0.0192,
+   "later_wins": -0.0266,
+   "value": -0.0202,
    "status": "fails",
    "why": "dropping Sam Rinzel costs about 4 pts later, more than this week's +0 win-pts make up for",
    "nights": {
     "from": "2027-01-03",
     "cells": "ss..s.ss.s..sb"
+   }
+  },
+  {
+   "key": "8481533:8482089",
+   "add": {
+    "id": 8481533,
+    "name": "Trevor Zegras",
+    "team": "PHI",
+    "positions": [
+     "C",
+     "LW",
+     "RW"
+    ]
+   },
+   "drop": {
+    "id": 8482089,
+    "name": "Jake Neighbours"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": true,
+   "when": null,
+   "games": 1,
+   "week_pts": 0.0,
+   "next_two_pts": 2.06,
+   "later_pts": -4.54,
+   "win": [
+    0.9637,
+    0.9637
+   ],
+   "now_wins": 0.0,
+   "ahead_wins": [
+    0.0268,
+    -0.0132
+   ],
+   "ahead_pts": 2.22,
+   "ahead_week_pts": [
+    3.84,
+    -1.62
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0339,
+   "value": -0.0203,
+   "status": "fails",
+   "why": "dropping Jake Neighbours costs about 5 pts later, more than this week's +0 win-pts make up for",
+   "nights": {
+    "from": "2027-01-04",
+    "cells": "s..s.ss.s..sb"
+   }
+  },
+  {
+   "key": "8482982:8482720",
+   "add": {
+    "id": 8482982,
+    "name": "Jet Greaves",
+    "team": "CBJ",
+    "positions": [
+     "G"
+    ]
+   },
+   "drop": {
+    "id": 8482720,
+    "name": "Matthew Knies"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": -0.3,
+   "next_two_pts": -3.21,
+   "later_pts": -0.19,
+   "win": [
+    0.9637,
+    0.9636
+   ],
+   "now_wins": -0.0001,
+   "ahead_wins": [
+    -0.0173,
+    -0.0018
+   ],
+   "ahead_pts": -2.61,
+   "ahead_week_pts": [
+    -2.39,
+    -0.22
+   ],
+   "held": false,
+   "keep": 0.27,
+   "bin": "goalie",
+   "stays": [
+    0.506,
+    0.27,
+    0.163
+   ],
+   "later_wins": -0.0014,
+   "value": -0.0206,
+   "status": "fails",
+   "why": "dropping Matthew Knies costs about 0 pts later, more than this week's -0 win-pts make up for",
+   "nights": {
+    "from": "2027-01-02",
+    "cells": "92.7.73...7..74"
    }
   },
   {
@@ -3039,7 +3097,7 @@
    ],
    "now_wins": 0.0018,
    "ahead_wins": [
-    -0.0105,
+    -0.0099,
     0.0274
    ],
    "ahead_pts": 1.94,
@@ -3055,129 +3113,13 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0399,
-   "value": -0.0211,
+   "later_wins": -0.04,
+   "value": -0.0207,
    "status": "fails",
    "why": "dropping Sam Rinzel costs about 5 pts later, more than this week's +0 win-pts make up for",
    "nights": {
     "from": "2027-01-02",
     "cells": "bs.s.s.s.s.s.s.s"
-   }
-  },
-  {
-   "key": "8482982:8482720",
-   "add": {
-    "id": 8482982,
-    "name": "Jet Greaves",
-    "team": "CBJ",
-    "positions": [
-     "G"
-    ]
-   },
-   "drop": {
-    "id": 8482720,
-    "name": "Matthew Knies"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": -0.3,
-   "next_two_pts": -3.21,
-   "later_pts": -0.19,
-   "win": [
-    0.9637,
-    0.9636
-   ],
-   "now_wins": -0.0001,
-   "ahead_wins": [
-    -0.0182,
-    -0.0018
-   ],
-   "ahead_pts": -2.61,
-   "ahead_week_pts": [
-    -2.39,
-    -0.22
-   ],
-   "held": false,
-   "keep": 0.27,
-   "bin": "goalie",
-   "stays": [
-    0.506,
-    0.27,
-    0.163
-   ],
-   "later_wins": -0.0014,
-   "value": -0.0215,
-   "status": "fails",
-   "why": "dropping Matthew Knies costs about 0 pts later, more than this week's -0 win-pts make up for",
-   "nights": {
-    "from": "2027-01-02",
-    "cells": "92.7.73...7..74"
-   }
-  },
-  {
-   "key": "8476312:8480865",
-   "add": {
-    "id": 8476312,
-    "name": "Josh Manson",
-    "team": "COL",
-    "positions": [
-     "D"
-    ]
-   },
-   "drop": {
-    "id": 8480865,
-    "name": "Noah Dobson"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": -0.62,
-   "next_two_pts": -0.08,
-   "later_pts": -2.95,
-   "win": [
-    0.9637,
-    0.9618
-   ],
-   "now_wins": -0.0018,
-   "ahead_wins": [
-    0.0101,
-    -0.0081
-   ],
-   "ahead_pts": 0.34,
-   "ahead_week_pts": [
-    1.34,
-    -1.0
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.022,
-   "value": -0.0219,
-   "status": "fails",
-   "why": "dropping Noah Dobson costs about 3 pts later, more than this week's -0 win-pts make up for",
-   "nights": {
-    "from": "2027-01-02",
-    "cells": "s.s.s.s.s.s.s.s"
    }
   },
   {
@@ -3214,7 +3156,7 @@
    ],
    "now_wins": -0.0011,
    "ahead_wins": [
-    -0.0065,
+    -0.0062,
     -0.0033
    ],
    "ahead_pts": -1.27,
@@ -3230,13 +3172,71 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0116,
-   "value": -0.0226,
+   "later_wins": -0.0117,
+   "value": -0.0223,
    "status": "fails",
    "why": "dropping Matthew Knies costs about 2 pts later, more than this week's -0 win-pts make up for",
    "nights": {
     "from": "2027-01-02",
     "cells": "bs.s.ss...s..sb"
+   }
+  },
+  {
+   "key": "8476312:8480865",
+   "add": {
+    "id": 8476312,
+    "name": "Josh Manson",
+    "team": "COL",
+    "positions": [
+     "D"
+    ]
+   },
+   "drop": {
+    "id": 8480865,
+    "name": "Noah Dobson"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": -0.62,
+   "next_two_pts": -0.08,
+   "later_pts": -2.95,
+   "win": [
+    0.9637,
+    0.9618
+   ],
+   "now_wins": -0.0018,
+   "ahead_wins": [
+    0.0095,
+    -0.0081
+   ],
+   "ahead_pts": 0.34,
+   "ahead_week_pts": [
+    1.34,
+    -1.0
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.022,
+   "value": -0.0225,
+   "status": "fails",
+   "why": "dropping Noah Dobson costs about 3 pts later, more than this week's -0 win-pts make up for",
+   "nights": {
+    "from": "2027-01-02",
+    "cells": "s.s.s.s.s.s.s.s"
    }
   },
   {
@@ -3272,7 +3272,7 @@
    ],
    "now_wins": -0.0014,
    "ahead_wins": [
-    -0.0109,
+    -0.0104,
     0.0079
    ],
    "ahead_pts": -0.48,
@@ -3288,8 +3288,8 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0194,
-   "value": -0.0238,
+   "later_wins": -0.0195,
+   "value": -0.0234,
    "status": "fails",
    "why": "dropping Sam Rinzel costs about 3 pts later, more than this week's -0 win-pts make up for",
    "nights": {
@@ -3331,7 +3331,7 @@
    ],
    "now_wins": -0.0008,
    "ahead_wins": [
-    -0.0049,
+    -0.0046,
     -0.0221
    ],
    "ahead_pts": -3.37,
@@ -3348,12 +3348,70 @@
     0.074
    ],
    "later_wins": 0.0035,
-   "value": -0.0244,
+   "value": -0.0241,
    "status": "fails",
    "why": "worth -2.4 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-02",
     "cells": "bs.s..ss..s.b.b"
+   }
+  },
+  {
+   "key": "8482178:8483506",
+   "add": {
+    "id": 8482178,
+    "name": "Ian Moore",
+    "team": "ANA",
+    "positions": [
+     "D"
+    ]
+   },
+   "drop": {
+    "id": 8483506,
+    "name": "Sam Rinzel"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 1,
+   "week_pts": -0.04,
+   "next_two_pts": -3.96,
+   "later_pts": -0.4,
+   "win": [
+    0.9637,
+    0.9635
+   ],
+   "now_wins": -0.0001,
+   "ahead_wins": [
+    -0.021,
+    -0.0006
+   ],
+   "ahead_pts": -2.97,
+   "ahead_week_pts": [
+    -2.9,
+    -0.07
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.003,
+   "value": -0.0247,
+   "status": "fails",
+   "why": "dropping Sam Rinzel costs about 0 pts later, more than this week's -0 win-pts make up for",
+   "nights": {
+    "from": "2027-01-03",
+    "cells": "s.s..s.s.s.s.s"
    }
   },
   {
@@ -3389,7 +3447,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0192,
+    0.0181,
     -0.0224
    ],
    "ahead_pts": -0.19,
@@ -3405,13 +3463,71 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0216,
-   "value": -0.0248,
+   "later_wins": -0.0217,
+   "value": -0.026,
    "status": "fails",
    "why": "dropping Matthew Knies costs about 3 pts later, more than this week's +0 win-pts make up for",
    "nights": {
     "from": "2027-01-04",
     "cells": "ss..ss..s.b.b"
+   }
+  },
+  {
+   "key": "8483495:8483506",
+   "add": {
+    "id": 8483495,
+    "name": "Simon Nemec",
+    "team": "CGY",
+    "positions": [
+     "D"
+    ]
+   },
+   "drop": {
+    "id": 8483506,
+    "name": "Sam Rinzel"
+   },
+   "ir_slot": null,
+   "ir_slide": null,
+   "ir_first": null,
+   "later_drop": null,
+   "until_back": null,
+   "plays_from": null,
+   "locked": null,
+   "monday": false,
+   "when": null,
+   "games": 2,
+   "week_pts": 3.41,
+   "next_two_pts": -4.56,
+   "later_pts": -1.43,
+   "win": [
+    0.9637,
+    0.9725
+   ],
+   "now_wins": 0.0088,
+   "ahead_wins": [
+    -0.0227,
+    -0.0019
+   ],
+   "ahead_pts": -3.35,
+   "ahead_week_pts": [
+    -3.12,
+    -0.23
+   ],
+   "held": true,
+   "keep": 0.208,
+   "bin": "skater, lowest",
+   "stays": [
+    0.423,
+    0.208,
+    0.074
+   ],
+   "later_wins": -0.0106,
+   "value": -0.0264,
+   "status": "fails",
+   "why": "dropping Sam Rinzel costs about 1 pts later, more than this week's +1 win-pts make up for",
+   "nights": {
+    "from": "2027-01-02",
+    "cells": "ss.s.s.s..s.s.s"
    }
   },
   {
@@ -3449,7 +3565,7 @@
    ],
    "now_wins": 0.0,
    "ahead_wins": [
-    0.0368,
+    0.0345,
     -0.0344
    ],
    "ahead_pts": 0.73,
@@ -3465,71 +3581,13 @@
     0.208,
     0.074
    ],
-   "later_wins": -0.0279,
-   "value": -0.0255,
+   "later_wins": -0.028,
+   "value": -0.0278,
    "status": "fails",
    "why": "dropping Noah Dobson costs about 4 pts later, more than this week's +0 win-pts make up for",
    "nights": {
     "from": "2027-01-04",
     "cells": "s..s.ss.s.b.b"
-   }
-  },
-  {
-   "key": "8482178:8483506",
-   "add": {
-    "id": 8482178,
-    "name": "Ian Moore",
-    "team": "ANA",
-    "positions": [
-     "D"
-    ]
-   },
-   "drop": {
-    "id": 8483506,
-    "name": "Sam Rinzel"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 1,
-   "week_pts": -0.04,
-   "next_two_pts": -3.96,
-   "later_pts": -0.4,
-   "win": [
-    0.9637,
-    0.9635
-   ],
-   "now_wins": -0.0001,
-   "ahead_wins": [
-    -0.0221,
-    -0.0006
-   ],
-   "ahead_pts": -2.97,
-   "ahead_week_pts": [
-    -2.9,
-    -0.07
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0029,
-   "value": -0.0257,
-   "status": "fails",
-   "why": "dropping Sam Rinzel costs about 0 pts later, more than this week's -0 win-pts make up for",
-   "nights": {
-    "from": "2027-01-03",
-    "cells": "s.s..s.s.s.s.s"
    }
   },
   {
@@ -3565,7 +3623,7 @@
    ],
    "now_wins": -0.0011,
    "ahead_wins": [
-    -0.0064,
+    -0.0061,
     -0.0225
    ],
    "ahead_pts": -3.62,
@@ -3582,9 +3640,9 @@
     0.074
    ],
    "later_wins": 0.0004,
-   "value": -0.0296,
+   "value": -0.0293,
    "status": "fails",
-   "why": "worth -3.0 win-pts, under the 7.1 an add costs",
+   "why": "worth -2.9 win-pts, under the 7.1 an add costs",
    "nights": {
     "from": "2027-01-02",
     "cells": "bs.s..ss..s.b.b"
@@ -3623,7 +3681,7 @@
    ],
    "now_wins": -0.0012,
    "ahead_wins": [
-    -0.0076,
+    -0.0072,
     0.015
    ],
    "ahead_pts": 0.81,
@@ -3639,72 +3697,13 @@
     0.379,
     0.165
    ],
-   "later_wins": -0.0372,
-   "value": -0.031,
+   "later_wins": -0.0373,
+   "value": -0.0308,
    "status": "fails",
    "why": "dropping Noah Dobson costs about 5 pts later, more than this week's -0 win-pts make up for",
    "nights": {
     "from": "2027-01-02",
     "cells": "s..s.s.s..s.ss.s"
-   }
-  },
-  {
-   "key": "8482259:8482720",
-   "add": {
-    "id": 8482259,
-    "name": "Bobby McMann",
-    "team": "SEA",
-    "positions": [
-     "LW",
-     "RW"
-    ]
-   },
-   "drop": {
-    "id": 8482720,
-    "name": "Matthew Knies"
-   },
-   "ir_slot": null,
-   "ir_slide": null,
-   "ir_first": null,
-   "later_drop": null,
-   "until_back": null,
-   "plays_from": null,
-   "locked": null,
-   "monday": false,
-   "when": null,
-   "games": 2,
-   "week_pts": -0.44,
-   "next_two_pts": -6.56,
-   "later_pts": -0.24,
-   "win": [
-    0.9637,
-    0.9624
-   ],
-   "now_wins": -0.0013,
-   "ahead_wins": [
-    -0.0076,
-    -0.0228
-   ],
-   "ahead_pts": -3.81,
-   "ahead_week_pts": [
-    -1.0,
-    -2.81
-   ],
-   "held": true,
-   "keep": 0.208,
-   "bin": "skater, lowest",
-   "stays": [
-    0.423,
-    0.208,
-    0.074
-   ],
-   "later_wins": -0.0018,
-   "value": -0.0335,
-   "status": "fails",
-   "why": "dropping Matthew Knies costs about 0 pts later, more than this week's -0 win-pts make up for",
-   "nights": {
-    "from": "2027-01-02",
-    "cells": "bs.s..ss..s.b.b"
    }
   }
  ],
@@ -9209,166 +9208,6 @@
    "kept": 1.0,
    "replacement": 4.293
   },
-  "8484390": {
-   "id": 8484390,
-   "name": "Roman Kantserov",
-   "team": "CHI",
-   "positions": "C/LW/RW",
-   "owner": "fa",
-   "goalie": false,
-   "season": {
-    "gp": 39,
-    "pts": 176.4,
-    "proj": 202.6,
-    "pts_projected": 176.4,
-    "stats": {
-     "Goals": [
-      15.0,
-      16.3
-     ],
-     "Assists": [
-      12.0,
-      13.4
-     ],
-     "PP points": [
-      7.0,
-      7.4
-     ],
-     "SH points": [
-      0.0,
-      0.4
-     ],
-     "GWG": [
-      1.0,
-      1.3
-     ],
-     "Shots": [
-      69.0,
-      104.9
-     ],
-     "Hits": [
-      39.0,
-      34.8
-     ],
-     "Blocks": [
-      11.0,
-      10.4
-     ],
-     "Faceoff wins": [
-      178.0,
-      79.8
-     ],
-     "+/-": [
-      -24.0,
-      -7.5
-     ],
-     "PIM": [
-      14.0,
-      22.0
-     ]
-    },
-    "last": [
-     {
-      "date": "2027-01-01",
-      "opp": "BOS",
-      "pts": 2.2,
-      "proj": 5.1
-     },
-     {
-      "date": "2026-12-29",
-      "opp": "VGK",
-      "pts": 2.3,
-      "proj": 5.1
-     },
-     {
-      "date": "2026-12-27",
-      "opp": "PHI",
-      "pts": 8.9,
-      "proj": 5.0
-     },
-     {
-      "date": "2026-12-20",
-      "opp": "OTT",
-      "pts": 3.3,
-      "proj": 5.0
-     },
-     {
-      "date": "2026-12-18",
-      "opp": "OTT",
-      "pts": 2.2,
-      "proj": 5.1
-     },
-     {
-      "date": "2026-12-12",
-      "opp": "UTA",
-      "pts": 0.4,
-      "proj": 5.2
-     },
-     {
-      "date": "2026-12-10",
-      "opp": "WPG",
-      "pts": 3.1,
-      "proj": 5.2
-     },
-     {
-      "date": "2026-12-08",
-      "opp": "PIT",
-      "pts": 3.4,
-      "proj": 5.2
-     },
-     {
-      "date": "2026-12-06",
-      "opp": "EDM",
-      "pts": 4.0,
-      "proj": 5.2
-     },
-     {
-      "date": "2026-12-04",
-      "opp": "STL",
-      "pts": 2.2,
-      "proj": 5.2
-     }
-    ]
-   },
-   "per_game": {
-    "Goals": 1.565,
-    "Assists": 0.968,
-    "PP, SH, GWG": 0.192,
-    "Shots": 1.135,
-    "Hits": 0.544,
-    "Blocks": 0.219,
-    "Faceoffs": 0.352,
-    "+/- and PIM": 0.007
-   },
-   "xfp": 4.983,
-   "stats": {
-    "Goals": 0.391,
-    "Assists": 0.352,
-    "PP points": 0.168,
-    "SH points": 0.009,
-    "GWG": 0.033,
-    "Shots": 2.269,
-    "Hits": 0.907,
-    "Blocks": 0.274,
-    "Faceoff wins": 3.525,
-    "+/-": -0.29,
-    "PIM": 0.506
-   },
-   "toi": 18.14,
-   "pp_toi": 3.17,
-   "pp_share": {
-    "season": 0.739,
-    "recent": 0.644,
-    "recent_games": 5,
-    "trend": -1
-   },
-   "gp": 39,
-   "play": 0.97,
-   "note": "",
-   "durability": 0.893,
-   "kept": 1.0,
-   "replacement": 5.678
-  },
   "8480873": {
    "id": 8480873,
    "name": "Rasmus Sandin",
@@ -9528,6 +9367,166 @@
    "durability": 0.66,
    "kept": 1.0,
    "replacement": 4.293
+  },
+  "8484390": {
+   "id": 8484390,
+   "name": "Roman Kantserov",
+   "team": "CHI",
+   "positions": "C/LW/RW",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 39,
+    "pts": 176.4,
+    "proj": 202.6,
+    "pts_projected": 176.4,
+    "stats": {
+     "Goals": [
+      15.0,
+      16.3
+     ],
+     "Assists": [
+      12.0,
+      13.4
+     ],
+     "PP points": [
+      7.0,
+      7.4
+     ],
+     "SH points": [
+      0.0,
+      0.4
+     ],
+     "GWG": [
+      1.0,
+      1.3
+     ],
+     "Shots": [
+      69.0,
+      104.9
+     ],
+     "Hits": [
+      39.0,
+      34.8
+     ],
+     "Blocks": [
+      11.0,
+      10.4
+     ],
+     "Faceoff wins": [
+      178.0,
+      79.8
+     ],
+     "+/-": [
+      -24.0,
+      -7.5
+     ],
+     "PIM": [
+      14.0,
+      22.0
+     ]
+    },
+    "last": [
+     {
+      "date": "2027-01-01",
+      "opp": "BOS",
+      "pts": 2.2,
+      "proj": 5.1
+     },
+     {
+      "date": "2026-12-29",
+      "opp": "VGK",
+      "pts": 2.3,
+      "proj": 5.1
+     },
+     {
+      "date": "2026-12-27",
+      "opp": "PHI",
+      "pts": 8.9,
+      "proj": 5.0
+     },
+     {
+      "date": "2026-12-20",
+      "opp": "OTT",
+      "pts": 3.3,
+      "proj": 5.0
+     },
+     {
+      "date": "2026-12-18",
+      "opp": "OTT",
+      "pts": 2.2,
+      "proj": 5.1
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "UTA",
+      "pts": 0.4,
+      "proj": 5.2
+     },
+     {
+      "date": "2026-12-10",
+      "opp": "WPG",
+      "pts": 3.1,
+      "proj": 5.2
+     },
+     {
+      "date": "2026-12-08",
+      "opp": "PIT",
+      "pts": 3.4,
+      "proj": 5.2
+     },
+     {
+      "date": "2026-12-06",
+      "opp": "EDM",
+      "pts": 4.0,
+      "proj": 5.2
+     },
+     {
+      "date": "2026-12-04",
+      "opp": "STL",
+      "pts": 2.2,
+      "proj": 5.2
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 1.565,
+    "Assists": 0.968,
+    "PP, SH, GWG": 0.192,
+    "Shots": 1.135,
+    "Hits": 0.544,
+    "Blocks": 0.219,
+    "Faceoffs": 0.352,
+    "+/- and PIM": 0.007
+   },
+   "xfp": 4.983,
+   "stats": {
+    "Goals": 0.391,
+    "Assists": 0.352,
+    "PP points": 0.168,
+    "SH points": 0.009,
+    "GWG": 0.033,
+    "Shots": 2.269,
+    "Hits": 0.907,
+    "Blocks": 0.274,
+    "Faceoff wins": 3.525,
+    "+/-": -0.29,
+    "PIM": 0.506
+   },
+   "toi": 18.14,
+   "pp_toi": 3.17,
+   "pp_share": {
+    "season": 0.739,
+    "recent": 0.644,
+    "recent_games": 5,
+    "trend": -1
+   },
+   "gp": 39,
+   "play": 0.97,
+   "note": "",
+   "durability": 0.893,
+   "kept": 1.0,
+   "replacement": 5.678
   },
   "8480855": {
    "id": 8480855,
@@ -11741,166 +11740,6 @@
    "kept": 1.0,
    "replacement": 4.293
   },
-  "8476312": {
-   "id": 8476312,
-   "name": "Josh Manson",
-   "team": "COL",
-   "positions": "D",
-   "owner": "fa",
-   "goalie": false,
-   "season": {
-    "gp": 15,
-    "pts": 57.8,
-    "proj": 61.3,
-    "pts_projected": 57.8,
-    "stats": {
-     "Goals": [
-      1.0,
-      0.9
-     ],
-     "Assists": [
-      3.0,
-      4.0
-     ],
-     "PP points": [
-      0.0,
-      0.0
-     ],
-     "SH points": [
-      0.0,
-      0.1
-     ],
-     "GWG": [
-      0.0,
-      0.2
-     ],
-     "Shots": [
-      13.0,
-      18.4
-     ],
-     "Hits": [
-      35.0,
-      29.1
-     ],
-     "Blocks": [
-      18.0,
-      18.0
-     ],
-     "Faceoff wins": [
-      0.0,
-      0.0
-     ],
-     "+/-": [
-      6.0,
-      3.1
-     ],
-     "PIM": [
-      2.0,
-      11.0
-     ]
-    },
-    "last": [
-     {
-      "date": "2026-12-31",
-      "opp": "UTA",
-      "pts": 4.9,
-      "proj": 3.7
-     },
-     {
-      "date": "2026-12-29",
-      "opp": "STL",
-      "pts": 1.1,
-      "proj": 3.7
-     },
-     {
-      "date": "2026-10-28",
-      "opp": "NJD",
-      "pts": 0.6,
-      "proj": 4.0
-     },
-     {
-      "date": "2026-10-25",
-      "opp": "NSH",
-      "pts": 1.7,
-      "proj": 4.1
-     },
-     {
-      "date": "2026-10-23",
-      "opp": "TBL",
-      "pts": 2.4,
-      "proj": 4.1
-     },
-     {
-      "date": "2026-10-20",
-      "opp": "NJD",
-      "pts": 3.8,
-      "proj": 4.1
-     },
-     {
-      "date": "2026-10-19",
-      "opp": "PHI",
-      "pts": 2.2,
-      "proj": 4.2
-     },
-     {
-      "date": "2026-10-16",
-      "opp": "PIT",
-      "pts": 1.8,
-      "proj": 4.3
-     },
-     {
-      "date": "2026-10-14",
-      "opp": "DAL",
-      "pts": 6.3,
-      "proj": 4.3
-     },
-     {
-      "date": "2026-10-13",
-      "opp": "DAL",
-      "pts": 7.0,
-      "proj": 4.2
-     }
-    ]
-   },
-   "per_game": {
-    "Goals": 0.214,
-    "Assists": 0.628,
-    "PP, SH, GWG": 0.031,
-    "Shots": 0.52,
-    "Hits": 1.193,
-    "Blocks": 0.879,
-    "Faceoffs": 0.0,
-    "+/- and PIM": 0.279
-   },
-   "xfp": 3.745,
-   "stats": {
-    "Goals": 0.054,
-    "Assists": 0.229,
-    "PP points": 0.002,
-    "SH points": 0.006,
-    "GWG": 0.01,
-    "Shots": 1.039,
-    "Hits": 1.988,
-    "Blocks": 1.099,
-    "Faceoff wins": 0.0,
-    "+/-": 0.19,
-    "PIM": 0.614
-   },
-   "toi": 14.93,
-   "pp_toi": 0.01,
-   "pp_share": {
-    "season": 0.002,
-    "recent": 0.008,
-    "recent_games": 5,
-    "trend": 0
-   },
-   "gp": 15,
-   "play": 0.97,
-   "note": "",
-   "durability": 0.93,
-   "kept": 1.0,
-   "replacement": 4.293
-  },
   "8480817": {
    "id": 8480817,
    "name": "K'Andre Miller",
@@ -12058,6 +11897,166 @@
    "play": 0.97,
    "note": "",
    "durability": 0.973,
+   "kept": 1.0,
+   "replacement": 4.293
+  },
+  "8476312": {
+   "id": 8476312,
+   "name": "Josh Manson",
+   "team": "COL",
+   "positions": "D",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 15,
+    "pts": 57.8,
+    "proj": 61.3,
+    "pts_projected": 57.8,
+    "stats": {
+     "Goals": [
+      1.0,
+      0.9
+     ],
+     "Assists": [
+      3.0,
+      4.0
+     ],
+     "PP points": [
+      0.0,
+      0.0
+     ],
+     "SH points": [
+      0.0,
+      0.1
+     ],
+     "GWG": [
+      0.0,
+      0.2
+     ],
+     "Shots": [
+      13.0,
+      18.4
+     ],
+     "Hits": [
+      35.0,
+      29.1
+     ],
+     "Blocks": [
+      18.0,
+      18.0
+     ],
+     "Faceoff wins": [
+      0.0,
+      0.0
+     ],
+     "+/-": [
+      6.0,
+      3.1
+     ],
+     "PIM": [
+      2.0,
+      11.0
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-31",
+      "opp": "UTA",
+      "pts": 4.9,
+      "proj": 3.7
+     },
+     {
+      "date": "2026-12-29",
+      "opp": "STL",
+      "pts": 1.1,
+      "proj": 3.7
+     },
+     {
+      "date": "2026-10-28",
+      "opp": "NJD",
+      "pts": 0.6,
+      "proj": 4.0
+     },
+     {
+      "date": "2026-10-25",
+      "opp": "NSH",
+      "pts": 1.7,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-10-23",
+      "opp": "TBL",
+      "pts": 2.4,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-10-20",
+      "opp": "NJD",
+      "pts": 3.8,
+      "proj": 4.1
+     },
+     {
+      "date": "2026-10-19",
+      "opp": "PHI",
+      "pts": 2.2,
+      "proj": 4.2
+     },
+     {
+      "date": "2026-10-16",
+      "opp": "PIT",
+      "pts": 1.8,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-10-14",
+      "opp": "DAL",
+      "pts": 6.3,
+      "proj": 4.3
+     },
+     {
+      "date": "2026-10-13",
+      "opp": "DAL",
+      "pts": 7.0,
+      "proj": 4.2
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 0.214,
+    "Assists": 0.628,
+    "PP, SH, GWG": 0.031,
+    "Shots": 0.52,
+    "Hits": 1.193,
+    "Blocks": 0.879,
+    "Faceoffs": 0.0,
+    "+/- and PIM": 0.279
+   },
+   "xfp": 3.745,
+   "stats": {
+    "Goals": 0.054,
+    "Assists": 0.229,
+    "PP points": 0.002,
+    "SH points": 0.006,
+    "GWG": 0.01,
+    "Shots": 1.039,
+    "Hits": 1.988,
+    "Blocks": 1.099,
+    "Faceoff wins": 0.0,
+    "+/-": 0.19,
+    "PIM": 0.614
+   },
+   "toi": 14.93,
+   "pp_toi": 0.01,
+   "pp_share": {
+    "season": 0.002,
+    "recent": 0.008,
+    "recent_games": 5,
+    "trend": 0
+   },
+   "gp": 15,
+   "play": 0.97,
+   "note": "",
+   "durability": 0.93,
    "kept": 1.0,
    "replacement": 4.293
   },
@@ -13018,6 +13017,166 @@
    "play": 0.97,
    "note": "",
    "durability": 0.893,
+   "kept": 1.0,
+   "replacement": 4.293
+  },
+  "8483495": {
+   "id": 8483495,
+   "name": "Simon Nemec",
+   "team": "CGY",
+   "positions": "D",
+   "owner": "fa",
+   "goalie": false,
+   "season": {
+    "gp": 41,
+    "pts": 154.1,
+    "proj": 137.0,
+    "pts_projected": 154.1,
+    "stats": {
+     "Goals": [
+      5.0,
+      4.1
+     ],
+     "Assists": [
+      17.0,
+      11.1
+     ],
+     "PP points": [
+      4.0,
+      2.9
+     ],
+     "SH points": [
+      0.0,
+      0.0
+     ],
+     "GWG": [
+      1.0,
+      1.5
+     ],
+     "Shots": [
+      65.0,
+      60.3
+     ],
+     "Hits": [
+      12.0,
+      14.7
+     ],
+     "Blocks": [
+      63.0,
+      58.5
+     ],
+     "Faceoff wins": [
+      0.0,
+      0.0
+     ],
+     "+/-": [
+      -21.0,
+      -10.2
+     ],
+     "PIM": [
+      11.0,
+      16.0
+     ]
+    },
+    "last": [
+     {
+      "date": "2026-12-31",
+      "opp": "WPG",
+      "pts": 4.8,
+      "proj": 3.7
+     },
+     {
+      "date": "2026-12-29",
+      "opp": "SJS",
+      "pts": 9.1,
+      "proj": 3.6
+     },
+     {
+      "date": "2026-12-26",
+      "opp": "VAN",
+      "pts": 13.0,
+      "proj": 3.5
+     },
+     {
+      "date": "2026-12-22",
+      "opp": "DAL",
+      "pts": 1.6,
+      "proj": 3.5
+     },
+     {
+      "date": "2026-12-19",
+      "opp": "FLA",
+      "pts": 3.9,
+      "proj": 3.4
+     },
+     {
+      "date": "2026-12-17",
+      "opp": "TBL",
+      "pts": 3.2,
+      "proj": 3.4
+     },
+     {
+      "date": "2026-12-15",
+      "opp": "BUF",
+      "pts": 4.0,
+      "proj": 3.3
+     },
+     {
+      "date": "2026-12-11",
+      "opp": "PHI",
+      "pts": 1.1,
+      "proj": 3.3
+     },
+     {
+      "date": "2026-12-10",
+      "opp": "NYI",
+      "pts": 1.6,
+      "proj": 3.4
+     },
+     {
+      "date": "2026-12-08",
+      "opp": "NSH",
+      "pts": 7.1,
+      "proj": 3.3
+     }
+    ]
+   },
+   "per_game": {
+    "Goals": 0.475,
+    "Assists": 0.881,
+    "PP, SH, GWG": 0.146,
+    "Shots": 0.764,
+    "Hits": 0.194,
+    "Blocks": 1.231,
+    "Faceoffs": 0.0,
+    "+/- and PIM": -0.027
+   },
+   "xfp": 3.663,
+   "stats": {
+    "Goals": 0.119,
+    "Assists": 0.32,
+    "PP points": 0.125,
+    "SH points": 0.001,
+    "GWG": 0.035,
+    "Shots": 1.528,
+    "Hits": 0.323,
+    "Blocks": 1.538,
+    "Faceoff wins": 0.0,
+    "+/-": -0.29,
+    "PIM": 0.394
+   },
+   "toi": 21.06,
+   "pp_toi": 1.75,
+   "pp_share": {
+    "season": 0.421,
+    "recent": 0.8,
+    "recent_games": 5,
+    "trend": 1
+   },
+   "gp": 41,
+   "play": 0.97,
+   "note": "",
+   "durability": 0.899,
    "kept": 1.0,
    "replacement": 4.293
   }
@@ -14454,7 +14613,7 @@
     "plan": false,
     "when": null,
     "recommended": false,
-    "value": 0.058
+    "value": 0.0555
    },
    {
     "key": "8482073:8483506",
@@ -14507,60 +14666,7 @@
     "plan": false,
     "when": null,
     "recommended": false,
-    "value": 0.0509
-   },
-   {
-    "key": "8484390:8482089",
-    "name": "R. Kantserov",
-    "positions": "C/LW/RW",
-    "team": "CHI",
-    "drop": "J. Neighbours",
-    "cells": [
-     null,
-     null,
-     "start",
-     null,
-     null,
-     "start",
-     null,
-     "start",
-     "start",
-     null,
-     "start",
-     null,
-     "start",
-     null,
-     "start",
-     null
-    ],
-    "probs": [
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null
-    ],
-    "slot_games": 7,
-    "slot_starts": null,
-    "gain": [
-     0.0,
-     8.987667516324564
-    ],
-    "plan": false,
-    "when": null,
-    "recommended": false,
-    "value": 0.0502
+    "value": 0.0503
    },
    {
     "key": "8480873:8483506",
@@ -14613,7 +14719,60 @@
     "plan": false,
     "when": null,
     "recommended": false,
-    "value": 0.0495
+    "value": 0.049
+   },
+   {
+    "key": "8484390:8482089",
+    "name": "R. Kantserov",
+    "positions": "C/LW/RW",
+    "team": "CHI",
+    "drop": "J. Neighbours",
+    "cells": [
+     null,
+     null,
+     "start",
+     null,
+     null,
+     "start",
+     null,
+     "start",
+     "start",
+     null,
+     "start",
+     null,
+     "start",
+     null,
+     "start",
+     null
+    ],
+    "probs": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "slot_games": 7,
+    "slot_starts": null,
+    "gain": [
+     0.0,
+     8.987667516324564
+    ],
+    "plan": false,
+    "when": null,
+    "recommended": false,
+    "value": 0.0471
    },
    {
     "key": "8480855:8482089",
@@ -14666,7 +14825,7 @@
     "plan": false,
     "when": null,
     "recommended": false,
-    "value": 0.0413
+    "value": 0.0401
    },
    {
     "key": "8482982:8479361",
@@ -14719,7 +14878,7 @@
     "plan": false,
     "when": null,
     "recommended": false,
-    "value": 0.0355
+    "value": 0.0358
    }
   ],
   "open": [
@@ -14876,11 +15035,11 @@
    11,
    3,
    7,
-   8,
+   7,
    5,
-   8,
+   7,
    6,
-   9,
+   8,
    3,
    3,
    9,
@@ -15887,6 +16046,247 @@
   "playoffs_from": 24
  },
  "watch": [
+  {
+   "date": "2027-01-02",
+   "id": 8482079,
+   "name": "Marco Rossi",
+   "team": "VAN",
+   "positions": "C",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the first line and the first power play, and it has held for 14 days.",
+   "verdict": "-9 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0867,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8482055,
+   "name": "Drew O'Connor",
+   "team": "VAN",
+   "positions": "LW/RW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the second line, and it has held for 14 days.",
+   "verdict": "-7 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0668,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8484406,
+   "name": "Ty Mueller",
+   "team": "VAN",
+   "positions": "C",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the second line, and it has held for 14 days.",
+   "verdict": "-11 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.1076,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8476925,
+   "name": "Colton Sissons",
+   "team": "TOR",
+   "positions": "C/RW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the second line, and it has held for 1 days.",
+   "verdict": "-5 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0516,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8484158,
+   "name": "Easton Cowan",
+   "team": "TOR",
+   "positions": "LW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the first line, and it has held for 1 days.",
+   "verdict": "-4 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0385,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8484241,
+   "name": "Matthew Wood",
+   "team": "SEA",
+   "positions": "C/RW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the second line, and it has held for 1 days.",
+   "verdict": "-5 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0494,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8482259,
+   "name": "Bobby McMann",
+   "team": "SEA",
+   "positions": "LW/RW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the second line, and it has held for 1 days.",
+   "verdict": "+1 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": 0.0095,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8482758,
+   "name": "Ville Koivunen",
+   "team": "PIT",
+   "positions": "RW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the second line, and it has held for 1 days.",
+   "verdict": "-13 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.1315,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8485414,
+   "name": "Ben Kindel",
+   "team": "PIT",
+   "positions": "C",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the first power play, and it has held for 1 days.",
+   "verdict": "-8 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0765,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8477989,
+   "name": "Christian Dvorak",
+   "team": "PHI",
+   "positions": "C",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the first line and the first power play, and it has held for 5 days.",
+   "verdict": "-8 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0777,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8483441,
+   "name": "Quinn Finley",
+   "team": "NYI",
+   "positions": "LW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the first line, and it has held for 1 days.",
+   "verdict": "-5 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0464,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8483495,
+   "name": "Simon Nemec",
+   "team": "CGY",
+   "positions": "D",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the top D pair and the first power play, and it has held for 7 days.",
+   "verdict": "-3 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0264,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8484860,
+   "name": "Matvei Gridin",
+   "team": "CGY",
+   "positions": "LW/RW",
+   "kinds": [
+    "promoted"
+   ],
+   "why": "DFO moved up to the first line, and it has held for 12 days.",
+   "verdict": "-4 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0405,
+   "price": 0.0706,
+   "sent": false
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8475167,
+   "name": "Victor Hedman",
+   "team": "TBL",
+   "positions": "D",
+   "kinds": [
+    "ice time"
+   ],
+   "why": "Ice time 17:25 a game in his last 3, up from 14:15. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week.",
+   "verdict": "-7 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0729,
+   "price": 0.0706,
+   "sent": true
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8480068,
+   "name": "Ryan Poehling",
+   "team": "ANA",
+   "positions": "C",
+   "kinds": [
+    "ice time"
+   ],
+   "why": "Ice time 17:21 a game in his last 3, up from 14:13. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week.",
+   "verdict": "-7 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.069,
+   "price": 0.0706,
+   "sent": true
+  },
+  {
+   "date": "2027-01-02",
+   "id": 8483499,
+   "name": "Liam Ohgren",
+   "team": "VAN",
+   "positions": "LW",
+   "kinds": [
+    "promoted",
+    "ice time"
+   ],
+   "why": "DFO moved up to the first line and the first power play, and it has held for 14 days. Ice time 22:09 a game in his last 3, up from 18:03. The model follows ice time slowly: jumps like this run ~0.3 pts a game above it the next week.",
+   "verdict": "-5 win-pts against the 7.1 an add costs: not yet worth one.",
+   "value": -0.0528,
+   "price": 0.0706,
+   "sent": true
+  },
   {
    "date": "2027-01-01",
    "id": 8483513,
@@ -19989,14 +20389,14 @@
     "playoff": false,
     "live": false,
     "days": 7,
-    "win": 0.6487,
+    "win": 0.7006,
     "points": [
      257.7,
-     232.6
+     223.5
     ],
     "games": [
      47,
-     46.0
+     43.0
     ],
     "goalie_starts": [
      6.1,
@@ -20169,25 +20569,25 @@
     "playoff": true,
     "live": false,
     "days": 7,
-    "win": 0.5865,
+    "win": 0.5915,
     "points": [
      255.7,
-     239.3
+     238.3
     ],
     "games": [
      49,
-     48.0
+     47.7
     ],
     "goalie_starts": [
      5.4,
      4.1
     ],
     "weighted": true,
-    "playing": 0.7487,
+    "playing": 0.7647,
     "opponents": [
      {
       "team": "Randy",
-      "p": 0.1444,
+      "p": 0.1433,
       "win": 0.4143,
       "points": [
        255.7,
@@ -20200,7 +20600,7 @@
      },
      {
       "team": "Retrot Chicken Wings",
-      "p": 0.1409,
+      "p": 0.1419,
       "win": 0.7126,
       "points": [
        255.7,
@@ -20212,21 +20612,8 @@
       ]
      },
      {
-      "team": "Löllöt Höntsääjät",
-      "p": 0.1337,
-      "win": 0.5409,
-      "points": [
-       255.7,
-       247.9
-      ],
-      "games": [
-       49,
-       51
-      ]
-     },
-     {
       "team": "Bellova",
-      "p": 0.1334,
+      "p": 0.1317,
       "win": 0.574,
       "points": [
        255.7,
@@ -20238,21 +20625,21 @@
       ]
      },
      {
-      "team": "Vantaa",
-      "p": 0.1219,
-      "win": 0.6185,
+      "team": "Löllöt Höntsääjät",
+      "p": 0.1313,
+      "win": 0.5409,
       "points": [
        255.7,
-       233.2
+       247.9
       ],
       "games": [
        49,
-       48
+       51
       ]
      },
      {
       "team": "Lazy Lew",
-      "p": 0.0978,
+      "p": 0.1044,
       "win": 0.5733,
       "points": [
        255.7,
@@ -20264,8 +20651,21 @@
       ]
      },
      {
+      "team": "Vantaa",
+      "p": 0.0981,
+      "win": 0.6654,
+      "points": [
+       255.7,
+       224.2
+      ],
+      "games": [
+       49,
+       45
+      ]
+     },
+     {
       "team": "Viktorios",
-      "p": 0.082,
+      "p": 0.0879,
       "win": 0.6422,
       "points": [
        255.7,
@@ -20278,7 +20678,7 @@
      },
      {
       "team": "Vanilla Thunder",
-      "p": 0.0497,
+      "p": 0.052,
       "win": 0.7257,
       "points": [
        255.7,
@@ -20291,7 +20691,7 @@
      },
      {
       "team": "HC Bulju",
-      "p": 0.0335,
+      "p": 0.0374,
       "win": 0.458,
       "points": [
        255.7,
@@ -20304,7 +20704,7 @@
      },
      {
       "team": "Bahelin Boys",
-      "p": 0.0251,
+      "p": 0.0258,
       "win": 0.6907,
       "points": [
        255.7,
@@ -20317,7 +20717,7 @@
      },
      {
       "team": "Pastasauce",
-      "p": 0.0206,
+      "p": 0.0252,
       "win": 0.7004,
       "points": [
        255.7,
@@ -20330,7 +20730,7 @@
      },
      {
       "team": "Gwp",
-      "p": 0.0167,
+      "p": 0.0208,
       "win": 0.5925,
       "points": [
        255.7,
@@ -20362,25 +20762,25 @@
     "playoff": true,
     "live": false,
     "days": 7,
-    "win": 0.6298,
+    "win": 0.6429,
     "points": [
      237.5,
-     213.6
+     211.2
     ],
     "games": [
      46,
-     42.7
+     42.0
     ],
     "goalie_starts": [
      4.6,
      3.8
     ],
     "weighted": true,
-    "playing": 0.4154,
+    "playing": 0.4301,
     "opponents": [
      {
       "team": "Randy",
-      "p": 0.1827,
+      "p": 0.183,
       "win": 0.5743,
       "points": [
        237.5,
@@ -20392,21 +20792,8 @@
       ]
      },
      {
-      "team": "Vantaa",
-      "p": 0.1493,
-      "win": 0.4784,
-      "points": [
-       237.5,
-       241.4
-      ],
-      "games": [
-       46,
-       51
-      ]
-     },
-     {
       "team": "Bellova",
-      "p": 0.1218,
+      "p": 0.1342,
       "win": 0.5609,
       "points": [
        237.5,
@@ -20418,21 +20805,8 @@
       ]
      },
      {
-      "team": "Retrot Chicken Wings",
-      "p": 0.117,
-      "win": 0.8065,
-      "points": [
-       237.5,
-       179.1
-      ],
-      "games": [
-       46,
-       35
-      ]
-     },
-     {
       "team": "Löllöt Höntsääjät",
-      "p": 0.1117,
+      "p": 0.1235,
       "win": 0.676,
       "points": [
        237.5,
@@ -20444,8 +20818,34 @@
       ]
      },
      {
+      "team": "Retrot Chicken Wings",
+      "p": 0.1169,
+      "win": 0.8065,
+      "points": [
+       237.5,
+       179.1
+      ],
+      "games": [
+       46,
+       35
+      ]
+     },
+     {
+      "team": "Vantaa",
+      "p": 0.0972,
+      "win": 0.5279,
+      "points": [
+       237.5,
+       232.4
+      ],
+      "games": [
+       46,
+       48
+      ]
+     },
+     {
       "team": "Lazy Lew",
-      "p": 0.0951,
+      "p": 0.096,
       "win": 0.7547,
       "points": [
        237.5,
@@ -20458,7 +20858,7 @@
      },
      {
       "team": "Viktorios",
-      "p": 0.0727,
+      "p": 0.0788,
       "win": 0.6479,
       "points": [
        237.5,
@@ -20471,7 +20871,7 @@
      },
      {
       "team": "HC Bulju",
-      "p": 0.0448,
+      "p": 0.0479,
       "win": 0.5875,
       "points": [
        237.5,
@@ -20484,7 +20884,7 @@
      },
      {
       "team": "Vanilla Thunder",
-      "p": 0.038,
+      "p": 0.0451,
       "win": 0.6784,
       "points": [
        237.5,
@@ -20497,7 +20897,7 @@
      },
      {
       "team": "Bahelin Boys",
-      "p": 0.026,
+      "p": 0.0305,
       "win": 0.6505,
       "points": [
        237.5,
@@ -20510,7 +20910,7 @@
      },
      {
       "team": "Pastasauce",
-      "p": 0.0234,
+      "p": 0.0272,
       "win": 0.6367,
       "points": [
        237.5,
@@ -20523,7 +20923,7 @@
      },
      {
       "team": "Gwp",
-      "p": 0.0173,
+      "p": 0.0195,
       "win": 0.7116,
       "points": [
        237.5,
@@ -20555,25 +20955,25 @@
     "playoff": true,
     "live": false,
     "days": 7,
-    "win": 0.388,
+    "win": 0.399,
     "points": [
      217.5,
-     238.7
+     236.4
     ],
     "games": [
      39,
-     47.3
+     46.6
     ],
     "goalie_starts": [
      4.6,
      4.0
     ],
     "weighted": true,
-    "playing": 0.2249,
+    "playing": 0.238,
     "opponents": [
      {
       "team": "Randy",
-      "p": 0.2201,
+      "p": 0.2311,
       "win": 0.3122,
       "points": [
        217.5,
@@ -20585,21 +20985,8 @@
       ]
      },
      {
-      "team": "Vantaa",
-      "p": 0.1676,
-      "win": 0.2644,
-      "points": [
-       217.5,
-       263.3
-      ],
-      "games": [
-       39,
-       55
-      ]
-     },
-     {
       "team": "Bellova",
-      "p": 0.1209,
+      "p": 0.1382,
       "win": 0.4081,
       "points": [
        217.5,
@@ -20611,21 +20998,21 @@
       ]
      },
      {
-      "team": "Löllöt Höntsääjät",
-      "p": 0.0987,
-      "win": 0.3016,
+      "team": "Vantaa",
+      "p": 0.1206,
+      "win": 0.291,
       "points": [
        217.5,
-       254.8
+       257.2
       ],
       "games": [
        39,
-       51
+       53
       ]
      },
      {
       "team": "Lazy Lew",
-      "p": 0.0956,
+      "p": 0.1004,
       "win": 0.4209,
       "points": [
        217.5,
@@ -20637,8 +21024,21 @@
       ]
      },
      {
+      "team": "Löllöt Höntsääjät",
+      "p": 0.0945,
+      "win": 0.3016,
+      "points": [
+       217.5,
+       254.8
+      ],
+      "games": [
+       39,
+       51
+      ]
+     },
+     {
       "team": "Retrot Chicken Wings",
-      "p": 0.0889,
+      "p": 0.0945,
       "win": 0.4685,
       "points": [
        217.5,
@@ -20651,7 +21051,7 @@
      },
      {
       "team": "HC Bulju",
-      "p": 0.0591,
+      "p": 0.0639,
       "win": 0.5374,
       "points": [
        217.5,
@@ -20664,7 +21064,7 @@
      },
      {
       "team": "Viktorios",
-      "p": 0.0574,
+      "p": 0.0571,
       "win": 0.6399,
       "points": [
        217.5,
@@ -20677,7 +21077,7 @@
      },
      {
       "team": "Bahelin Boys",
-      "p": 0.0302,
+      "p": 0.0345,
       "win": 0.4578,
       "points": [
        217.5,
@@ -20690,7 +21090,7 @@
      },
      {
       "team": "Vanilla Thunder",
-      "p": 0.0258,
+      "p": 0.0277,
       "win": 0.5699,
       "points": [
        217.5,
@@ -20703,7 +21103,7 @@
      },
      {
       "team": "Pastasauce",
-      "p": 0.0178,
+      "p": 0.0185,
       "win": 0.5387,
       "points": [
        217.5,
@@ -20716,7 +21116,7 @@
      },
      {
       "team": "Gwp",
-      "p": 0.0173,
+      "p": 0.0181,
       "win": 0.4044,
       "points": [
        217.5,
@@ -20729,7 +21129,7 @@
      },
      {
       "team": "HAN-NES",
-      "p": 0.0004,
+      "p": 0.0008,
       "win": 0.6133,
       "points": [
        217.5,
@@ -20743,7 +21143,7 @@
     ]
    }
   ],
-  "expected_wins": 5.92,
+  "expected_wins": 5.97,
   "favored": 6,
   "coin_flips": 1,
   "regular_weeks": 10,
@@ -21246,15 +21646,15 @@
      "t": 0,
      "pf": 3083.15,
      "mean": 219.831,
-     "wins": 14.531,
-     "losses": 8.469,
+     "wins": 14.571,
+     "losses": 8.429,
      "wins_lo": 13.0,
      "wins_hi": 16.0,
      "final_pf": 5279.823,
-     "place": 2.84,
-     "playoffs": 0.971,
-     "first": 0.372,
-     "title": 0.213
+     "place": 2.763,
+     "playoffs": 0.973,
+     "first": 0.386,
+     "title": 0.226
     },
     {
      "team": "Löllöt Höntsääjät",
@@ -21263,15 +21663,15 @@
      "t": 0,
      "pf": 2953.65,
      "mean": 202.387,
-     "wins": 13.972,
-     "losses": 9.028,
+     "wins": 14.005,
+     "losses": 8.995,
      "wins_lo": 12.0,
      "wins_hi": 16.0,
      "final_pf": 4979.337,
-     "place": 4.439,
-     "playoffs": 0.894,
-     "first": 0.151,
-     "title": 0.078
+     "place": 4.338,
+     "playoffs": 0.902,
+     "first": 0.155,
+     "title": 0.081
     },
     {
      "team": "Bellova",
@@ -21280,15 +21680,15 @@
      "t": 0,
      "pf": 3051.8,
      "mean": 208.071,
-     "wins": 13.587,
-     "losses": 9.413,
+     "wins": 13.623,
+     "losses": 9.377,
      "wins_lo": 12.0,
      "wins_hi": 16.0,
      "final_pf": 5133.597,
-     "place": 4.578,
-     "playoffs": 0.889,
-     "first": 0.14,
-     "title": 0.106
+     "place": 4.478,
+     "playoffs": 0.893,
+     "first": 0.144,
+     "title": 0.113
     },
     {
      "team": "Retrot Chicken Wings",
@@ -21297,32 +21697,15 @@
      "t": 0,
      "pf": 2772.55,
      "mean": 203.732,
-     "wins": 14.084,
-     "losses": 8.916,
+     "wins": 14.123,
+     "losses": 8.877,
      "wins_lo": 12.0,
      "wins_hi": 16.0,
      "final_pf": 4810.416,
-     "place": 4.672,
-     "playoffs": 0.878,
-     "first": 0.143,
-     "title": 0.072
-    },
-    {
-     "team": "Vantaa",
-     "w": 7,
-     "l": 6,
-     "t": 0,
-     "pf": 2839.65,
-     "mean": 217.999,
-     "wins": 13.294,
-     "losses": 9.706,
-     "wins_lo": 11.0,
-     "wins_hi": 15.0,
-     "final_pf": 5020.512,
-     "place": 5.378,
-     "playoffs": 0.833,
-     "first": 0.077,
-     "title": 0.169
+     "place": 4.57,
+     "playoffs": 0.881,
+     "first": 0.151,
+     "title": 0.076
     },
     {
      "team": "Nico's Groovy Team",
@@ -21331,15 +21714,32 @@
      "t": 0,
      "pf": 3027.25,
      "mean": 214.022,
-     "wins": 12.482,
-     "losses": 10.518,
+     "wins": 12.546,
+     "losses": 10.454,
      "wins_lo": 11.0,
      "wins_hi": 14.0,
      "final_pf": 5165.8,
-     "place": 6.346,
-     "playoffs": 0.749,
-     "first": 0.032,
-     "title": 0.121
+     "place": 6.184,
+     "playoffs": 0.765,
+     "first": 0.035,
+     "title": 0.132
+    },
+    {
+     "team": "Vantaa",
+     "w": 7,
+     "l": 6,
+     "t": 0,
+     "pf": 2839.65,
+     "mean": 211.012,
+     "wins": 12.747,
+     "losses": 10.253,
+     "wins_lo": 11.0,
+     "wins_hi": 15.0,
+     "final_pf": 4950.625,
+     "place": 6.52,
+     "playoffs": 0.712,
+     "first": 0.039,
+     "title": 0.105
     },
     {
      "team": "Lazy Lew",
@@ -21348,15 +21748,15 @@
      "t": 0,
      "pf": 3018.95,
      "mean": 206.597,
-     "wins": 12.44,
-     "losses": 10.56,
+     "wins": 12.477,
+     "losses": 10.523,
      "wins_lo": 10.0,
      "wins_hi": 14.0,
      "final_pf": 5083.654,
-     "place": 6.702,
-     "playoffs": 0.703,
-     "first": 0.037,
-     "title": 0.073
+     "place": 6.583,
+     "playoffs": 0.718,
+     "first": 0.039,
+     "title": 0.078
     },
     {
      "team": "Viktorios",
@@ -21365,15 +21765,15 @@
      "t": 0,
      "pf": 2847.6,
      "mean": 198.722,
-     "wins": 12.646,
-     "losses": 10.354,
+     "wins": 12.678,
+     "losses": 10.322,
      "wins_lo": 11.0,
      "wins_hi": 15.0,
      "final_pf": 4836.216,
-     "place": 7.124,
-     "playoffs": 0.64,
-     "first": 0.032,
-     "title": 0.04
+     "place": 7.025,
+     "playoffs": 0.652,
+     "first": 0.034,
+     "title": 0.043
     },
     {
      "team": "Vanilla Thunder",
@@ -21382,15 +21782,15 @@
      "t": 0,
      "pf": 2848.9,
      "mean": 193.235,
-     "wins": 11.843,
-     "losses": 11.157,
+     "wins": 11.875,
+     "losses": 11.125,
      "wins_lo": 10.0,
      "wins_hi": 14.0,
      "final_pf": 4780.004,
-     "place": 8.71,
-     "playoffs": 0.43,
-     "first": 0.009,
-     "title": 0.02
+     "place": 8.629,
+     "playoffs": 0.444,
+     "first": 0.01,
+     "title": 0.024
     },
     {
      "team": "HC Bulju",
@@ -21399,15 +21799,15 @@
      "t": 0,
      "pf": 2817.0,
      "mean": 215.417,
-     "wins": 11.077,
-     "losses": 11.923,
+     "wins": 11.116,
+     "losses": 11.884,
      "wins_lo": 9.0,
      "wins_hi": 13.0,
      "final_pf": 4971.964,
-     "place": 9.437,
-     "playoffs": 0.348,
+     "place": 9.341,
+     "playoffs": 0.365,
      "first": 0.002,
-     "title": 0.054
+     "title": 0.061
     },
     {
      "team": "Bahelin Boys",
@@ -21416,15 +21816,15 @@
      "t": 0,
      "pf": 2595.95,
      "mean": 206.033,
-     "wins": 11.256,
-     "losses": 11.744,
+     "wins": 11.293,
+     "losses": 11.707,
      "wins_lo": 9.0,
      "wins_hi": 13.0,
      "final_pf": 4655.725,
-     "place": 9.982,
-     "playoffs": 0.275,
+     "place": 9.917,
+     "playoffs": 0.283,
      "first": 0.002,
-     "title": 0.028
+     "title": 0.032
     },
     {
      "team": "Pastasauce",
@@ -21433,15 +21833,15 @@
      "t": 0,
      "pf": 2957.1,
      "mean": 195.738,
-     "wins": 10.46,
-     "losses": 12.54,
+     "wins": 10.497,
+     "losses": 12.503,
      "wins_lo": 8.0,
-     "wins_hi": 12.0,
+     "wins_hi": 13.0,
      "final_pf": 4915.476,
-     "place": 10.591,
-     "playoffs": 0.211,
-     "first": 0.002,
-     "title": 0.014
+     "place": 10.518,
+     "playoffs": 0.224,
+     "first": 0.001,
+     "title": 0.015
     },
     {
      "team": "Gwp",
@@ -21450,15 +21850,15 @@
      "t": 0,
      "pf": 2476.45,
      "mean": 199.735,
-     "wins": 10.809,
-     "losses": 12.191,
+     "wins": 10.848,
+     "losses": 12.152,
      "wins_lo": 9.0,
      "wins_hi": 13.0,
      "final_pf": 4472.506,
-     "place": 10.991,
-     "playoffs": 0.17,
+     "place": 10.931,
+     "playoffs": 0.18,
      "first": 0.001,
-     "title": 0.013
+     "title": 0.014
     },
     {
      "team": "HAN-NES",
@@ -21467,13 +21867,13 @@
      "t": 0,
      "pf": 2651.5,
      "mean": 181.805,
-     "wins": 8.2,
-     "losses": 14.8,
+     "wins": 8.229,
+     "losses": 14.771,
      "wins_lo": 6.0,
      "wins_hi": 10.0,
      "final_pf": 4468.183,
-     "place": 14.016,
-     "playoffs": 0.007,
+     "place": 14.011,
+     "playoffs": 0.008,
      "first": 0.0,
      "title": 0.0
     },
@@ -21484,12 +21884,12 @@
      "t": 0,
      "pf": 2812.65,
      "mean": 189.743,
-     "wins": 6.859,
-     "losses": 16.14,
+     "wins": 6.89,
+     "losses": 16.11,
      "wins_lo": 5.0,
      "wins_hi": 9.0,
      "final_pf": 4709.64,
-     "place": 14.769,
+     "place": 14.766,
      "playoffs": 0.002,
      "first": 0.0,
      "title": 0.0
@@ -21501,12 +21901,12 @@
      "t": 0,
      "pf": 2365.1,
      "mean": 185.158,
-     "wins": 6.46,
-     "losses": 16.54,
+     "wins": 6.485,
+     "losses": 16.515,
      "wins_lo": 5.0,
      "wins_hi": 8.0,
      "final_pf": 4216.552,
-     "place": 15.424,
+     "place": 15.425,
      "playoffs": 0.0,
      "first": 0.0,
      "title": 0.0
