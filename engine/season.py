@@ -11,9 +11,9 @@ locked-in team's.
 `simulate` plays out the rest of the season many times:
 - each team scores a normal week around its projected weekly mean
   (`team_strengths`: the best lineup over a typical week), with its spread;
-- my opponents are the real schedule (config.league.SCHEDULE), the other 14
-  teams are paired at random each week (the league's full schedule isn't
-  recorded: a judgment call that blurs who-plays-whom, not team strength);
+- every team plays its real opponents (config.league.SCHEDULE and league_pairs,
+  the whole league's schedule, since 2027-01-02; the other 14 teams were paired
+  at random before);
 - this week's result is mine with the plan's P(win);
 - standings start from the latest recorded ones (`state["standings"]`), else
   even, and rank by wins then points for;
@@ -35,7 +35,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from config.league import LEAGUE_TEAMS, PLAYOFF_TEAMS, PLAYOFF_WEEKS, PRIZE_SHARES, REGULAR_SEASON_WEEKS, SCHEDULE
+from config.league import LEAGUE_TEAMS, PLAYOFF_TEAMS, PLAYOFF_WEEKS, PRIZE_SHARES, REGULAR_SEASON_WEEKS, SCHEDULE, \
+    league_pairs
 
 SIMS = 10000
 
@@ -69,7 +70,7 @@ def simulate(strengths: dict[str, tuple[float, float]], me: str, week: int, p_wi
     including `me`. `week`: this week, still being played (its result is mine
     with `p_win`). `standings`: team -> {"w", "pf"} before this week. `pairs`:
     this week's other matchups (All Matchups screenshots), played instead of
-    random ones when they cover every other team. None outside the regular
+    the league schedule's when they cover every other team. None outside the regular
     season, or without every team's strength.
     This week's leverage compares the same simulated seasons with the week
     won and lost (paired: they differ only where the result flips a playoff
@@ -110,20 +111,26 @@ def prize_share(first: np.ndarray, place: np.ndarray) -> np.ndarray:
 
 
 def _setup(strengths, me, week, schedule, pairs):
-    """(team names, me first; the weeks left; this week's other pairings as
-    team indexes, when they cover every other team), or None outside the
-    regular season or without every team's strength."""
+    """(team names, me first; the weeks left; each week's other pairings as team
+    indexes: this week's `pairs` when they cover every other team, else the league's
+    schedule, else none known), or None outside the regular season or without every
+    team's strength."""
     weeks_left = list(range(week, REGULAR_SEASON_WEEKS + 1))
     if (not 1 <= week <= REGULAR_SEASON_WEEKS or len(strengths) < LEAGUE_TEAMS or me not in strengths
             or any(schedule[w - 1] not in strengths for w in weeks_left)):
         return None
     names = [me] + sorted(t for t in strengths if t != me)
     index = {t: i for i, t in enumerate(names)}
-    others = {index[schedule[week - 1]], 0}
-    fixed = [(index[a], index[b]) for a, b in (pairs or []) if a in index and b in index
-             and not {index[a], index[b]} & others]
-    covered = {i for pair in fixed for i in pair}
-    fixed = fixed if len(covered) == len(names) - 2 and len(fixed) * 2 == len(covered) else None
+    fixed = {}
+    for w in weeks_left:
+        mine = {index[schedule[w - 1]], 0}
+        for source in ((pairs or []) if w == week else [], league_pairs(w)):
+            known = [(index[a], index[b]) for a, b in source if a in index and b in index
+                     and not {index[a], index[b]} & mine]
+            covered = {i for pair in known for i in pair}
+            if len(covered) == len(names) - 2 and len(known) * 2 == len(covered):
+                fixed[w] = known
+                break
     return names, weeks_left, fixed
 
 
@@ -132,8 +139,8 @@ def _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed
     """(made the playoffs, won the title, my seed (0 out), my result in each week left, whom I
     faced each playoff round, my place: 1-3, 4 out in the semifinal and third-place game,
     0 otherwise) per simulated season. The same seed gives the same seasons whatever
-    `p_win`. `fixed`: this week's other pairings (team indexes), when known. `boost`: (points a
-    week added to my mean in the regular weeks after this one, and in each playoff week), for a
+    `p_win`. `fixed`: week -> its other pairings (team indexes); a week without is paired
+    at random. `boost`: (points a week added to my mean in the regular weeks after this one, and in each playoff week), for a
     trade's worth: the draws are the same, so the seasons are paired. `out`, when given, gets every
     team's final wins and points for, the final order (team indexes, 1st first) and the champion
     (`standings_table`): extra outputs that leave the draws as they are."""
@@ -154,8 +161,8 @@ def _season(names, strengths, standings, weeks_left, schedule, p_win, sims, seed
         opponent = index[schedule[w - 1]]
         others = np.array([i for i in range(1, len(names)) if i != opponent])
         order = others[rng.random((sims, len(others))).argsort(axis=1)]
-        if k == 0 and fixed:
-            order = np.tile(np.array([i for pair in fixed for i in pair]), (sims, 1))
+        if fixed and w in fixed:  # the random order is drawn all the same: the later draws don't move
+            order = np.tile(np.array([i for pair in fixed[w] for i in pair]), (sims, 1))
         for a, b in zip(order[:, 0::2].T, order[:, 1::2].T):
             a_won = score[rows, a] > score[rows, b]
             wins[rows, a] += a_won

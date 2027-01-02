@@ -659,7 +659,7 @@ def finish_web_matchups(state: dict, league: dict, outbox: Outbox) -> None:
 
 def finish_scoreboard(state: dict, league: dict, outbox: Outbox) -> None:
     """All Matchups screenshots into state["league_weeks"][week]: the week's
-    pairings (the season simulation plays them instead of random ones) and each
+    pairings (the season simulation plays them over config.league.league_pairs) and each
     team's score and Yahoo projection, as of today, plus the first ones seen
     ("first": before any games when sent on Monday, Yahoo's forecast to check)."""
     shots, state["scoreboard_shots"] = state["scoreboard_shots"], []

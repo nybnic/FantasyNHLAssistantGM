@@ -1179,7 +1179,7 @@ function standingsCard() {
   card.append(wrap);
   card.append(el("div", { class: "note" }, `Ordered by average final place over the simulated seasons, from the standings `
     + (v.through != null ? `through week ${v.through}` : "at an even start") + ": each team's typical week from its roster "
-    + "as it is, my opponents as scheduled, the others paired at random; ties by points for. Wins: expected after "
+    + "as it is, every team's remaining matchups as scheduled in Yahoo; ties by points for. Wins: expected after "
     + "week 23 (of 23); PF: expected points for; PO: makes the playoffs; 1st: after the regular season; Title: wins the "
     + "playoffs. The line is the playoff cut (top 8)."));
   return card;

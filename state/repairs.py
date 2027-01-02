@@ -18,7 +18,7 @@ STOLARZ, NIKISHIN, LINDHOLM = 8476932, 8482100, 8477496
 ERIKSSON_EK = 8478493
 SHERWOOD = 8480748
 NABOKOV, DIPIETRO = 8484996, 8480022
-SAMUELSSON = 8480807
+SAMUELSSON, RAKELL = 8480807, 8476483
 TARASOV, MIDDLETON = 8480193, 8478136
 BOESER = 8478444
 
@@ -712,6 +712,16 @@ def _week_14_cut_off_row(state: dict, players: list[RosterPlayer], league: dict)
         state["plan_check"] = True
 
 
+def _ir_tags_read_as_out(state: dict, players: list[RosterPlayer], league: dict) -> None:
+    # 2027-01-02: the 04:21 UTC screenshot's tags for both of my IR players were read as Yahoo's O
+    # (out, IR+ only); Nico's Starting Rosters screenshot of 11:50 Helsinki shows IR for both.
+    for pid in (SAMUELSSON, RAKELL):
+        tag = state.get("injury_tags", {}).get(str(pid))
+        if tag and tag["status"] == "out" and tag.get("source") == "yahoo" and tag["date"] == "2027-01-02":
+            tag["status"] = "ir"
+            state["plan_check"] = True
+
+
 REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropped", _murashov_dropped),
            ("2026-10-03 league adds from the log", _league_adds_from_log),
            ("2026-10-03 week 1 board and standings", _week_1_board),
@@ -747,4 +757,5 @@ REPAIRS = [("2026-10-01 totals view", _totals_view), ("2026-10-01 murashov dropp
            ("2026-12-22 tarasov off hc bulju", _tarasov_off_hc_bulju),
            ("2026-12-22 middleton off randy", _middleton_off_randy),
            ("2026-12-28 boeser to vanilla thunder", _boeser_to_vanilla_thunder),
-           ("2026-12-29 week 14 cut-off row", _week_14_cut_off_row)]
+           ("2026-12-29 week 14 cut-off row", _week_14_cut_off_row),
+           ("2027-01-02 ir tags read as out", _ir_tags_read_as_out)]

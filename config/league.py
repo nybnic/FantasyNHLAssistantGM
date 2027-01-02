@@ -22,6 +22,109 @@ SCHEDULE: tuple[str, ...] = (
     "Löllöt Höntsääjät", "Jättiläisentie Giants", "Viktorios", "HC Bulju", "HAN-NES", "Bottom three",
 )
 
+# Every team's regular-season matchups, week 1 first: a round robin of 15 weeks, then again from
+# week 16. Weeks 1, 15 and 16-23 are as Yahoo's Matchups showed them (Nico's screenshots,
+# 2027-01-02); weeks 9-14 are derived: the only standard (circle) round robin that fits those
+# weeks and SCHEDULE. Checked: it gives all 16 teams' wins over weeks 9-13 exactly.
+LEAGUE_ROUNDS: tuple[tuple[tuple[str, str], ...], ...] = (
+    (  # week 1 and 16
+        (MY_TEAM, "Bahelin Boys"), ("Bellova", "Jättiläisentie Giants"),
+        ("Bottom three", "Viktorios"), ("Gwp", "Vanilla Thunder"),
+        ("HAN-NES", "HC Bulju"), ("Lazy Lew", "Löllöt Höntsääjät"),
+        ("Pastasauce", "Retrot Chicken Wings"), ("Randy", "Vantaa"),
+    ),
+    (  # week 2 and 17
+        (MY_TEAM, "Retrot Chicken Wings"), ("Bahelin Boys", "Randy"),
+        ("Bellova", "Viktorios"), ("Bottom three", "HC Bulju"),
+        ("Gwp", "HAN-NES"), ("Jättiläisentie Giants", "Lazy Lew"),
+        ("Löllöt Höntsääjät", "Pastasauce"), ("Vanilla Thunder", "Vantaa"),
+    ),
+    (  # week 3 and 18
+        (MY_TEAM, "Löllöt Höntsääjät"), ("Bahelin Boys", "Vanilla Thunder"),
+        ("Bellova", "HC Bulju"), ("Bottom three", "HAN-NES"),
+        ("Gwp", "Vantaa"), ("Jättiläisentie Giants", "Pastasauce"),
+        ("Lazy Lew", "Viktorios"), ("Randy", "Retrot Chicken Wings"),
+    ),
+    (  # week 4 and 19
+        (MY_TEAM, "Jättiläisentie Giants"), ("Bahelin Boys", "Vantaa"),
+        ("Bellova", "HAN-NES"), ("Bottom three", "Gwp"),
+        ("HC Bulju", "Lazy Lew"), ("Löllöt Höntsääjät", "Randy"),
+        ("Pastasauce", "Viktorios"), ("Retrot Chicken Wings", "Vanilla Thunder"),
+    ),
+    (  # week 5 and 20
+        (MY_TEAM, "Viktorios"), ("Bahelin Boys", "Gwp"),
+        ("Bellova", "Bottom three"), ("HAN-NES", "Lazy Lew"),
+        ("HC Bulju", "Pastasauce"), ("Jättiläisentie Giants", "Randy"),
+        ("Löllöt Höntsääjät", "Vanilla Thunder"), ("Retrot Chicken Wings", "Vantaa"),
+    ),
+    (  # week 6 and 21
+        (MY_TEAM, "HC Bulju"), ("Bahelin Boys", "Retrot Chicken Wings"),
+        ("Bellova", "Gwp"), ("Bottom three", "Lazy Lew"),
+        ("HAN-NES", "Pastasauce"), ("Jättiläisentie Giants", "Vanilla Thunder"),
+        ("Löllöt Höntsääjät", "Vantaa"), ("Randy", "Viktorios"),
+    ),
+    (  # week 7 and 22
+        (MY_TEAM, "HAN-NES"), ("Bahelin Boys", "Löllöt Höntsääjät"),
+        ("Bellova", "Lazy Lew"), ("Bottom three", "Pastasauce"),
+        ("Gwp", "Retrot Chicken Wings"), ("HC Bulju", "Randy"),
+        ("Jättiläisentie Giants", "Vantaa"), ("Vanilla Thunder", "Viktorios"),
+    ),
+    (  # week 8 and 23
+        (MY_TEAM, "Bottom three"), ("Bahelin Boys", "Jättiläisentie Giants"),
+        ("Bellova", "Pastasauce"), ("Gwp", "Lazy Lew"),
+        ("HAN-NES", "Randy"), ("HC Bulju", "Vanilla Thunder"),
+        ("Löllöt Höntsääjät", "Retrot Chicken Wings"), ("Vantaa", "Viktorios"),
+    ),
+    (  # week 9
+        (MY_TEAM, "Bellova"), ("Bahelin Boys", "Viktorios"),
+        ("Bottom three", "Randy"), ("Gwp", "Löllöt Höntsääjät"),
+        ("HAN-NES", "Vanilla Thunder"), ("HC Bulju", "Vantaa"),
+        ("Jättiläisentie Giants", "Retrot Chicken Wings"), ("Lazy Lew", "Pastasauce"),
+    ),
+    (  # week 10
+        (MY_TEAM, "Lazy Lew"), ("Bahelin Boys", "HC Bulju"),
+        ("Bellova", "Randy"), ("Bottom three", "Vanilla Thunder"),
+        ("Gwp", "Pastasauce"), ("HAN-NES", "Vantaa"),
+        ("Jättiläisentie Giants", "Löllöt Höntsääjät"), ("Retrot Chicken Wings", "Viktorios"),
+    ),
+    (  # week 11
+        (MY_TEAM, "Pastasauce"), ("Bahelin Boys", "HAN-NES"),
+        ("Bellova", "Vanilla Thunder"), ("Bottom three", "Vantaa"),
+        ("Gwp", "Jättiläisentie Giants"), ("HC Bulju", "Retrot Chicken Wings"),
+        ("Lazy Lew", "Randy"), ("Löllöt Höntsääjät", "Viktorios"),
+    ),
+    (  # week 12
+        (MY_TEAM, "Gwp"), ("Bahelin Boys", "Bottom three"),
+        ("Bellova", "Vantaa"), ("HAN-NES", "Retrot Chicken Wings"),
+        ("HC Bulju", "Löllöt Höntsääjät"), ("Jättiläisentie Giants", "Viktorios"),
+        ("Lazy Lew", "Vanilla Thunder"), ("Pastasauce", "Randy"),
+    ),
+    (  # week 13
+        (MY_TEAM, "Randy"), ("Bahelin Boys", "Bellova"),
+        ("Bottom three", "Retrot Chicken Wings"), ("Gwp", "Viktorios"),
+        ("HAN-NES", "Löllöt Höntsääjät"), ("HC Bulju", "Jättiläisentie Giants"),
+        ("Lazy Lew", "Vantaa"), ("Pastasauce", "Vanilla Thunder"),
+    ),
+    (  # week 14
+        (MY_TEAM, "Vanilla Thunder"), ("Bahelin Boys", "Lazy Lew"),
+        ("Bellova", "Retrot Chicken Wings"), ("Bottom three", "Löllöt Höntsääjät"),
+        ("Gwp", "Randy"), ("HAN-NES", "Jättiläisentie Giants"),
+        ("HC Bulju", "Viktorios"), ("Pastasauce", "Vantaa"),
+    ),
+    (  # week 15
+        (MY_TEAM, "Vantaa"), ("Bahelin Boys", "Pastasauce"),
+        ("Bellova", "Löllöt Höntsääjät"), ("Bottom three", "Jättiläisentie Giants"),
+        ("Gwp", "HC Bulju"), ("HAN-NES", "Viktorios"),
+        ("Lazy Lew", "Retrot Chicken Wings"), ("Randy", "Vanilla Thunder"),
+    ),
+)
+
+
+def league_pairs(week: int) -> tuple[tuple[str, str], ...]:
+    """The eight matchups of a regular-season week."""
+    return LEAGUE_ROUNDS[(week - 1) % len(LEAGUE_ROUNDS)]
+
+
 # Fantasy weeks run Monday-Sunday on NHL (Eastern) dates. Week 1 is short:
 # Tue Sep 29 - Sun Oct 4 (confirmed in Yahoo). 26 weeks ending Apr 4 then
 # need one two-week week: week 19 = Mon Feb 1 - Sun Feb 14, 2027 (confirmed

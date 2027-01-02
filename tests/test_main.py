@@ -2157,3 +2157,11 @@ def test_week_14s_cut_off_row_repair_restores_yahoos_score():
     newer = {"live_score": {"week": 14, "through": "2026-12-30", "score": [80.0, 70.0]}, "results": {}}
     repairs._week_14_cut_off_row(newer, [], {})
     assert newer["live_score"]["score"] == [80.0, 70.0] and "plan_check" not in newer
+
+
+def test_my_ir_players_tags_read_as_out_are_ir_again():
+    tag = {"name": "x", "team": "PIT", "status": "out", "date": "2027-01-02", "source": "yahoo"}
+    state = {"injury_tags": {str(repairs.RAKELL): dict(tag), str(repairs.SAMUELSSON): {**tag, "date": "2027-01-03"}}}
+    repairs._ir_tags_read_as_out(state, [], {})
+    assert state["injury_tags"][str(repairs.RAKELL)]["status"] == "ir" and state["plan_check"]
+    assert state["injury_tags"][str(repairs.SAMUELSSON)]["status"] == "out"  # a newer screenshot's stands
